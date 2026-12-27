@@ -1,0 +1,377 @@
+"""
+Bauteile der Automodelle: macht aus den einfachen Quadern in ``car_models.json`` (die baut das Plugin aus
+Block-Displays) die genaueren Modelle des Packs. Grundform, Sitzplätze und Größe bleiben gleich, dazu kommen runde
+Räder, schräge Scheiben, Kotflügel, Türen, Spiegel, Sitze, Lenkrad, Kennzeichen und mehr.
+
+Maße in Blöcken wie in ``car_models.json``: +Z ist vorne, +X links, Y = 0 der Boden unter der Mitte des Autos.
+"""
+
+import math
+from dataclasses import dataclass, replace
+
+# Mehr Winkel gibt es in Java-Modellen älterer Versionen nicht, für Räder und Scheiben reichen sie.
+LEAN = 22.5
+# Kotflügel und Räder stehen so weit über, dass keine zwei Flächen genau aufeinander liegen (Flimmern)
+GAP = 0.004
+
+
+@dataclass(frozen=True)
+class Part:
+    role: str
+    center: tuple
+    size: tuple
+    # Drehung um die X-Achse durch die Mitte des Teils in Grad; positiv: Oberkante nach vorne
+    angle: float = 0
+    # Nur diese Seiten zeichnen ("left", "right", "top", "bottom", "front", "back"); None = alle
+    faces: tuple = None
+    ram: bool = False
+
+
+def pair(role: str, center: tuple, size: tuple, angle: float = 0) -> list:
+    """Dasselbe Teil links und rechts."""
+    x, y, z = center
+    return [Part(role, (x, y, z), size, angle), Part(role, (-x, y, z), size, angle)]
+
+
+def wheel(part: Part) -> list:
+    """Reifen als Achteck aus vier Quadern, außen die Felge."""
+    x, y, z = part.center
+    width, height, _ = part.size
+    flat = height * math.tan(math.radians(22.5))
+    side = 1 if x > 0 else -1
+    parts = []
+    for index, (size_y, size_z, angle) in enumerate(
+        ((height, flat, 0), (flat, height, 0), (height, flat, 45), (height, flat, -45))
+    ):
+        parts.append(Part("tire", part.center, (width - index * GAP, size_y, size_z), angle))
+    rim = height * 0.8
+    outside = x + side * (width / 2 + GAP)
+    parts.append(Part("rim", (outside, y, z), (0, rim, rim), faces=("left" if side > 0 else "right",)))
+    hub = height * 0.16
+    parts.append(Part("trim", (outside, y, z), (0.04, hub, hub)))
+    return parts
+
+
+def fender(part: Part, role: str = "body") -> list:
+    """Kotflügel über einem Rad: oben gerade, vorne und hinten schräg nach unten."""
+    x, y, z = part.center
+    width, height, _ = part.size
+    radius = height / 2 + 0.05
+    size_x = width + 0.05
+    flat = 2 * radius * math.tan(math.radians(22.5))
+    parts = [Part(role, (x, y + radius, z), (size_x, 0.05, flat + 0.03))]
+    diagonal = radius * math.sin(math.radians(45))
+    for side in (1, -1):
+        parts.append(
+            Part(role, (x, y + diagonal, z + side * diagonal), (size_x - GAP, 0.05, flat + 0.03), side * 45)
+        )
+    return parts
+
+
+def leaning(role: str, x: float, width: float, bottom: float, top: float, z: float, front: bool, depth: float) -> Part:
+    """Schräges Teil wie eine Windschutzscheibe; ``z`` ist seine Oberkante."""
+    height = top - bottom
+    run = height * math.tan(math.radians(LEAN))
+    direction = 1 if front else -1
+    center = (x, (bottom + top) / 2, z + direction * run / 2)
+    return Part(role, center, (width, height / math.cos(math.radians(LEAN)), depth), -direction * LEAN)
+
+
+def cabin(glass: Part) -> list:
+    """Kabine mit schrägen Scheiben vorne und hinten, Säulen, Seitenscheiben und Scheibenwischern."""
+    width, height, length = glass.size
+    _, cy, cz = glass.center
+    bottom, top = cy - height / 2, cy + height / 2
+    front, back = cz + length / 2, cz - length / 2
+    side = width / 2 - 0.03
+    parts = [
+        leaning("glass", 0, width - 0.14, bottom, top, front - 0.03, True, 0.03),
+        leaning("glass", 0, width - 0.14, bottom, top, back + 0.03, False, 0.03),
+        Part("black", (0, bottom + 0.06, front + 0.02), (width - 0.16, 0.12, 0.3)),  # Armaturenbrett
+    ]
+    for x in (side, -side):
+        parts.append(leaning("body", x, 0.07, bottom - 0.02, top, front - 0.03, True, 0.09))
+        parts.append(leaning("body", x, 0.07, bottom - 0.02, top, back + 0.03, False, 0.09))
+        parts.append(Part("body", (x, cy, cz - 0.03), (0.07, height, 0.09)))
+        parts.append(Part("black", (x, bottom + 0.015, cz), (0.075, 0.03, length + 0.5)))
+        parts.append(Part("glass", (x, cy, cz), (0.02, height, length - 0.1)))
+        # Dreiecke zwischen Seitenscheibe und Säulen, die Stufen liegen hinter der Säule
+        run = height * math.tan(math.radians(LEAN))
+        steps = 5
+        for step in range(steps):
+            step_height = height * (steps - step - 0.5) / steps
+            offset = (step + 0.5) * run / steps - 0.05
+            for direction, edge in ((1, front), (-1, back)):
+                parts.append(
+                    Part("glass", (x, bottom + step_height / 2, edge + direction * offset), (0.02, step_height, run / steps))
+                )
+    for x in (0.3, -0.2):
+        wiper = leaning("black", x, 0.42, bottom, top, front + 0.0, True, 0.02)
+        low = wiper.center[1] - height * 0.42
+        parts.append(replace(wiper, center=(x, low, wiper.center[2] + height * 0.42 * math.tan(math.radians(LEAN))), size=(0.42, 0.03, 0.02)))
+    return parts
+
+
+def seats(data: dict, floor: float, height: float = 0.55, role: str = "seat") -> list:
+    """Ein Sitz hinter jedem Platz und das Lenkrad vor dem Fahrer."""
+    parts = []
+    for x, z in [data["driver"], *data["passengers"]]:
+        parts.append(Part(role, (x, floor + height / 2, z - 0.32), (0.46, height, 0.1)))
+        parts.append(Part(role, (x, floor + height + 0.09, z - 0.32), (0.24, 0.16, 0.08)))
+    x, z = data["driver"]
+    parts.append(Part("black", (x, floor + 0.3, z + 0.42), (0.34, 0.34, 0.03), -LEAN, None))
+    parts.append(Part("trim", (x, floor + 0.3, z + 0.41), (0.1, 0.1, 0.05), -LEAN))
+    return parts
+
+
+def light_frames(parts: list) -> list:
+    """Chromrahmen um die Lichter, Blinker daneben."""
+    result = []
+    for part in parts:
+        if part.role not in ("headlight", "taillight"):
+            continue
+        x, y, z = part.center
+        sx, sy, sz = part.size
+        out = 1 if z > 0 else -1
+        side = 1 if x > 0 else -1
+        result.append(Part("trim", (x, y, z - out * 0.012), (sx + 0.05, sy + 0.05, sz)))
+        result.append(Part("indicator", (x + side * (sx / 2 + 0.05), y, z - out * 0.005), (0.05, sy, sz)))
+    return result
+
+
+def plates(front: float, back: float, y_front: float, y_back: float) -> list:
+    return [
+        Part("black", (0, y_front, front), (0.44, 0.14, 0.02)),
+        Part("plate", (0, y_front, front + 0.012), (0.4, 0.1, 0.02), faces=("front",)),
+        Part("black", (0, y_back, back), (0.44, 0.14, 0.02)),
+        Part("plate", (0, y_back, back - 0.012), (0.4, 0.1, 0.02), faces=("back",)),
+    ]
+
+
+def doors(x: float, bottom: float, top: float, front: float, back: float) -> list:
+    """Fugen einer Tür auf jeder Seite und ihr Griff."""
+    middle, height = (bottom + top) / 2, top - bottom
+    line = 0.02
+    parts = []
+    for z in (front, back):
+        parts += pair("black", (x, middle, z), (0.012, height, line))
+    parts += pair("black", (x, bottom, (front + back) / 2), (0.012, line, front - back))
+    parts += pair("trim", (x + 0.012, top - 0.1, back + 0.14), (0.03, 0.035, 0.16))
+    return parts
+
+
+def mirrors(x: float, y: float, z: float, role: str = "body") -> list:
+    return [
+        *pair("black", (x + 0.05, y - 0.03, z), (0.12, 0.03, 0.04)),
+        *pair(role, (x + 0.15, y + 0.03, z), (0.14, 0.13, 0.09)),
+        *pair("glass", (x + 0.15, y + 0.03, z - 0.05), (0.11, 0.1, 0.012)),
+    ]
+
+
+def exhaust(x: float, y: float, back: float, both: bool = False) -> list:
+    parts = []
+    for side in (1, -1) if both else (1,):
+        parts.append(Part("trim", (x * side, y, back), (0.1, 0.1, 0.22)))
+        parts.append(Part("black", (x * side, y, back - 0.112), (0.065, 0.065, 0.005)))
+    return parts
+
+
+def sills(x: float, front: float, back: float) -> list:
+    """Schwarze Schweller zwischen den Rädern."""
+    return pair("black", (x, 0.23, (front + back) / 2), (0.07, 0.09, front - back))
+
+
+# ------------------------------------------------------------- pro Modell
+
+
+def classic(data: dict) -> list:
+    return [
+        *seats(data, 0.82),
+        *mirrors(0.72, 1.0, 0.5),
+        *doors(0.752, 0.32, 0.88, 0.48, -0.55),
+        *sills(0.75, 0.7, -0.7),
+        *plates(1.61, -1.61, 0.3, 0.3),
+        *exhaust(0.45, 0.2, -1.55),
+        *pair("trim", (0.755, 0.72, 0), (0.015, 0.03, 2.9)),
+        Part("trim", (0, 0.905, 1.12), (0.03, 0.02, 0.72)),
+        Part("trim", (0, 0.94, 1.44), (0.05, 0.08, 0.07)),  # Kühlerfigur
+        *pair("trim", (0.35, 0.3, 1.62), (0.07, 0.2, 0.05)),
+        *pair("trim", (0.35, 0.3, -1.62), (0.07, 0.2, 0.05)),
+    ]
+
+
+def sports(data: dict) -> list:
+    return [
+        *seats(data, 0.67, 0.5),
+        *mirrors(0.74, 0.98, 0.4),
+        *doors(0.803, 0.3, 0.9, 0.42, -0.7),
+        *sills(0.81, 0.75, -0.75),
+        *plates(1.735, -1.72, 0.3, 0.32),
+        *exhaust(0.4, 0.24, -1.7, both=True),
+        Part("black", (0, 0.2, -1.7), (1.3, 0.1, 0.08)),
+        *pair("black", (0.18, 0.775, 1.05), (0.14, 0.012, 1.3)),  # Rallyestreifen
+        *pair("black", (0.18, 0.835, -1.2), (0.14, 0.012, 1.0)),
+        *pair("black", (0.18, 1.085, -1.6), (0.14, 0.012, 0.3)),
+        *pair("grille", (0.5, 0.775, 0.85), (0.24, 0.015, 0.35)),  # Lüftung in der Haube
+        *pair("grille", (0.805, 0.62, -0.78), (0.02, 0.18, 0.12)),
+        *pair("body", (0.8, 1.02, -1.6), (0.04, 0.2, 0.36)),  # Enden des Heckflügels
+        *pair("black", (0.4, 0.86, -1.0), (0.3, 0.05, 0.4)),
+        Part("black", (0, 0.72, 0.4), (1.26, 0.16, 0.28)),  # Armaturenbrett
+        *pair("trim", (0.7, 1.0, 0.45), (0.05, 0.47, 0.08)),
+        Part("trim", (0, 1.23, 0.45), (1.42, 0.03, 0.08)),
+    ]
+
+
+def sedan(data: dict) -> list:
+    return [
+        *seats(data, 0.82),
+        *mirrors(0.77, 1.0, 0.6),
+        *doors(0.803, 0.32, 0.88, 0.62, -0.26),
+        *doors(0.803, 0.32, 0.88, -0.3, -0.9),
+        *sills(0.8, 0.95, -0.95),
+        *plates(2.01, -2.01, 0.3, 0.3),
+        *exhaust(0.5, 0.2, -1.95, both=True),
+        Part("trim", (0, 0.72, 1.925), (0.78, 0.04, 0.05)),
+        Part("trim", (0, 0.49, 1.925), (0.78, 0.04, 0.05)),
+        Part("trim", (0, 0.6, 1.945), (0.05, 0.2, 0.02)),
+        Part("trim", (0, 0.76, -1.92), (0.7, 0.04, 0.03)),
+        Part("body", (0, 0.92, -1.86), (1.4, 0.05, 0.12)),
+        *pair("trim", (0.7, 1.915, -0.25), (0.04, 0.04, 1.3)),  # Dachreling
+        Part("black", (0, 1.96, -0.75), (0.05, 0.12, 0.14)),  # Antenne
+    ]
+
+
+def compact(data: dict) -> list:
+    return [
+        *seats(data, 0.82),
+        *mirrors(0.67, 1.0, 0.6),
+        *doors(0.703, 0.32, 0.88, 0.45, -0.46),
+        *sills(0.7, 0.55, -0.55),
+        *plates(1.41, -1.41, 0.3, 0.3),
+        *exhaust(0.4, 0.2, -1.32),
+        Part("trim", (0, 0.905, 1.1), (0.03, 0.02, 0.38)),
+        Part("trim", (0, 0.76, 1.305), (0.14, 0.14, 0.02)),  # Emblem
+        Part("grille", (0, 0.5, 1.305), (0.6, 0.12, 0.02)),
+        Part("black", (0, 0.62, -1.305), (0.3, 0.05, 0.02)),
+        Part("white", (0, 1.965, -0.2), (0.3, 0.012, 0.9)),
+    ]
+
+
+def van(data: dict) -> list:
+    window = 1.4
+    return [
+        *seats(data, 1.0, 0.45),
+        *mirrors(0.78, 1.15, 1.6),
+        *doors(0.803, 0.3, 0.98, 1.5, 0.62),
+        *doors(0.803, 0.3, 0.98, 0.56, -0.56),
+        *sills(0.8, 0.85, -0.85),
+        *plates(1.81, -1.81, 0.3, 0.3),
+        *exhaust(0.5, 0.2, -1.72),
+        *pair("white", (0.803, 0.84, 0), (0.01, 0.2, 3.38)),  # zweifarbig
+        Part("white", (0, 0.84, 1.703), (1.6, 0.16, 0.01)),
+        Part("white", (0, 0.84, -1.703), (1.6, 0.16, 0.01)),
+        Part("body", (0, window, 1.69), (0.07, 0.8, 0.06)),
+        Part("trim", (0, 0.8, 1.72), (0.24, 0.24, 0.03)),
+        *pair("black", (0.36, 1.06, 1.7), (0.5, 0.03, 0.03)),
+        *pair("trim", (0.62, 2.06, 0), (0.04, 0.04, 2.8)),  # Dachgepäckträger
+        *[part for z in (1.2, 0.4, -0.4, -1.2) for part in roof_bar(z)],
+        Part("seat", (0.2, 2.17, -0.5), (0.6, 0.18, 0.7)),  # Koffer
+        Part("black", (0.2, 2.17, -0.5), (0.62, 0.19, 0.06)),
+        Part("trim", (-0.32, 2.13, -0.2), (0.3, 0.06, 1.9)),  # Surfbrett
+        Part("body", (-0.32, 2.135, -0.2), (0.08, 0.062, 1.92)),
+    ]
+
+
+def roof_bar(z: float) -> list:
+    return [Part("trim", (0, 2.07, z), (1.24, 0.03, 0.05)), *pair("trim", (0.62, 2.02, z), (0.04, 0.06, 0.05))]
+
+
+def rover(data: dict) -> list:
+    return [
+        *seats(data, 0.66, 0.5),
+        *plates(1.115, -1.09, 0.56, 0.6),
+        *pair("black", (0.7, 0.45, 0.85), (0.5, 0.06, 0.06)),  # Achsen
+        *pair("black", (0.7, 0.45, -0.85), (0.5, 0.06, 0.06)),
+        *pair("trim", (0.48, 0.42, 0.85), (0.06, 0.34, 0.12)),
+        *pair("trim", (0.48, 0.42, -0.85), (0.06, 0.34, 0.12)),
+        *pair("trim", (0.63, 1.05, 0), (0.05, 0.05, 1.0)),
+        *pair("trim", (0.63, 0.62, 0), (0.05, 0.05, 1.0)),
+        Part("trim", (0, 1.88, 0.55), (1.3, 0.06, 0.06)),
+        Part("black", (0, 1.8, 0.6), (0.9, 0.12, 0.08)),  # Lampen am Dach
+        *pair("headlight", (0.32, 1.8, 0.645), (0.18, 0.09, 0.02)),
+        *pair("headlight", (0.1, 1.8, 0.645), (0.18, 0.09, 0.02)),
+        Part("black", (0, 0.86, 0.72), (0.7, 0.14, 0.2)),
+        Part("solar", (0, 0.97, 0.7), (0.4, 0.2, 0.02), -LEAN),  # Bildschirm
+        *pair("trim", (0.3, 1.0, -0.85), (0.2, 0.16, 0.3)),  # Kisten
+        *pair("white", (0.2, 0.75, -1.08), (0.12, 0.26, 0.02)),
+        Part("indicator", (-0.4, 2.6, -0.95), (0.06, 0.14, 0.06)),
+        Part("trim", (0, 0.4, 1.12), (0.9, 0.08, 0.06)),
+    ]
+
+
+def battle(data: dict) -> list:
+    return [
+        *seats(data, 0.55, 0.05, "black"),
+        *mirrors(0.72, 1.18, 0.5, "black"),
+        *doors(0.753, 0.5, 1.1, 0.5, -0.86),
+        *sills(0.78, 0.6, -0.7),
+        *plates(-1.73, -1.73, 0.42, 0.42)[2:],
+        *exhaust(0.35, 0.28, -1.7, both=True),
+        *pair("trim", (0.82, 0.62, 0.2), (0.07, 0.07, 1.1)),  # Auspuff an den Seiten
+        *pair("black", (0.82, 0.62, 0.78), (0.09, 0.09, 0.12)),
+        *pair("grille", (0.5, 1.012, 0.95), (0.3, 0.02, 0.5)),
+        Part("trim", (0, 1.1, 0.95), (0.42, 0.18, 0.5)),  # Kompressor
+        Part("black", (0, 1.21, 0.95), (0.34, 0.06, 0.4)),
+        Part("grille", (0, 1.1, 1.205), (0.36, 0.14, 0.02)),
+        *pair("trim", (0.63, 1.34, -0.19), (0.07, 0.07, 1.26)),
+        Part("trim", (0, 1.34, -0.82), (1.26, 0.07, 0.07)),
+        Part("black", (0, 2.24, 0.52), (1.1, 0.14, 0.1)),  # Lampen am Dach
+        *[part for x in (0.42, 0.14) for part in pair("headlight", (x, 2.24, 0.575), (0.2, 0.1, 0.02))],
+        Part("trim", (0, 1.0, 1.505), (1.5, 0.05, 0.03)),
+        *[part for z in (0.62, 1.38) for part in pair("trim", (0.7, 1.01, z), (0.06, 0.04, 0.06))],
+        Part("black", (0, 1.18, -1.3), (0.62, 0.36, 0.36)),  # Ersatzrad
+        Part("trim", (0, 1.18, -1.49), (0.2, 0.2, 0.03)),
+        Part("body", (0, 1.35, -1.62), (1.5, 0.06, 0.26), LEAN),  # Heckflügel
+        *pair("black", (0.6, 1.17, -1.55), (0.05, 0.36, 0.08)),
+        # An der Ramme: Warnstreifen, Zwischenstreben, Spitzen der Dornen
+        Part("warning", (0, 0.5, 1.876), (1.75, 0.5, 0.01), faces=("front",), ram=True),
+        *[replace(part, ram=True) for part in pair("trim", (0.88, 0.5, 1.8), (0.08, 0.6, 0.2))],
+        *[replace(part, ram=True) for x in (0.66, 0.22) for part in pair("trim", (x, 0.5, 2.2), (0.09, 0.09, 0.14))],
+        *[replace(part, ram=True) for x in (0.66, 0.22) for part in pair("black", (x, 0.5, 1.9), (0.22, 0.22, 0.05))],
+    ]
+
+
+DETAILS = {
+    "classic": classic,
+    "sports": sports,
+    "sedan": sedan,
+    "compact": compact,
+    "van": van,
+    "rover": rover,
+    "battle": battle,
+}
+# Diese Modelle haben schon Kotflügel oder keine
+NO_FENDERS = ("compact", "rover")
+
+
+def design(model: str, data: dict) -> list:
+    """Alle Bauteile eines Modells."""
+    parts = []
+    lights = []
+    for source in data["parts"]:
+        note = source.get("note", "")
+        part = Part(source["role"], tuple(source["center"]), tuple(source["size"]), ram=source.get("ram", False))
+        if part.role == "wheel":
+            parts += wheel(part)
+            if model not in NO_FENDERS:
+                parts += fender(part, "black" if model == "battle" else "body")
+        elif note == "Kabine":
+            parts += cabin(part)
+        elif note in ("Kühlergrill", "Lufteinlass"):
+            parts.append(replace(part, role="grille"))
+        elif note == "Solarzellen":
+            parts.append(replace(part, role="solar"))
+        else:
+            parts.append(part)
+            lights.append(part)
+    return parts + light_frames(lights) + DETAILS[model](data)

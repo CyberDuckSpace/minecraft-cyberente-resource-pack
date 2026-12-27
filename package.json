@@ -16,6 +16,7 @@
         "generate:moon-crystal": "python3 -I scripts/generate_moon_crystal.py",
         "generate:sounds": "python3 -I scripts/generate_sounds.py",
         "generate:ufo": "python3 -I scripts/generate_ufo.py",
+        "preview:cars": "python3 -I scripts/car_render.py",
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",
         "validate:json": "node scripts/validate-json.mjs",
