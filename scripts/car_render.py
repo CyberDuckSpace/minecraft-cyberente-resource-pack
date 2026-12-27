@@ -176,13 +176,17 @@ def read_png(path: Path) -> list:
 # ------------------------------------------------------------- Pack lesen
 
 
-def java_quads(name: str) -> list:
-    """Alle Flächen eines Java-Item-Modells in Blöcken, die Räder stehen auf Y = 0."""
+def java_quads(name: str, value: float = 0) -> list:
+    """
+    Alle Flächen eines Java-Item-Modells in Blöcken, die Räder stehen auf Y = 0. ``value`` ist die Zahl in
+    ``custom_model_data``, mit der das Kampfauto beißt.
+    """
     definition = json.loads((ROOT / f"java/assets/cyberente/items/{name}.json").read_text(encoding="utf-8"))["model"]
     quads = []
     for model in definition.get("models", [definition]):
-        while "fallback" in model:
-            model = model["fallback"]
+        if "entries" in model:
+            reached = [entry["model"] for entry in model["entries"] if entry["threshold"] <= value]
+            model = reached[-1] if reached else model["fallback"]
         quads += java_model_quads(model["model"])
     return quads
 
@@ -244,7 +248,7 @@ def bedrock_quads(name: str, color: str) -> list:
     return quads
 
 
-def sheet(cars, columns: int = 4, width: int = 400, height: int = 280) -> list:
+def sheet(cars, columns: int = 4, width: int = 400, height: int = 330) -> list:
     """Alle Autos nebeneinander auf einem hellen Grund."""
     background = (0xDD, 0xE6, 0xEC, 255)
     rows = []
@@ -273,7 +277,8 @@ def main() -> None:
         name = "car" if model == "classic" else f"car_{model}"
         cars.append((java_quads(f"{name}_{color}") if edition == "java" else bedrock_quads(name, color), 148))
         if model == "battle":
-            cars.append((cars[-1][0], -35))
+            # Daneben mit offenem Maul, auf Bedrock von hinten
+            cars.append((java_quads(f"{name}_{color}", 0.2), 148) if edition == "java" else (cars[-1][0], -35))
     write_png(target, sheet(cars))
     print(f"{target}: {len(models)} Autos gezeichnet.")
 

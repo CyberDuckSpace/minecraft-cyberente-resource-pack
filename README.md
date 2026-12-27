@@ -6,7 +6,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-resource-pack/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/actions)
 [![Lizenz](https://img.shields.io/github/license/keksgauner/minecraft-cyberente-resource-pack?label=Lizenz&style=for-the-badge)](LICENSE)
 
-![Die sieben Automodelle](images/cars.png)
+![Die sieben Automodelle, das Kampfauto auch beim Zubeißen](images/cars.png)
 
 ## 📥 Installation
 
