@@ -14,7 +14,8 @@ That attachable holds hull and ring; the ring is its own bone, turned by a loopi
 
 Writes or updates:
 
-- java/assets/cyberente/items/ufo.json, ufo_ring.json          item definitions
+- java/assets/cyberente/items/ufo.json, ufo_ring.json          item definitions of the displays
+- java/assets/minecraft/items/nether_star.json                 the star, or the UFO in the inventory
 - java/assets/cyberente/models/item/ufo.json, ufo_ring.json    models
 - java/assets/cyberente/textures/item/ufo.png                  texture atlas (both models)
 - bedrock/models/entity/geometry.cyberente.ufo.geo.json        geometry
@@ -23,21 +24,29 @@ Writes or updates:
 - bedrock/render_controllers/cyberente.ufo.render_controllers.json
                                                                translucent glass, the rest opaque
 - bedrock/textures/entity/ufo.png                              texture atlas (same as Java)
-- bedrock/textures/item/ufo.png                                inventory icon
+- bedrock/textures/item/ufo.png                                inventory icon (both editions)
 - bedrock/textures/item_texture.json                           icon entry cyberente.ufo
-- geysermc/geyser_mappings.json                                entry under minecraft:paper
+- geysermc/geyser_mappings.json                                entries under minecraft:paper and nether_star
 
-Run from the repo root: ``python3 scripts/generate_ufo.py && pnpm format``.
+The UFO in the inventory is another item: a ``minecraft:nether_star`` with ``cyberente:ufo`` in its custom model data
+(UfoItem in the plugin). Without the pack it looks like the star.
+
+Run from the repo root: ``python3 scripts/generate_ufo.py && pnpm format``; a file name as argument also writes a
+preview.
 No dependencies besides the standard library.
 """
 
 import json
 import math
 import struct
+import sys
 import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import car_render  # noqa: E402
 
 NAME = "ufo"
 RING_NAME = "ufo_ring"
@@ -64,23 +73,30 @@ SPIN_SECONDS = 2.0  # one turn of the ring on Bedrock
 SIDES = ("north", "east", "south", "west", "up", "down")
 
 
+# Corners of a stepped circle with radius 1: up to this x the circle reaches out to the z beside it
+STEPS = [(0.26, 1.0), (0.57, 0.87), (0.76, 0.76), (0.87, 0.57), (1.0, 0.26)]
+
+
 def disc(radius: float) -> list:
-    """A stepped, roughly octagonal disc as non-overlapping rectangles (x0, x1, z0, z1)."""
-    a, b = 0.4 * radius, 0.8 * radius
-    return [
-        (-a, a, -radius, radius),
-        (-b, -a, -b, b),
-        (a, b, -b, b),
-        (-radius, -b, -a, a),
-        (b, radius, -a, a),
-    ]
+    """A stepped, round disc as non-overlapping rectangles (x0, x1, z0, z1)."""
+    rects = []
+    inner = 0.0
+    for x, z in STEPS:
+        x0, x1, z1 = inner * radius, x * radius, z * radius
+        rects += [(-x1, x1, -z1, z1)] if inner == 0 else [(-x1, -x0, -z1, z1), (x0, x1, -z1, z1)]
+        inner = x
+    return rects
 
 
 def outline(radius: float) -> list:
     """The outer edge of disc(radius) as (normal axis, sign, distance, from, to)."""
-    a, b = 0.4 * radius, 0.8 * radius
-    steps = [(radius, -a, a), (b, a, b), (b, -b, -a), (a, b, radius), (a, -radius, -b)]
-    return [(axis, sign, distance, t0, t1) for axis in "xz" for sign in (1, -1) for distance, t0, t1 in steps]
+    segments = []
+    inner = 0.0
+    for along, distance in STEPS:
+        a, b, d = inner * radius, along * radius, distance * radius
+        segments += [(d, -b, b)] if inner == 0 else [(d, a, b), (d, -b, -a)]
+        inner = along
+    return [(axis, sign, d, t0, t1) for axis in "xz" for sign in (1, -1) for d, t0, t1 in segments]
 
 
 def subtract(rect, hole) -> list:
@@ -115,7 +131,8 @@ def base_ring(radius: float, y0: float, y1: float, thickness: float) -> list:
 
 def dome() -> list:
     """The glass dome as a hollow shell: walls of each tier and the roof between two tiers."""
-    tiers = [(1.5, 1.15, 1.75), (1.2, 1.75, 2.2), (0.75, 2.2, 2.5)]  # radius, y0, y1
+    # radius, y0, y1
+    tiers = [(1.5, 1.2, 1.6), (1.36, 1.6, 1.95), (1.08, 1.95, 2.25), (0.66, 2.25, 2.42)]
     face_of = {("x", 1): "+x", ("x", -1): "-x", ("z", 1): "+z", ("z", -1): "-z"}
     parts = []
     for index, (radius, y0, y1) in enumerate(tiers):
@@ -127,15 +144,19 @@ def dome() -> list:
             for hole in disc(tiers[index + 1][0]):
                 roof = [piece for rect in roof for piece in subtract(rect, hole)]
         parts += [("glass", (x0, x1), (y1, y1), (z0, z1), ("+y",)) for x0, x1, z0, z1 in roof]
+    # The cap on top with its little lamp
+    parts += slab("trim", 0.3, 2.42, 2.47)
+    parts.append(("cyan", (-0.0625, 0.0625), (2.47, 2.6), (-0.0625, 0.0625), None))
     return parts
 
 
 def rim_lights(radius: float) -> list:
     """Twelve small coloured lights around the rim, 1/16 block proud of it."""
-    b = 0.8 * radius
     # (normal axis, sign, distance of the rim face, position along the face)
     places = [(axis, sign, radius, 0.0) for axis in "xz" for sign in (1, -1)]
-    places += [(axis, sign, b, t) for axis in "xz" for sign in (1, -1) for t in (-0.6 * radius, 0.6 * radius)]
+    places += [
+        (axis, sign, 0.87 * radius, t) for axis in "xz" for sign in (1, -1) for t in (-0.415 * radius, 0.415 * radius)
+    ]
 
     def angle(place) -> float:
         axis, sign, distance, t = place
@@ -146,7 +167,7 @@ def rim_lights(radius: float) -> list:
     for index, (axis, sign, distance, t) in enumerate(sorted(places, key=angle)):
         role = ("red", "yellow", "blue")[index % 3]
         x, z = edge_box(axis, sign, distance + 0.0625, 0.125, t - 0.125, t + 0.125)
-        parts.append((role, x, (0.6875, 0.8125), z, None))
+        parts.append((role, x, (0.7, 0.82), z, None))
     return parts
 
 
@@ -161,14 +182,27 @@ def ring_lights() -> list:
     return parts
 
 
+def struts() -> list:
+    """Four fins on the hull that hold the dome."""
+    parts = []
+    for sign in (1, -1):
+        along = tuple(sorted((sign * 1.5, sign * 1.95)))
+        parts.append(("trim", along, (1.05, 1.18), (-0.09, 0.09), None))
+        parts.append(("trim", (-0.09, 0.09), (1.05, 1.18), along, None))
+    return parts
+
+
 RIM_RADIUS = 2.4375  # plus the lights: 2.5
 
 HULL = (
-    slab("hull_dark", 1.9, 0.5, 0.65)
-    + slab("hull", RIM_RADIUS, 0.65, 0.85)
-    + slab("hull", 2.1, 0.85, 1.0)
+    slab("hull_dark", 1.7, 0.5, 0.58)
+    + slab("hull_dark", 2.1, 0.58, 0.68)
+    + slab("hull", RIM_RADIUS, 0.68, 0.84)
+    + slab("hull", 2.2, 0.84, 0.95)
+    + slab("hull", 1.9, 0.95, 1.05)
     + rim_lights(RIM_RADIUS)
-    + base_ring(1.5, 1.0, 1.15, 0.125)
+    + struts()
+    + base_ring(1.55, 1.05, 1.2, 0.15)
     + dome()
 )
 # Only here is the lower step of the ring below y 0.35, so it stays clear of the lights
@@ -178,25 +212,43 @@ GLOWING = {"red", "yellow", "blue", "cyan", "green"}
 
 # ---------------------------------------------------------------- Textures
 
-TILE = 16
-ATLAS = 64
-ROLES = ["hull", "hull_dark", "trim", "glass", "dark", "red", "yellow", "blue", "cyan", "green"]
-SLOTS = {role: (index % 4 * TILE, index // 4 * TILE) for index, role in enumerate(ROLES)}
+ATLAS = 256
+
+# Flat parts of the hull show one large picture each, seen from above or below, so that panels and rings go on over all
+# boxes. All pictures are symmetric: it does not matter from which side a face is seen.
+# role: (u, v, size in pixels, pixels per block); the center of the picture is the axis of the UFO
+PLATES = {"hull": (0, 0, 160, 32), "hull_dark": (160, 0, 96, 22), "dark": (160, 96, 96, 31)}
+
+# Sides: strips along the edge, their full height on every step. role: (v, height), all from u 0, 32 pixels per block
+STRIPS = {"hull": (160, 8), "hull_dark": (168, 8), "dark": (176, 8), "trim": (184, 8)}
+STRIP_WIDTH, STRIP_SCALE = 160, 32
+
+# Everything else shows its whole tile on every face. role: (u, v, size)
+TILES = {
+    "glass": (0, 200, 32),
+    "trim": (32, 200, 16),
+    "red": (48, 200, 16),
+    "yellow": (64, 200, 16),
+    "blue": (80, 200, 16),
+    "cyan": (96, 200, 16),
+    "green": (112, 200, 16),
+}
 COLORS = {
-    "hull": (0xBC, 0xC2, 0xCA),
-    "hull_dark": (0x7C, 0x82, 0x8C),
-    "trim": (0x93, 0x99, 0xA3),
-    "glass": (0xA8, 0xE0, 0xF0),
-    "dark": (0x34, 0x39, 0x44),
+    "hull": (0xC4, 0xCB, 0xD6),
+    "hull_dark": (0x6E, 0x77, 0x88),
+    "trim": (0x8A, 0x93, 0xA6),
+    "glass": (0x8F, 0xDC, 0xF5),
+    "dark": (0x3A, 0x41, 0x52),
     "red": (0xFF, 0x3B, 0x30),
     "yellow": (0xFF, 0xD6, 0x2E),
     "blue": (0x3D, 0x7B, 0xFF),
     "cyan": (0x30, 0xF2, 0xFF),
     "green": (0x4C, 0xFF, 0x6A),
 }
-# Glass: opacity inside and at the frame (0-255), translucent so the players stay visible
-GLASS_ALPHA = 60
-GLASS_FRAME_ALPHA = 130
+ACCENT = (0x2F, 0xC9, 0xE8)
+
+# Glass: opacity (0-255), translucent so the players stay visible
+GLASS_ALPHA = 46
 
 
 def write_json(path: Path, data) -> None:
@@ -232,71 +284,132 @@ def noise(x: int, y: int, seed: int) -> float:
     return ((x * 73 + y * 151 + seed * 37) * 2654435761 % 2**32) / 2**32
 
 
-def tile(role: str) -> list:
-    """One 16×16 tile: grained metal, framed glass or a light with a bright center."""
+def mix(a, b, part: float) -> tuple:
+    return tuple(a[i] + (b[i] - a[i]) * part for i in range(3))
+
+
+def plate(role: str, distance: float, angle: float, grain: float) -> tuple:
+    """The metal at this distance (blocks) from the axis: panels between seams, rivets, gradients and coloured rings."""
+    base = COLORS[role]
+    # Twelve mirrored panels; 0 at the middle of a panel, 1 at its seam
+    turn = abs((math.degrees(angle) % 30) - 15) / 15
+    seam_width = 0.035 / max(distance, 0.2) / math.radians(15)
+    near_seam = turn > 1 - seam_width
+    factor = 0.96 + 0.025 * grain + 0.04 * math.cos(math.radians(math.degrees(angle) * 6))
+
+    if role == "hull":
+        rings = (1.62, 1.9, 2.2)
+        factor *= 1.1 - 0.12 * (distance - 1.5)
+        if 1.72 < distance < 1.79:
+            return shade(ACCENT, 0.95 + 0.1 * grain)
+        # A dark vent in every second panel
+        panel = int(math.degrees(angle) % 360 // 30)
+        if panel in (1, 4, 7, 10) and 1.98 < distance < 2.12 and turn < 0.5:
+            return shade(COLORS["dark"], 1.25 if int(distance * 32) % 2 else 0.8)
+        rivets = (2.02, 2.32)
+    elif role == "hull_dark":
+        rings = (1.7, 1.55)
+        factor *= 0.9 + 0.15 * distance / 2.1
+        rivets = (1.62, 1.95)
+    else:
+        rings = (1.0, 0.62)
+        factor *= 1.15 - 0.2 * distance / 1.5
+        # The glowing drive in the middle
+        if distance < 0.5:
+            return shade(mix((255, 255, 255), COLORS["cyan"], min(1, distance / 0.32)), 1.0 - 0.35 * max(0, distance - 0.32))
+        if distance < 0.57:
+            return shade(base, 0.6)
+        rivets = (0.84, 1.42)
+
+    if any(abs(distance - ring) < 0.02 for ring in rings) or near_seam:
+        return shade(base, 0.7)
+    if any(ring < distance - 0.02 < ring + 0.035 for ring in rings) or turn > 1 - 2 * seam_width:
+        return shade(base, factor * 1.07)
+    for ring in rivets:
+        across = distance * math.radians(15) * (1 - turn)  # blocks from the seam
+        if abs(distance - ring) < 0.035 and abs(across - 0.1) < 0.035:
+            return shade(base, 1.28 if distance > ring else 0.68)
+    return shade(base, factor)
+
+
+def strip(role: str, x: float, y: int, height: int) -> tuple:
+    """The side of a slab: light above, dark below, a seam every half block."""
+    base = COLORS[role]
+    if y == 0:
+        return shade(base, 1.22)
+    if y == height - 1:
+        return shade(base, 0.6)
+    from_seam = abs(x) % 0.5
+    if from_seam < 0.032:
+        return shade(base, 0.6)
+    factor = 1.05 - 0.22 * y / (height - 1) + 0.04 * noise(int(abs(x) * 32), y, 5)
+    if y == height // 2 and abs(from_seam - 0.1) < 0.02:
+        factor = 1.3
+    return shade(base, factor)
+
+
+def tile(role: str, size: int) -> list:
+    """Glass with a soft shine, a light with a bright center, or plain metal with an edge."""
     rows = []
-    for y in range(TILE):
+    for y in range(size):
         row = []
-        for x in range(TILE):
-            edge = min(x, y, TILE - 1 - x, TILE - 1 - y)
+        for x in range(size):
+            edge = min(x, y, size - 1 - x, size - 1 - y)
             if role == "glass":
-                if edge == 0:
-                    row.append(shade(COLORS[role], 0.9, GLASS_FRAME_ALPHA))
-                elif x - y in (3, 4):
-                    row.append(shade(COLORS[role], 1.25, GLASS_ALPHA + 50))
-                else:
-                    row.append(shade(COLORS[role], 1.0, GLASS_ALPHA))
+                shine = 1 - y / (size - 1)
+                row.append(shade(mix(COLORS[role], (255, 255, 255), 0.5 * shine**2), 1.0, round(GLASS_ALPHA + 45 * shine**2)))
             elif role in GLOWING:
-                row.append(shade(COLORS[role], 0.85 + 0.07 * min(edge, 5)))
+                distance = math.hypot(x - (size - 1) / 2, y - (size - 1) / 2) / (size / 2)
+                row.append(shade(mix((255, 255, 255), COLORS[role], min(1, distance * 1.3)), 0.8 if edge == 0 else 1.0))
             else:
-                factor = 0.95 + 0.1 * noise(x, y, ROLES.index(role))
-                row.append(shade(COLORS[role], factor * (0.85 if edge == 0 else 1.0)))
+                row.append(shade(COLORS[role], 0.68 if edge == 0 else 1.18 if edge == 1 else 0.97 + 0.06 * noise(x, y, 3)))
         rows.append(row)
     return rows
 
 
 def textures() -> None:
     atlas = [[(0, 0, 0, 0)] * ATLAS for _ in range(ATLAS)]
-    for role, (u, v) in SLOTS.items():
-        for y, row in enumerate(tile(role)):
-            atlas[v + y][u : u + TILE] = row
+    for role, (u, v, size, scale) in PLATES.items():
+        for y in range(size):
+            for x in range(size):
+                # Symmetric: every quarter is the mirrored first one
+                dx, dz = abs(x + 0.5 - size / 2) / scale, abs(y + 0.5 - size / 2) / scale
+                grain = noise(round(dx * scale), round(dz * scale), 7)
+                atlas[v + y][u + x] = plate(role, math.hypot(dx, dz), math.atan2(dz, dx), grain)
+    for role, (v, height) in STRIPS.items():
+        for y in range(height):
+            for x in range(STRIP_WIDTH):
+                atlas[v + y][x] = strip(role, (x + 0.5 - STRIP_WIDTH / 2) / STRIP_SCALE, y, height)
+    for role, (u, v, size) in TILES.items():
+        for y, row in enumerate(tile(role, size)):
+            atlas[v + y][u : u + size] = row
     write_png(ROOT / f"java/assets/cyberente/textures/item/{NAME}.png", atlas)
     write_png(ROOT / f"bedrock/textures/entity/{NAME}.png", atlas)
 
-    # Icon: the saucer from the side
-    palette = {
-        ".": (0, 0, 0, 0),
-        "G": shade(COLORS["glass"], 1.0),
-        "g": shade(COLORS["glass"], 1.2),
-        "T": shade(COLORS["trim"], 1.0),
-        "H": shade(COLORS["hull"], 1.0),
-        "h": shade(COLORS["hull_dark"], 1.0),
-        "D": shade(COLORS["dark"], 1.0),
-        "R": shade(COLORS["red"], 1.0),
-        "Y": shade(COLORS["yellow"], 1.0),
-        "B": shade(COLORS["blue"], 1.0),
-        "C": shade(COLORS["cyan"], 1.0),
-        "N": shade(COLORS["green"], 1.0),
-    }
-    icon = [
-        "................",
-        "................",
-        "................",
-        "......GGGG......",
-        ".....GgGGGG.....",
-        "....GgGGGGGG....",
-        "....GGGGGGGG....",
-        "...TTTTTTTTTT...",
-        ".HHHHHHHHHHHHHH.",
-        "HRHHYHHBBHHRHHYH",
-        ".hhhhhhhhhhhhhh.",
-        "...hhhhhhhhhh...",
-        "....DCDNDCDN....",
-        ".....DDDDDD.....",
-        "................",
-        "................",
-    ]
-    write_png(ROOT / f"bedrock/textures/item/{NAME}.png", [[palette[c] for c in row] for row in icon])
+
+def uv_of(role: str, side: str, x, y, z) -> tuple:
+    """
+    The part of the texture on a face, as (left, top, right, bottom) in pixels like in a Java model.
+
+    ``x``, ``y`` and ``z`` are the ranges of the box in the model: north is -Z, east +X.
+    """
+    if side in ("up", "down") and role in PLATES:
+        u, v, size, scale = PLATES[role]
+        center = size / 2
+        top, bottom = (z[0], z[1]) if side == "up" else (-z[1], -z[0])
+        return (u + center + x[0] * scale, v + center + top * scale, u + center + x[1] * scale, v + center + bottom * scale)
+    if side in ("north", "south", "east", "west") and role in STRIPS:
+        v, height = STRIPS[role]
+        left, right = {
+            "north": (-x[1], -x[0]),
+            "south": (x[0], x[1]),
+            "west": (z[0], z[1]),
+            "east": (-z[1], -z[0]),
+        }[side]
+        center = STRIP_WIDTH / 2
+        return (center + left * STRIP_SCALE, v, center + right * STRIP_SCALE, v + height)
+    u, v, size = TILES[role]
+    return (u, v, u + size, v + size)
 
 
 # ---------------------------------------------------------------- Java
@@ -307,13 +420,14 @@ JAVA_FACES = {"+x": "west", "-x": "east", "+y": "up", "-y": "down", "+z": "north
 
 def java_element(part) -> dict:
     role, (x0, x1), (y0, y1), (z0, z1), faces = part
-    u, v = (c * 16 / ATLAS for c in SLOTS[role])  # Java UVs are in 16ths of the texture
-    size = TILE * 16 / ATLAS
     sides = SIDES if faces is None else [JAVA_FACES[face] for face in faces]
+    box = ((-x1, -x0), (y0, y1), (-z1, -z0))
+    # Java UVs are in 16ths of the texture
+    uvs = {side: [r(c * 16 / ATLAS) for c in uv_of(role, side, *box)] for side in sides}
     element = {
         "from": [r(8 - x1 * JAVA_SCALE), r(y0 * JAVA_SCALE), r(8 - z1 * JAVA_SCALE)],
         "to": [r(8 - x0 * JAVA_SCALE), r(y1 * JAVA_SCALE), r(8 - z0 * JAVA_SCALE)],
-        "faces": {side: {"uv": [u, v, u + size, v + size], "texture": "#ufo"} for side in sides},
+        "faces": {side: {"uv": uv, "texture": "#ufo"} for side, uv in uvs.items()},
     }
     if role in GLOWING:
         element["shade"] = False
@@ -346,19 +460,122 @@ def java_model(name: str, parts) -> None:
     )
 
 
+def java_inventory() -> None:
+    """The UFO in the inventory: a nether star whose custom model data names it."""
+    write_json(
+        ROOT / f"java/assets/cyberente/models/item/{NAME}_icon.json",
+        {"parent": "minecraft:item/generated", "textures": {"layer0": f"cyberente:item/{NAME}_icon"}},
+    )
+    write_json(
+        ROOT / "java/assets/minecraft/items/nether_star.json",
+        {
+            "model": {
+                "type": "minecraft:select",
+                "property": "minecraft:custom_model_data",
+                "cases": [
+                    {
+                        "when": IDENTIFIER,
+                        "model": {"type": "minecraft:model", "model": f"cyberente:item/{NAME}_icon"},
+                    }
+                ],
+                "fallback": {"type": "minecraft:model", "model": "minecraft:item/nether_star"},
+            }
+        },
+    )
+
+
+def model_quads() -> list:
+    """The whole UFO for the renderer of the cars, which reads the finished model files."""
+    quads = []
+    for points, uvs, texture in car_render.java_quads(NAME) + car_render.java_quads(RING_NAME):
+        # Only the part on the face: the renderer tells glass from metal by the first pixel
+        u, v = int(min(p[0] for p in uvs)), int(min(p[1] for p in uvs))
+        right, bottom = math.ceil(max(p[0] for p in uvs)), math.ceil(max(p[1] for p in uvs))
+        part = [row[u:right] for row in texture[v:bottom]]
+        quads.append((points, tuple((x - u, y - v) for x, y in uvs), part))
+    return quads
+
+
+def icons() -> None:
+    """The saucer from the side in 32×32, drawn for this size: clear shapes, a dark outline, few colours."""
+    size = 32
+    icon = [[(0, 0, 0, 0)] * size for _ in range(size)]
+
+    def ellipse(cx: float, cy: float, rx: float, ry: float, color, top: int = 0, bottom: int = size) -> None:
+        for y in range(top, bottom):
+            for x in range(size):
+                dx, dy = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
+                if dx * dx + dy * dy <= 1:
+                    icon[y][x] = (*color(dx, dy), 255)
+
+    def metal(role: str, bright: float, dark: float):
+        return lambda dx, dy: shade(COLORS[role], bright + (dark - bright) * (dy + 1) / 2 - 0.12 * max(0, dx))[:3]
+
+    def glass(dx, dy):
+        return tuple(round(c) for c in mix((0xD8, 0xF6, 0xFF), (0x3F, 0x9F, 0xCC), min(1, max(0, (dx + dy + 1.1) / 1.7))))
+
+    ellipse(16, 23, 8, 4, metal("dark", 1.3, 0.8))
+    ellipse(16, 20.5, 12, 4.5, metal("hull_dark", 1.1, 0.8))
+    ellipse(16, 18.5, 15, 4.5, metal("hull", 1.15, 0.72))
+    ellipse(16, 16, 10, 2.6, metal("trim", 1.0, 0.75))
+    ellipse(16, 15.5, 8.5, 10, glass, 0, 17)
+    for x, y in ((11, 9), (10, 10), (10, 11), (12, 8), (9, 12)):
+        icon[y][x] = (255, 255, 255, 255)
+    for x, y, role in ((3, 18, "red"), (8, 20, "yellow"), (15, 21, "blue"), (22, 20, "red"), (27, 18, "yellow")):
+        for dx in range(2):
+            icon[y][x + dx] = (*COLORS[role], 255)
+            icon[y - 1][x + dx] = (*(round(c) for c in mix(COLORS[role], (255, 255, 255), 0.45)), 255)
+    for x, role in ((11, "cyan"), (15, "green"), (19, "cyan")):
+        for dx in range(2):
+            icon[25][x + dx] = (*COLORS[role], 255)
+
+    outlined = [list(row) for row in icon]
+    for y in range(size):
+        for x in range(size):
+            beside = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+            if not icon[y][x][3] and any(0 <= i < size and 0 <= j < size and icon[j][i][3] for i, j in beside):
+                outlined[y][x] = (24, 28, 40, 255)
+    write_png(ROOT / f"java/assets/cyberente/textures/item/{NAME}_icon.png", outlined)
+    write_png(ROOT / f"bedrock/textures/item/{NAME}.png", outlined)
+
+
+def preview(path: Path) -> None:
+    """The UFO from the front, from above and from below."""
+    views = [
+        car_render.shrink(car_render.render(model_quads(), 1200, 800, 190, 150, pitch, (0, 1.2, 0)), 2)
+        for pitch in (16, 48, -32)
+    ]
+    paper = (38, 44, 60)
+    rows = []
+    for view in views:
+        for row in view:
+            rows.append([(*(round(paper[i] + (px[i] - paper[i]) * px[3] / 255) for i in range(3)), 255) for px in row])
+    write_png(path, rows)
+
+
 # ---------------------------------------------------------------- Bedrock
 
 # Bedrock models look north (-Z), and in the geometry file "east" is the face at the smallest x
 BEDROCK_FACES = {"+x": "east", "-x": "west", "+y": "up", "-y": "down", "+z": "north", "-z": "south"}
 
 
+def bedrock_uv(role: str, side: str, box) -> dict:
+    left, top, right, bottom = uv_of(role, side, *box)
+    if side in ("up", "down"):
+        # Seen from the other end than in Java
+        left, top, right, bottom = right, bottom, left, top
+    return {"uv": [r(left), r(top)], "uv_size": [r(right - left), r(bottom - top)]}
+
+
 def bedrock_cube(part) -> dict:
     role, (x0, x1), (y0, y1), (z0, z1), faces = part
     sides = SIDES if faces is None else [BEDROCK_FACES[face] for face in faces]
+    # The x axis of the file is mirrored
+    box = ((x0, x1), (y0, y1), (-z1, -z0))
     return {
         "origin": [r(-x1 * 16), r(y0 * 16), r(-z1 * 16)],
         "size": [r((x1 - x0) * 16), r((y1 - y0) * 16), r((z1 - z0) * 16)],
-        "uv": {side: {"uv": list(SLOTS[role]), "uv_size": [TILE, TILE]} for side in sides},
+        "uv": {side: bedrock_uv(role, side, box) for side in sides},
     }
 
 
@@ -468,7 +685,9 @@ def bedrock_attachable() -> None:
 def item_texture_json() -> None:
     path = ROOT / "bedrock/textures/item_texture.json"
     data = json.loads(path.read_text(encoding="utf-8"))
-    data["texture_data"][f"cyberente.{NAME}"] = {"textures": f"textures/item/{NAME}"}
+    # Worn by the stand-in, and in the inventory
+    for icon in (NAME, f"held_{NAME}"):
+        data["texture_data"][f"cyberente.{icon}"] = {"textures": f"textures/item/{NAME}"}
     write_json(path, data)
 
 
@@ -485,6 +704,15 @@ def geyser_mappings() -> None:
         }
     )
     data["items"]["minecraft:paper"] = paper
+    data["items"]["minecraft:nether_star"] = [
+        {
+            "bedrock_identifier": f"cyberente:held_{NAME}",
+            "model": "minecraft:nether_star",
+            "type": "definition",
+            "predicate": {"type": "match", "property": "custom_model_data", "value": IDENTIFIER},
+            "bedrock_options": {"allow_offhand": True},
+        }
+    ]
     write_json(path, data)
 
 
@@ -494,6 +722,10 @@ if __name__ == "__main__":
     bedrock_geometry()
     bedrock_attachable()
     textures()
+    java_inventory()
+    icons()
     item_texture_json()
     geyser_mappings()
+    if len(sys.argv) > 1:
+        preview(Path(sys.argv[1]))
     print("UFO generated.")

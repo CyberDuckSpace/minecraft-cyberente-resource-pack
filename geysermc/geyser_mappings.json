@@ -285,14 +285,6 @@
                 }
             },
             {
-                "bedrock_identifier": "cyberente:ufo",
-                "model": "cyberente:ufo",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
                 "bedrock_identifier": "cyberente:moon_crystal",
                 "model": "cyberente:moon_crystal",
                 "type": "definition"
@@ -964,6 +956,14 @@
             {
                 "bedrock_identifier": "cyberente:car_battle_cyan",
                 "model": "cyberente:car_battle_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo",
+                "model": "cyberente:ufo",
                 "type": "definition",
                 "bedrock_options": {
                     "allow_offhand": false
@@ -2058,6 +2058,21 @@
                     "type": "match",
                     "property": "custom_model_data",
                     "value": "cyberente:car_battle_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            }
+        ],
+        "minecraft:nether_star": [
+            {
+                "bedrock_identifier": "cyberente:held_ufo",
+                "model": "minecraft:nether_star",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:ufo"
                 },
                 "bedrock_options": {
                     "allow_offhand": true

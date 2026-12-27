@@ -622,6 +622,9 @@
         },
         "cyberente.car_battle_cyan": {
             "textures": "textures/item/car/car_battle_cyan"
+        },
+        "cyberente.held_ufo": {
+            "textures": "textures/item/ufo"
         }
     }
 }

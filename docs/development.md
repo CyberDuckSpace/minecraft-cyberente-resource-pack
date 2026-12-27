@@ -80,6 +80,12 @@ zwei Item-Displays im Maßstab der Autos: `cyberente:ufo` (Rumpf) und `cyberente
 das Plugin dreht). Für Bedrock-Spieler trägt ein unsichtbarer Rüstungsständer `cyberente:ufo`; darin sind Rumpf und Ring,
 und der Ring dreht sich durch eine Animation.
 
+Im Inventar ist das UFO ein Netherstern mit `cyberente:ufo` in `custom_model_data`: `java/assets/minecraft/items/nether_star.json`
+zeigt dafür das eigene Icon, alle anderen Nethersterne bleiben, wie sie sind. Für Bedrock steht es als `cyberente:held_ufo`
+in den Geyser-Mappings. Ohne Pack sieht man den Netherstern.
+
+Vorschau von vorn, oben und unten: `python3 -I scripts/generate_ufo.py vorschau.png` (danach `pnpm format`).
+
 ### 💎 Mondkristall
 
 `pnpm run generate:moon-crystal` (`scripts/generate_moon_crystal.py`) erzeugt das Item `cyberente:moon_crystal` und den
