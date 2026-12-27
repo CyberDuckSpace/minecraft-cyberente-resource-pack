@@ -634,6 +634,9 @@
         },
         "cyberente.suit_boots": {
             "textures": "textures/item/suit_boots"
+        },
+        "cyberente.held_ufo": {
+            "textures": "textures/item/ufo"
         }
     }
 }
