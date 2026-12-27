@@ -24,7 +24,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
 
 ### 🦆 Logo
 
-Das Logo im Pack kommt aus einem einzigen Bild, `images/cyberente.png`. Für ein neues Logo das Bild ersetzen und
+Das Logo im Pack kommt aus einem einzigen Bild, `images/cyberente.png` (gezeichnet in `images/cyberente.svg`). Für ein neues Logo das Bild ersetzen und
 `pnpm run generate:logo` (`scripts/generate_logo.py`) ausführen. Am besten ein PNG mit durchsichtigem Hintergrund; ein
 einfarbiger Hintergrund wird vom Rand aus entfernt. Daraus entstehen:
 
