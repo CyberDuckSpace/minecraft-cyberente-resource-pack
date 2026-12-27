@@ -23,11 +23,18 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
 
 ### 🚗 Automodelle
 
-Sechs Modelle in je 12 Farben: klassisch, Sportwagen, Limousine, Kleinwagen, Bus und Raumauto. Die Maße stehen in
-`scripts/car_models.json`, einer Kopie von `src/main/resources/storage/car-models.json` aus dem Plugin.
-`pnpm run generate:car` (`scripts/generate_car.py`) erzeugt daraus die Java-Item-Modelle, die Bedrock-Geometrie und
--Attachables (`cyberente:car_<farbe>` für das klassische Auto, `cyberente:car_<modell>_<farbe>` für die anderen) und die
-Geyser-Mappings.
+Sieben Modelle in je 12 Farben: klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto und Kampfauto. Grundform und Sitze
+stehen in `scripts/car_models.json`, einer Kopie von `src/main/resources/storage/car-models.json` aus CyberEnte-Space.
+`pnpm run generate:car` macht daraus die Modelle für Java und Bedrock, Texturen, Icons und Geyser-Mappings:
+
+- `scripts/car_design.py`: Bauteile pro Modell (Räder, Scheiben, Sitze, Spiegel …)
+- `scripts/car_textures.py`: Texturen, eine pro Material
+- `scripts/car_render.py`: Icons und Vorschau ohne Minecraft; `pnpm run preview:cars` malt `images/cars.png` neu,
+  `python3 scripts/car_render.py bedrock <Datei>` zeichnet die Bedrock-Modelle
+
+In der Welt heißen sie `cyberente:car_<farbe>` (klassisch) und `cyberente:car_<modell>_<farbe>`. Das Auto im Inventar ist
+eine Lore (`minecraft:minecart`) mit diesem Namen in `custom_model_data`; ohne Pack sieht man die Lore. Beim Kampfauto
+fährt auf Java die Ramme mit der Zahl in `custom_model_data` (0 bis 1) aus, auf Bedrock steht sie still.
 
 ### 🐄 Mondkuh-Helm
 

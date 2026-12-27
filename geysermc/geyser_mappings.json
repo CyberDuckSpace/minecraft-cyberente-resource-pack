@@ -277,6 +277,27 @@
                 }
             },
             {
+                "bedrock_identifier": "cyberente:laser_head",
+                "model": "cyberente:laser_head",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo",
+                "model": "cyberente:ufo",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:moon_crystal",
+                "model": "cyberente:moon_crystal",
+                "type": "definition"
+            },
+            {
                 "bedrock_identifier": "cyberente:car_red",
                 "model": "cyberente:car_red",
                 "type": "definition",
@@ -853,25 +874,1194 @@
                 }
             },
             {
-                "bedrock_identifier": "cyberente:laser_head",
-                "model": "cyberente:laser_head",
+                "bedrock_identifier": "cyberente:car_battle_red",
+                "model": "cyberente:car_battle_red",
                 "type": "definition",
                 "bedrock_options": {
                     "allow_offhand": false
                 }
             },
             {
-                "bedrock_identifier": "cyberente:ufo",
-                "model": "cyberente:ufo",
+                "bedrock_identifier": "cyberente:car_battle_blue",
+                "model": "cyberente:car_battle_blue",
                 "type": "definition",
                 "bedrock_options": {
                     "allow_offhand": false
                 }
             },
             {
-                "bedrock_identifier": "cyberente:moon_crystal",
-                "model": "cyberente:moon_crystal",
-                "type": "definition"
+                "bedrock_identifier": "cyberente:car_battle_light_blue",
+                "model": "cyberente:car_battle_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_battle_green",
+                "model": "cyberente:car_battle_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_battle_yellow",
+                "model": "cyberente:car_battle_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_battle_orange",
+                "model": "cyberente:car_battle_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_battle_purple",
+                "model": "cyberente:car_battle_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_battle_pink",
+                "model": "cyberente:car_battle_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_battle_black",
+                "model": "cyberente:car_battle_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_battle_white",
+                "model": "cyberente:car_battle_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_battle_gray",
+                "model": "cyberente:car_battle_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_battle_cyan",
+                "model": "cyberente:car_battle_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            }
+        ],
+        "minecraft:flow_banner_pattern": [
+            {
+                "bedrock_identifier": "cyberente:held_car_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sports_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sports_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_sedan_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_sedan_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_compact_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_compact_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_van_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_van_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_rover_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_rover_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_battle_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_battle_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
             }
         ]
     }

@@ -1,0 +1,1032 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:car_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_red"
+                }
+            },
+            {
+                "when": "cyberente:car_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_green"
+                }
+            },
+            {
+                "when": "cyberente:car_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_black"
+                }
+            },
+            {
+                "when": "cyberente:car_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_white"
+                }
+            },
+            {
+                "when": "cyberente:car_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_red"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_green"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_black"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_white"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_sports_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sports_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_red"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_green"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_black"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_white"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_sedan_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_sedan_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_red"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_green"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_black"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_white"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_compact_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_compact_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_van_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_red"
+                }
+            },
+            {
+                "when": "cyberente:car_van_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_van_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_van_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_green"
+                }
+            },
+            {
+                "when": "cyberente:car_van_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_van_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_van_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_van_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_van_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_black"
+                }
+            },
+            {
+                "when": "cyberente:car_van_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_white"
+                }
+            },
+            {
+                "when": "cyberente:car_van_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_van_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_van_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_red"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_green"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_black"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_white"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_rover_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_rover_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_battle_red",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_red"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_blue",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_blue"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_light_blue",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_light_blue"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_green",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_green"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_yellow",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_yellow"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_orange",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_orange"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_purple",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_purple"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_pink",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_pink"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_black",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_black"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_white",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_white"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_gray",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_gray"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "cyberente:car_battle_cyan",
+                "model": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_cyan"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.3,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_1"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_battle_ram_3"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/car/car_battle_ram_0"
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/minecart"
+        }
+    }
+}

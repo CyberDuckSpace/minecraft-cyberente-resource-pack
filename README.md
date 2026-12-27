@@ -6,6 +6,8 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-resource-pack/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/actions)
 [![Lizenz](https://img.shields.io/github/license/keksgauner/minecraft-cyberente-resource-pack?label=Lizenz&style=for-the-badge)](LICENSE)
 
+![Die sieben Automodelle](images/cars.png)
+
 ## 📥 Installation
 
 Auf dem CyberEnte-Server kommt das Pack von selbst, bei Java und Bedrock. Ohne Server, nur Java:

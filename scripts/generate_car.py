@@ -1,28 +1,37 @@
 #!/usr/bin/env python3
 """
-Erzeugt die Automodelle (klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto; je 12 Farben) für Java
+Erzeugt die Automodelle (klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto; je 12 Farben) für Java
 und Bedrock.
 
-Die Modelle stehen in ``scripts/car_models.json``, einer Kopie von
-``src/main/resources/storage/car-models.json`` aus dem Plugin (minecraft-cyberente): dort besteht
-das Auto für Java-Spieler aus Block-Displays. Bedrock kennt keine Display-Entities, deshalb trägt ein
-unsichtbarer Rüstungsständer das Item ``cyberente:<name>`` (Basis-Item ``minecraft:paper``) auf dem
-Kopf. Geyser bildet es auf ein Bedrock-Item mit Attachable (3D-Modell) ab. ``<name>`` ist
-``car_<farbe>`` für das klassische Auto und ``car_<modell>_<farbe>`` für die anderen.
+Grundform und Sitzplätze stehen in ``scripts/car_models.json``, einer Kopie von
+``src/main/resources/storage/car-models.json`` aus CyberEnte-Space: Spieler ohne Pack sehen das Auto dort aus
+Block-Displays. ``car_design.py`` macht daraus die genauen Modelle, ``car_textures.py`` malt die Texturen,
+``car_render.py`` zeichnet Icons und Vorschau.
+
+Java-Spieler mit Pack sehen ein Item-Display mit dem Item-Modell ``cyberente:<name>``. Bedrock kennt keine
+Display-Entities, deshalb trägt ein unsichtbarer Rüstungsständer dasselbe Item (Basis-Item ``minecraft:paper``) auf dem
+Kopf. Geyser bildet es auf ein Bedrock-Item mit Attachable (3D-Modell) ab. ``<name>`` ist ``car_<farbe>`` für das
+klassische Auto und ``car_<modell>_<farbe>`` für die anderen.
+
+Das Auto im Inventar ist ein anderes Item: Basis ``minecraft:flow_banner_pattern`` mit dem Modell ``minecraft:minecart``
+und dem Namen des Autos in ``custom_model_data``. Ohne Pack sieht man eine Lore, das Pack zeigt das Auto.
 
 Erzeugt bzw. aktualisiert:
 
-- java/assets/cyberente/items/<name>.json                 Item-Definitionen
-- java/assets/cyberente/models/item/car/*.json            Basismodell pro Modell + eins pro Farbe
+- java/assets/cyberente/items/<name>.json                 Item-Definitionen der Autos in der Welt
+- java/assets/minecraft/items/minecart.json               Lore, oder das Auto aus custom_model_data
+- java/assets/cyberente/models/item/car/*.json            Basismodell pro Modell + eins pro Farbe, Stufen der Ramme
+- java/assets/cyberente/textures/item/car/*.png           eine Textur pro Material und Lackfarbe
 - bedrock/models/entity/geometry.cyberente.car*.geo.json  Geometrie pro Modell
 - bedrock/animations/cyberente.car.animation.json         Lage auf dem Kopf / ausblenden
 - bedrock/attachables/cyberente.<name>.json               ein Attachable pro Modell und Farbe
 - bedrock/render_controllers/cyberente.car.render_controllers.json
                                                           Glas halbtransparent, Rest deckend
-- bedrock/textures/entity/car/car_<farbe>.png             Textur-Atlas (16×16 pro Bauteil, alle Modelle)
-- bedrock/textures/item/car/car_<farbe>.png               Inventar-Icon
+- bedrock/textures/entity/car/car_<farbe>.png             Textur-Atlas (32×32 pro Material, alle Modelle)
+- bedrock/textures/item/car/<name>.png                    Inventar-Icon
 - bedrock/textures/item_texture.json                      Icon-Einträge cyberente.car_*
-- geysermc/geyser_mappings.json                           Einträge unter minecraft:paper
+- geysermc/geyser_mappings.json                           Einträge unter minecraft:paper und
+                                                          minecraft:flow_banner_pattern
 
 Neues oder geändertes Modell: zuerst im Plugin ändern, Datei hierher kopieren, dann erzeugen.
 Aufruf aus dem Repo-Hauptordner: ``python3 scripts/generate_car.py && pnpm format``.
@@ -30,14 +39,17 @@ Keine Abhängigkeiten außer der Standardbibliothek.
 """
 
 import json
-import struct
-import zlib
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 
-# Farbe → (Java-Block für die Karosserie, RGB für Bedrock). Namen wie Material.<FARBE>_CONCRETE im
-# Plugin: das Plugin bildet RED_CONCRETE auf cyberente:car_red ab.
+from car_design import design  # noqa: E402
+from car_render import cuboid, render, shrink, write_png  # noqa: E402
+from car_textures import FIXED_COLORS, MATERIALS, TILE, tile  # noqa: E402
+
+# Farben wie die Betonblöcke, aus denen das Auto ohne Pack besteht (CarColors im Plugin).
 COLORS = {
     "red": (0x8E, 0x20, 0x20),
     "blue": (0x2C, 0x2E, 0x8F),
@@ -53,28 +65,15 @@ COLORS = {
     "cyan": (0x15, 0x77, 0x88),
 }
 
-# Modelle: scripts/car_models.json ist eine Kopie von src/main/resources/storage/car-models.json aus
-# dem Plugin (Block-Displays für Java-Spieler). Pro Modell eine Liste von Quadern: Rolle, Mitte x/y/z,
-# Größe x/y/z in Blöcken. +Z ist vorne, +X links, Y = 0 ist der Boden unter der Mitte des Autos.
+# Grundform aus dem Plugin, +Z ist vorne, +X links, Y = 0 ist der Boden unter der Mitte des Autos.
 _MODEL_DATA = json.loads((ROOT / "scripts/car_models.json").read_text(encoding="utf-8"))
-MODELS = {
-    model: [(part["role"], tuple(part["center"]), tuple(part["size"])) for part in data["parts"]]
-    for model, data in _MODEL_DATA.items()
-}
+MODELS = {model: design(model, data) for model, data in _MODEL_DATA.items()}
 # Fahrerplatz (x, z): Dort ist der Sitz, auf dem der Rüstungsständer mitfährt. Auf Bedrock wird das
-# Modell deshalb um den Fahrerplatz verschoben (wie die Block-Displays im Plugin, CarModel#transformation).
-# Die Java-Item-Modelle bleiben mittig (Inventar), in der Welt sehen Java-Spieler die Block-Displays.
+# Modell deshalb um den Fahrerplatz verschoben. Java-Modelle bleiben mittig, dort verschiebt sie das Plugin
+# (CarModel#packTransformation).
 DRIVERS = {model: tuple(data["driver"]) for model, data in _MODEL_DATA.items()}
 # Das klassische Auto behält die Namen von vor 3.0.6 (cyberente:car_<farbe>, geometry.cyberente.car).
 DEFAULT_MODEL = "classic"
-
-# Rolle → Kachel bzw. Java-Textur: Räder und schwarze Teile (Kühlergrill, Spoiler) sehen gleich aus.
-ROLE_TILE = {"wheel": "tire", "black": "tire"}
-
-
-def tile_of(role: str) -> str:
-    return ROLE_TILE.get(role, role)
-
 
 def base_name(model: str) -> str:
     """car (klassisch) bzw. car_<modell>: Java-Basismodell und Bedrock-Geometrie."""
@@ -86,43 +85,21 @@ def item_name(model: str, color: str) -> str:
     return f"{base_name(model)}_{color}"
 
 
-# Java: Blocktexturen aus Vanilla, "body" wird pro Farbe gesetzt.
-JAVA_TEXTURES = {
-    "glass": "minecraft:block/light_blue_stained_glass",
-    "tire": "minecraft:block/black_concrete",
-    "trim": "minecraft:block/light_gray_concrete",
-    "headlight": "minecraft:block/sea_lantern",
-    "taillight": "minecraft:block/redstone_block",
-}
+# Seite des Autos → Seite des Quaders. Das Auto schaut im Modell nach Norden (-Z), links ist auf Java Westen (-X).
+# Bedrock-Geometrien sind gespiegelt: Dort ist links +X (wie der linke Arm des Spielers) und Osten.
+JAVA_SIDES = {"left": "west", "right": "east", "top": "up", "bottom": "down", "front": "north", "back": "south"}
+BEDROCK_SIDES = dict(JAVA_SIDES, left="east", right="west")
 
-# Bedrock: Atlas 64×32, jedes Bauteil eine 16×16-Kachel, die wie bei Java über die ganze Fläche
-# gestreckt wird. "wheel" ist die Außenseite der Reifen (Felge).
-BEDROCK_TILE = 16
-BEDROCK_SLOTS = {
-    "body": (0, 0),
-    "glass": (16, 0),
-    "tire": (32, 0),
-    "trim": (48, 0),
-    "headlight": (0, 16),
-    "taillight": (16, 16),
-    "wheel": (32, 16),
-}
-BEDROCK_ATLAS = (64, 32)
-BEDROCK_FIXED_COLORS = {
-    "glass": (0x9C, 0xC8, 0xDC),
-    "tire": (0x14, 0x14, 0x16),
-    "trim": (0x9A, 0x9A, 0x94),
-    "headlight": (0xF4, 0xF1, 0xD0),
-    "taillight": (0xC0, 0x12, 0x12),
-    "wheel": (0xA8, 0xAC, 0xB0),
-}
-# Glas: Deckkraft innen und am Rahmen (0–255). Halbtransparent, damit man den Fahrer sieht.
-GLASS_ALPHA = 80
-GLASS_FRAME_ALPHA = 200
+# Bedrock: ein Atlas 128×128 mit 16 Kacheln
+ATLAS_COLUMNS = 4
+ATLAS_SIZE = ATLAS_COLUMNS * TILE
 
-# Java-Elemente dürfen nur von -16 bis 32 reichen, das Auto ist 3,2 Blöcke lang: das Java-Modell
+# Java-Elemente dürfen nur von -16 bis 32 reichen, die Autos sind bis zu 4 Blöcke lang: das Java-Modell
 # ist halb so groß und wird in den Display-Einstellungen wieder vergrößert.
 JAVA_SCALE = 8.0  # Pixel pro Block im Java-Modell (16 = Originalgröße)
+
+# So weit fährt die Ramme in Blöcken aus (CarModel.RAM_REACH), je ab diesem Wert von custom_model_data.
+RAM_STAGES = ((0.0, 0.0), (0.3, 0.2), (0.6, 0.4), (0.9, 0.6))
 
 # Bedrock: Ursprung der Geometrie sind die Füße des Rüstungsständers (Marker). Der Ständer fährt
 # als Passagier des Sitz-Schweins mit. Geyser setzt ihn auf Hitbox-Höhe des Baby-Schweins × 0,75
@@ -139,81 +116,177 @@ def write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def write_png(path: Path, width: int, height: int, pixels) -> None:
-    """pixels: Liste von Zeilen, jede Zeile Liste von (r, g, b, a)."""
-    raw = b"".join(b"\x00" + bytes(c for px in row for c in px) for row in pixels)
-
-    def chunk(kind: bytes, data: bytes) -> bytes:
-        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
-
-    png = b"\x89PNG\r\n\x1a\n"
-    png += chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
-    png += chunk(b"IDAT", zlib.compress(raw, 9))
-    png += chunk(b"IEND", b"")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(png)
-
-
 def r(value: float) -> float:
     return round(value, 4)
+
+
+def face_uv(part, side: str) -> tuple:
+    """
+    Ausschnitt der Kachel für eine Seite, 0 bis 1: Muster und Lack behalten ihre Größe (eine Kachel = 2 Blöcke), Lichter,
+    Felgen und Kennzeichen füllen die ganze Fläche.
+    """
+    if part.role not in ("body", "black", "white", "trim", "seat", "grille", "solar", "warning"):
+        return (0, 0, 1, 1)
+    size_x, size_y, size_z = part.size
+    wide = {"front": size_x, "back": size_x, "top": size_x, "bottom": size_x}.get(side, size_z)
+    high = {"top": size_z, "bottom": size_z}.get(side, size_y)
+    if part.role in ("grille", "solar", "warning"):
+        return (0, 0, clamp(wide), clamp(high))
+    if part.role == "body" and side == "top":
+        return (0, 0.25, clamp(wide / 2), 0.4)
+    # Seiten: der ganze Verlauf von oben nach unten
+    return (0, 0, clamp(wide / 2), 1)
+
+
+def clamp(value: float) -> float:
+    """Mindestens zwei Pixel der Kachel, höchstens alle, auf ganze Pixel."""
+    return max(2, min(TILE, round(value * TILE))) / TILE
+
+
+def sides(part) -> tuple:
+    return part.faces or tuple(JAVA_SIDES)
 
 
 # ---------------------------------------------------------------- Java
 
 
+DISPLAY = {
+    "gui": {"rotation": [25, 215, 0], "translation": [0, -1, 0], "scale": [0.62, 0.62, 0.62]},
+    "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+    "fixed": {"scale": [2, 2, 2]},
+    "head": {"scale": [2, 2, 2]},
+    "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.4, 0.4, 0.4]},
+    "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.4, 0.4, 0.4]},
+    "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.4, 0.4, 0.4]},
+    "firstperson_lefthand": {"rotation": [0, 225, 0], "scale": [0.4, 0.4, 0.4]},
+}
+
+
 def java_models() -> None:
+    folder = ROOT / "java/assets/cyberente"
     for model, parts in MODELS.items():
-        java_model(model, parts)
+        base_model = base_name(model)
+        java_model(base_model, [part for part in parts if not part.ram])
+        ram = [part for part in parts if part.ram]
+        if ram:
+            for stage, (_, reach) in enumerate(RAM_STAGES):
+                java_model(f"{base_model}_ram_{stage}", ram, reach)
+        for color in COLORS:
+            name = item_name(model, color)
+            write_json(
+                folder / f"models/item/car/{name}.json",
+                {"parent": f"cyberente:item/car/{base_model}", "textures": {"body": f"cyberente:item/car/body_{color}"}},
+            )
+            write_json(folder / f"items/{name}.json", {"model": java_item(model, color)})
+    java_held_item()
 
 
-def java_model(model: str, parts) -> None:
-    elements = []
-    for role, (cx, cy, cz), (sx, sy, sz) in parts:
-        # Vorne zeigt nach Norden (-Z), wie bei Blöcken; das Modell ist um (8, 0, 8) zentriert.
-        x0, x1 = 8 - (cx + sx / 2) * JAVA_SCALE, 8 - (cx - sx / 2) * JAVA_SCALE
-        z0, z1 = 8 - (cz + sz / 2) * JAVA_SCALE, 8 - (cz - sz / 2) * JAVA_SCALE
-        y0, y1 = (cy - sy / 2) * JAVA_SCALE, (cy + sy / 2) * JAVA_SCALE
-        faces = {
-            face: {"uv": [0, 0, 16, 16], "texture": "#" + tile_of(role)}
-            for face in ("north", "east", "south", "west", "up", "down")
-        }
-        elements.append({"from": [r(x0), r(y0), r(z0)], "to": [r(x1), r(y1), r(z1)], "faces": faces})
-
-    base = {
-        "textures": dict(JAVA_TEXTURES, particle="#body"),
-        "elements": elements,
-        "display": {
-            "gui": {"rotation": [30, 225, 0], "translation": [0, 1, 0], "scale": [0.6, 0.6, 0.6]},
-            "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
-            "fixed": {"scale": [2, 2, 2]},
-            "head": {"scale": [2, 2, 2]},
-            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.4, 0.4, 0.4]},
-            "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.4, 0.4, 0.4]},
-            "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.4, 0.4, 0.4]},
-            "firstperson_lefthand": {"rotation": [0, 225, 0], "scale": [0.4, 0.4, 0.4]},
-        },
+def java_element(part, reach: float) -> dict:
+    x, y, z = part.center
+    half_x, half_y, half_z = (size / 2 for size in part.size)
+    # Vorne zeigt nach Norden (-Z), links nach Westen (-X); das Modell ist um (8, 0, 8) zentriert.
+    center = (8 - x * JAVA_SCALE, y * JAVA_SCALE, 8 - (z + reach) * JAVA_SCALE)
+    half = (half_x * JAVA_SCALE, half_y * JAVA_SCALE, half_z * JAVA_SCALE)
+    element = {
+        "from": [r(c - h) for c, h in zip(center, half)],
+        "to": [r(c + h) for c, h in zip(center, half)],
     }
-    base_model = base_name(model)
-    write_json(ROOT / f"java/assets/cyberente/models/item/car/{base_model}.json", base)
+    if min(element["from"]) < -16 or max(element["to"]) > 32:
+        raise ValueError(f"Zu groß für ein Java-Modell: {part}")
+    if part.angle:
+        # Die X-Achse des Modells zeigt nach rechts statt nach links: andersherum drehen
+        element["rotation"] = {"origin": [r(c) for c in center], "axis": "x", "angle": -part.angle}
+    if part.role == "headlight":
+        element["light_emission"] = 12
+    element["faces"] = {
+        JAVA_SIDES[side]: {"uv": [r(value * 16) for value in face_uv(part, side)], "texture": f"#{part.role}"}
+        for side in sides(part)
+    }
+    return element
 
-    for color in COLORS:
-        name = item_name(model, color)
-        write_json(
-            ROOT / f"java/assets/cyberente/models/item/car/{name}.json",
-            {"parent": f"cyberente:item/car/{base_model}", "textures": {"body": f"minecraft:block/{color}_concrete"}},
-        )
-        write_json(
-            ROOT / f"java/assets/cyberente/items/{name}.json",
-            {"model": {"type": "minecraft:model", "model": f"cyberente:item/car/{name}"}},
-        )
+
+def java_model(name: str, parts, reach: float = 0) -> None:
+    used = [material for material in FIXED_COLORS if any(part.role == material for part in parts)]
+    model = {
+        "textures": {
+            **{material: f"cyberente:item/car/{material}" for material in used},
+            "particle": "cyberente:item/car/trim",
+        },
+        "elements": [java_element(part, reach) for part in parts],
+        "display": DISPLAY,
+    }
+    write_json(ROOT / f"java/assets/cyberente/models/item/car/{name}.json", model)
+
+
+def java_item(model: str, color: str) -> dict:
+    """Item-Modell eines Autos; die Ramme fährt mit custom_model_data aus."""
+    body = {"type": "minecraft:model", "model": f"cyberente:item/car/{item_name(model, color)}"}
+    if not any(part.ram for part in MODELS[model]):
+        return body
+    stages = [
+        {"threshold": threshold, "model": java_ram(model, stage)}
+        for stage, (threshold, _) in enumerate(RAM_STAGES)
+        if stage
+    ]
+    ram = {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "entries": stages,
+        "fallback": java_ram(model, 0),
+    }
+    return {"type": "minecraft:composite", "models": [body, ram]}
+
+
+def java_ram(model: str, stage: int) -> dict:
+    return {"type": "minecraft:model", "model": f"cyberente:item/car/{base_name(model)}_ram_{stage}"}
+
+
+def java_held_item() -> None:
+    """Das Auto im Inventar: Lore mit custom_model_data ``cyberente:<name>`` (CarItem im Plugin)."""
+    cases = [
+        {"when": f"cyberente:{item_name(model, color)}", "model": java_item(model, color)}
+        for model in MODELS
+        for color in COLORS
+    ]
+    select = {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": cases,
+        "fallback": {"type": "minecraft:model", "model": "minecraft:item/minecart"},
+    }
+    write_json(ROOT / "java/assets/minecraft/items/minecart.json", {"model": select})
+
+
+def java_textures() -> None:
+    folder = ROOT / "java/assets/cyberente/textures/item/car"
+    for material in FIXED_COLORS:
+        write_png(folder / f"{material}.png", tile(material))
+    for color, rgb in COLORS.items():
+        write_png(folder / f"body_{color}.png", tile("body", rgb))
 
 
 # ---------------------------------------------------------------- Bedrock
 
 
-def bedrock_face(role: str) -> dict:
-    u, v = BEDROCK_SLOTS[role]
-    return {"uv": [u, v], "uv_size": [BEDROCK_TILE, BEDROCK_TILE]}
+def atlas_slot(material: str) -> tuple:
+    row, column = divmod(MATERIALS.index(material), ATLAS_COLUMNS)
+    return column * TILE, row * TILE
+
+
+def bedrock_cube(part, driver) -> dict:
+    # Vorne ist -Z, links +X
+    center = ((part.center[0] - driver[0]) * 16, part.center[1] * 16, -(part.center[2] - driver[1]) * 16)
+    size = [value * 16 for value in part.size]
+    cube = {"origin": [r(c - s / 2) for c, s in zip(center, size)], "size": [r(s) for s in size]}
+    if part.angle:
+        cube["pivot"] = [r(c) for c in center]
+        cube["rotation"] = [part.angle, 0, 0]
+    slot_u, slot_v = atlas_slot(part.role)
+    cube["uv"] = {}
+    for side in sides(part):
+        u0, v0, u1, v1 = (round(value * TILE) for value in face_uv(part, side))
+        cube["uv"][BEDROCK_SIDES[side]] = {"uv": [slot_u + u0, slot_v + v0], "uv_size": [u1 - u0, v1 - v0]}
+    return cube
 
 
 def bedrock_geometry() -> None:
@@ -226,31 +299,19 @@ def bedrock_geometry() -> None:
 
 
 def bedrock_model_geometry(model: str, parts) -> None:
-    cubes = []
-    glass = []
-    driver_x, driver_z = DRIVERS[model]
-    for role, (cx, cy, cz), (sx, sy, sz) in parts:
-        cx, cz = cx - driver_x, cz - driver_z
-        # Bedrock-Modelle schauen nach -Z (links ist +X): Java-Z spiegeln. X wird mitgespiegelt
-        # (Drehung um 180°), das Auto ist links und rechts gleich, man sieht davon nichts.
-        origin = [r(-(cx + sx / 2) * 16), r((cy - sy / 2) * 16), r(-(cz + sz / 2) * 16)]
-        size = [r(sx * 16), r(sy * 16), r(sz * 16)]
-        uv = {side: bedrock_face(tile_of(role)) for side in ("north", "east", "south", "west", "up", "down")}
-        if role == "wheel":
-            # Räder: Felge auf den Außenseiten
-            uv["east"] = uv["west"] = bedrock_face("wheel")
-        cube = {"origin": origin, "size": size, "uv": uv}
-        (glass if role == "glass" else cubes).append(cube)
-
+    bones = {"car_body": [], "car_ram": [], "car_glass": []}
+    for part in parts:
+        bone = "car_glass" if part.role == "glass" else "car_ram" if part.ram else "car_body"
+        bones[bone].append(bedrock_cube(part, DRIVERS[model]))
     geometry = {
         "format_version": "1.16.0",
         "minecraft:geometry": [
             {
                 "description": {
                     "identifier": f"geometry.cyberente.{base_name(model)}",
-                    "texture_width": BEDROCK_ATLAS[0],
-                    "texture_height": BEDROCK_ATLAS[1],
-                    "visible_bounds_width": 5,
+                    "texture_width": ATLAS_SIZE,
+                    "texture_height": ATLAS_SIZE,
+                    "visible_bounds_width": 6,
                     "visible_bounds_height": 4,
                     "visible_bounds_offset": [0, 1, 0],
                 },
@@ -260,9 +321,12 @@ def bedrock_model_geometry(model: str, parts) -> None:
                         "binding": "c.item_slot == 'head' ? 'head' : q.item_slot_to_bone_name(c.item_slot)",
                         "pivot": [0, 0, 0],
                     },
-                    {"name": "car_body", "parent": "car", "pivot": [0, 0, 0], "cubes": cubes},
-                    # Eigener Knochen: bekommt im Render-Controller das halbtransparente Material
-                    {"name": "car_glass", "parent": "car", "pivot": [0, 0, 0], "cubes": glass},
+                    # car_glass bekommt im Render-Controller das halbtransparente Material
+                    *(
+                        {"name": bone, "parent": "car", "pivot": [0, 0, 0], "cubes": cubes}
+                        for bone, cubes in bones.items()
+                        if cubes
+                    ),
                 ],
             }
         ],
@@ -334,119 +398,32 @@ def bedrock_attachable(model: str, color: str) -> None:
     write_json(ROOT / f"bedrock/attachables/cyberente.{name}.json", attachable)
 
 
-def noise(x: int, y: int, seed: int) -> float:
-    """Feste Pseudo-Zufallszahl 0..1 pro Pixel (gleiche Ausgabe bei jedem Lauf)."""
-    n = (x * 374761393 + y * 668265263 + seed * 1442695041) & 0xFFFFFFFF
-    n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
-    return ((n ^ (n >> 16)) & 0xFFFF) / 0xFFFF
-
-
-def shade(rgb, factor: float, alpha: int = 255) -> tuple:
-    return (*(max(0, min(255, round(c * factor))) for c in rgb), alpha)
-
-
-def tile(role: str, rgb) -> list:
-    """16×16-Kachel eines Bauteils als Zeilen von (r, g, b, a)."""
-    n = BEDROCK_TILE
-    last = n - 1
-    rows = []
-    for y in range(n):
-        row = []
-        for x in range(n):
-            grain = noise(x, y, len(role))
-            edge = x in (0, last) or y in (0, last)
-            if role in ("body", "trim"):
-                # Lack bzw. Beton: leichtes Korn, Ränder etwas dunkler, oben ein heller Streifen
-                factor = 0.94 + grain * 0.1
-                if edge:
-                    factor *= 0.82
-                elif y == 1:
-                    factor *= 1.12
-                row.append(shade(rgb, factor))
-            elif role == "glass":
-                # Getöntes Glas wie Buntglas: Rahmen deckender, zwei helle Spiegelungen
-                if edge:
-                    row.append(shade(rgb, 0.85, GLASS_FRAME_ALPHA))
-                elif x - y in (3, 4) or x - y == -6:
-                    row.append(shade(rgb, 1.25, GLASS_ALPHA + 60))
-                else:
-                    row.append(shade(rgb, 1.0, GLASS_ALPHA))
-            elif role == "tire":
-                # Profil: dunkle Querrillen
-                factor = 0.8 + grain * 0.4
-                if y % 4 == 1:
-                    factor *= 0.55
-                row.append(shade(rgb, factor))
-            elif role == "wheel":
-                # Reifen außen, Felge mit Nabe in der Mitte
-                dx, dy = x - 7.5, y - 7.5
-                dist = (dx * dx + dy * dy) ** 0.5
-                if dist > 7.2:
-                    row.append(shade(BEDROCK_FIXED_COLORS["tire"], 0.7))
-                elif dist > 4.6:
-                    row.append(shade(BEDROCK_FIXED_COLORS["tire"], 0.9 + grain * 0.4))
-                elif dist > 1.6:
-                    spoke = abs(dx) < 0.9 or abs(dy) < 0.9
-                    row.append(shade(rgb, 1.08 if spoke else 0.8))
-                else:
-                    row.append(shade(rgb, 0.6))
-            else:
-                # Lichter: heller Kern, dunklerer Rand
-                dx, dy = abs(x - 7.5) / 7.5, abs(y - 7.5) / 7.5
-                factor = 1.15 - 0.35 * max(dx, dy) + grain * 0.06
-                row.append(shade(rgb, 0.7 if edge else factor))
-        rows.append(row)
-    return rows
-
-
 def bedrock_textures() -> None:
-    width, height = BEDROCK_ATLAS
+    fixed = {material: tile(material) for material in FIXED_COLORS}
     for color, rgb in COLORS.items():
-        palette = dict(BEDROCK_FIXED_COLORS, body=rgb)
-        pixels = [[(0, 0, 0, 0)] * width for _ in range(height)]
-        for role, (u, v) in BEDROCK_SLOTS.items():
-            for y, row in enumerate(tile(role, palette[role])):
-                pixels[v + y][u : u + BEDROCK_TILE] = row
-        write_png(ROOT / f"bedrock/textures/entity/car/car_{color}.png", width, height, pixels)
-        write_png(ROOT / f"bedrock/textures/item/car/car_{color}.png", 16, 16, icon(rgb))
+        tiles = dict(fixed, body=tile("body", rgb))
+        pixels = [[(0, 0, 0, 0)] * ATLAS_SIZE for _ in range(ATLAS_SIZE)]
+        for material in MATERIALS:
+            u, v = atlas_slot(material)
+            for y, row in enumerate(tiles[material]):
+                pixels[v + y][u : u + TILE] = row
+        write_png(ROOT / f"bedrock/textures/entity/car/car_{color}.png", pixels)
+        for model, parts in MODELS.items():
+            write_png(ROOT / f"bedrock/textures/item/car/{item_name(model, color)}.png", icon(parts, tiles))
 
 
-def icon(body) -> list:
-    """Kleines Auto von der Seite, Front rechts, mit Licht oben und Schatten unten."""
-    clear = (0, 0, 0, 0)
-    colors = {
-        ".": clear,
-        "O": shade(body, 0.45),
-        "B": shade(body, 1.0),
-        "b": shade(body, 1.3),
-        "D": shade(body, 0.7),
-        "G": shade(BEDROCK_FIXED_COLORS["glass"], 1.0),
-        "g": shade(BEDROCK_FIXED_COLORS["glass"], 1.25),
-        "T": shade(BEDROCK_FIXED_COLORS["tire"], 1.0),
-        "R": shade(BEDROCK_FIXED_COLORS["wheel"], 1.0),
-        "H": shade(BEDROCK_FIXED_COLORS["headlight"], 1.0),
-        "L": shade(BEDROCK_FIXED_COLORS["taillight"], 1.0),
-        "S": shade(BEDROCK_FIXED_COLORS["trim"], 1.0),
-    }
-    rows = [
-        "................",
-        "................",
-        "................",
-        "....OOOOOO......",
-        "...ObbbbbbO.....",
-        "..ObGgGBgGGO....",
-        "..OBGGgBGgGGO...",
-        "OOOBBBBBBBBBBOO.",
-        "ObbbbbbbbbbbbbbO",
-        "OLBBBBBBBBBBBBHO",
-        "ODDTTTTDDDTTTTDO",
-        "OSTTRRTTSTTRRTTO",
-        ".OTRRRRTOTRRRRTO",
-        "..TTRRTT.TTRRTT.",
-        "...TTTT...TTTT..",
-        "................",
-    ]
-    return [[colors[c] for c in row] for row in rows]
+def icon(parts, tiles) -> list:
+    """Das Auto schräg von vorne, 32×32."""
+    quads = []
+    for part in parts:
+        x, y, z = part.center
+        center = (-x, y, -z)
+        low, high = ([c + sign * s / 2 for c, s in zip(center, part.size)] for sign in (-1, 1))
+        image = tiles[part.role]
+        faces = {JAVA_SIDES[side]: (*(value * TILE for value in face_uv(part, side)), image) for side in sides(part)}
+        quads += cuboid(low, high, faces, center, 0, -part.angle)
+    middle = [(min(c) + max(c)) / 2 for c in zip(*(point for quad in quads for point in quad[0]))]
+    return shrink(render(quads, 128, 128, 36, center=middle), 4)
 
 
 def item_texture_json() -> None:
@@ -455,7 +432,10 @@ def item_texture_json() -> None:
     textures = {k: v for k, v in data["texture_data"].items() if not k.startswith("cyberente.car_")}
     for model in MODELS:
         for color in COLORS:
-            textures[f"cyberente.{item_name(model, color)}"] = {"textures": f"textures/item/car/car_{color}"}
+            name = item_name(model, color)
+            textures[f"cyberente.{name}"] = {"textures": f"textures/item/car/{name}"}
+            # Das Auto im Inventar hat dasselbe Icon
+            textures[f"cyberente.held_{name}"] = {"textures": f"textures/item/car/{name}"}
     data["texture_data"] = textures
     write_json(path, data)
 
@@ -464,6 +444,7 @@ def geyser_mappings() -> None:
     path = ROOT / "geysermc/geyser_mappings.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     paper = [d for d in data["items"].get("minecraft:paper", []) if not d.get("model", "").startswith("cyberente:car_")]
+    held = []
     for model in MODELS:
         for color in COLORS:
             name = item_name(model, color)
@@ -475,12 +456,37 @@ def geyser_mappings() -> None:
                     "bedrock_options": {"allow_offhand": False},
                 }
             )
+            held.append(
+                {
+                    "bedrock_identifier": f"cyberente:held_{name}",
+                    "model": "minecraft:minecart",
+                    "type": "definition",
+                    "predicate": {"type": "match", "property": "custom_model_data", "value": f"cyberente:{name}"},
+                    "bedrock_options": {"allow_offhand": True},
+                }
+            )
     data["items"]["minecraft:paper"] = paper
+    data["items"]["minecraft:flow_banner_pattern"] = held
     write_json(path, data)
 
 
+def remove_old() -> None:
+    """Alte Dateien der Autos, damit nichts von früheren Modellen liegen bleibt."""
+    for pattern in (
+        "java/assets/cyberente/models/item/car/*.json",
+        "java/assets/cyberente/items/car_*.json",
+        "java/assets/cyberente/textures/item/car/*.png",
+        "bedrock/textures/item/car/*.png",
+        "bedrock/attachables/cyberente.car_*.json",
+    ):
+        for path in ROOT.glob(pattern):
+            path.unlink()
+
+
 if __name__ == "__main__":
+    remove_old()
     java_models()
+    java_textures()
     bedrock_geometry()
     bedrock_textures()
     item_texture_json()
