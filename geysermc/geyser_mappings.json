@@ -2063,6 +2063,50 @@
                     "allow_offhand": true
                 }
             }
+        ],
+        "minecraft:netherite_helmet": [
+            {
+                "bedrock_identifier": "cyberente:suit_helmet",
+                "model": "cyberente:suit_helmet",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 3
+                }
+            }
+        ],
+        "minecraft:netherite_chestplate": [
+            {
+                "bedrock_identifier": "cyberente:suit_chestplate",
+                "model": "cyberente:suit_chestplate",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 8
+                }
+            }
+        ],
+        "minecraft:netherite_leggings": [
+            {
+                "bedrock_identifier": "cyberente:suit_leggings",
+                "model": "cyberente:suit_leggings",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 6
+                }
+            }
+        ],
+        "minecraft:netherite_boots": [
+            {
+                "bedrock_identifier": "cyberente:suit_boots",
+                "model": "cyberente:suit_boots",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 3
+                }
+            }
         ]
     }
 }

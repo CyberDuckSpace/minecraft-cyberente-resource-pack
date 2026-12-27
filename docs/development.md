@@ -6,7 +6,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumanzug, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -15,7 +15,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
 - `pnpm run format` formatiert mit Prettier (4 Leerzeichen, LF), `pnpm run format:check` prüft nur.
 - `pnpm test` führt alle Prüfungen aus:
     - `validate:json` – Items, Modelle und Geyser-Mappings gegen die Schemas in `schemas/` (`scripts/validate-json.mjs`)
-    - `check:pack` – Version in `package.json` = `bedrock/manifest.json`, Texturen, Eltern-Modelle und Item-Modelle
+    - `check:pack` – Version in `package.json` = `bedrock/manifest.json`, Texturen, Eltern-Modelle, Item-Modelle und Rüstung
       existieren (`scripts/check-pack.mjs`; Flaggen-Modelle erzeugt das Plugin zur Laufzeit)
     - `test:glyphs` – Glyphen Java/Bedrock (`scripts/test_glyphs.py`)
     - `test:logo` – die Dateien des Logos passen zu `images/cyberente.png`
@@ -79,6 +79,12 @@ Bedrock-Spieler auf dem Kopf eines unsichtbaren Rüstungsständers.
 zwei Item-Displays im Maßstab der Autos: `cyberente:ufo` (Rumpf) und `cyberente:ufo_ring` (Ring an der Unterseite, den
 das Plugin dreht). Für Bedrock-Spieler trägt ein unsichtbarer Rüstungsständer `cyberente:ufo`; darin sind Rumpf und Ring,
 und der Ring dreht sich durch eine Animation.
+
+### 🧑‍🚀 Raumanzug
+
+`pnpm run generate:suit` (`scripts/generate_suit.py`) erzeugt die Icons `cyberente:suit_helmet`, `suit_chestplate`,
+`suit_leggings` und `suit_boots` und die Textur am Körper: für Java `cyberente:suit` (`equipment/suit.json`), für Bedrock
+ein Attachable je Teil. `python3 scripts/generate_suit.py --preview <Datei>` zeichnet ihn von vorne und hinten.
 
 ### 💎 Mondkristall
 

@@ -98,6 +98,21 @@ function checkItemFile(file) {
     }
 }
 
+/** Worn armor: every layer has its texture. */
+function checkEquipment(file) {
+    for (const [layer, textures] of Object.entries(readJson(file).layers)) {
+        for (const [i, { texture }] of textures.entries()) {
+            checkResource(
+                file,
+                `layers.${layer}[${i}]`,
+                texture,
+                `textures/entity/equipment/${layer}`,
+                ".png",
+            );
+        }
+    }
+}
+
 function checkSounds(file) {
     for (const [event, entry] of Object.entries(readJson(file))) {
         for (const [i, sound] of (entry.sounds ?? []).entries()) {
@@ -225,6 +240,7 @@ function main() {
     checkVersions();
     forEachFile("java/assets/*/models/**/*.json", checkModelFile);
     forEachFile("java/assets/*/items/**/*.json", checkItemFile);
+    forEachFile("java/assets/*/equipment/*.json", checkEquipment);
     forEachFile("java/assets/*/sounds.json", checkSounds);
     forEachFile("java/assets/*/font/*.json", checkFont);
     forEachFile("java/assets/*/blockstates/*.json", checkBlockstates);

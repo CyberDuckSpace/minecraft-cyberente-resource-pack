@@ -622,6 +622,18 @@
         },
         "cyberente.car_battle_cyan": {
             "textures": "textures/item/car/car_battle_cyan"
+        },
+        "cyberente.suit_helmet": {
+            "textures": "textures/item/suit_helmet"
+        },
+        "cyberente.suit_chestplate": {
+            "textures": "textures/item/suit_chestplate"
+        },
+        "cyberente.suit_leggings": {
+            "textures": "textures/item/suit_leggings"
+        },
+        "cyberente.suit_boots": {
+            "textures": "textures/item/suit_boots"
         }
     }
 }
