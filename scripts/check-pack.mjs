@@ -188,6 +188,35 @@ function checkGeyserMappings(file) {
     }
 }
 
+/** Blockstates: every model of every part or variant exists. */
+function checkBlockstates(file) {
+    for (const [key, id] of modelReferences(readJson(file), "")) {
+        checkResource(file, key.slice(1), id, "models", ".json");
+    }
+}
+
+/** Geyser only knows the textures of custom blocks by their names in terrain_texture.json. */
+function checkGeyserBlocks(file) {
+    const textures = readJson(
+        "bedrock/textures/terrain_texture.json",
+    ).texture_data;
+    for (const [block, mapping] of Object.entries(readJson(file).blocks)) {
+        for (const [state, override] of Object.entries(
+            mapping.state_overrides,
+        )) {
+            for (const material of Object.values(override.material_instances)) {
+                if (!(material.texture in textures)) {
+                    fail(
+                        file,
+                        `blocks.${block}[${state}]`,
+                        `"${material.texture}" is not in terrain_texture.json`,
+                    );
+                }
+            }
+        }
+    }
+}
+
 function forEachFile(pattern, check) {
     for (const file of globSync(pattern).sort()) check(file);
 }
@@ -198,8 +227,11 @@ function main() {
     forEachFile("java/assets/*/items/**/*.json", checkItemFile);
     forEachFile("java/assets/*/sounds.json", checkSounds);
     forEachFile("java/assets/*/font/*.json", checkFont);
+    forEachFile("java/assets/*/blockstates/*.json", checkBlockstates);
     forEachFile("bedrock/textures/item_texture.json", checkBedrockTextures);
+    forEachFile("bedrock/textures/terrain_texture.json", checkBedrockTextures);
     forEachFile("geysermc/geyser_mappings.json", checkGeyserMappings);
+    forEachFile("geysermc/geyser_block_mappings.json", checkGeyserBlocks);
     if (errors.length > 0) {
         console.error(
             `${errors.length} problem(s):\n${errors.map((e) => `  ${e}`).join("\n")}`,

@@ -14,7 +14,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Flaggen, Glyphen, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Mondkristall, Flaggen, Glyphen, Hupen-Sounds) und Prüfungen
 
 ### 🚗 Automodelle
 
@@ -41,6 +41,12 @@ Bedrock-Spieler auf dem Kopf eines unsichtbaren Rüstungsständers.
 zwei Item-Displays im Maßstab der Autos: `cyberente:ufo` (Rumpf) und `cyberente:ufo_ring` (Ring an der Unterseite, den
 das Plugin dreht). Für Bedrock-Spieler trägt ein unsichtbarer Rüstungsständer `cyberente:ufo`; darin sind Rumpf und Ring,
 und der Ring dreht sich durch eine Animation.
+
+### 💎 Mondkristall
+
+`pnpm run generate:moon-crystal` (`scripts/generate_moon_crystal.py`) erzeugt das Item `cyberente:moon_crystal` und den
+Erzblock. Der Erzblock ist ein Pilzstiel, der auf keiner Seite Rinde hat; alle anderen Pilzstiele sehen aus wie sonst. Für
+Bedrock steht er in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und Items im Format 2.
 
 ### 🔊 Hupen-Sounds
 

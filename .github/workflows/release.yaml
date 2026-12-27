@@ -27,10 +27,11 @@ env:
         CyberEnte-ResourcePack-Java.zip
         CyberEnte-ResourcePack-Bedrock.mcpack
         geysermc/geyser_mappings.json
+        geysermc/geyser_block_mappings.json
     NOTES_HEADER: | # markdown above the changelog
         ## Installation
         - **Java:** `CyberEnte-ResourcePack-Java.zip` als `resource-pack` in der `server.properties`, SHA-1 aus der Tabelle unten als `resource-pack-sha1`.
-        - **Bedrock (Geyser):** `CyberEnte-ResourcePack-Bedrock.mcpack` nach `Geyser/packs/`, `geyser_mappings.json` nach `Geyser/custom_mappings/`.
+        - **Bedrock (Geyser):** `CyberEnte-ResourcePack-Bedrock.mcpack` nach `Geyser/packs/`, `geyser_mappings.json` und `geyser_block_mappings.json` nach `Geyser/custom_mappings/`.
     # ---------------------------------------------------------------------------
 
 permissions:

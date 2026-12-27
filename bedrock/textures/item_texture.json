@@ -331,6 +331,9 @@
         },
         "cyberente.ufo": {
             "textures": "textures/item/ufo"
+        },
+        "cyberente.moon_crystal": {
+            "textures": "textures/item/moon_crystal"
         }
     }
 }

@@ -1,0 +1,22 @@
+{
+    "format_version": 1,
+    "blocks": {
+        "minecraft:mushroom_stem": {
+            "name": "moon_crystal_ore",
+            "only_override_states": true,
+            "state_overrides": {
+                "down=false,east=false,north=false,south=false,up=false,west=false": {
+                    "unit_cube": true,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.moon_crystal_ore",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

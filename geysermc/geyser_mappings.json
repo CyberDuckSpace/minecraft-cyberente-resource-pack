@@ -867,6 +867,11 @@
                 "bedrock_options": {
                     "allow_offhand": false
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:moon_crystal",
+                "model": "cyberente:moon_crystal",
+                "type": "definition"
             }
         ]
     }
