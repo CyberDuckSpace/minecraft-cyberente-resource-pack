@@ -290,6 +290,24 @@
                 "type": "definition"
             },
             {
+                "bedrock_identifier": "cyberente:ufo",
+                "model": "cyberente:ufo",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:mars_ore",
+                "model": "cyberente:mars_ore",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:probe_data",
+                "model": "cyberente:probe_data",
+                "type": "definition"
+            },
+            {
                 "bedrock_identifier": "cyberente:car_red",
                 "model": "cyberente:car_red",
                 "type": "definition",
@@ -962,22 +980,292 @@
                 }
             },
             {
-                "bedrock_identifier": "cyberente:ufo",
-                "model": "cyberente:ufo",
+                "bedrock_identifier": "cyberente:car_speedboat_red",
+                "model": "cyberente:car_speedboat_red",
                 "type": "definition",
                 "bedrock_options": {
                     "allow_offhand": false
                 }
             },
             {
-                "bedrock_identifier": "cyberente:mars_ore",
-                "model": "cyberente:mars_ore",
-                "type": "definition"
+                "bedrock_identifier": "cyberente:car_speedboat_blue",
+                "model": "cyberente:car_speedboat_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
             },
             {
-                "bedrock_identifier": "cyberente:probe_data",
-                "model": "cyberente:probe_data",
-                "type": "definition"
+                "bedrock_identifier": "cyberente:car_speedboat_light_blue",
+                "model": "cyberente:car_speedboat_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_speedboat_green",
+                "model": "cyberente:car_speedboat_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_speedboat_yellow",
+                "model": "cyberente:car_speedboat_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_speedboat_orange",
+                "model": "cyberente:car_speedboat_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_speedboat_purple",
+                "model": "cyberente:car_speedboat_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_speedboat_pink",
+                "model": "cyberente:car_speedboat_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_speedboat_black",
+                "model": "cyberente:car_speedboat_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_speedboat_white",
+                "model": "cyberente:car_speedboat_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_speedboat_gray",
+                "model": "cyberente:car_speedboat_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_speedboat_cyan",
+                "model": "cyberente:car_speedboat_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_red",
+                "model": "cyberente:car_motorboat_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_blue",
+                "model": "cyberente:car_motorboat_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_light_blue",
+                "model": "cyberente:car_motorboat_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_green",
+                "model": "cyberente:car_motorboat_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_yellow",
+                "model": "cyberente:car_motorboat_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_orange",
+                "model": "cyberente:car_motorboat_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_purple",
+                "model": "cyberente:car_motorboat_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_pink",
+                "model": "cyberente:car_motorboat_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_black",
+                "model": "cyberente:car_motorboat_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_white",
+                "model": "cyberente:car_motorboat_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_gray",
+                "model": "cyberente:car_motorboat_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_motorboat_cyan",
+                "model": "cyberente:car_motorboat_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_red",
+                "model": "cyberente:car_fishingboat_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_blue",
+                "model": "cyberente:car_fishingboat_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_light_blue",
+                "model": "cyberente:car_fishingboat_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_green",
+                "model": "cyberente:car_fishingboat_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_yellow",
+                "model": "cyberente:car_fishingboat_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_orange",
+                "model": "cyberente:car_fishingboat_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_purple",
+                "model": "cyberente:car_fishingboat_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_pink",
+                "model": "cyberente:car_fishingboat_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_black",
+                "model": "cyberente:car_fishingboat_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_white",
+                "model": "cyberente:car_fishingboat_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_gray",
+                "model": "cyberente:car_fishingboat_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_fishingboat_cyan",
+                "model": "cyberente:car_fishingboat_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
             }
         ],
         "minecraft:flow_banner_pattern": [
@@ -2068,6 +2356,474 @@
                     "type": "match",
                     "property": "custom_model_data",
                     "value": "cyberente:car_battle_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_speedboat_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_speedboat_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_motorboat_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_motorboat_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_fishingboat_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_fishingboat_cyan"
                 },
                 "bedrock_options": {
                     "allow_offhand": true

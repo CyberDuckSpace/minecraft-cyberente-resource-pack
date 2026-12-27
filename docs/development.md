@@ -36,10 +36,10 @@ einfarbiger Hintergrund wird vom Rand aus entfernt. Daraus entstehen:
 
 `images/banner.png` ist von Hand gemacht und ändert sich nicht mit.
 
-### 🚗 Automodelle
+### 🚗 Autos und Boote
 
-Sieben Modelle in je 12 Farben: klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto und Kampfauto. Grundform und Sitze
-stehen in `scripts/car_models.json`, einer Kopie von `src/main/resources/storage/car-models.json` aus CyberEnte-Space.
+Zehn Modelle in je 12 Farben: klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto, Rennboot, Motorboot
+und Fischerboot. Grundform und Sitze stehen in `scripts/car_models.json`, einer Kopie von `src/main/resources/storage/vehicle-models.json` aus CyberEnte-Space.
 `pnpm run generate:car` macht daraus die Modelle für Java und Bedrock, Texturen, Icons und Geyser-Mappings:
 
 - `scripts/car_design.py`: Bauteile pro Modell (Räder, Scheiben, Sitze, Spiegel …)
@@ -47,7 +47,7 @@ stehen in `scripts/car_models.json`, einer Kopie von `src/main/resources/storage
 - `scripts/car_render.py`: Icons und Vorschau ohne Minecraft; `pnpm run preview:cars` malt `images/cars.png` neu,
   `python3 scripts/car_render.py bedrock <Datei>` zeichnet die Bedrock-Modelle
 
-In der Welt heißen sie `cyberente:car_<farbe>` (klassisch) und `cyberente:car_<modell>_<farbe>`. Das Auto im Inventar ist
+In der Welt heißen alle, auch die Boote, `cyberente:car_<farbe>` (klassisch) und `cyberente:car_<modell>_<farbe>`. Das Auto im Inventar ist
 eine Lore (`minecraft:minecart`) mit diesem Namen in `custom_model_data`; ohne Pack sieht man die Lore.
 
 Das Kampfauto hat vorne ein Maul. Auf Java beißt es mit der Zahl in `custom_model_data` (`MOUTH_STAGES` in

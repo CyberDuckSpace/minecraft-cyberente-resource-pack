@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Erzeugt die Automodelle (klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto; je 12 Farben) für Java
-und Bedrock.
+Erzeugt die Autos (klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto) und Boote (Rennboot,
+Motorboot, Fischerboot) in je 12 Farben für Java und Bedrock.
 
 Grundform und Sitzplätze stehen in ``scripts/car_models.json``, einer Kopie von
-``src/main/resources/storage/car-models.json`` aus CyberEnte-Space: Spieler ohne Pack sehen das Auto dort aus
+``src/main/resources/storage/vehicle-models.json`` aus CyberEnte-Space: Spieler ohne Pack sehen das Auto dort aus
 Block-Displays. ``car_design.py`` macht daraus die genauen Modelle, ``car_textures.py`` malt die Texturen,
 ``car_render.py`` zeichnet Icons und Vorschau.
 
@@ -90,9 +90,9 @@ def item_name(model: str, color: str) -> str:
 JAVA_SIDES = {"left": "west", "right": "east", "top": "up", "bottom": "down", "front": "north", "back": "south"}
 BEDROCK_SIDES = dict(JAVA_SIDES, left="east", right="west")
 
-# Icons: Pixel pro Block vor dem Verkleinern auf ein Viertel; das Kampfauto ist mit dem Maul länger
+# Icons: Pixel pro Block vor dem Verkleinern auf ein Viertel; Kampfauto und Boote sind länger
 ICON_SCALE = 36
-ICON_SCALES = {"battle": 32}
+ICON_SCALES = {"battle": 32, "motorboat": 31, "fishingboat": 28}
 
 # Bedrock: ein Atlas 128×128 mit 16 Kacheln
 ATLAS_COLUMNS = 4
@@ -521,4 +521,4 @@ if __name__ == "__main__":
     bedrock_textures()
     item_texture_json()
     geyser_mappings()
-    print(f"{len(MODELS)} Automodelle in je {len(COLORS)} Farben erzeugt.")
+    print(f"{len(MODELS)} Fahrzeuge in je {len(COLORS)} Farben erzeugt.")

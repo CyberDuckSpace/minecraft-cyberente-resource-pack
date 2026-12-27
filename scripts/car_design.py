@@ -1,5 +1,5 @@
 """
-Bauteile der Automodelle: macht aus den einfachen Quadern in ``car_models.json`` (die baut das Plugin aus
+Bauteile der Autos und Boote: macht aus den einfachen Quadern in ``car_models.json`` (die baut das Plugin aus
 Block-Displays) die genaueren Modelle des Packs. Grundform, Sitzplätze und Größe bleiben gleich, dazu kommen runde
 Räder, schräge Scheiben, Kotflügel, Türen, Spiegel, Sitze, Lenkrad, Kennzeichen und mehr.
 
@@ -375,6 +375,110 @@ def tooth(x: float, y: float, z: float, up: int) -> list:
     ]
 
 
+# ------------------------------------------------------------- Boote
+
+
+def windscreen(width: float, bottom: float, top: float, z: float) -> list:
+    """Schräge Scheibe mit Rahmen; ``z`` ist ihre Oberkante."""
+    return [
+        leaning("glass", 0, width - 0.1, bottom, top, z, True, 0.03),
+        *[leaning("trim", x, 0.05, bottom, top, z, True, 0.06) for x in (width / 2 - 0.03, 0.03 - width / 2)],
+    ]
+
+
+def outboard(top: float, z: float) -> list:
+    """Kleinteile am Außenborder: heller Streifen, Schaft und Schraube."""
+    return [
+        Part("white", (0, top - 0.14, z), (0.45, 0.05, 0.31)),
+        Part("trim", (0, 0.12, z - 0.1), (0.1, 0.1, 0.22)),
+        Part("black", (0, 0.12, z - 0.22), (0.3, 0.06, 0.03)),
+        Part("black", (0, 0.12, z - 0.225), (0.06, 0.3, 0.03)),
+    ]
+
+
+def railing(x: float, y: float, front: float, back: float, posts: int) -> list:
+    """Reling auf jeder Seite."""
+    parts = pair("trim", (x, y + 0.16, (front + back) / 2), (0.035, 0.035, front - back))
+    for index in range(posts):
+        z = back + (front - back) * (index + 0.5) / posts
+        parts += pair("trim", (x, y + 0.08, z), (0.03, 0.16, 0.03))
+    return parts
+
+
+def buoy(x: float, y: float, z: float) -> list:
+    """Rettungsring an der Bordwand, links und rechts."""
+    size = 0.32
+    ring = 0.09
+    edge = (size - ring) / 2
+    return [
+        *pair("white", (x, y + edge, z), (0.06, ring, size)),
+        *pair("white", (x, y - edge, z), (0.06, ring, size)),
+        *pair("taillight", (x, y, z + edge), (0.058, size - 2 * ring, ring)),
+        *pair("taillight", (x, y, z - edge), (0.058, size - 2 * ring, ring)),
+    ]
+
+
+def speedboat(data: dict) -> list:
+    return [
+        *seats(data, 0.58, 0.5),
+        *windscreen(1.34, 0.76, 1.12, 0.6),
+        *outboard(0.95, -1.9),
+        *pair("black", (0.2, 0.776, 0.98), (0.14, 0.012, 0.54)),  # Rallyestreifen
+        *pair("black", (0.2, 0.876, -1.45), (0.14, 0.012, 0.48)),
+        Part("black", (0, 0.74, 0.5), (1.2, 0.14, 0.3)),  # Armaturenbrett
+        *pair("white", (0.752, 0.32, -0.25), (0.012, 0.1, 2.9)),
+        *pair("trim", (0.45, 0.8, 1.15), (0.05, 0.05, 0.16)),  # Klampen
+        *pair("grille", (0.4, 0.876, -1.4), (0.2, 0.015, 0.3)),
+        Part("trim", (0, 0.62, 1.84), (0.06, 0.05, 0.2)),
+    ]
+
+
+def motorboat(data: dict) -> list:
+    return [
+        *seats(data, 0.63, 0.5),
+        *outboard(0.95, -2.0),
+        *railing(0.72, 0.82, 1.45, 1.05, 2),
+        *buoy(0.835, 0.72, -0.55),
+        *pair("black", (0.812, 0.5, 0.75), (0.012, 0.16, 0.3)),  # Bullaugen
+        *pair("glass", (0.82, 0.5, 0.75), (0.012, 0.1, 0.24)),
+        Part("black", (0, 0.86, 0.78), (1.3, 0.14, 0.3)),  # Armaturenbrett
+        Part("black", (0, 1.35, 0.99), (0.04, 0.94, 0.05)),
+        *pair("trim", (0.6, 1.98, -0.05), (0.04, 0.05, 1.8)),
+        Part("solar", (0, 1.96, -0.2), (0.8, 0.03, 0.9)),
+        Part("trim", (0, 2.08, 0.75), (0.05, 0.26, 0.05)),
+        Part("white", (0, 2.24, 0.75), (0.1, 0.08, 0.1)),  # Topplicht
+        *pair("trim", (0.4, 0.86, 1.3), (0.05, 0.07, 0.16)),
+        Part("trim", (0, 0.68, 2.02), (0.06, 0.06, 0.2)),
+        Part("seat", (0, 0.9, -1.55), (1.2, 0.05, 0.44)),
+    ]
+
+
+def fishingboat(data: dict) -> list:
+    return [
+        *seats(data, 0.65, 0.48),
+        *buoy(0.875, 0.8, -0.6),
+        *buoy(0.875, 0.8, -1.3),
+        *pair("white", (0.853, 0.56, -0.3), (0.012, 0.1, 3.4)),
+        Part("black", (0, 0.92, 1.12), (1.3, 0.14, 0.34)),  # Armaturenbrett
+        Part("white", (0, 1.4, 1.35), (0.06, 0.94, 0.06)),
+        Part("white", (0, 0.92, 1.33), (1.44, 0.1, 0.09)),
+        *pair("white", (0.7, 0.94, 0.84), (0.07, 0.1, 0.9)),
+        Part("body", (0, 2.04, 0.82), (1.64, 0.03, 1.34)),
+        Part("headlight", (0, 2.12, 1.4), (0.24, 0.12, 0.1)),  # Suchscheinwerfer
+        Part("black", (0, 2.1, 1.34), (0.3, 0.16, 0.06)),
+        Part("indicator", (0, 2.72, 0.5), (0.1, 0.1, 0.1)),
+        Part("body", (0.2, 2.56, 0.5), (0.34, 0.18, 0.02)),  # Flagge
+        *railing(0.72, 0.87, 1.72, 1.4, 2),
+        # Netz am Galgen, Kiste mit Fang
+        *[Part("trim", (x, 1.5, -1.72), (0.02, 0.72, 0.02)) for x in (-0.45, -0.3, -0.15, 0, 0.15, 0.3, 0.45)],
+        *[Part("trim", (0, y, -1.72), (1.2, 0.02, 0.02)) for y in (1.2, 1.35, 1.5, 1.65, 1.8)],
+        Part("white", (0, 0.955, -1.78), (1.2, 0.02, 0.2)),
+        *pair("solar", (0.35, 0.98, -1.76), (0.3, 0.06, 0.1)),
+        Part("trim", (0, 0.76, 2.2), (0.08, 0.08, 0.22)),
+        *pair("black", (0.5, 0.92, 1.6), (0.16, 0.1, 0.16)),
+    ]
+
+
 DETAILS = {
     "classic": classic,
     "sports": sports,
@@ -383,6 +487,9 @@ DETAILS = {
     "van": van,
     "rover": rover,
     "battle": battle,
+    "speedboat": speedboat,
+    "motorboat": motorboat,
+    "fishingboat": fishingboat,
 }
 # Diese Modelle haben schon Kotflügel oder keine
 NO_FENDERS = ("compact", "rover")
@@ -403,6 +510,8 @@ def design(model: str, data: dict) -> list:
             parts += cabin(part)
         elif note in ("Kühlergrill", "Lufteinlass"):
             parts.append(replace(part, role="grille"))
+        elif model == "speedboat" and note == "Windschutzscheibe":
+            continue  # im Pack schräg, siehe speedboat()
         elif note == "Solarzellen":
             parts.append(replace(part, role="solar"))
         else:

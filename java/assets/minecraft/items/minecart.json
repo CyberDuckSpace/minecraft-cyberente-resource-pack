@@ -1610,6 +1610,258 @@
                         }
                     ]
                 }
+            },
+            {
+                "when": "cyberente:car_speedboat_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_red"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_green"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_black"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_white"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_speedboat_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_speedboat_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_red"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_green"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_black"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_white"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_motorboat_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_motorboat_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_red"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_green"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_black"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_white"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_fishingboat_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_fishingboat_cyan"
+                }
             }
         ],
         "fallback": {

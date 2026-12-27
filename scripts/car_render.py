@@ -270,7 +270,7 @@ def main() -> None:
     edition = sys.argv[1] if len(sys.argv) > 1 else "java"
     target = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "images/cars.png"
     models = json.loads((ROOT / "scripts/car_models.json").read_text(encoding="utf-8"))
-    colors = ("red", "yellow", "blue", "light_blue", "orange", "white", "gray")
+    colors = ("red", "yellow", "blue", "light_blue", "orange", "white", "gray", "red", "blue", "green")
     cars = []
     for model, color in zip(models, colors):
         color = sys.argv[3] if len(sys.argv) > 3 else color
@@ -280,7 +280,7 @@ def main() -> None:
             # Daneben mit offenem Maul, auf Bedrock von hinten
             cars.append((java_quads(f"{name}_{color}", 0.2), 148) if edition == "java" else (cars[-1][0], -35))
     write_png(target, sheet(cars))
-    print(f"{target}: {len(models)} Autos gezeichnet.")
+    print(f"{target}: {len(models)} Fahrzeuge gezeichnet.")
 
 
 if __name__ == "__main__":

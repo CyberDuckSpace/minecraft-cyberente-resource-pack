@@ -1,0 +1,6 @@
+{
+    "parent": "cyberente:item/car/car_speedboat",
+    "textures": {
+        "body": "cyberente:item/car/body_red"
+    }
+}
