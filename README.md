@@ -1,6 +1,6 @@
 ![CyberEnte Resource Pack](images/banner.png)
 
-> CyberEnte Resource Pack – Texturen-Pack für Minecraft: Modelle und Texturen für Java und Bedrock. Für den CyberEnte-Server.
+> CyberEnte Resource Pack – Texturen-Pack für Minecraft: Aussehen für alle CyberEnte-Projekte. Für den CyberEnte-Server.
 
 [![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-resource-pack?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/releases/latest)
 [![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-resource-pack/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/actions)
