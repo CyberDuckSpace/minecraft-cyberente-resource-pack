@@ -6,6 +6,9 @@
     "texture_data": {
         "cyberente.moon_crystal_ore": {
             "textures": "textures/blocks/moon_crystal_ore"
+        },
+        "cyberente.mars_ore_block": {
+            "textures": "textures/blocks/mars_ore_block"
         }
     }
 }

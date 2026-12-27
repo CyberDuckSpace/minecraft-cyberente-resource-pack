@@ -637,6 +637,12 @@
         },
         "cyberente.held_ufo": {
             "textures": "textures/item/ufo"
+        },
+        "cyberente.mars_ore": {
+            "textures": "textures/item/mars_ore"
+        },
+        "cyberente.probe_data": {
+            "textures": "textures/item/probe_data"
         }
     }
 }

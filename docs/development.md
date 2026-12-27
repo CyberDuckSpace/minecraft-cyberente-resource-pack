@@ -92,11 +92,13 @@ Vorschau von vorn, oben und unten: `python3 -I scripts/generate_ufo.py vorschau.
 `suit_leggings` und `suit_boots` und die Textur am Körper: für Java `cyberente:suit` (`equipment/suit.json`), für Bedrock
 ein Attachable je Teil. `python3 scripts/generate_suit.py --preview <Datei>` zeichnet ihn von vorne und hinten.
 
-### 💎 Mondkristall
+### 💎 Erze der Planeten und Datenspeicher
 
-`pnpm run generate:moon-crystal` (`scripts/generate_moon_crystal.py`) erzeugt das Item `cyberente:moon_crystal` und den
-Erzblock. Der Erzblock ist ein Pilzstiel, der auf keiner Seite Rinde hat; alle anderen Pilzstiele sehen aus wie sonst. Für
-Bedrock steht er in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und Items im Format 2.
+`pnpm run generate:ores` (`scripts/generate_ores.py`) erzeugt die Items `cyberente:moon_crystal`, `cyberente:mars_ore` und
+`cyberente:probe_data` (Datenspeicher der Sonden) und die beiden Erzblöcke. Ein Erzblock ist ein Pilzblock, der auf keiner
+Seite Rinde hat: der Pilzstiel für den Mondkristall, der rote Pilzblock für das Marserz. Alle anderen Pilzblöcke sehen aus
+wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
+Items im Format 2.
 
 ### 🔊 Hupen-Sounds
 

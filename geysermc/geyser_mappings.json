@@ -968,6 +968,16 @@
                 "bedrock_options": {
                     "allow_offhand": false
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:mars_ore",
+                "model": "cyberente:mars_ore",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:probe_data",
+                "model": "cyberente:probe_data",
+                "type": "definition"
             }
         ],
         "minecraft:flow_banner_pattern": [
