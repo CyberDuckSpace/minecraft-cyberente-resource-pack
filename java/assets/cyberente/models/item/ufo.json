@@ -550,27 +550,33 @@
             "faces": {
                 "north": {
                     "uv": [3.7325, 10.0, 6.2675, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [0.125, 10.0, 9.875, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [3.7325, 10.0, 6.2675, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [0.125, 10.0, 9.875, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [3.7325, 0.125, 6.2675, 9.875],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [3.7325, 0.125, 6.2675, 9.875],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -580,27 +586,33 @@
             "faces": {
                 "north": {
                     "uv": [2.2213, 10.0, 3.7325, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [0.7588, 10.0, 9.2413, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [6.2675, 10.0, 7.7787, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [0.7588, 10.0, 9.2413, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [6.2675, 0.7588, 7.7787, 9.2413],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [6.2675, 0.7588, 7.7787, 9.2413],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -610,27 +622,33 @@
             "faces": {
                 "north": {
                     "uv": [6.2675, 10.0, 7.7787, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [0.7588, 10.0, 9.2413, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [2.2213, 10.0, 3.7325, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [0.7588, 10.0, 9.2413, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [2.2213, 0.7588, 3.7325, 9.2413],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [2.2213, 0.7588, 3.7325, 9.2413],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -640,27 +658,33 @@
             "faces": {
                 "north": {
                     "uv": [1.295, 10.0, 2.2213, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [1.295, 10.0, 8.705, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [7.7787, 10.0, 8.705, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [1.295, 10.0, 8.705, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [7.7787, 1.295, 8.705, 8.705],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [7.7787, 1.295, 8.705, 8.705],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -670,27 +694,33 @@
             "faces": {
                 "north": {
                     "uv": [7.7787, 10.0, 8.705, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [1.295, 10.0, 8.705, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [1.295, 10.0, 2.2213, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [1.295, 10.0, 8.705, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [1.295, 1.295, 2.2213, 8.705],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [1.295, 1.295, 2.2213, 8.705],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -700,27 +730,33 @@
             "faces": {
                 "north": {
                     "uv": [0.7588, 10.0, 1.295, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [2.2213, 10.0, 7.7787, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [8.705, 10.0, 9.2413, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [2.2213, 10.0, 7.7787, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [8.705, 2.2213, 9.2413, 7.7787],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [8.705, 2.2213, 9.2413, 7.7787],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -730,27 +766,33 @@
             "faces": {
                 "north": {
                     "uv": [8.705, 10.0, 9.2413, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [2.2213, 10.0, 7.7787, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [0.7588, 10.0, 1.295, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [2.2213, 10.0, 7.7787, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [0.7588, 2.2213, 1.295, 7.7787],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [0.7588, 2.2213, 1.295, 7.7787],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -760,27 +802,33 @@
             "faces": {
                 "north": {
                     "uv": [0.125, 10.0, 0.7588, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [3.7325, 10.0, 6.2675, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [9.2413, 10.0, 9.875, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [3.7325, 10.0, 6.2675, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [9.2413, 3.7325, 9.875, 6.2675],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [9.2413, 3.7325, 9.875, 6.2675],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -790,27 +838,33 @@
             "faces": {
                 "north": {
                     "uv": [9.2413, 10.0, 9.875, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [3.7325, 10.0, 6.2675, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [0.125, 10.0, 0.7588, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [3.7325, 10.0, 6.2675, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [0.125, 3.7325, 0.7588, 6.2675],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [0.125, 3.7325, 0.7588, 6.2675],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -820,27 +874,33 @@
             "faces": {
                 "north": {
                     "uv": [3.856, 10.0, 6.144, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [0.6, 10.0, 9.4, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [3.856, 10.0, 6.144, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [0.6, 10.0, 9.4, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [3.856, 0.6, 6.144, 9.4],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [3.856, 0.6, 6.144, 9.4],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -850,27 +910,33 @@
             "faces": {
                 "north": {
                     "uv": [2.492, 10.0, 3.856, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [1.172, 10.0, 8.828, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [6.144, 10.0, 7.508, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [1.172, 10.0, 8.828, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [6.144, 1.172, 7.508, 8.828],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [6.144, 1.172, 7.508, 8.828],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -880,27 +946,33 @@
             "faces": {
                 "north": {
                     "uv": [6.144, 10.0, 7.508, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [1.172, 10.0, 8.828, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [2.492, 10.0, 3.856, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [1.172, 10.0, 8.828, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [2.492, 1.172, 3.856, 8.828],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [2.492, 1.172, 3.856, 8.828],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -910,27 +982,33 @@
             "faces": {
                 "north": {
                     "uv": [1.656, 10.0, 2.492, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [1.656, 10.0, 8.344, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [7.508, 10.0, 8.344, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [1.656, 10.0, 8.344, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [7.508, 1.656, 8.344, 8.344],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [7.508, 1.656, 8.344, 8.344],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -940,27 +1018,33 @@
             "faces": {
                 "north": {
                     "uv": [7.508, 10.0, 8.344, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [1.656, 10.0, 8.344, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [1.656, 10.0, 2.492, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [1.656, 10.0, 8.344, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [1.656, 1.656, 2.492, 8.344],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [1.656, 1.656, 2.492, 8.344],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -970,27 +1054,33 @@
             "faces": {
                 "north": {
                     "uv": [1.172, 10.0, 1.656, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [2.492, 10.0, 7.508, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [8.344, 10.0, 8.828, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [2.492, 10.0, 7.508, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [8.344, 2.492, 8.828, 7.508],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [8.344, 2.492, 8.828, 7.508],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1000,27 +1090,33 @@
             "faces": {
                 "north": {
                     "uv": [8.344, 10.0, 8.828, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [2.492, 10.0, 7.508, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [1.172, 10.0, 1.656, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [2.492, 10.0, 7.508, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [1.172, 2.492, 1.656, 7.508],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [1.172, 2.492, 1.656, 7.508],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1030,27 +1126,33 @@
             "faces": {
                 "north": {
                     "uv": [0.6, 10.0, 1.172, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [3.856, 10.0, 6.144, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [8.828, 10.0, 9.4, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [3.856, 10.0, 6.144, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [8.828, 3.856, 9.4, 6.144],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [8.828, 3.856, 9.4, 6.144],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1060,27 +1162,33 @@
             "faces": {
                 "north": {
                     "uv": [8.828, 10.0, 9.4, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [3.856, 10.0, 6.144, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [0.6, 10.0, 1.172, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [3.856, 10.0, 6.144, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [0.6, 3.856, 1.172, 6.144],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [0.6, 3.856, 1.172, 6.144],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1090,27 +1198,33 @@
             "faces": {
                 "north": {
                     "uv": [4.012, 10.0, 5.988, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [1.2, 10.0, 8.8, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [4.012, 10.0, 5.988, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [1.2, 10.0, 8.8, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [4.012, 1.2, 5.988, 8.8],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [4.012, 1.2, 5.988, 8.8],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1120,27 +1234,33 @@
             "faces": {
                 "north": {
                     "uv": [2.834, 10.0, 4.012, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [1.694, 10.0, 8.306, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [5.988, 10.0, 7.166, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [1.694, 10.0, 8.306, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [5.988, 1.694, 7.166, 8.306],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [5.988, 1.694, 7.166, 8.306],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1150,27 +1270,33 @@
             "faces": {
                 "north": {
                     "uv": [5.988, 10.0, 7.166, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [1.694, 10.0, 8.306, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [2.834, 10.0, 4.012, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [1.694, 10.0, 8.306, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [2.834, 1.694, 4.012, 8.306],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [2.834, 1.694, 4.012, 8.306],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1180,27 +1306,33 @@
             "faces": {
                 "north": {
                     "uv": [2.112, 10.0, 2.834, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [2.112, 10.0, 7.888, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [7.166, 10.0, 7.888, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [2.112, 10.0, 7.888, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [7.166, 2.112, 7.888, 7.888],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [7.166, 2.112, 7.888, 7.888],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1210,27 +1342,33 @@
             "faces": {
                 "north": {
                     "uv": [7.166, 10.0, 7.888, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [2.112, 10.0, 7.888, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [2.112, 10.0, 2.834, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [2.112, 10.0, 7.888, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [2.112, 2.112, 2.834, 7.888],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [2.112, 2.112, 2.834, 7.888],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1240,27 +1378,33 @@
             "faces": {
                 "north": {
                     "uv": [1.694, 10.0, 2.112, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [2.834, 10.0, 7.166, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [7.888, 10.0, 8.306, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [2.834, 10.0, 7.166, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [7.888, 2.834, 8.306, 7.166],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [7.888, 2.834, 8.306, 7.166],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1270,27 +1414,33 @@
             "faces": {
                 "north": {
                     "uv": [7.888, 10.0, 8.306, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [2.834, 10.0, 7.166, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [1.694, 10.0, 2.112, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [2.834, 10.0, 7.166, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [1.694, 2.834, 2.112, 7.166],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [1.694, 2.834, 2.112, 7.166],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1300,27 +1450,33 @@
             "faces": {
                 "north": {
                     "uv": [1.2, 10.0, 1.694, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [4.012, 10.0, 5.988, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [8.306, 10.0, 8.8, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [4.012, 10.0, 5.988, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [8.306, 4.012, 8.8, 5.988],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [8.306, 4.012, 8.8, 5.988],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },
@@ -1330,27 +1486,33 @@
             "faces": {
                 "north": {
                     "uv": [8.306, 10.0, 8.8, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "east": {
                     "uv": [4.012, 10.0, 5.988, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "south": {
                     "uv": [1.2, 10.0, 1.694, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "west": {
                     "uv": [4.012, 10.0, 5.988, 10.5],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "up": {
                     "uv": [1.2, 4.012, 1.694, 5.988],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 },
                 "down": {
                     "uv": [1.2, 4.012, 1.694, 5.988],
-                    "texture": "#ufo"
+                    "texture": "#ufo",
+                    "tintindex": 0
                 }
             }
         },

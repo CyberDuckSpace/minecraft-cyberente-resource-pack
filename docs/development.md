@@ -6,7 +6,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumanzug, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, Raumanzug, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -85,6 +85,20 @@ zeigt dafür das eigene Icon, alle anderen Nethersterne bleiben, wie sie sind. F
 in den Geyser-Mappings. Ohne Pack sieht man den Netherstern.
 
 Vorschau von vorn, oben und unten: `python3 -I scripts/generate_ufo.py vorschau.png` (danach `pnpm format`).
+
+### 🚀 Raumschiffe
+
+`pnpm run generate:ships` (`scripts/generate_ships.py`) erzeugt Späher, Rettungsschiff, Frachter und Jäger in den zwölf
+Farben der Autos, dazu die Farben des UFOs (danach `pnpm format`; nach `generate:ufo` immer auch `generate:ships`):
+
+![Die vier Raumschiffe von vorne, hinten und der Seite](../images/ships.png)
+
+- `scripts/ship_design.py`: die Bauteile. Form, Sitze und Größe gehören zu `ship-models.json` im Plugin, das die Schiffe
+  ohne Pack aus Block-Displays baut: beides zusammen ändern.
+- Je Schiff gibt es ein Modell und eine Textur. Lackierte Teile sind darin grau, Java färbt sie mit `tints` in
+  `items/ship_<art>_<farbe>.json`, für Bedrock gibt es je Farbe eine Textur und ein Attachable.
+- Im Inventar ist jedes Schiff ein Netherstern mit seinem Namen in `custom_model_data`, wie das UFO.
+- Vorschau: `python3 -I scripts/generate_ships.py --preview <Datei>`, mit `--preview-bedrock` aus den Bedrock-Dateien.
 
 ### 🧑‍🚀 Raumanzug
 

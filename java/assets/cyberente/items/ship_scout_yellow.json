@@ -1,0 +1,12 @@
+{
+    "model": {
+        "type": "minecraft:model",
+        "model": "cyberente:item/ship/ship_scout",
+        "tints": [
+            {
+                "type": "minecraft:constant",
+                "value": 16767770
+            }
+        ]
+    }
+}

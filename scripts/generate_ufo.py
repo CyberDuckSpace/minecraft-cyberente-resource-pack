@@ -15,7 +15,6 @@ That attachable holds hull and ring; the ring is its own bone, turned by a loopi
 Writes or updates:
 
 - java/assets/cyberente/items/ufo.json, ufo_ring.json          item definitions of the displays
-- java/assets/minecraft/items/nether_star.json                 the star, or the UFO in the inventory
 - java/assets/cyberente/models/item/ufo.json, ufo_ring.json    models
 - java/assets/cyberente/textures/item/ufo.png                  texture atlas (both models)
 - bedrock/models/entity/geometry.cyberente.ufo.geo.json        geometry
@@ -29,9 +28,10 @@ Writes or updates:
 - geysermc/geyser_mappings.json                                entries under minecraft:paper and nether_star
 
 The UFO in the inventory is another item: a ``minecraft:nether_star`` with ``cyberente:ufo`` in its custom model data
-(UfoItem in the plugin). Without the pack it looks like the star.
+(ShipItem in the plugin). Without the pack it looks like the star. ``generate_ships.py`` makes the other ships and the
+colors of this one; run it afterwards.
 
-Run from the repo root: ``python3 scripts/generate_ufo.py && pnpm format``; a file name as argument also writes a
+Run from the repo root: ``python3 scripts/generate_ufo.py && pnpm generate:ships && pnpm format``; a file name as argument also writes a
 preview.
 No dependencies besides the standard library.
 """
@@ -367,7 +367,8 @@ def tile(role: str, size: int) -> list:
     return rows
 
 
-def textures() -> None:
+def atlas() -> list:
+    """The texture of both models."""
     atlas = [[(0, 0, 0, 0)] * ATLAS for _ in range(ATLAS)]
     for role, (u, v, size, scale) in PLATES.items():
         for y in range(size):
@@ -383,8 +384,13 @@ def textures() -> None:
     for role, (u, v, size) in TILES.items():
         for y, row in enumerate(tile(role, size)):
             atlas[v + y][u : u + size] = row
-    write_png(ROOT / f"java/assets/cyberente/textures/item/{NAME}.png", atlas)
-    write_png(ROOT / f"bedrock/textures/entity/{NAME}.png", atlas)
+    return atlas
+
+
+def textures() -> None:
+    pixels = atlas()
+    write_png(ROOT / f"java/assets/cyberente/textures/item/{NAME}.png", pixels)
+    write_png(ROOT / f"bedrock/textures/entity/{NAME}.png", pixels)
 
 
 def uv_of(role: str, side: str, x, y, z) -> tuple:
@@ -429,6 +435,10 @@ def java_element(part) -> dict:
         "to": [r(8 - x0 * JAVA_SCALE), r(y1 * JAVA_SCALE), r(8 - z0 * JAVA_SCALE)],
         "faces": {side: {"uv": uv, "texture": "#ufo"} for side, uv in uvs.items()},
     }
+    if role == "hull":
+        # generate_ships.py colors it; without a tint in the item it stays as it is
+        for face in element["faces"].values():
+            face["tintindex"] = 0
     if role in GLOWING:
         element["shade"] = False
         element["light_emission"] = 15
@@ -461,26 +471,10 @@ def java_model(name: str, parts) -> None:
 
 
 def java_inventory() -> None:
-    """The UFO in the inventory: a nether star whose custom model data names it."""
+    """The UFO in the inventory; generate_ships.py lists it with the other ships in nether_star.json."""
     write_json(
         ROOT / f"java/assets/cyberente/models/item/{NAME}_icon.json",
         {"parent": "minecraft:item/generated", "textures": {"layer0": f"cyberente:item/{NAME}_icon"}},
-    )
-    write_json(
-        ROOT / "java/assets/minecraft/items/nether_star.json",
-        {
-            "model": {
-                "type": "minecraft:select",
-                "property": "minecraft:custom_model_data",
-                "cases": [
-                    {
-                        "when": IDENTIFIER,
-                        "model": {"type": "minecraft:model", "model": f"cyberente:item/{NAME}_icon"},
-                    }
-                ],
-                "fallback": {"type": "minecraft:model", "model": "minecraft:item/nether_star"},
-            }
-        },
     )
 
 
@@ -496,7 +490,7 @@ def model_quads() -> list:
     return quads
 
 
-def icons() -> None:
+def icon() -> list:
     """The saucer from the side in 32×32, drawn for this size: clear shapes, a dark outline, few colours."""
     size = 32
     icon = [[(0, 0, 0, 0)] * size for _ in range(size)]
@@ -535,8 +529,13 @@ def icons() -> None:
             beside = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
             if not icon[y][x][3] and any(0 <= i < size and 0 <= j < size and icon[j][i][3] for i, j in beside):
                 outlined[y][x] = (24, 28, 40, 255)
-    write_png(ROOT / f"java/assets/cyberente/textures/item/{NAME}_icon.png", outlined)
-    write_png(ROOT / f"bedrock/textures/item/{NAME}.png", outlined)
+    return outlined
+
+
+def icons() -> None:
+    picture = icon()
+    write_png(ROOT / f"java/assets/cyberente/textures/item/{NAME}_icon.png", picture)
+    write_png(ROOT / f"bedrock/textures/item/{NAME}.png", picture)
 
 
 def preview(path: Path) -> None:
@@ -615,7 +614,7 @@ def bedrock_geometry() -> None:
     )
 
 
-def bedrock_attachable() -> None:
+def bedrock_shared() -> None:
     write_json(
         ROOT / f"bedrock/animations/cyberente.{NAME}.animation.json",
         {
@@ -649,20 +648,24 @@ def bedrock_attachable() -> None:
             },
         },
     )
+
+
+def bedrock_attachable(name: str, texture: str) -> None:
+    """The UFO on the head of its stand-in; generate_ships.py uses it for the colors too."""
     write_json(
-        ROOT / f"bedrock/attachables/cyberente.{NAME}.json",
+        ROOT / f"bedrock/attachables/cyberente.{name}.json",
         {
             "format_version": "1.10.0",
             "minecraft:attachable": {
                 "description": {
-                    "identifier": IDENTIFIER,
+                    "identifier": f"cyberente:{name}",
                     "materials": {
                         "default": "entity_alphatest_one_sided",
                         "glass": "entity_alphablend",
                         "enchanted": "entity_alphatest_glint",
                     },
                     "textures": {
-                        "default": f"textures/entity/{NAME}",
+                        "default": texture,
                         "enchanted": "textures/misc/enchanted_item_glint",
                     },
                     "geometry": {"default": f"geometry.cyberente.{NAME}"},
@@ -704,6 +707,7 @@ def geyser_mappings() -> None:
         }
     )
     data["items"]["minecraft:paper"] = paper
+    ships = [d for d in data["items"]["minecraft:nether_star"] if d["bedrock_identifier"] != f"cyberente:held_{NAME}"]
     data["items"]["minecraft:nether_star"] = [
         {
             "bedrock_identifier": f"cyberente:held_{NAME}",
@@ -711,7 +715,8 @@ def geyser_mappings() -> None:
             "type": "definition",
             "predicate": {"type": "match", "property": "custom_model_data", "value": IDENTIFIER},
             "bedrock_options": {"allow_offhand": True},
-        }
+        },
+        *ships,
     ]
     write_json(path, data)
 
@@ -720,7 +725,8 @@ if __name__ == "__main__":
     java_model(NAME, HULL)
     java_model(RING_NAME, RING)
     bedrock_geometry()
-    bedrock_attachable()
+    bedrock_shared()
+    bedrock_attachable(NAME, f"textures/entity/{NAME}")
     textures()
     java_inventory()
     icons()

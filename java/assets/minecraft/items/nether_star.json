@@ -9,6 +9,426 @@
                     "type": "minecraft:model",
                     "model": "cyberente:item/ufo_icon"
                 }
+            },
+            {
+                "when": "cyberente:ship_scout_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_red_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_light_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_green_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_yellow_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_orange_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_purple_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_pink_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_black_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_white_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_red_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_light_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_green_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_yellow_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_orange_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_purple_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_pink_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_black_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_white_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_red_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_light_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_green_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_yellow_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_orange_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_purple_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_pink_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_black_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_white_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_red_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_light_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_green_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_yellow_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_orange_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_purple_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_pink_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_black_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_white_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_red_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_light_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_green_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_yellow_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_orange_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_purple_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_pink_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_black_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_white_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_cyan_icon"
+                }
             }
         ],
         "fallback": {
