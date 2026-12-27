@@ -6,7 +6,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Mondkristall, Flaggen, Glyphen, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -18,8 +18,23 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
     - `check:pack` – Version in `package.json` = `bedrock/manifest.json`, Texturen, Eltern-Modelle und Item-Modelle
       existieren (`scripts/check-pack.mjs`; Flaggen-Modelle erzeugt das Plugin zur Laufzeit)
     - `test:glyphs` – Glyphen Java/Bedrock (`scripts/test_glyphs.py`)
+    - `test:logo` – die Dateien des Logos passen zu `images/cyberente.png`
 
 ## Generatoren
+
+### 🦆 Logo
+
+Das Logo im Pack kommt aus einem einzigen Bild, `images/cyberente.png`. Für ein neues Logo das Bild ersetzen und
+`pnpm run generate:logo` (`scripts/generate_logo.py`) ausführen. Am besten ein PNG mit durchsichtigem Hintergrund; ein
+einfarbiger Hintergrund wird vom Rand aus entfernt. Daraus entstehen:
+
+- die Schriftart `cyberente:logo` für die Tabliste (`\uE000`, hängt unter der Zeile) und die Seitenleiste (`\uE001`,
+  wächst nach oben). Nur Java, Bedrock-Spieler sehen Text.
+- der Text `cyberente.logo` in `lang/en_us.json`. Das Plugin schickt Logo und Ersatztext zusammen, der Client zeigt das
+  Logo nur, wenn er diesen Text kennt. Mit altem oder ohne Pack erscheint der Ersatztext statt eines leeren Kästchens.
+- die Bilder des Packs, `java/pack.png` und `bedrock/pack_icon.png`
+
+`images/banner.png` ist von Hand gemacht und ändert sich nicht mit.
 
 ### 🚗 Automodelle
 
