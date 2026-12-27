@@ -33,8 +33,19 @@ stehen in `scripts/car_models.json`, einer Kopie von `src/main/resources/storage
   `python3 scripts/car_render.py bedrock <Datei>` zeichnet die Bedrock-Modelle
 
 In der Welt heißen sie `cyberente:car_<farbe>` (klassisch) und `cyberente:car_<modell>_<farbe>`. Das Auto im Inventar ist
-eine Lore (`minecraft:minecart`) mit diesem Namen in `custom_model_data`; ohne Pack sieht man die Lore. Beim Kampfauto
-fährt auf Java die Ramme mit der Zahl in `custom_model_data` (0 bis 1) aus, auf Bedrock steht sie still.
+eine Lore (`minecraft:minecart`) mit diesem Namen in `custom_model_data`; ohne Pack sieht man die Lore.
+
+Das Kampfauto hat vorne ein Maul. Auf Java beißt es mit der Zahl in `custom_model_data` (`MOUTH_STAGES` in
+`scripts/generate_car.py`):
+
+| Zahl           | Maul                                                       |
+| -------------- | ---------------------------------------------------------- |
+| 0              | zu, am Auto                                                |
+| über 0 bis 0,2 | reißt auf und schießt vor                                  |
+| über 0,2 bis 1 | zu; die Zahl ist, wie weit es draußen ist (1 = 0,7 Blöcke) |
+| 0,95           | draußen und halb offen (kaut)                              |
+
+Auf Bedrock bleibt es zu: Das Modell erfährt nicht, wann der Server zubeißt.
 
 ### 🐄 Mondkuh-Helm
 

@@ -24,7 +24,8 @@ class Part:
     angle: float = 0
     # Nur diese Seiten zeichnen ("left", "right", "top", "bottom", "front", "back"); None = alle
     faces: tuple = None
-    ram: bool = False
+    # Teil des Mauls: "frame" (Rachen, fährt nur vor), "upper" oder "lower" (Kiefer, klappen auch auf); None = fest
+    mouth: str = None
 
 
 def pair(role: str, center: tuple, size: tuple, angle: float = 0) -> list:
@@ -333,11 +334,44 @@ def battle(data: dict) -> list:
         Part("trim", (0, 1.18, -1.49), (0.2, 0.2, 0.03)),
         Part("body", (0, 1.35, -1.62), (1.5, 0.06, 0.26), LEAN),  # Heckflügel
         *pair("black", (0.6, 1.17, -1.55), (0.05, 0.36, 0.08)),
-        # An der Ramme: Warnstreifen, Zwischenstreben, Spitzen der Dornen
-        Part("warning", (0, 0.5, 1.876), (1.75, 0.5, 0.01), faces=("front",), ram=True),
-        *[replace(part, ram=True) for part in pair("trim", (0.88, 0.5, 1.8), (0.08, 0.6, 0.2))],
-        *[replace(part, ram=True) for x in (0.66, 0.22) for part in pair("trim", (x, 0.5, 2.2), (0.09, 0.09, 0.14))],
-        *[replace(part, ram=True) for x in (0.66, 0.22) for part in pair("black", (x, 0.5, 1.9), (0.22, 0.22, 0.05))],
+        *mouth(),
+    ]
+
+
+def mouth() -> list:
+    """Feinheiten am Maul: Gaumen, Zunge, Zahnspitzen, Backenzähne, Nüstern und Scharniere."""
+    frame = [
+        *pair("black", (0.79, 0.61, 1.65), (0.17, 0.1, 0.1)),
+        *pair("black", (0.79, 0.3, 1.65), (0.17, 0.1, 0.1)),
+        Part("trim", (0, 0.695, 1.625), (1.44, 0.07, 0.1)),
+    ]
+    upper = [
+        Part("mouth", (0, 0.592, 1.96), (1.5, 0.02, 0.54)),
+        Part("warning", (0, 0.665, 2.283), (1.6, 0.09, 0.012), faces=("front",)),
+        Part("black", (0, 0.733, 1.98), (0.5, 0.012, 0.58)),
+        *pair("trim", (0.42, 0.76, 2.14), (0.2, 0.07, 0.16)),
+        *pair("black", (0.42, 0.76, 2.222), (0.12, 0.04, 0.01)),
+        *[tip for x in (0, 0.34, -0.34, 0.68, -0.68) for tip in tooth(x, 0.44, 2.19, -1)],
+        *[part for z in (1.99, 1.81) for part in pair("white", (0.72, 0.54, z), (0.1, 0.12, 0.1))],
+    ]
+    lower = [
+        Part("mouth", (0, 0.345, 1.88), (0.7, 0.05, 0.4)),
+        Part("black", (0, 0.28, 2.263), (1.3, 0.05, 0.012)),
+        *[tip for x in (0.17, -0.17, 0.51, -0.51) for tip in tooth(x, 0.5, 2.17, 1)],
+        *pair("white", (0.7, 0.4, 1.9), (0.1, 0.12, 0.1)),
+    ]
+    return [
+        replace(part, mouth=place)
+        for place, parts in (("frame", frame), ("upper", upper), ("lower", lower))
+        for part in parts
+    ]
+
+
+def tooth(x: float, y: float, z: float, up: int) -> list:
+    """Spitze auf einem Zahn, der bei ``y`` endet; ``up`` = 1 zeigt nach oben, -1 nach unten."""
+    return [
+        Part("white", (x, y + up * 0.025, z), (0.1, 0.05, 0.1)),
+        Part("white", (x, y + up * 0.065, z), (0.05, 0.03, 0.05)),
     ]
 
 
@@ -360,7 +394,7 @@ def design(model: str, data: dict) -> list:
     lights = []
     for source in data["parts"]:
         note = source.get("note", "")
-        part = Part(source["role"], tuple(source["center"]), tuple(source["size"]), ram=source.get("ram", False))
+        part = Part(source["role"], tuple(source["center"]), tuple(source["size"]), mouth=source.get("mouth"))
         if part.role == "wheel":
             parts += wheel(part)
             if model not in NO_FENDERS:

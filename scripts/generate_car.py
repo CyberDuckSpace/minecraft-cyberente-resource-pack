@@ -20,7 +20,7 @@ Erzeugt bzw. aktualisiert:
 
 - java/assets/cyberente/items/<name>.json                 Item-Definitionen der Autos in der Welt
 - java/assets/minecraft/items/minecart.json               Lore, oder das Auto aus custom_model_data
-- java/assets/cyberente/models/item/car/*.json            Basismodell pro Modell + eins pro Farbe, Stufen der Ramme
+- java/assets/cyberente/models/item/car/*.json            Basismodell pro Modell + eins pro Farbe, Stufen des Mauls
 - java/assets/cyberente/textures/item/car/*.png           eine Textur pro Material und Lackfarbe
 - bedrock/models/entity/geometry.cyberente.car*.geo.json  Geometrie pro Modell
 - bedrock/animations/cyberente.car.animation.json         Lage auf dem Kopf / ausblenden
@@ -90,6 +90,10 @@ def item_name(model: str, color: str) -> str:
 JAVA_SIDES = {"left": "west", "right": "east", "top": "up", "bottom": "down", "front": "north", "back": "south"}
 BEDROCK_SIDES = dict(JAVA_SIDES, left="east", right="west")
 
+# Icons: Pixel pro Block vor dem Verkleinern auf ein Viertel; das Kampfauto ist mit dem Maul länger
+ICON_SCALE = 36
+ICON_SCALES = {"battle": 32}
+
 # Bedrock: ein Atlas 128×128 mit 16 Kacheln
 ATLAS_COLUMNS = 4
 ATLAS_SIZE = ATLAS_COLUMNS * TILE
@@ -98,8 +102,28 @@ ATLAS_SIZE = ATLAS_COLUMNS * TILE
 # ist halb so groß und wird in den Display-Einstellungen wieder vergrößert.
 JAVA_SCALE = 8.0  # Pixel pro Block im Java-Modell (16 = Originalgröße)
 
-# So weit fährt die Ramme in Blöcken aus (CarModel.RAM_REACH), je ab diesem Wert von custom_model_data.
-RAM_STAGES = ((0.0, 0.0), (0.3, 0.2), (0.6, 0.4), (0.9, 0.6))
+# Das Maul des Kampfautos: So weit schießt es vor (Blöcke), um diese Punkte (y, z) klappen die Kiefer (CarModel im Plugin).
+MOUTH_REACH = 0.7
+JAW_PIVOTS = {"upper": (0.61, 1.68), "lower": (0.3, 1.68)}
+# Winkel der Kiefer: zu, halb offen, weit offen. Feinere gibt es in Java-Modellen älterer Versionen nicht.
+SHUT = {}
+HALF_OPEN = {"upper": -22.5}
+WIDE_OPEN = {"upper": -45, "lower": 22.5}
+# Bilder des Mauls: (Zahl in custom_model_data, wie weit draußen, Winkel). Die Zahlen schickt BiteAnimation im Plugin.
+# Bis 0,2 reißt es auf und schießt vor, darüber ist es zu und die Zahl sagt, wie weit es draußen ist; 0,95 = kaut.
+MOUTH_STAGES = (
+    (0.0, 0.0, SHUT),
+    (0.05, -0.05, HALF_OPEN),
+    (0.1, -0.1, WIDE_OPEN),
+    (0.2, 0.43, WIDE_OPEN),
+    (0.29, 0.29, SHUT),
+    (0.43, 0.43, SHUT),
+    (0.57, 0.57, SHUT),
+    (0.71, 0.71, SHUT),
+    (0.86, 0.86, SHUT),
+    (0.95, 1.0, HALF_OPEN),
+    (1.0, 1.0, SHUT),
+)
 
 # Bedrock: Ursprung der Geometrie sind die Füße des Rüstungsständers (Marker). Der Ständer fährt
 # als Passagier des Sitz-Schweins mit. Geyser setzt ihn auf Hitbox-Höhe des Baby-Schweins × 0,75
@@ -109,6 +133,8 @@ RAM_STAGES = ((0.0, 0.0), (0.3, 0.2), (0.6, 0.4), (0.9, 0.6))
 # den Ständer aber nicht. Sitzt das Auto auf Bedrock zu hoch oder zu tief, nur diesen Wert anpassen
 # und neu erzeugen.
 BEDROCK_Y_OFFSET = -5.4  # Pixel
+# Eigene Knochen für das Maul. Auf Bedrock bleibt es zu: Das Attachable erfährt nicht, wann der Server zubeißt.
+MOUTH_BONES = {"frame": "car_mouth", "upper": "car_jaw_upper", "lower": "car_jaw_lower"}
 
 
 def write_json(path: Path, data) -> None:
@@ -125,12 +151,12 @@ def face_uv(part, side: str) -> tuple:
     Ausschnitt der Kachel für eine Seite, 0 bis 1: Muster und Lack behalten ihre Größe (eine Kachel = 2 Blöcke), Lichter,
     Felgen und Kennzeichen füllen die ganze Fläche.
     """
-    if part.role not in ("body", "black", "white", "trim", "seat", "grille", "solar", "warning"):
+    if part.role not in ("body", "black", "white", "trim", "seat", "grille", "solar", "warning", "mouth"):
         return (0, 0, 1, 1)
     size_x, size_y, size_z = part.size
     wide = {"front": size_x, "back": size_x, "top": size_x, "bottom": size_x}.get(side, size_z)
     high = {"top": size_z, "bottom": size_z}.get(side, size_y)
-    if part.role in ("grille", "solar", "warning"):
+    if part.role in ("grille", "solar", "warning", "mouth"):
         return (0, 0, clamp(wide), clamp(high))
     if part.role == "body" and side == "top":
         return (0, 0.25, clamp(wide / 2), 0.4)
@@ -166,11 +192,11 @@ def java_models() -> None:
     folder = ROOT / "java/assets/cyberente"
     for model, parts in MODELS.items():
         base_model = base_name(model)
-        java_model(base_model, [part for part in parts if not part.ram])
-        ram = [part for part in parts if part.ram]
-        if ram:
-            for stage, (_, reach) in enumerate(RAM_STAGES):
-                java_model(f"{base_model}_ram_{stage}", ram, reach)
+        java_model(base_model, [part for part in parts if not part.mouth])
+        mouth = [part for part in parts if part.mouth]
+        if mouth:
+            for stage, (_, reach, jaws) in enumerate(MOUTH_STAGES):
+                java_model(f"{base_model}_mouth_{stage}", mouth, reach * MOUTH_REACH, jaws)
         for color in COLORS:
             name = item_name(model, color)
             write_json(
@@ -181,7 +207,7 @@ def java_models() -> None:
     java_held_item()
 
 
-def java_element(part, reach: float) -> dict:
+def java_element(part, reach: float, jaws: dict) -> dict:
     x, y, z = part.center
     half_x, half_y, half_z = (size / 2 for size in part.size)
     # Vorne zeigt nach Norden (-Z), links nach Westen (-X); das Modell ist um (8, 0, 8) zentriert.
@@ -196,6 +222,10 @@ def java_element(part, reach: float) -> dict:
     if part.angle:
         # Die X-Achse des Modells zeigt nach rechts statt nach links: andersherum drehen
         element["rotation"] = {"origin": [r(c) for c in center], "axis": "x", "angle": -part.angle}
+    elif part.mouth in jaws:
+        y, z = JAW_PIVOTS[part.mouth]
+        pivot = (8, y * JAVA_SCALE, 8 - (z + reach) * JAVA_SCALE)
+        element["rotation"] = {"origin": [r(c) for c in pivot], "axis": "x", "angle": -jaws[part.mouth]}
     if part.role == "headlight":
         element["light_emission"] = 12
     element["faces"] = {
@@ -205,40 +235,40 @@ def java_element(part, reach: float) -> dict:
     return element
 
 
-def java_model(name: str, parts, reach: float = 0) -> None:
+def java_model(name: str, parts, reach: float = 0, jaws: dict = SHUT) -> None:
     used = [material for material in FIXED_COLORS if any(part.role == material for part in parts)]
     model = {
         "textures": {
             **{material: f"cyberente:item/car/{material}" for material in used},
             "particle": "cyberente:item/car/trim",
         },
-        "elements": [java_element(part, reach) for part in parts],
+        "elements": [java_element(part, reach, jaws) for part in parts],
         "display": DISPLAY,
     }
     write_json(ROOT / f"java/assets/cyberente/models/item/car/{name}.json", model)
 
 
 def java_item(model: str, color: str) -> dict:
-    """Item-Modell eines Autos; die Ramme fährt mit custom_model_data aus."""
+    """Item-Modell eines Autos; das Maul beißt mit der Zahl in custom_model_data."""
     body = {"type": "minecraft:model", "model": f"cyberente:item/car/{item_name(model, color)}"}
-    if not any(part.ram for part in MODELS[model]):
+    if not any(part.mouth for part in MODELS[model]):
         return body
-    stages = [
-        {"threshold": threshold, "model": java_ram(model, stage)}
-        for stage, (threshold, _) in enumerate(RAM_STAGES)
-        if stage
-    ]
-    ram = {
+    values = [value for value, _, _ in MOUTH_STAGES]
+    mouth = {
         "type": "minecraft:range_dispatch",
         "property": "minecraft:custom_model_data",
-        "entries": stages,
-        "fallback": java_ram(model, 0),
+        # Ab der Mitte zwischen zwei Zahlen: So stören Rundungsfehler nicht
+        "entries": [
+            {"threshold": r((values[stage - 1] + values[stage]) / 2), "model": java_mouth(model, stage)}
+            for stage in range(1, len(values))
+        ],
+        "fallback": java_mouth(model, 0),
     }
-    return {"type": "minecraft:composite", "models": [body, ram]}
+    return {"type": "minecraft:composite", "models": [body, mouth]}
 
 
-def java_ram(model: str, stage: int) -> dict:
-    return {"type": "minecraft:model", "model": f"cyberente:item/car/{base_name(model)}_ram_{stage}"}
+def java_mouth(model: str, stage: int) -> dict:
+    return {"type": "minecraft:model", "model": f"cyberente:item/car/{base_name(model)}_mouth_{stage}"}
 
 
 def java_held_item() -> None:
@@ -299,9 +329,9 @@ def bedrock_geometry() -> None:
 
 
 def bedrock_model_geometry(model: str, parts) -> None:
-    bones = {"car_body": [], "car_ram": [], "car_glass": []}
+    bones = {"car_body": [], **{bone: [] for bone in MOUTH_BONES.values()}, "car_glass": []}
     for part in parts:
-        bone = "car_glass" if part.role == "glass" else "car_ram" if part.ram else "car_body"
+        bone = "car_glass" if part.role == "glass" else MOUTH_BONES.get(part.mouth, "car_body")
         bones[bone].append(bedrock_cube(part, DRIVERS[model]))
     geometry = {
         "format_version": "1.16.0",
@@ -409,10 +439,10 @@ def bedrock_textures() -> None:
                 pixels[v + y][u : u + TILE] = row
         write_png(ROOT / f"bedrock/textures/entity/car/car_{color}.png", pixels)
         for model, parts in MODELS.items():
-            write_png(ROOT / f"bedrock/textures/item/car/{item_name(model, color)}.png", icon(parts, tiles))
+            write_png(ROOT / f"bedrock/textures/item/car/{item_name(model, color)}.png", icon(parts, tiles, ICON_SCALES.get(model, ICON_SCALE)))
 
 
-def icon(parts, tiles) -> list:
+def icon(parts, tiles, scale: float) -> list:
     """Das Auto schräg von vorne, 32×32."""
     quads = []
     for part in parts:
@@ -423,7 +453,7 @@ def icon(parts, tiles) -> list:
         faces = {JAVA_SIDES[side]: (*(value * TILE for value in face_uv(part, side)), image) for side in sides(part)}
         quads += cuboid(low, high, faces, center, 0, -part.angle)
     middle = [(min(c) + max(c)) / 2 for c in zip(*(point for quad in quads for point in quad[0]))]
-    return shrink(render(quads, 128, 128, 36, center=middle), 4)
+    return shrink(render(quads, 128, 128, scale, center=middle), 4)
 
 
 def item_texture_json() -> None:
