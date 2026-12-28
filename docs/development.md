@@ -6,7 +6,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, schwere Objekte, Raumanzug, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, schwere Objekte, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -144,9 +144,22 @@ Der Laser und die Laser Gun sind Böenruten (`minecraft:breeze_rod`) mit `cybere
 
 ### 🧑‍🚀 Raumanzug
 
-`pnpm run generate:suit` (`scripts/generate_suit.py`) erzeugt die Icons `cyberente:suit_helmet`, `suit_chestplate`,
-`suit_leggings` und `suit_boots` und die Textur am Körper: für Java `cyberente:suit` (`equipment/suit.json`), für Bedrock
-ein Attachable je Teil. `python3 scripts/generate_suit.py --preview <Datei>` zeichnet ihn von vorne und hinten.
+![Die Anzüge aus Leder, Eisen, Diamant und Netherit, ohne und mit Rucksack](../images/suit.png)
+
+`pnpm run generate:suit` (`scripts/generate_suit.py`) erzeugt die Anzüge aus Leder, Eisen, Diamant und Netherit: Icons und
+Texturen am Körper. Streifen und Visier haben je Material eine andere Farbe.
+
+- Namen: `suit_<material>_<teil>`, bei Netherit nur `suit_<teil>`. Das Oberteil gibt es auch mit `_backpack` am Ende.
+- Für Java steht die Rüstung in `equipment/`, für Bedrock gibt es je Teil ein Attachable.
+- Der Rucksack ist auf Java auf den Rücken gemalt, weil Rüstung dort keine eigene Form haben kann. Auf Bedrock ist er ein
+  Kasten in `geometry.cyberente.suit_backpack`.
+- Vorschau: `python3 -I scripts/generate_suit.py --preview images/suit.png`.
+
+![Die Module und die Anzugbank](../images/suit-modules.png)
+
+`pnpm run generate:suit-modules` (`scripts/generate_suit_modules.py`) erzeugt die Module als Items und die Anzugbank. Module
+sind Echosplitter mit `cyberente:suit_module_<modul>` in `custom_model_data`, normale Echosplitter ändern sich nicht. Die
+Bank ist ein brauner Pilzblock ohne Rinde, wie die Erze. `--preview <datei>` schreibt nur ein großes Bild.
 
 ### 🧑 NPCs
 

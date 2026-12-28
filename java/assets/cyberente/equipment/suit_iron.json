@@ -1,0 +1,14 @@
+{
+    "layers": {
+        "humanoid": [
+            {
+                "texture": "cyberente:suit_iron"
+            }
+        ],
+        "humanoid_leggings": [
+            {
+                "texture": "cyberente:suit_iron"
+            }
+        ]
+    }
+}

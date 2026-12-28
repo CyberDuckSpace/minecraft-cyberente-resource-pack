@@ -217,6 +217,13 @@ def write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def update_json(path: Path, key: str, entries: dict) -> None:
+    """Ergänzt oder ersetzt Einträge in einer Datei, die mehrere Skripte füllen."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data[key] |= entries
+    write_json(path, data)
+
+
 def write_png(path: Path, pixels) -> None:
     """pixels: Liste von Zeilen, jede Zeile Liste von (r, g, b, a)."""
     raw = b"".join(b"\x00" + bytes(c for px in row for c in px) for row in pixels)
@@ -272,11 +279,12 @@ def textures(item: Item) -> None:
 # ---------------------------------------------------------------- Java
 
 
-def java_block(ore: Ore) -> None:
+def mushroom_states(block: str, name: str) -> dict:
+    """Die Zustände eines Pilzblocks: ohne Rinde das eigene Modell ``name``, sonst wie in Vanilla."""
     parts = [
         {
             "when": {side: "false" for side in SIDES},
-            "apply": {"model": f"cyberente:block/{ore.name}"},
+            "apply": {"model": f"cyberente:block/{name}"},
         }
     ]
     for side in SIDES:
@@ -285,17 +293,22 @@ def java_block(ore: Ore) -> None:
         parts.append(
             {
                 "when": {side: "true"},
-                "apply": {"model": f"minecraft:block/{ore.block}", **uvlock, **rotation},
+                "apply": {"model": f"minecraft:block/{block}", **uvlock, **rotation},
             }
         )
-        # Vanilla zeigt die Poren auf jeder Seite ohne Rinde, hier nur, wenn es nicht das Erz ist
+        # Vanilla zeigt die Poren auf jeder Seite ohne Rinde, hier nur, wenn es nicht das eigene Modell ist
         parts.append(
             {
                 "when": {"OR": [{side: "false", other: "true"} for other in SIDES if other != side]},
                 "apply": {"model": "minecraft:block/mushroom_block_inside", **rotation},
             }
         )
-    write_json(ROOT / f"java/assets/minecraft/blockstates/{ore.block}.json", {"multipart": parts})
+    return {"multipart": parts}
+
+
+def java_block(ore: Ore) -> None:
+    states = mushroom_states(ore.block, ore.name)
+    write_json(ROOT / f"java/assets/minecraft/blockstates/{ore.block}.json", states)
     write_json(
         ROOT / f"java/assets/cyberente/models/block/{ore.name}.json",
         {"parent": "minecraft:block/cube_all", "textures": {"all": f"cyberente:block/{ore.name}"}},
@@ -317,23 +330,10 @@ def java_item(item: Item) -> None:
 
 
 def bedrock_textures() -> None:
-    write_json(
-        ROOT / "bedrock/textures/terrain_texture.json",
-        {
-            "resource_pack_name": "cyberente",
-            "texture_name": "atlas.terrain",
-            "padding": 8,
-            "num_mip_levels": 4,
-            "texture_data": {
-                f"cyberente.{ore.name}": {"textures": f"textures/blocks/{ore.name}"} for ore in ORES
-            },
-        },
-    )
-    path = ROOT / "bedrock/textures/item_texture.json"
-    data = json.loads(path.read_text(encoding="utf-8"))
-    for item in ITEMS:
-        data["texture_data"][f"cyberente.{item.name}"] = {"textures": f"textures/item/{item.name}"}
-    write_json(path, data)
+    tiles = {f"cyberente.{ore.name}": {"textures": f"textures/blocks/{ore.name}"} for ore in ORES}
+    update_json(ROOT / "bedrock/textures/terrain_texture.json", "texture_data", tiles)
+    icons = {f"cyberente.{item.name}": {"textures": f"textures/item/{item.name}"} for item in ITEMS}
+    update_json(ROOT / "bedrock/textures/item_texture.json", "texture_data", icons)
 
 
 def geyser_items() -> None:
@@ -351,10 +351,8 @@ def geyser_items() -> None:
 def geyser_blocks() -> None:
     # Geyser vergleicht den Zustand als Text, die Eigenschaften müssen nach dem Alphabet stehen
     state = ",".join(f"{side}=false" for side in sorted(SIDES))
-    write_json(
-        ROOT / "geysermc/geyser_block_mappings.json",
-        {"format_version": 1, "blocks": {f"minecraft:{ore.block}": geyser_block(ore, state) for ore in ORES}},
-    )
+    blocks = {f"minecraft:{ore.block}": geyser_block(ore, state) for ore in ORES}
+    update_json(ROOT / "geysermc/geyser_block_mappings.json", "blocks", blocks)
 
 
 def geyser_block(ore: Ore, state: str) -> dict:
