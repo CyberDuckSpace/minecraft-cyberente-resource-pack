@@ -6,7 +6,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, Raumanzug, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, Raumanzug, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -108,6 +108,16 @@ Farben der Autos, dazu die Farben des UFOs (danach `pnpm format`; nach `generate
 `pnpm run generate:suit` (`scripts/generate_suit.py`) erzeugt die Icons `cyberente:suit_helmet`, `suit_chestplate`,
 `suit_leggings` und `suit_boots` und die Textur am Körper: für Java `cyberente:suit` (`equipment/suit.json`), für Bedrock
 ein Attachable je Teil. `python3 scripts/generate_suit.py --preview <Datei>` zeichnet ihn von vorne und hinten.
+
+### 🧑 NPCs
+
+![Luna, Ares, Orion, Nova und der Gefangene von vorne und hinten](../images/npcs.png)
+
+`pnpm run generate:npcs` (`scripts/generate_npcs.py`) zeichnet die Skins der Figuren in den Stationen: `luna` (Mond), `ares`
+(Mars), `orion` (Pilot in der Hauptstation), `nova` (Shop) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
+breite Modell in `java/assets/cyberente/textures/entity/npc/`. Das Plugin zeigt sie als `cyberente:entity/npc/<id>`, aber nur
+Java-Spielern mit diesem Pack; alle anderen sehen eine Figur aus dem Spiel in farbiger Kleidung.
+`python3 -I scripts/generate_npcs.py --preview images/npcs.png` zeichnet das Bild oben neu.
 
 ### 💎 Erze der Planeten und Datenspeicher
 

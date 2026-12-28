@@ -1,0 +1,582 @@
+#!/usr/bin/env python3
+"""
+Generates the skins of the NPCs in the stations: Luna (moon), Ares (Mars), Orion (pilot in the main station), Nova
+(shop) and a prisoner. All of them are drawn here, letter by letter.
+
+The plugin shows a mannequin with the skin ``cyberente:entity/npc/<id>``, but only to Java players with this pack.
+Everybody else, also Bedrock players, sees a figure of the game in colored clothes.
+
+Writes java/assets/cyberente/textures/entity/npc/<id>.png: player skins of 64x64 for the wide model.
+
+Run from the repo root: ``python3 -I scripts/generate_npcs.py``. ``--preview <file>`` only draws all of them from the
+front and the back. No dependencies besides the standard library.
+"""
+
+import math
+import struct
+import sys
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FOLDER = ROOT / "java/assets/cyberente/textures/entity/npc"
+
+SIZE = 64
+CLEAR = (0, 0, 0, 0)
+
+HEAD, BODY, LIMB = (8, 8, 8), (8, 12, 4), (4, 12, 4)
+
+# Part: size, corner of the inner and of the outer layer in the texture
+PARTS = {
+    "head": (HEAD, (0, 0), (32, 0)),
+    "body": (BODY, (16, 16), (16, 32)),
+    "right_arm": (LIMB, (40, 16), (40, 32)),
+    "left_arm": (LIMB, (32, 48), (48, 48)),
+    "right_leg": (LIMB, (0, 16), (0, 32)),
+    "left_leg": (LIMB, (16, 48), (0, 48)),
+}
+
+# How much light a face gets
+LIGHT = {"up": 1.07, "down": 0.74, "right": 0.93, "left": 0.93, "front": 1.0, "back": 0.95}
+
+
+# ---------------------------------------------------------------- Characters
+#
+# A face is a list of rows, one letter per pixel; "." stays empty (only in the outer layer). A picture shows a face as
+# somebody sees it who stands in front of it. "side" ends at the front edge; the other side is its mirror image. The
+# same goes for the limbs: they show the right one, "outer" ends at the front edge, "inner" starts there.
+
+SKIN_FACE = {"up": ["hhhhhhhh"] * 8, "down": ["SSSSSSSS"] * 8}
+
+
+def rows(*parts) -> list:
+    """Rows from single rows and (row, how often)."""
+    result = []
+    for part in parts:
+        result += [part] if isinstance(part, str) else [part[0]] * part[1]
+    return result
+
+
+LUNA = {
+    "colors": {
+        "s": 0xF6D7C3, "S": 0xE0B49E, "p": 0xF0B4A8, "m": 0xDB8F86, "W": 0xFFFFFF, "i": 0x2E8BD8, "e": 0x7F8FB0,
+        "h": 0xB9CDEB, "H": 0xDCE8FA, "k": 0x8CA3CC,
+        "w": 0xF2F5F9, "g": 0xC2CAD6, "G": 0x8D98AA, "d": 0x47536A,
+        "b": 0x63C5F2, "B": 0x2D8FD0, "c": 0xA8F0FF, "y": 0xFFF3B8,
+    },
+    "head": {
+        "front": ["hHHhhhkh", "hHhhhhhk", "hhsshhhk", "hesssSek", "kWissiWk", "kpsSSspk", "hssmmssh", "kSssssSk"],
+        "side": ["hhhhHHhh", "khhhHhhh", "khhhhhhh", "kkhhhhsh", "kkhhSssh", "kkhhSsss", "kkhhhSss", "kkkhhSSs"],
+        "back": ["hhhHHhhh", "hhhHHhhh", "khhhhhhk", "khhhhhhk", "khkhhkhk", "khkhhkhk", "kkkhhkkk", "kkkkkkkk"],
+        "up": ["hhhhhhhh", "hhHHhhhh", "hHHhhhkh", "hHhhhkhh", "hHhhhkhh", "hHHhhkhh", "hhHHhkhh", "hHHhhhkh"],
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["bbbbbbbb", "hHh..hhk", "Hh....hk", "h......k", "h......k", "h......k", "h......k", "........"],
+        "side": ["bbbbbbbb", "hhhhhhhh", "khhwwwhh", "khhwBwhh", "khhwwwhh", "khhhwhhh", "kkhhhwh.", ".kkk...."],
+        "back": ["bbbbbbbb", "hhhHHhhh", "hhhHHhhh", "khhhhhhk", "khhhhhhk", "khkhhkhk", "kkkhhkkk", ".kkkkkk."],
+        "up": ["........", "........", "........", "bbbbbbbb", "bbbbbbbb", "........", "........", "........"],
+    },
+    "body": {
+        "front": rows("GwwggwwG", "wwwggwww", "wwwwwwww", "wwwwwwww", "wwwwwwww", "bwwwwwwb", "wwwwwwww", "wgwwwwgw",
+                      "gwwwwwwg", "GGGGGGGG", "wwwwwwww", "gwwwwwwg"),
+        "side": rows("gwwg", ("wwww", 2), "wggw", "wwww", "bbbb", "wwww", ("wggw", 2), "GGGG", "wwww", "gwwg"),
+        "back": rows("GwwwwwwG", ("wwwwwwww", 4), "bbbbbbbb", ("wwwwwwww", 3), "GGGGGGGG", "wwwwwwww", "gwwwwwwg"),
+        "up": ["GGGGGGGG"] * 4,
+        "down": ["gggggggg"] * 4,
+    },
+    "jacket": {
+        "front": ["ggg..ggg", "G..BBB.G", "..BBB...", "..BB....", "..BB....", "..BBB.B.", "...BBB..", "........",
+                  ".dddddd.", ".dcycBd.", "........", "........"],
+        "side": rows("gggg", ("....", 8), "GggG", ("....", 2)),
+        "back": ["gggggggg", ".GGGGGG.", ".GwwwwG.", ".GwbbwG.", ".GwbbwG.", ".GwwwwG.", ".GdGGdG.", ".GdGGdG.",
+                 ".GGGGGG.", "GgggggGG", "........", "........"],
+    },
+    "arm": {
+        "front": rows(("wwww", 2), "bbbb", ("wwww", 2), "gGGg", ("wwww", 2), "wwww", "BBBB", ("dddd", 2)),
+        "outer": rows(("wwww", 2), "bbbb", ("wwww", 2), "gGGg", ("wwww", 3), "BBBB", ("dddd", 2)),
+        "up": ["wwww", "wggw", "wggw", "wwww"],
+        "down": ["dddd"] * 4,
+    },
+    "sleeve": {
+        "front": rows("gggg", "g..g", ("....", 7), "bbbb", ("....", 2)),
+        "outer": rows("gggg", "gBBg", "....", ("....", 3), ".dd.", ".dcd", ".dd.", "bbbb", ("....", 2)),
+        "inner": rows("gggg", ("....", 8), "bbbb", ("....", 2)),
+        "back": rows("gggg", "g..g", ("....", 7), "bbbb", ("....", 2)),
+        "up": ["gggg", "gwwg", "gwwg", "gggg"],
+    },
+    "leg": {
+        "front": rows(("wwww", 3), "gwwg", "gGGg", "gGGg", ("wwww", 2), "bbbb", "wwww", "gwwg", "dddd"),
+        "outer": rows(("wbbw", 5), "wbbw", ("wwww", 2), "bbbb", "wwww", "gwwg", "dddd"),
+        "inner": rows(("wwww", 8), "bbbb", "wwww", "gwwg", "dddd"),
+        "back": rows(("wwww", 4), ("gggg", 2), ("wwww", 2), "bbbb", "wwww", "gwwg", "dddd"),
+        "up": ["wwww"] * 4,
+        "down": ["dddd"] * 4,
+    },
+    "trousers": {
+        "front": rows(("....", 8), "bbbb", ("....", 2), "GGGG"),
+        "outer": rows(("....", 8), "bbbb", ("....", 2), "GGGG"),
+        "down": ["dddd"] * 4,
+    },
+}
+
+ARES = {
+    "colors": {
+        "s": 0xC98A5E, "S": 0xA76C45, "m": 0x8A4A38, "W": 0xF4EDE2, "i": 0x5A2A12, "e": 0x2A1A14, "x": 0xE0AE8A,
+        "h": 0x3A251C, "H": 0x51352A, "k": 0x2A1A14,
+        "r": 0xA8402A, "R": 0xC95B38, "q": 0x7A2A1D, "d": 0x3B2A27, "D": 0x57403A,
+        "o": 0xD9A441, "O": 0xF3CF76, "n": 0x97692A, "g": 0x8B7F7B, "f": 0xFF6A2B,
+    },
+    "head": {
+        "front": ["hhhhhhhh", "hhhhhhhh", "hssssssh", "seesseSs", "sWissiWs", "ssxSSsss", "hhhmmhhh", "khhhhhhk"],
+        "side": ["hhhhhhhh", "hhhhhhhh", "hhhhhhhs", "hhhhhsss", "hhhSssss", "khhSssss", "khhhhhhh", "kkkkhhhh"],
+        "back": ["hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "khhhhhhk", "kkhhhhkk", "SSSSSSSS"],
+        "up": ["hhhhhhhh"] * 8,
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["rrROORrr", "rROffORr", "oonOOnoo", "r......r", "r......r", "R......R", "q......q", "........"],
+        "side": ["rrrRRrrr", "rrrRRrrr", "nooooooo", "qrrrrrr.", "qrrorrr.", "qrrrrR..", ".qqrrq..", "........"],
+        "back": ["rrRffRrr", "rrRffRrr", "nonffnon", "qrrRRrrq", "qrrRRrrq", "qrrrrrrq", ".qqqqqq.", "........"],
+        "up": ["rrRffRrr", "rRRffRRr", "rRRffRRr", "rRRffRRr", "rRRffRRr", "rRRffRRr", "rRRffRRr", "rrRffRrr"],
+    },
+    "body": {
+        "front": rows("qrqqqqrq", "rRrrrrRr", "rRqqqqqr", "rqqqqqqr", "rqqqqqqr", "qqqqqqqq", "dqqqqqqd", "dqqqqqqd",
+                      "dqqqqqqd", "DDDDDDDD", "qrqrqrqr", "qrqrqrqr"),
+        "side": rows(("qrrq", 5), ("dDDd", 3), "dddd", "DDDD", ("rqrq", 2)),
+        "back": rows("qrrrrrrq", "rRRrrRRr", "rRRrrRRr", ("rRrqqrRr", 2), ("qrrqqrrq", 3), "dqqqqqqd", "DDDDDDDD",
+                     ("rqrqrqrq", 2)),
+        "up": ["rrrrrrrr"] * 4,
+        "down": ["dddddddd"] * 4,
+    },
+    "jacket": {
+        "front": ["oo....oo", "........", "....OOO.", "......O.", "..OOO.O.", ".O..O...", ".O..O...", "..OO....",
+                  "........", "nnnOOnnn", "r.r..r.r", "r.r..r.r"],
+        "side": rows("oooo", "r..r", ("....", 7), "nnnn", ("r.r.", 2)),
+        "back": ["oooooooo", "roooooor", "........", "...oo...", "...oo...", "...oo...", "...oo...", "........",
+                 "........", "nnnnnnnn", "r.r..r.r", "r.r..r.r"],
+        "up": ["oooooooo", "o......o", "o......o", "oooooooo"],
+    },
+    "arm": {
+        "front": rows(("rrrr", 4), ("dDDd", 2), "nnnn", ("rRRr", 3), ("dddd", 2)),
+        "outer": rows(("rrrr", 4), ("dDDd", 2), "nnnn", ("rRRr", 3), ("dddd", 2)),
+        "up": ["rrrr"] * 4,
+        "down": ["dddd"] * 4,
+    },
+    "sleeve": {
+        "front": rows("oooo", "rRRr", "rRRr", "oooo", ("....", 2), "nnnn", ("rRRr", 2), "nnnn", ("....", 2)),
+        "outer": rows("oooo", "RROR", "RORR", "oooo", ("....", 2), "nnnn", "rRRr", "rOOr", "nnnn", ("....", 2)),
+        "inner": rows("oooo", ("....", 5), "nnnn", ("qrrq", 2), "nnnn", ("....", 2)),
+        "up": ["oooo", "oRRo", "oRRo", "oooo"],
+    },
+    "leg": {
+        "front": rows(("dDDd", 4), "nOOn", "nOOn", ("rRRr", 3), "qrrq", ("dddd", 2)),
+        "outer": rows(("dDDd", 4), ("nnnn", 2), ("qrrr", 3), "qrrq", ("dddd", 2)),
+        "inner": rows(("dddd", 4), ("nnnn", 2), ("rrrq", 3), "qrrq", ("dddd", 2)),
+        "up": ["dddd"] * 4,
+        "down": ["kkkk"] * 4,
+    },
+    "trousers": {
+        "front": rows(("rRRr", 2), "oooo", "....", ("nOOn", 2), ("....", 4), ("gggg", 2)),
+        "outer": rows(("rRRr", 3), "oooo", ("....", 6), ("gggg", 2)),
+        "back": rows(("rRRr", 2), "oooo", ("....", 7), ("gggg", 2)),
+        "inner": rows(("....", 10), ("gggg", 2)),
+        "down": ["gggg"] * 4,
+    },
+}
+
+ORION = {
+    "colors": {
+        "s": 0x9C6542, "S": 0x7D4C31, "m": 0x6A3428, "W": 0xF7F3EA, "i": 0x2B1B12, "e": 0x1C1414, "p": 0xA06A48,
+        "h": 0x1E1B22, "H": 0x38323F, "k": 0x121016,
+        "n": 0x1D2B5C, "N": 0x2B3E7E, "u": 0x131C40, "t": 0x0D132C,
+        "*": 0xFFFFFF, "+": 0xA9C4FF, "v": 0x5B4AA8,
+        "o": 0xE2B23C, "O": 0xFFE08A, "q": 0xA67A1E, "w": 0xE9EDF5, "g": 0xB4BCCB, "l": 0x5A3A26, "L": 0x3E2719,
+        "a": 0x6FE3FF, "A": 0x2AA3D9,
+    },
+    "head": {
+        "front": ["hhhhhhhh", "hhhhhhhh", "hssssssh", "seesseSs", "sWissiWs", "sspSSpss", "sSsmmsSs", "SsSSSSsS"],
+        "side": ["hhhhhhhh", "hhhhhhhh", "hhhhhhhs", "hhhhhsss", "hhhSssss", "khhSssss", "kkhhssss", "kkkSSSss"],
+        "back": ["hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "hhHhhhhh", "hhhhhHhh", "khhhhhhk", "kkhhhhkk", "SkkkkkkS"],
+        "up": ["hhhhhhhh"] * 8,
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["nnnNNnnn", "LooLLooL", "oAaooAao", ".oo..oo.", "........", "........", "........", "........"],
+        "side": ["nnnNNnnn", "nnNNnnnn", "lllllllL", "un.uun..", ".unnu...", ".unnu...", "..uu....", "........"],
+        "back": ["nnnNNnnn", "nn*NNnnn", "llllllll", "unnnn+nu", "u*nnnnnu", "unnn*nnu", ".uuuuuu.", "........"],
+        "up": ["nnnNNnnn", "nnnNN*nn", "n+nNNnnn", "nnnNNnnn", "nnnNNn+n", "n*nNNnnn", "nnnNNnnn", "nnnNNnnn"],
+    },
+    "body": {
+        "front": rows("nwwwwwwn", "nnwwwwnn", "NnnwwnnN", "NnnuunnN", "nnnuunnn", "n*nuun+n", "nnnuunnn", "nnnuu*nn",
+                      "nnnuunnn", "llllllll", "nn+uunnn", "nnnuun*n"),
+        "side": rows("nnnn", "n*nn", ("nnnn", 2), "nn+n", ("nnnn", 2), "*nnn", "nnnn", "llll", "nn*n", "nnnn"),
+        "back": rows("nnnnnnnn", "n*nnnn+n", "nnnnnnnn", "nnnnnnnn", "nnnn*nnn", "nnn*nnnn", "nn*nnnnn", "nnnnnnnn",
+                     "nn+nnn*n", "llllllll", "nnnnnnnn", "nnn+nnnn"),
+        "up": ["nnnnnnnn"] * 4,
+        "down": ["uuuuuuuu"] * 4,
+    },
+    "jacket": {
+        "front": ["ow....wo", "oo....oo", ".oo..oo.", "..oooo..", "..o..o..", "..o..o..", "..o..o..", "..o..o..",
+                  "..o..o..", "lllOOlll", "NNo..oNN", "NNo..oNN"],
+        "side": rows("oooo", ("....", 8), "llll", ("NNNN", 2)),
+        "back": ["owwwwwwo", ".owwwwo.", "..oooo..", "........", "........", "........", "........", "........",
+                 "........", "llllllll", "NNNuuNNN", "NNNuuNNN"],
+        "up": ["wwwwwwww", "w......w", "w......w", "ww....ww"],
+    },
+    "arm": {
+        "front": rows(("nnnn", 2), "n*nn", ("nnnn", 2), "nn+n", ("nnnn", 2), "oooo", "llll", ("LllL", 2)),
+        "outer": rows(("nnnn", 2), "nn+n", "nnnn", "*nnn", ("nnnn", 2), "nn*n", "oooo", "llll", ("LllL", 2)),
+        "up": ["nnnn"] * 4,
+        "down": ["LLLL"] * 4,
+    },
+    "sleeve": {
+        "front": rows("oooo", "OqOq", ("....", 6), "oOOo", ("....", 3)),
+        "outer": rows("oooo", "qOqO", "....", ".vv.", "v**v", ".vv.", ("....", 2), "oOOo", ("....", 3)),
+        "inner": rows("oooo", ("....", 7), "oooo", ("....", 3)),
+        "back": rows("oooo", "OqOq", ("....", 6), "oOOo", ("....", 3)),
+        "up": ["oooo", "oOOo", "oOOo", "oooo"],
+    },
+    "leg": {
+        "front": rows(("uttu", 6), ("tttt", 1), "llll", ("LllL", 3), "LLLL"),
+        "outer": rows(("uoot", 7), "llll", ("LllL", 3), "LLLL"),
+        "inner": rows(("tttt", 7), "llll", ("LllL", 3), "LLLL"),
+        "back": rows(("tttt", 7), "llll", ("LllL", 3), "LLLL"),
+        "up": ["uuuu"] * 4,
+        "down": ["kkkk"] * 4,
+    },
+    "trousers": {
+        "front": rows(("nn..", 3), "oo..", ("....", 3), "oooo", ("....", 4)),
+        "outer": rows(("nnnn", 3), "oooo", ("....", 3), "oooo", ("....", 4)),
+        "back": rows(("nnnn", 3), "oooo", ("....", 3), "oooo", ("....", 4)),
+        "inner": rows(("....", 7), "oooo", ("....", 4)),
+    },
+}
+
+NOVA = {
+    "colors": {
+        "s": 0xF2C6A0, "S": 0xD9A17A, "p": 0xF0AE8D, "f": 0xE0A882, "m": 0xC2594D, "W": 0xFFFFFF, "i": 0x2F9E4F,
+        "e": 0x9C4A1E,
+        "h": 0xC9531E, "H": 0xE87A34, "k": 0x98390F,
+        "g": 0x3FA648, "G": 0x5CC95E, "u": 0x2A7A37, "U": 0x1E5A29,
+        "o": 0xF48A1F, "O": 0xFFAC4A, "q": 0xC96A10, "y": 0xFFE36B, "Y": 0xFFF6BF,
+        "l": 0x6B4226, "L": 0x4A2C18, "d": 0x37414F, "D": 0x4D5A6C, "w": 0xF4F4EE, "c": 0x7CE7FF,
+    },
+    "head": {
+        "front": ["hhHHhhhh", "hHHhhhhh", "hHsssshh", "hessssek", "hWissiWh", "spfSSfps", "sssmmsss", "SsssssSS"],
+        "side": ["hhhhHHhh", "hhhhHhhh", "khhhhhhh", "khhhhhsh", "kkhhSssh", "kkhhSsss", "SkkhSsss", "SSSSSSss"],
+        "back": ["hhhHHhhh", "hhhHHhhh", "hhhhhhhh", "khhhhhhk", "khhkkhhk", "kkhkkhkk", "SkkkkkkS", "SSSSSSSS"],
+        "up": ["hhhhhhhh"] * 8,
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["gGyYYyGg", "ggGyyGgg", "UUUUUUUU", "h......h", "h......h", "h......h", ".......h", "........"],
+        "side": ["ggggGGgg", "gggGGggg", "uuuuuUUU", "...khhh.", "..kkhh..", "...khh..", "....h...", "........"],
+        "back": ["gggGGggg", "gggGGggg", "uuuHHuuu", "...HH...", "..hHHh..", "..hhhh..", "..khhk..", "...kk..."],
+        "up": ["gggGGggg", "ggGGGGgg", "gGGGGGGg", "gGGuuGGg", "gGGuuGGg", "gGGGGGGg", "ggGGGGgg", "gggGGggg"],
+    },
+    "body": {
+        "front": rows("gGssssGg", "ggGssGgg", "ggqggqgg", "gooooOog", "gooooOog", "gooooOog", "gooooOog", "goooooog",
+                      "goooooog", "llllllll", "dooooood", "doooooqd"),
+        "side": rows(("gggg", 2), "uggg", ("uggo", 6), "llll", ("dddo", 2)),
+        "back": rows("ggGGGGgg", "gggGGggg", "gqggggqg", "ggqggqgg", "gggqqggg", "ggqggqgg", "gqggggqg", "uggggggu",
+                     "uggggggu", "llllllll", ("dddddddd", 2)),
+        "up": ["gggggggg"] * 4,
+        "down": ["dddddddd"] * 4,
+    },
+    "jacket": {
+        "front": ["GG....GG", ".q....q.", ".q....q.", "..yy....", ".yYYy...", "..yy....", "........", ".qqqqqq.",
+                  ".qOOOOq.", "LllyyllL", ".qooooq.", ".qooooq."],
+        "side": rows(("....", 9), "Llll", ".lLl", ".LLL"),
+        "back": rows(("........", 9), "LlloolLL", "...oo...", "..o..o.."),
+    },
+    "arm": {
+        "front": rows(("gGgg", 3), "gggg", "uuuu", ("ssss", 3), "sssS", ("ssss", 1), "ssss", "SssS"),
+        "outer": rows(("ggGg", 3), "gggg", "uuuu", ("ssss", 4), "SsSs", ("ssss", 1), "SSSS"),
+        "up": ["gGGg"] * 4,
+        "down": ["SSSS"] * 4,
+    },
+    "sleeve": {
+        "front": rows("GGGG", ("....", 2), "GGGG", "gggg", ("....", 3), "dddd", ("....", 3)),
+        "outer": rows("GGGG", ".oo.", ".oo.", "GGGG", "gggg", ("....", 2), ".dd.", "dccd", ".dd.", ("....", 2)),
+        "inner": rows("GGGG", ("....", 2), "GGGG", "gggg", ("....", 3), "dddd", ("....", 3)),
+        "back": rows("GGGG", ("....", 2), "GGGG", "gggg", ("....", 3), "dddd", ("....", 3)),
+    },
+    "leg": {
+        "front": rows("dDDd", "dDDd", "dDDd", ("dDDd", 5), ("lllL", 3), "LLLL"),
+        "outer": rows(("dDDd", 8), ("Llll", 3), "LLLL"),
+        "inner": rows(("dddd", 8), ("lllL", 3), "LLLL"),
+        "back": rows(("dddd", 8), ("LllL", 3), "LLLL"),
+        "up": ["dddd"] * 4,
+        "down": ["LLLL"] * 4,
+    },
+    "trousers": {
+        "front": rows("qooo", "qooo", "qqqq", ("....", 5), "OOOO", ("....", 3)),
+        "outer": rows("lLLl", "lyLl", "LLLL", ("....", 5), "oooo", ("....", 3)),
+        "inner": rows(("....", 8), "oooo", ("....", 3)),
+        "back": rows(("....", 8), "oooo", ("....", 3)),
+    },
+}
+
+PRISONER = {
+    "colors": {
+        "s": 0xE9C7AE, "S": 0xC79C83, "z": 0xB08A7C, "m": 0x9C6157, "W": 0xF1EFEA, "i": 0x5B6B4A, "e": 0x4A3527,
+        "j": 0xC3A590,
+        "h": 0x5B4130, "H": 0x775740, "k": 0x3F2C20,
+        "o": 0xEB7B1B, "O": 0xFF9A3C, "q": 0xB95A10, "Q": 0x8A420C, "b": 0x7B4A25,
+        "w": 0xEDE6D6, "t": 0x2B2622, "g": 0x9AA1AB, "G": 0x5E656F, "u": 0xC6CCD4,
+    },
+    "head": {
+        "front": ["hhhhHhhh", "hHhhhhkh", "hshssSsh", "seessees", "sWissiWs", "zzsSSszz", "jjjmmjjj", "SjjjjjjS"],
+        "side": ["hhHhhhhh", "hhhhhHhh", "khhhhhsh", "khhhhsss", "khhSssss", "kkhSssss", "kkhhjjjj", "SSSSSjjj"],
+        "back": ["hhHhhhhh", "hhhhhHhh", "hHhhhhhh", "khhhhHhk", "khhhhhhk", "kkhkhhkk", "SkhkkhkS", "SSkSSkSS"],
+        "up": ["hhhHhhhh", "hHhhhhhh", "hhhhkhHh", "hhkhhhhh", "hHhhhhkh", "hhhhHhhh", "hkhhhhhh", "hhhhHhhh"],
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["h.hHh.hh", "h.h..h.k", "h......h", "........", "........", "........", "........", "........"],
+        "side": ["hh.hHh.h", "h.hh.h.h", "hhh.h...", "k.h.....", "kh......", "k.......", ".k......", "........"],
+        "back": ["h.hhH.hh", "hhh.hhHh", "h.hhhh.h", "khh.hhhk", "k.hh.h.k", "k.k.h..k", ".k...k..", "........"],
+        "up": ["h.hh.hh.", ".hHh.h.h", "hh..hhh.", ".hh.hHh.", "hh.hh..h", ".h.hhhh.", "hHh.h.hh", "h.hHh.hh"],
+    },
+    "body": {
+        "front": rows("ooSssSoo", "oOoSSooo", "oOoooooo", "owwwwwoo", "owtwttoo", "owwwwwoq", "oooooooq", "qooobooo",
+                      "ooobbooQ", "tttttttt", "oooooqoo", "qoooooqo"),
+        "side": rows("oooo", "oOoo", "oOoo", "oooo", "qoso", "qsSo", "oooq", ("ooob", 2), "tttt", ("qooo", 2)),
+        "back": rows("oooooooo", "ooOOOOoo", "owwwwwwo", "owttwtwo", "owtwttwo", "owwwwwwo", "oooooooo", "oqssoooo",
+                     "ooqSooqo", "tttttttt", "ooqooooo", "oooooqoo"),
+        "up": ["oooooooo"] * 4,
+        "down": ["qqqqqqqq"] * 4,
+    },
+    "jacket": {
+        "front": ["OO....OO", "OO....OO", "........", "........", "........", "........", "........", "....q...",
+                  "oo.qq.oo", "tttuuttt", "oo.oo.oo", ".o..o.o."],
+        "side": rows("OOOO", ("....", 7), "o.oo", "tttt", "oo.o", ".o.."),
+        "back": rows("OOOOOOOO", ("........", 7), "ooo..ooo", "tttttttt", "o.ooo.oo", "..o.o..o"),
+    },
+    "arm": {
+        "front": rows("oOoo", "oOoo", "oooo", "oqoq", "qSoS", ("ssss", 3), "ssSs", "sSss", "ssss", "SssS"),
+        "outer": rows("ooOo", "ooOo", "oooo", "ooqo", "SqSq", ("ssss", 2), "szss", ("ssss", 2), "ssss", "SSSS"),
+        "up": ["oooo"] * 4,
+        "down": ["SSSS"] * 4,
+    },
+    "sleeve": {
+        "front": rows("OOOO", ("....", 2), "oo.o", "o..o", ("....", 3), "uggu", "gGGg", ("....", 2)),
+        "outer": rows("OOOO", ("....", 2), "o.oo", "..o.", ("....", 3), "ugug", "gGgG", "..G.", "..g."),
+        "inner": rows("OOOO", ("....", 2), "oooo", ".o..", ("....", 3), "uggu", "gGGg", ("....", 2)),
+        "back": rows("OOOO", ("....", 2), "o.oo", "o...", ("....", 3), "uggu", "gGGg", ("....", 2)),
+    },
+    "leg": {
+        "front": rows("oOoo", "oOoo", "ooqo", "oqqo", "qSSq", "qssS", "oqSq", "oooo", "qoqo", "SqSS", "ssss", "Ssss"),
+        "outer": rows(("ooOo", 3), "oooo", "ooqo", "obbo", "obbo", "ooqo", "oqoo", "qSSq", "ssss", "SSss"),
+        "back": rows(("oooo", 4), "oqoo", "oooo", "obbo", "ooqo", "qooo", "SqqS", "ssss", "SssS"),
+        "up": ["oooo"] * 4,
+        "down": ["zzzz"] * 4,
+    },
+    "trousers": {
+        "front": rows(("....", 7), "o.oo", "o..o", "....", ("....", 2)),
+        "outer": rows(("....", 7), "oo.o", ".o..", ("....", 3)),
+        "back": rows(("....", 7), "oo.o", "..o.", ("....", 3)),
+    },
+}
+
+NPCS = {"luna": LUNA, "ares": ARES, "orion": ORION, "nova": NOVA, "prisoner": PRISONER}
+
+# What a character calls a part, for both layers
+NAMES = {
+    "head": ("head", "hat"),
+    "body": ("body", "jacket"),
+    "right_arm": ("arm", "sleeve"),
+    "left_arm": ("arm", "sleeve"),
+    "right_leg": ("leg", "trousers"),
+    "left_leg": ("leg", "trousers"),
+}
+
+# ---------------------------------------------------------------- Drawing
+
+
+def noise(x: int, y: int) -> float:
+    """Fixed pseudo random number in 0..1, so every run writes the same texture."""
+    return ((x * 73 + y * 151 + 11) * 2654435761 % 2**32) / 2**32
+
+
+def faces_of(part: str, drawn: dict) -> dict:
+    """The six faces as somebody sees them who stands in front of each, missing ones left out."""
+    mirrored = {name: [row[::-1] for row in picture] for name, picture in drawn.items()}
+    if part in ("head", "body"):
+        faces = drawn | {"right": drawn.get("side"), "left": mirrored.get("side")}
+    else:
+        full = drawn | {"back": drawn.get("back", drawn["front"])}
+        # An inner side without a picture of its own looks like the outer one
+        inner = drawn.get("inner", mirrored["outer"])
+        if part.startswith("right"):
+            faces = full | {"right": drawn["outer"], "left": inner}
+        else:
+            faces = {name: [row[::-1] for row in picture] for name, picture in full.items()}
+            faces |= {"right": [row[::-1] for row in inner], "left": mirrored["outer"]}
+    return {name: faces.get(name) for name in LIGHT if faces.get(name)}
+
+
+def corners(part_size: tuple, corner: tuple) -> dict:
+    """Where the faces of a box lie in a skin: corner, width and height."""
+    width, height, depth = part_size
+    u, v = corner
+    return {
+        "up": (u + depth, v, width, depth),
+        "down": (u + depth + width, v, width, depth),
+        "right": (u, v + depth, depth, height),
+        "front": (u + depth, v + depth, width, height),
+        "left": (u + depth + width, v + depth, depth, height),
+        "back": (u + 2 * depth + width, v + depth, width, height),
+    }
+
+
+def shade(value: int, light: float) -> tuple:
+    """Shadows turn a little blue, lights a little yellow."""
+    red, green, blue = value >> 16, value >> 8 & 255, value & 255
+    warmth = (light - 1) * 0.25
+    return tuple(
+        max(0, min(255, round(channel * factor)))
+        for channel, factor in ((red, light + warmth), (green, light), (blue, light - warmth))
+    ) + (255,)
+
+
+# Eyes, lights and stars keep their color
+GLOWING = set("Wi*+cayYaA")
+
+
+def paint(image: list, face: str, picture: list, place: tuple, colors: dict, outer: bool) -> None:
+    u, v, width, height = place
+    if len(picture) != height or any(len(row) != width for row in picture):
+        raise ValueError(f"{face} needs {width}x{height}: {picture}")
+    for y, row in enumerate(picture):
+        for x, letter in enumerate(row):
+            if letter == ".":
+                if not outer:
+                    raise ValueError(f"A hole in the inner layer: {picture}")
+                continue
+            light = LIGHT[face]
+            if letter not in GLOWING:
+                light *= 0.965 + 0.07 * noise(u + x, v + y)
+                if face not in ("up", "down"):
+                    # Round: darker at the edges and towards the bottom
+                    light *= 1.03 - 0.1 * y / height
+                    if x in (0, width - 1):
+                        light *= 0.95
+            if outer:
+                light *= 1.03
+            image[v + y][u + x] = shade(colors[letter], light)
+
+
+def skin(character: dict) -> list:
+    image = [[CLEAR] * SIZE for _ in range(SIZE)]
+    for part, (size, *layers) in PARTS.items():
+        for outer, (name, corner) in enumerate(zip(NAMES[part], layers)):
+            places = corners(size, corner)
+            for face, picture in faces_of(part, character[name]).items():
+                paint(image, face, picture, places[face], character["colors"], bool(outer))
+    return image
+
+
+def write_png(path: Path, pixels: list) -> None:
+    """pixels: list of rows, each a list of (r, g, b, a)."""
+    raw = b"".join(b"\x00" + bytes(c for px in row for c in px) for row in pixels)
+
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    png = b"\x89PNG\r\n\x1a\n"
+    png += chunk(b"IHDR", struct.pack(">IIBBBBB", len(pixels[0]), len(pixels), 8, 6, 0, 0, 0))
+    png += chunk(b"IDAT", zlib.compress(raw, 9))
+    png += chunk(b"IEND", b"")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(png)
+
+
+# ---------------------------------------------------------------- Preview
+
+BACKGROUND = (0x4A, 0x55, 0x66, 255)
+
+# Part: its corner in the figure, seen from the front: x to the right of the viewer, y up, z towards the viewer
+FIGURE = {
+    "head": (-4, 24, -4),
+    "body": (-4, 12, -2),
+    "right_arm": (-8, 12, -2),
+    "left_arm": (4, 12, -2),
+    "right_leg": (-4, 0, -2),
+    "left_leg": (0, 0, -2),
+}
+
+
+def face_axes(face: str, low: tuple, high: tuple) -> tuple:
+    """Corner at the start of the texture, then the ways along its rows and down its columns."""
+    (x0, y0, z0), (x1, y1, z1) = low, high
+    width, height, depth = x1 - x0, y1 - y0, z1 - z0
+    return {
+        "front": ((x0, y1, z1), (width, 0, 0), (0, -height, 0)),
+        "back": ((x1, y1, z0), (-width, 0, 0), (0, -height, 0)),
+        "right": ((x0, y1, z0), (0, 0, depth), (0, -height, 0)),
+        "left": ((x1, y1, z1), (0, 0, -depth), (0, -height, 0)),
+        "up": ((x0, y1, z0), (width, 0, 0), (0, 0, depth)),
+        "down": ((x0, y0, z0), (width, 0, 0), (0, 0, depth)),
+    }[face]
+
+
+def render(image: list, canvas: list, middle: tuple, scale: float, yaw: float, pitch: float) -> None:
+    """Draws a figure like the inventory of the game does; ``yaw`` 180 shows its back."""
+    cos_yaw, sin_yaw = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    cos_pitch, sin_pitch = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
+    depths = {}
+
+    def turn(point: tuple) -> tuple:
+        x, y, z = point
+        x, z = x * cos_yaw + z * sin_yaw, z * cos_yaw - x * sin_yaw
+        y, z = y * cos_pitch - z * sin_pitch, z * cos_pitch + y * sin_pitch
+        return x * scale, -y * scale, z
+
+    for part, (size, *layers) in PARTS.items():
+        for outer, corner in enumerate(layers):
+            grow = (0.5 if part == "head" else 0.25) * outer
+            low = tuple(c - grow for c in FIGURE[part])
+            high = tuple(c + s + grow for c, s in zip(FIGURE[part], size))
+            for face, (u, v, width, height) in corners(size, corner).items():
+                start, along, down = (turn(vector) for vector in face_axes(face, low, high))
+                area = along[0] * down[1] - along[1] * down[0]
+                # The back of the inner layer is never seen, that of the outer one through its holes
+                if abs(area) < 1e-6 or (area < 0 and not outer):
+                    continue
+                ends = [(start[0] + a * along[0] + b * down[0], start[1] + a * along[1] + b * down[1])
+                        for a in (0, 1) for b in (0, 1)]
+                for py in range(math.floor(min(y for _, y in ends)), math.ceil(max(y for _, y in ends)) + 1):
+                    for px in range(math.floor(min(x for x, _ in ends)), math.ceil(max(x for x, _ in ends)) + 1):
+                        dx, dy = px + 0.5 - start[0], py + 0.5 - start[1]
+                        a = (dx * down[1] - dy * down[0]) / area
+                        b = (along[0] * dy - along[1] * dx) / area
+                        if not (0 <= a < 1 and 0 <= b < 1):
+                            continue
+                        color = image[v + int(b * height)][u + int(a * width)]
+                        place = (middle[0] + px, middle[1] + py)
+                        depth = start[2] + a * along[2] + b * down[2]
+                        if color[3] and depth > depths.get(place, -1e9):
+                            depths[place] = depth
+                            canvas[place[1]][place[0]] = color
+
+
+def preview(path: Path) -> None:
+    """All characters from the front, below from the back."""
+    column, row, scale = 190, 330, 9
+    canvas = [[BACKGROUND] * (column * len(NPCS)) for _ in range(2 * row)]
+    for index, character in enumerate(NPCS.values()):
+        image = skin(character)
+        for line, yaw in enumerate((-28, 152)):
+            render(image, canvas, (column * index + column // 2, row * line + row - 22), scale, yaw, 8)
+    write_png(path, canvas)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--preview"]:
+        preview(Path(sys.argv[2]))
+    else:
+        for npc_id, npc in NPCS.items():
+            write_png(FOLDER / f"{npc_id}.png", skin(npc))
+        print("NPC skins generated.")
