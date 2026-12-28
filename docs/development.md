@@ -157,6 +157,12 @@ Dateien für Bedrock.
 Die Munition ist Papier mit dem Aussehen `minecraft:firework_rocket` und `cyberente:ship_rocket` in `custom_model_data`; ohne Pack sieht
 man eine Feuerwerksrakete.
 
+### 🖼️ Bilder für die Menüs
+
+`pnpm run generate:menu-pictures` kopiert die flachen Bilder unserer Items aus dem Bedrock-Pack nach
+`java/assets/cyberente/textures/item/menu/`: Java zeichnet Schiffe und Autos in 3D, auf Knöpfen geht das nicht. Nach neuen Items neu
+ausführen; `python3 -I scripts/generate_menu_pictures.py --names` ergibt die Liste `own-menu-icons.txt` in Core.
+
 ### 🧑‍🚀 Raumanzug
 
 ![Die Anzüge aus Leder, Eisen, Diamant und Netherit, ohne und mit Rucksack](../images/suit.png)
