@@ -3310,50 +3310,6 @@
                 }
             }
         ],
-        "minecraft:netherite_helmet": [
-            {
-                "bedrock_identifier": "cyberente:suit_helmet",
-                "model": "cyberente:suit_helmet",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false,
-                    "protection_value": 3
-                }
-            }
-        ],
-        "minecraft:netherite_chestplate": [
-            {
-                "bedrock_identifier": "cyberente:suit_chestplate",
-                "model": "cyberente:suit_chestplate",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false,
-                    "protection_value": 8
-                }
-            }
-        ],
-        "minecraft:netherite_leggings": [
-            {
-                "bedrock_identifier": "cyberente:suit_leggings",
-                "model": "cyberente:suit_leggings",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false,
-                    "protection_value": 6
-                }
-            }
-        ],
-        "minecraft:netherite_boots": [
-            {
-                "bedrock_identifier": "cyberente:suit_boots",
-                "model": "cyberente:suit_boots",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false,
-                    "protection_value": 3
-                }
-            }
-        ],
         "minecraft:nether_star": [
             {
                 "bedrock_identifier": "cyberente:held_ufo",
@@ -4158,6 +4114,363 @@
                     "type": "match",
                     "property": "custom_model_data",
                     "value": "cyberente:space_coin"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            }
+        ],
+        "minecraft:leather_helmet": [
+            {
+                "bedrock_identifier": "cyberente:suit_leather_helmet",
+                "model": "cyberente:suit_leather_helmet",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 1
+                }
+            }
+        ],
+        "minecraft:leather_chestplate": [
+            {
+                "bedrock_identifier": "cyberente:suit_leather_chestplate",
+                "model": "cyberente:suit_leather_chestplate",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 3
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_leather_chestplate_backpack",
+                "model": "cyberente:suit_leather_chestplate_backpack",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 3
+                }
+            }
+        ],
+        "minecraft:leather_leggings": [
+            {
+                "bedrock_identifier": "cyberente:suit_leather_leggings",
+                "model": "cyberente:suit_leather_leggings",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 2
+                }
+            }
+        ],
+        "minecraft:leather_boots": [
+            {
+                "bedrock_identifier": "cyberente:suit_leather_boots",
+                "model": "cyberente:suit_leather_boots",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 1
+                }
+            }
+        ],
+        "minecraft:iron_helmet": [
+            {
+                "bedrock_identifier": "cyberente:suit_iron_helmet",
+                "model": "cyberente:suit_iron_helmet",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 2
+                }
+            }
+        ],
+        "minecraft:iron_chestplate": [
+            {
+                "bedrock_identifier": "cyberente:suit_iron_chestplate",
+                "model": "cyberente:suit_iron_chestplate",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 6
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_iron_chestplate_backpack",
+                "model": "cyberente:suit_iron_chestplate_backpack",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 6
+                }
+            }
+        ],
+        "minecraft:iron_leggings": [
+            {
+                "bedrock_identifier": "cyberente:suit_iron_leggings",
+                "model": "cyberente:suit_iron_leggings",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 5
+                }
+            }
+        ],
+        "minecraft:iron_boots": [
+            {
+                "bedrock_identifier": "cyberente:suit_iron_boots",
+                "model": "cyberente:suit_iron_boots",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 2
+                }
+            }
+        ],
+        "minecraft:diamond_helmet": [
+            {
+                "bedrock_identifier": "cyberente:suit_diamond_helmet",
+                "model": "cyberente:suit_diamond_helmet",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 3
+                }
+            }
+        ],
+        "minecraft:diamond_chestplate": [
+            {
+                "bedrock_identifier": "cyberente:suit_diamond_chestplate",
+                "model": "cyberente:suit_diamond_chestplate",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 8
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_diamond_chestplate_backpack",
+                "model": "cyberente:suit_diamond_chestplate_backpack",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 8
+                }
+            }
+        ],
+        "minecraft:diamond_leggings": [
+            {
+                "bedrock_identifier": "cyberente:suit_diamond_leggings",
+                "model": "cyberente:suit_diamond_leggings",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 6
+                }
+            }
+        ],
+        "minecraft:diamond_boots": [
+            {
+                "bedrock_identifier": "cyberente:suit_diamond_boots",
+                "model": "cyberente:suit_diamond_boots",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 3
+                }
+            }
+        ],
+        "minecraft:netherite_helmet": [
+            {
+                "bedrock_identifier": "cyberente:suit_helmet",
+                "model": "cyberente:suit_helmet",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 3
+                }
+            }
+        ],
+        "minecraft:netherite_chestplate": [
+            {
+                "bedrock_identifier": "cyberente:suit_chestplate",
+                "model": "cyberente:suit_chestplate",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 8
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_chestplate_backpack",
+                "model": "cyberente:suit_chestplate_backpack",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 8
+                }
+            }
+        ],
+        "minecraft:netherite_leggings": [
+            {
+                "bedrock_identifier": "cyberente:suit_leggings",
+                "model": "cyberente:suit_leggings",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 6
+                }
+            }
+        ],
+        "minecraft:netherite_boots": [
+            {
+                "bedrock_identifier": "cyberente:suit_boots",
+                "model": "cyberente:suit_boots",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 3
+                }
+            }
+        ],
+        "minecraft:echo_shard": [
+            {
+                "bedrock_identifier": "cyberente:suit_module_night_vision",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_night_vision"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_scanner",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_scanner"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_air",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_air"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_backpack",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_backpack"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_jetpack",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_jetpack"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_shield",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_shield"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_speed",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_speed"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_mining",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_mining"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_jump_jets",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_jump_jets"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_soft_landing",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_soft_landing"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_magnet",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_magnet"
                 },
                 "bedrock_options": {
                     "allow_offhand": true

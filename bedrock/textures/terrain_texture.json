@@ -9,6 +9,15 @@
         },
         "cyberente.mars_ore_block": {
             "textures": "textures/blocks/mars_ore_block"
+        },
+        "cyberente.suit_bench_side": {
+            "textures": "textures/blocks/suit_bench_side"
+        },
+        "cyberente.suit_bench_top": {
+            "textures": "textures/blocks/suit_bench_top"
+        },
+        "cyberente.suit_bench_bottom": {
+            "textures": "textures/blocks/suit_bench_bottom"
         }
     }
 }

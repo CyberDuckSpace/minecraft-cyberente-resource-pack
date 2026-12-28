@@ -1,0 +1,19 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:suit_bench",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:block/suit_bench"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:block/brown_mushroom_block_inventory"
+        }
+    }
+}
