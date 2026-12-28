@@ -165,6 +165,12 @@ Seite Rinde hat: der Pilzstiel für den Mondkristall, der rote Pilzblock für da
 wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
 Items im Format 2.
 
+### 🪙 Geld als Item
+
+`pnpm run generate:space-coin` (`scripts/generate_space_coin.py`) zeichnet die Münze. Das Item im Plugin ist ein Goldklumpen mit
+`cyberente:space_coin` in `custom_model_data`: Ohne Pack bleibt er ein Goldklumpen, normale Goldklumpen ändern sich nicht.
+`--preview <datei>` schreibt nur ein großes Bild.
+
 ### 🔊 Hupen-Sounds
 
 Die sechs Autohupen des Plugins (`cyberente:vehicle/horn.classic`, `.melody`, `.siren`, `.truck`, `.bell`, `.boat`) sind

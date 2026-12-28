@@ -1268,30 +1268,6 @@
                 }
             },
             {
-                "bedrock_identifier": "cyberente:heavy_container",
-                "model": "cyberente:heavy_container",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:heavy_engine",
-                "model": "cyberente:heavy_engine",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:heavy_satellite",
-                "model": "cyberente:heavy_satellite",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
                 "bedrock_identifier": "cyberente:ship_scout_red",
                 "model": "cyberente:ship_scout_red",
                 "type": "definition",
@@ -1766,6 +1742,30 @@
             {
                 "bedrock_identifier": "cyberente:ufo_cyan",
                 "model": "cyberente:ufo_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:heavy_container",
+                "model": "cyberente:heavy_container",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:heavy_engine",
+                "model": "cyberente:heavy_engine",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:heavy_satellite",
+                "model": "cyberente:heavy_satellite",
                 "type": "definition",
                 "bedrock_options": {
                     "allow_offhand": false
@@ -4167,6 +4167,21 @@
                     "type": "match",
                     "property": "custom_model_data",
                     "value": "cyberente:ufo_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            }
+        ],
+        "minecraft:gold_nugget": [
+            {
+                "bedrock_identifier": "cyberente:space_coin",
+                "model": "minecraft:gold_nugget",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:space_coin"
                 },
                 "bedrock_options": {
                     "allow_offhand": true
