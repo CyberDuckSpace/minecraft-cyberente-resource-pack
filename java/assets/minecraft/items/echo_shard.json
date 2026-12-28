@@ -1,0 +1,89 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:suit_module_night_vision",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_night_vision"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_scanner",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_scanner"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_air",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_air"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_backpack",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_backpack"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_jetpack",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_jetpack"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_shield",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_shield"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_speed",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_speed"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_mining",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_mining"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_jump_jets",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_jump_jets"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_soft_landing",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_soft_landing"
+                }
+            },
+            {
+                "when": "cyberente:suit_module_magnet",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_magnet"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/echo_shard"
+        }
+    }
+}

@@ -1235,6 +1235,87 @@
         "cyberente.space_coin": {
             "textures": "textures/item/space_coin"
         },
+        "cyberente.suit_leather_helmet": {
+            "textures": "textures/item/suit_leather_helmet"
+        },
+        "cyberente.suit_leather_chestplate": {
+            "textures": "textures/item/suit_leather_chestplate"
+        },
+        "cyberente.suit_leather_leggings": {
+            "textures": "textures/item/suit_leather_leggings"
+        },
+        "cyberente.suit_leather_boots": {
+            "textures": "textures/item/suit_leather_boots"
+        },
+        "cyberente.suit_leather_chestplate_backpack": {
+            "textures": "textures/item/suit_leather_chestplate_backpack"
+        },
+        "cyberente.suit_iron_helmet": {
+            "textures": "textures/item/suit_iron_helmet"
+        },
+        "cyberente.suit_iron_chestplate": {
+            "textures": "textures/item/suit_iron_chestplate"
+        },
+        "cyberente.suit_iron_leggings": {
+            "textures": "textures/item/suit_iron_leggings"
+        },
+        "cyberente.suit_iron_boots": {
+            "textures": "textures/item/suit_iron_boots"
+        },
+        "cyberente.suit_iron_chestplate_backpack": {
+            "textures": "textures/item/suit_iron_chestplate_backpack"
+        },
+        "cyberente.suit_diamond_helmet": {
+            "textures": "textures/item/suit_diamond_helmet"
+        },
+        "cyberente.suit_diamond_chestplate": {
+            "textures": "textures/item/suit_diamond_chestplate"
+        },
+        "cyberente.suit_diamond_leggings": {
+            "textures": "textures/item/suit_diamond_leggings"
+        },
+        "cyberente.suit_diamond_boots": {
+            "textures": "textures/item/suit_diamond_boots"
+        },
+        "cyberente.suit_diamond_chestplate_backpack": {
+            "textures": "textures/item/suit_diamond_chestplate_backpack"
+        },
+        "cyberente.suit_chestplate_backpack": {
+            "textures": "textures/item/suit_chestplate_backpack"
+        },
+        "cyberente.suit_module_night_vision": {
+            "textures": "textures/item/suit_module_night_vision"
+        },
+        "cyberente.suit_module_scanner": {
+            "textures": "textures/item/suit_module_scanner"
+        },
+        "cyberente.suit_module_air": {
+            "textures": "textures/item/suit_module_air"
+        },
+        "cyberente.suit_module_backpack": {
+            "textures": "textures/item/suit_module_backpack"
+        },
+        "cyberente.suit_module_jetpack": {
+            "textures": "textures/item/suit_module_jetpack"
+        },
+        "cyberente.suit_module_shield": {
+            "textures": "textures/item/suit_module_shield"
+        },
+        "cyberente.suit_module_speed": {
+            "textures": "textures/item/suit_module_speed"
+        },
+        "cyberente.suit_module_mining": {
+            "textures": "textures/item/suit_module_mining"
+        },
+        "cyberente.suit_module_jump_jets": {
+            "textures": "textures/item/suit_module_jump_jets"
+        },
+        "cyberente.suit_module_soft_landing": {
+            "textures": "textures/item/suit_module_soft_landing"
+        },
+        "cyberente.suit_module_magnet": {
+            "textures": "textures/item/suit_module_magnet"
+        },
         "cyberente.ship_rocket": {
             "textures": "textures/item/ship_rocket"
         },
