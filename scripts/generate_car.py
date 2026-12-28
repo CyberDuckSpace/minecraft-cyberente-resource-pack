@@ -45,6 +45,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import bedrock_lights  # noqa: E402
 from car_design import design  # noqa: E402
 from car_render import cuboid, render, shrink, write_png  # noqa: E402
 from car_textures import FIXED_COLORS, MATERIALS, TILE, tile  # noqa: E402
@@ -328,11 +329,21 @@ def bedrock_geometry() -> None:
             bedrock_attachable(model, color)
 
 
+def is_lamp(part) -> bool:
+    """Scheinwerfer und Rücklichter; die Rettungsringe der Boote haben dieselbe Farbe, hängen aber an der Seite."""
+    return part.role == "headlight" or part.role == "taillight" and part.size[0] > part.size[2]
+
+
+def bedrock_bone(part) -> str:
+    if part.role == "glass":
+        return "car_glass"
+    return "car_lamps" if is_lamp(part) else MOUTH_BONES.get(part.mouth, "car_body")
+
+
 def bedrock_model_geometry(model: str, parts) -> None:
-    bones = {"car_body": [], **{bone: [] for bone in MOUTH_BONES.values()}, "car_glass": []}
+    bones = {"car_body": [], "car_lamps": [], **{bone: [] for bone in MOUTH_BONES.values()}, "car_glass": []}
     for part in parts:
-        bone = "car_glass" if part.role == "glass" else MOUTH_BONES.get(part.mouth, "car_body")
-        bones[bone].append(bedrock_cube(part, DRIVERS[model]))
+        bones[bedrock_bone(part)].append(bedrock_cube(part, DRIVERS[model]))
     geometry = {
         "format_version": "1.16.0",
         "minecraft:geometry": [
@@ -351,7 +362,7 @@ def bedrock_model_geometry(model: str, parts) -> None:
                         "binding": "c.item_slot == 'head' ? 'head' : q.item_slot_to_bone_name(c.item_slot)",
                         "pivot": [0, 0, 0],
                     },
-                    # car_glass bekommt im Render-Controller das halbtransparente Material
+                    # Im Render-Controller wird car_glass halbtransparent, und car_lamps leuchtet
                     *(
                         {"name": bone, "parent": "car", "pivot": [0, 0, 0], "cubes": cubes}
                         for bone, cubes in bones.items()
@@ -383,17 +394,10 @@ def bedrock_shared() -> None:
     }
     write_json(ROOT / "bedrock/animations/cyberente.car.animation.json", animations)
 
-    controllers = {
-        "format_version": "1.10.0",
-        "render_controllers": {
-            "controller.render.cyberente.car": {
-                "geometry": "Geometry.default",
-                "materials": [{"*": "Material.default"}, {"car_glass": "Material.glass"}],
-                "textures": ["Texture.default"],
-            }
-        },
-    }
-    write_json(ROOT / "bedrock/render_controllers/cyberente.car.render_controllers.json", controllers)
+    write_json(
+        ROOT / "bedrock/render_controllers/cyberente.car.render_controllers.json",
+        bedrock_lights.render_controllers("car", "car_glass", ["car_lamps"]),
+    )
 
 
 def bedrock_attachable(model: str, color: str) -> None:
@@ -421,7 +425,7 @@ def bedrock_attachable(model: str, color: str) -> None:
                     "head": "animation.cyberente.car.head",
                     "hide": "animation.cyberente.car.hide",
                 },
-                "render_controllers": ["controller.render.cyberente.car"],
+                "render_controllers": ["controller.render.cyberente.car.lamps", "controller.render.cyberente.car"],
             }
         },
     }

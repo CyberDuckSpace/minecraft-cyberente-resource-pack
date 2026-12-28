@@ -20,7 +20,7 @@ Writes or updates:
 - bedrock/models/entity/geometry.cyberente.<ship>.geo.json              geometry
 - bedrock/animations/cyberente.ship.animation.json                      on the head / hide
 - bedrock/attachables/cyberente.<ship>_<color>.json, cyberente.ufo_<color>.json
-- bedrock/render_controllers/cyberente.ship.render_controllers.json     translucent glass, the rest opaque
+- bedrock/render_controllers/cyberente.ship.render_controllers.json     translucent glass, glowing lamps, fire
 - bedrock/textures/entity/ship/, bedrock/textures/item/ship/            textures, icons
 - bedrock/textures/item_texture.json, geysermc/geyser_mappings.json     entries of the ships
 
@@ -37,10 +37,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import bedrock_lights  # noqa: E402
 import generate_ufo as ufo  # noqa: E402
 from car_render import cuboid, render, shrink  # noqa: E402
 from generate_ufo import mix, noise, r, shade, write_json, write_png  # noqa: E402
-from ship_design import SHIPS  # noqa: E402
+from ship_design import ENGINES, SHIPS  # noqa: E402
 
 # The colors of the concrete the ships are made of without the pack (CarColors in the plugin), as in generate_car.py
 COLORS = {
@@ -81,6 +82,8 @@ LIGHTS = {
     "green": (0x4C, 0xFF, 0x6A),
     "orange": (0xFF, 0x8A, 0x1E),
 }
+# The fire of engines with this glow, as in the Java mod
+FIRE = {"cyan": (0x59, 0xBF, 0xFF), "orange": (0xFF, 0x84, 0x26)}
 GLASS = {"glass": (0x8F, 0xDC, 0xF5), "glass_green": (0x8C, 0xF0, 0xA8)}
 PAINTED = ("paint", "container_paint")
 CONTAINER = (0x9A, 0xA3, 0xAE)
@@ -345,8 +348,15 @@ def bedrock_cube(part, atlas: Atlas) -> dict:
 
 
 def bedrock_geometry(name: str, parts, atlas: Atlas) -> None:
-    def bone(bone_name: str, cubes) -> dict:
-        return {"name": bone_name, "parent": "ship", "pivot": [0, 0, 0], "cubes": [bedrock_cube(p, atlas) for p in cubes]}
+    def bone(bone_name: str, cubes: list, pivot=(0, 0, 0)) -> dict:
+        return {"name": bone_name, "parent": "ship", "pivot": list(pivot), "cubes": cubes}
+
+    def cubes(roles) -> list:
+        return [bedrock_cube(part, atlas) for part in parts if part.role in roles]
+
+    engine = ENGINES[name]
+    fire = [bedrock_lights.cube(part, atlas.size) for part in bedrock_lights.fire(engine.nozzles(), engine.width())]
+    solid = {part.role for part in parts} - set(GLASS) - set(LIGHTS)
 
     write_json(
         ROOT / f"bedrock/models/entity/geometry.cyberente.{name}.geo.json",
@@ -358,7 +368,7 @@ def bedrock_geometry(name: str, parts, atlas: Atlas) -> None:
                         "identifier": f"geometry.cyberente.{name}",
                         "texture_width": atlas.size,
                         "texture_height": atlas.size,
-                        "visible_bounds_width": 9,
+                        "visible_bounds_width": 13,  # with the fire
                         "visible_bounds_height": 5,
                         "visible_bounds_offset": [0, 1, 0],
                     },
@@ -368,9 +378,12 @@ def bedrock_geometry(name: str, parts, atlas: Atlas) -> None:
                             "binding": "c.item_slot == 'head' ? 'head' : q.item_slot_to_bone_name(c.item_slot)",
                             "pivot": [0, 0, 0],
                         },
-                        bone("ship_hull", [part for part in parts if part.role not in GLASS]),
-                        # Own bone: gets the translucent material in the render controller
-                        bone("ship_glass", [part for part in parts if part.role in GLASS]),
+                        # Own bones: the render controllers draw them in another way
+                        bone("ship_hull", cubes(solid)),
+                        bone("ship_lamps", cubes(LIGHTS)),
+                        bone("ship_glass", cubes(GLASS)),
+                        # Its pivot is at the nozzles: there the fire starts when it gets longer
+                        bone("ship_fire", fire, (0, 0, r(-engine.nozzles()[0][2] * 16))),
                     ],
                 }
             ],
@@ -391,25 +404,24 @@ def bedrock_shared() -> None:
                 },
                 # In the hand or in first person: do not show it
                 "animation.cyberente.ship.hide": {"loop": True, "bones": {"ship": {"scale": 0}}},
+                "animation.cyberente.ship.fire": bedrock_lights.fire_animation("ship_fire"),
             },
         },
     )
     write_json(
         ROOT / "bedrock/render_controllers/cyberente.ship.render_controllers.json",
-        {
-            "format_version": "1.10.0",
-            "render_controllers": {
-                "controller.render.cyberente.ship": {
-                    "geometry": "Geometry.default",
-                    "materials": [{"*": "Material.default"}, {"ship_glass": "Material.glass"}],
-                    "textures": ["Texture.default"],
-                }
-            },
-        },
+        bedrock_lights.render_controllers("ship", "ship_glass", ["ship_lamps"], {"ship_fire": "v.fire > 0.0"}),
     )
+    for glow in {engine.glow for engine in ENGINES.values()}:
+        write_png(ROOT / f"bedrock/{fire_texture(glow)}.png", bedrock_lights.texture(FIRE[glow], FIRE[glow]))
+
+
+def fire_texture(glow: str) -> str:
+    return f"textures/entity/ship/fire_{glow}"
 
 
 def bedrock_attachable(name: str, model: str) -> None:
+    engine = ENGINES[model]
     write_json(
         ROOT / f"bedrock/attachables/cyberente.{name}.json",
         {
@@ -420,22 +432,32 @@ def bedrock_attachable(name: str, model: str) -> None:
                     "materials": {
                         "default": "entity_alphatest_one_sided",
                         "glass": "entity_alphablend",
+                        "light": bedrock_lights.LIGHT_MATERIAL,
                         "enchanted": "entity_alphatest_glint",
                     },
                     "textures": {
                         "default": f"textures/entity/ship/{name}",
+                        "light": fire_texture(engine.glow),
                         "enchanted": "textures/misc/enchanted_item_glint",
                     },
                     "geometry": {"default": f"geometry.cyberente.{model}"},
                     "scripts": {
-                        "pre_animation": ["v.head = c.item_slot == 'head' && !c.is_first_person;"],
-                        "animate": [{"head": "v.head"}, {"hide": "!v.head"}],
+                        "pre_animation": [
+                            "v.head = c.item_slot == 'head' && !c.is_first_person;",
+                            *bedrock_lights.fire_variables(engine.top_speed),
+                        ],
+                        "animate": [{"head": "v.head"}, {"fire": "v.head"}, {"hide": "!v.head"}],
                     },
                     "animations": {
                         "head": "animation.cyberente.ship.head",
+                        "fire": "animation.cyberente.ship.fire",
                         "hide": "animation.cyberente.ship.hide",
                     },
-                    "render_controllers": ["controller.render.cyberente.ship"],
+                    "render_controllers": [
+                        "controller.render.cyberente.ship.lamps",
+                        "controller.render.cyberente.ship",
+                        "controller.render.cyberente.ship.lights",
+                    ],
                 }
             },
         },
@@ -573,6 +595,8 @@ def bedrock_quads(name: str) -> list:
     image = read_png(ROOT / f"bedrock/{description['textures']['default']}.png")
     quads = []
     for bone in read(f"bedrock/models/entity/geometry.cyberente.{model}.geo.json")["minecraft:geometry"][0]["bones"]:
+        if bone["name"] == "ship_fire":
+            continue  # has its own texture and is only there in flight
         for cube in bone.get("cubes", []):
             (x, y, z), size = cube["origin"], cube["size"]
             faces = {}

@@ -1,6 +1,24 @@
 {
     "format_version": "1.10.0",
     "render_controllers": {
+        "controller.render.cyberente.ship.lamps": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Texture.default"],
+            "part_visibility": [
+                {
+                    "*": false
+                },
+                {
+                    "ship_lamps": true
+                }
+            ],
+            "ignore_lighting": true
+        },
         "controller.render.cyberente.ship": {
             "geometry": "Geometry.default",
             "materials": [
@@ -11,7 +29,42 @@
                     "ship_glass": "Material.glass"
                 }
             ],
-            "textures": ["Texture.default"]
+            "textures": ["Texture.default"],
+            "part_visibility": [
+                {
+                    "*": true
+                },
+                {
+                    "ship_lamps": false
+                },
+                {
+                    "ship_fire": false
+                }
+            ]
+        },
+        "controller.render.cyberente.ship.lights": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.light"
+                }
+            ],
+            "textures": ["Texture.light"],
+            "part_visibility": [
+                {
+                    "*": false
+                },
+                {
+                    "ship_fire": "v.fire > 0.0"
+                }
+            ],
+            "color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": "1.0"
+            },
+            "ignore_lighting": true
         }
     }
 }

@@ -1,6 +1,24 @@
 {
     "format_version": "1.10.0",
     "render_controllers": {
+        "controller.render.cyberente.car.lamps": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Texture.default"],
+            "part_visibility": [
+                {
+                    "*": false
+                },
+                {
+                    "car_lamps": true
+                }
+            ],
+            "ignore_lighting": true
+        },
         "controller.render.cyberente.car": {
             "geometry": "Geometry.default",
             "materials": [
@@ -11,7 +29,15 @@
                     "car_glass": "Material.glass"
                 }
             ],
-            "textures": ["Texture.default"]
+            "textures": ["Texture.default"],
+            "part_visibility": [
+                {
+                    "*": true
+                },
+                {
+                    "car_lamps": false
+                }
+            ]
         }
     }
 }

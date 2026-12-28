@@ -9,7 +9,7 @@ Rotations are multiples of 22.5 degrees, right-handed around an axis of the ship
 """
 
 import math
-from dataclasses import dataclass, replace
+from dataclasses import astuple, dataclass, replace
 
 # Faces that would lie exactly on each other flicker: such parts differ by this much
 GAP = 0.006
@@ -56,14 +56,45 @@ def tube(role, x, y, z, radius, length) -> list:
     return parts
 
 
-def engine(x, y, z, radius, length, glow) -> list:
-    """A nozzle that ends at z, with a ring around it and fire inside."""
+@dataclass(frozen=True)
+class Engine:
+    """The nozzles of a ship end at z. The one at x is there on both sides, unless it is in the middle."""
+
+    x: float
+    y: float
+    z: float
+    radius: float
+    glow: str
+    # Of the ship in blocks per tick, 0.9 times the pace in the plugin (ShipKind)
+    top_speed: float
+
+    def nozzles(self) -> list:
+        """The middle of each opening, a little outside of the glow in it."""
+        return [(x, self.y, self.z - 0.05) for x in sorted({self.x, -self.x})]
+
+    def width(self) -> float:
+        """Of the glow."""
+        return 2 * self.radius * NOZZLE
+
+
+NOZZLE = 0.72
+ENGINES = {
+    "ship_scout": Engine(0, 0.98, -2.42, 0.5, "cyan", 1.62),
+    "ship_rescue": Engine(0.72, 1.3, -3.2, 0.36, "cyan", 0.81),
+    "ship_freighter": Engine(0.8, 0.5, -3.4, 0.27, "orange", 0.54),
+    "ship_fighter": Engine(0.5, 0.92, -3.1, 0.42, "orange", 1.17),
+}
+
+
+def engine(ship: str, length: float) -> list:
+    """A nozzle with a ring around it and a glow inside."""
+    x, y, z, radius, glow, _ = astuple(ENGINES[ship])
     middle = z + length / 2
     return (
         tube("dark", x, y, middle, radius, length)
         + tube("trim", x, y, z + length - 0.1, radius + 0.05, 0.12)
         + tube("trim", x, y, z + 0.09, radius + 0.04, 0.1)
-        + tube(glow, x, y, z - 0.01, radius * 0.72, 0.03)
+        + tube(glow, x, y, z - 0.01, radius * NOZZLE, 0.03)
     )
 
 
@@ -139,7 +170,7 @@ SCOUT = (
     + box("green", -2.02, 0.7, -0.93, 0.1, 0.1, 0.12)
     + box("paint", 0, 1.74, -1.72, 0.1, 0.74, 0.62, "x", -22.5)
     + box("white", 0, 2.0, -1.83, 0.11, 0.14, 0.63, "x", -22.5)
-    + engine(0, 0.98, -2.42, 0.5, 1.0, "cyan")
+    + engine("ship_scout", 1.0)
     + both(box("trim", 0.58, 0.05, -0.2, 0.12, 0.1, 2.2) + box("dark", 0.58, 0.27, 0.45, 0.09, 0.36, 0.12) + box("dark", 0.58, 0.27, -0.95, 0.09, 0.36, 0.12))
 )
 
@@ -189,7 +220,7 @@ RESCUE = (
     + box("signal", 0, 1.72, -2.24, 2.66, 0.12, 1.05)
     + box("vent", 0, 2.02, -2.24, 1.6, 0.05, 0.6)
     + both(box("heart", 1.325, 1.36, -2.24, 0.03, 0.56, 0.56))
-    + both(engine(0.72, 1.3, -3.2, 0.36, 0.55, "cyan"))
+    + both(engine("ship_rescue", 0.55))
     + box("heart", 0, 1.32, -2.765, 0.52, 0.52, 0.03)
     + both(rescue_box(1.14) + rescue_box(-1.28))
     + both(box("trim", 0.95, 0.05, -0.2, 0.16, 0.1, 3.8) + box("dark", 0.95, 0.24, 1.0, 0.12, 0.34, 0.16) + box("dark", 0.95, 0.24, -1.5, 0.12, 0.34, 0.16))
@@ -258,7 +289,7 @@ FREIGHTER = (
             )
         ]
     )
-    + both(engine(0.8, 0.5, -3.4, 0.27, 0.42, "orange"))
+    + both(engine("ship_freighter", 0.42))
     + both(box("dark", 0.95, 0.16, 1.7, 0.24, 0.36, 0.3) + box("trim", 0.95, 0.04, 1.7, 0.46, 0.08, 0.56) + box("dark", 0.95, 0.16, -1.7, 0.24, 0.36, 0.3) + box("trim", 0.95, 0.04, -1.7, 0.46, 0.08, 0.56))
 )
 
@@ -303,7 +334,7 @@ FIGHTER = (
         # Tail
         + box("paint", 0.98, 1.62, -2.3, 0.1, 1.0, 0.86, "z", -22.5)
         + box("yellow_paint", 1.13, 1.98, -2.3, 0.11, 0.16, 0.87, "z", -22.5)
-        + engine(0.5, 0.92, -3.1, 0.42, 1.2, "orange")
+        + engine("ship_fighter", 1.2)
         + box("dark", 0.42, 0.24, -1.3, 0.1, 0.44, 0.12)
         + box("trim", 0.42, 0.05, -1.3, 0.18, 0.1, 0.5)
     )

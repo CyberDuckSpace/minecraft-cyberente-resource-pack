@@ -32,7 +32,10 @@
                 "head": "animation.cyberente.car.head",
                 "hide": "animation.cyberente.car.hide"
             },
-            "render_controllers": ["controller.render.cyberente.car"]
+            "render_controllers": [
+                "controller.render.cyberente.car.lamps",
+                "controller.render.cyberente.car"
+            ]
         }
     }
 }

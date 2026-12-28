@@ -21,8 +21,9 @@ Writes or updates:
 - bedrock/animations/cyberente.ufo.animation.json              on the head / spin the ring / hide
 - bedrock/attachables/cyberente.ufo.json                       attachable
 - bedrock/render_controllers/cyberente.ufo.render_controllers.json
-                                                               translucent glass, the rest opaque
+                                                               translucent glass, glowing lamps, soft light
 - bedrock/textures/entity/ufo.png                              texture atlas (same as Java)
+- bedrock/textures/entity/ufo_light.png                        soft light
 - bedrock/textures/item/ufo.png                                inventory icon (both editions)
 - bedrock/textures/item_texture.json                           icon entry cyberente.ufo
 - geysermc/geyser_mappings.json                                entries under minecraft:paper and nether_star
@@ -46,6 +47,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import bedrock_lights  # noqa: E402
 import car_render  # noqa: E402
 
 NAME = "ufo"
@@ -223,6 +225,16 @@ HULL = (
 )
 # Only here is the lower step of the ring below y 0.35, so it stays clear of the lights
 RING = slab("dark", 1.5, 0.35, 0.5) + slab("dark", 1.0, 0.2, 0.35) + ring_lights()
+
+# Soft light on Bedrock, in blocks and like in the Java mod: around the lamps, and green below the UFO
+LAMP_SHINE, RING_SHINE = 0.9, 0.8
+SHINE_GAP = 0.14  # a little outside of the lamp
+# Above the ground when it stands. Higher than in the mod: how high the armor stand sits is not exactly known
+POOL_HEIGHT = 0.12
+POOL_WIDTH = 6.0
+SHINE_COLOR, POOL_COLOR = (0xD8, 0xF7, 0xFF), (0x7D, 0xFF, 0xB2)
+# Goes up and down once in 2.5 seconds
+SHINE_STRENGTH = "0.5 + 0.12 * math.sin(q.life_time * 144.0)"
 
 GLOWING = {"red", "yellow", "blue", "cyan", "green", "front_line"}
 
@@ -575,6 +587,8 @@ def preview(path: Path) -> None:
 
 # ---------------------------------------------------------------- Bedrock
 
+LIGHT_TEXTURE = f"textures/entity/{NAME}_light"
+
 # Bedrock models look north (-Z), and in the geometry file "east" is the face at the smallest x
 BEDROCK_FACES = {"+x": "east", "-x": "west", "+y": "up", "-y": "down", "+z": "north", "-z": "south"}
 
@@ -599,9 +613,29 @@ def bedrock_cube(part) -> dict:
     }
 
 
+def shine(parts, size: float) -> list:
+    """The soft light around the lamps in these parts."""
+    lights = []
+    for role, x, y, z, _ in parts:
+        if role not in GLOWING - {"front_line"}:
+            continue
+        middle = [sum(side) / 2 for side in (x, y, z)]
+        distance = math.hypot(middle[0], middle[2])
+        outside = 1 + SHINE_GAP / distance if distance else 1
+        lights += bedrock_lights.shine((middle[0] * outside, middle[1], middle[2] * outside), size)
+    return lights
+
+
 def bedrock_geometry() -> None:
-    def bone(name: str, parts) -> dict:
-        return {"name": name, "parent": NAME, "pivot": [0, 0, 0], "cubes": [bedrock_cube(p) for p in parts]}
+    def bone(name: str, cubes: list, parent: str = NAME) -> dict:
+        # The pivot is on the vertical axis: the ring turns in place
+        return {"name": name, "parent": parent, "pivot": [0, 0, 0], "cubes": cubes}
+
+    def model(parts, glowing: bool) -> list:
+        return [bedrock_cube(p) for p in parts if p[0] != "glass" and (p[0] in GLOWING) == glowing]
+
+    def light(parts) -> list:
+        return [bedrock_lights.cube(part, ATLAS) for part in parts]
 
     write_json(
         ROOT / f"bedrock/models/entity/geometry.cyberente.{NAME}.geo.json",
@@ -623,11 +657,14 @@ def bedrock_geometry() -> None:
                             "binding": "c.item_slot == 'head' ? 'head' : q.item_slot_to_bone_name(c.item_slot)",
                             "pivot": [0, 0, 0],
                         },
-                        bone("ufo_hull", [p for p in HULL if p[0] != "glass"]),
-                        # Its pivot is on the vertical axis: the ring turns in place
-                        bone("ufo_ring", RING),
-                        # Own bone: gets the translucent material in the render controller
-                        bone("ufo_glass", [p for p in HULL if p[0] == "glass"]),
+                        # Own bones: the render controllers draw them in another way
+                        bone("ufo_hull", model(HULL, False)),
+                        bone("ufo_lamps", model(HULL, True)),
+                        bone("ufo_ring", model(RING, False)),
+                        bone("ufo_ring_lamps", model(RING, True), "ufo_ring"),
+                        bone("ufo_glass", [bedrock_cube(p) for p in HULL if p[0] == "glass"]),
+                        bone("ufo_shine", light(shine(HULL, LAMP_SHINE) + bedrock_lights.pool(POOL_HEIGHT, POOL_WIDTH))),
+                        bone("ufo_ring_shine", light(shine(RING, RING_SHINE)), "ufo_ring"),
                     ],
                 }
             ],
@@ -658,17 +695,15 @@ def bedrock_shared() -> None:
     )
     write_json(
         ROOT / f"bedrock/render_controllers/cyberente.{NAME}.render_controllers.json",
-        {
-            "format_version": "1.10.0",
-            "render_controllers": {
-                f"controller.render.cyberente.{NAME}": {
-                    "geometry": "Geometry.default",
-                    "materials": [{"*": "Material.default"}, {"ufo_glass": "Material.glass"}],
-                    "textures": ["Texture.default"],
-                }
-            },
-        },
+        bedrock_lights.render_controllers(
+            NAME,
+            "ufo_glass",
+            ["ufo_lamps", "ufo_ring_lamps"],
+            {"ufo_shine": True, "ufo_ring_shine": True},
+            SHINE_STRENGTH,
+        ),
     )
+    write_png(ROOT / f"bedrock/{LIGHT_TEXTURE}.png", bedrock_lights.texture(SHINE_COLOR, POOL_COLOR))
 
 
 def bedrock_attachable(name: str, texture: str) -> None:
@@ -683,10 +718,12 @@ def bedrock_attachable(name: str, texture: str) -> None:
                     "materials": {
                         "default": "entity_alphatest_one_sided",
                         "glass": "entity_alphablend",
+                        "light": bedrock_lights.LIGHT_MATERIAL,
                         "enchanted": "entity_alphatest_glint",
                     },
                     "textures": {
                         "default": texture,
+                        "light": LIGHT_TEXTURE,
                         "enchanted": "textures/misc/enchanted_item_glint",
                     },
                     "geometry": {"default": f"geometry.cyberente.{NAME}"},
@@ -699,7 +736,11 @@ def bedrock_attachable(name: str, texture: str) -> None:
                         "spin": f"animation.cyberente.{NAME}.spin",
                         "hide": f"animation.cyberente.{NAME}.hide",
                     },
-                    "render_controllers": [f"controller.render.cyberente.{NAME}"],
+                    "render_controllers": [
+                        f"controller.render.cyberente.{NAME}.lamps",
+                        f"controller.render.cyberente.{NAME}",
+                        f"controller.render.cyberente.{NAME}.lights",
+                    ],
                 }
             },
         },

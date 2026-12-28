@@ -16,6 +16,18 @@
                     "scale": 0
                 }
             }
+        },
+        "animation.cyberente.ship.fire": {
+            "loop": true,
+            "bones": {
+                "ship_fire": {
+                    "scale": [
+                        1.0,
+                        1.0,
+                        "v.fire * (1.0 + 0.09 * (math.sin(q.anim_time * 2400.0) + math.sin(q.anim_time * 1490.0)))"
+                    ]
+                }
+            }
         }
     }
 }
