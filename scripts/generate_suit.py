@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
 """
-Generates the space suit of the plugin: helmet with a mirrored gold visor, chestplate with control panel and
-backpack, leggings and boots. The base items are netherite armor, which is what players without the pack see.
+Generates the space suits of the plugin: helmet with a mirrored visor, chestplate with control panel, leggings and boots,
+from leather, iron, diamond and netherite armor. Stripes and visor have another color for each material. Every
+chestplate also exists with a backpack.
 
-The plugin gives a piece the item model ``cyberente:suit_<piece>`` (icon) and the equipment asset
-``cyberente:suit`` (worn), but only for players with this pack. Bedrock (Geyser) shows the item model as a custom
-item with an attachable; both editions share the layout of the armor textures (64x32).
+What players without the pack see is the armor itself. The plugin gives a part the item model ``cyberente:<suit>_<piece>``
+(icon) and the equipment asset ``cyberente:<suit>`` (worn), with ``_backpack`` at the end if there is one, but only for
+players with this pack. ``<suit>`` is ``suit`` for netherite, else ``suit_<material>``. Bedrock (Geyser) shows the item model
+as a custom item with an attachable; both editions share the layout of the armor textures (64x32). Java has no shape for a
+backpack, it is painted on the back; on Bedrock it is a box with a texture of its own.
 
 Writes or updates:
 
-- java/assets/cyberente/equipment/suit.json                         worn on Java
-- java/assets/cyberente/textures/entity/equipment/humanoid*/suit.png    textures (leggings have their own)
+- java/assets/cyberente/equipment                                   worn on Java
+- java/assets/cyberente/textures/entity/equipment/humanoid*         textures (leggings have their own)
 - java/assets/cyberente/items, models/item, textures/item           icons
-- bedrock/attachables/cyberente.suit_<piece>.json                   worn on Bedrock
+- bedrock/attachables                                               worn on Bedrock
+- bedrock/models/entity/geometry.cyberente.suit_backpack.geo.json   chestplate with backpack on Bedrock
 - bedrock/textures/entity/suit*.png, bedrock/textures/item          textures and icons
 - bedrock/textures/item_texture.json, geysermc/geyser_mappings.json    entries
 
 Run from the repo root: ``python3 -I scripts/generate_suit.py && pnpm format``. ``--preview <file>`` only draws the
-suit from the front and the back. No dependencies besides the standard library.
+suits from the front and the back. No dependencies besides the standard library.
 """
 
 import json
@@ -27,15 +31,22 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 
-NAME = "suit"
-# Piece: base item, armor points (like netherite; Bedrock shows them itself), what Bedrock calls the layer it hides
-PIECES = {
-    "helmet": ("minecraft:netherite_helmet", 3, "helmet"),
-    "chestplate": ("minecraft:netherite_chestplate", 8, "chest"),
-    "leggings": ("minecraft:netherite_leggings", 6, "leg"),
-    "boots": ("minecraft:netherite_boots", 3, "boot"),
+from car_render import cuboid, render  # noqa: E402
+
+# Piece: what Bedrock calls the layer it hides
+PIECES = {"helmet": "helmet", "chestplate": "chest", "leggings": "leg", "boots": "boot"}
+
+# Name of the suit: base item, armor points of the pieces (Bedrock shows them itself), stripes, visor, its reflection and
+# its shadow
+MATERIALS = {
+    "suit_leather": ("leather", (1, 3, 2, 1), (0x8C, 0x55, 0x30), (0x7C, 0x8A, 0x99), (0xD3, 0xDC, 0xE4), (0x4C, 0x57, 0x63)),
+    "suit_iron": ("iron", (2, 6, 5, 2), (0x55, 0x74, 0xA6), (0x6C, 0xA6, 0xDC), (0xDB, 0xF0, 0xFF), (0x3A, 0x66, 0x97)),
+    "suit_diamond": ("diamond", (3, 8, 6, 3), (0x1F, 0xB8, 0xAE), (0x3F, 0xD9, 0xCB), (0xD8, 0xFF, 0xF8), (0x1B, 0x85, 0x80)),
+    "suit": ("netherite", (3, 8, 6, 3), (0xF2, 0x7A, 0x1E), (0xF6, 0xB9, 0x3B), (0xFF, 0xE3, 0x8C), (0xB8, 0x77, 0x1C)),
 }
+BACKPACK = "_backpack"
 
 WIDTH, HEIGHT = 64, 32
 CLEAR = (0, 0, 0, 0)
@@ -45,13 +56,12 @@ COLORS = {
     "s": (0xC3, 0xC9, 0xD2),  # seam
     "g": (0x8B, 0x93, 0xA0),  # gray parts
     "d": (0x3A, 0x40, 0x4B),  # dark parts
-    "o": (0xF2, 0x7A, 0x1E),  # stripes
-    "y": (0xF6, 0xB9, 0x3B),  # visor
-    "Y": (0xFF, 0xE3, 0x8C),  # visor, reflection
-    "a": (0xB8, 0x77, 0x1C),  # visor, shadow
     "c": (0x3F, 0xE6, 0xF5),  # lights
     "r": (0xF0, 0x3C, 0x35),
     "b": (0x2F, 0x6F, 0xE0),  # badge
+    "p": (0x6F, 0x7B, 0x45),  # backpack
+    "P": (0x4C, 0x56, 0x2E),  # backpack, seams and straps
+    "m": (0x9C, 0x86, 0x5A),  # rolled mat
 }
 
 # ---------------------------------------------------------------- Worn
@@ -101,6 +111,34 @@ ARM = {
     "up": ["wwww", "wggw", "wggw", "wwww"],
     "down": ["dddd"] * 4,
 }
+# Over the chestplate, only for the backpack: straps in front, on Java the bag on the back
+STRAPS = {
+    "front": [".P....P."] * 9 + ["........"] * 3,
+    "side": ["...."] * 8 + ["PPPP"] + ["...."] * 3,
+    "back": ["........"] * 12,
+}
+BAG = STRAPS | {
+    "back": [
+        ".mmmmmm.",
+        "PmmPmmPP",
+        "PppppppP",
+        "PpPPPPpP",
+        "PppppppP",
+        "PPPPPPPP",
+        "PppppppP",
+        "PpPPPPpP",
+        "PpPooPpP",
+        "PpPPPPpP",
+        "PPPPPPPP",
+        "........",
+    ],
+}
+# The box on Bedrock: size, where its faces are in the texture (the free place of the hat) and what is on them
+BOXES = (
+    ((-3, 13, 3), (6, 9, 3), (32, 0), {"all": ["pppppp", "PPPPPP"] + ["pppppp"] * 7, "side": ["ppp", "PPP"] + ["ppp"] * 7, "up": ["pppppp"] * 3, "down": ["PPPPPP"] * 3}),
+    ((-2, 14, 6), (4, 4, 1), (50, 0), {"all": ["PPPP", "pppp", "poop", "pppp"], "side": ["P", "p", "p", "p"], "up": ["PPPP"], "down": ["PPPP"]}),
+    ((-4, 22, 3.5), (8, 2, 2), (32, 12), {"all": ["mmPmmPmm", "mmPmmPmm"], "side": ["mm", "mm"], "up": ["mmPmmPmm"] * 2, "down": ["mmPmmPmm"] * 2}),
+)
 LEG = {
     "all": ["wwww", "wwww", "wwww", "ssss", "wggw", "wggw", "ssss", "wwww", "wwww", "wwww", "wwww", "wwww"],
     "side": ["wwoo", "wwoo", "wwoo", "ssss", "wwww", "wwww", "ssss", "wwww", "wwww", "wwww", "wwww", "wwww"],
@@ -114,55 +152,72 @@ def noise(x: int, y: int) -> float:
     return ((x * 73 + y * 151 + 11) * 2654435761 % 2**32) / 2**32
 
 
-def color(letter: str, x: int, y: int, light: float = 1.0) -> tuple:
+def palette(suit: str) -> dict:
+    _, _, stripes, visor, reflection, shadow = MATERIALS[suit]
+    return COLORS | {"o": stripes, "y": visor, "Y": reflection, "a": shadow}
+
+
+def color(colors: dict, letter: str, x: int, y: int, light: float = 1.0) -> tuple:
     if letter == ".":
         return CLEAR
     grain = 1.0 if letter in "yYcr" else 0.97 + 0.05 * noise(x, y)
-    return (*(max(0, min(255, round(c * grain * light))) for c in COLORS[letter]), 255)
+    return (*(max(0, min(255, round(c * grain * light))) for c in colors[letter]), 255)
 
 
 def blank(width: int, height: int) -> list:
     return [[CLEAR] * width for _ in range(height)]
 
 
-def paint(image: list, u: int, v: int, rows: list, light: float) -> None:
-    for y, row in enumerate(rows):
-        for x, letter in enumerate(row):
-            image[v + y][u + x] = color(letter, u + x, v + y, light)
-
-
-def box(image: list, u: int, v: int, size: tuple, faces: dict) -> None:
+def box(image: list, colors: dict, u: int, v: int, size: tuple, faces: dict) -> None:
     """The six faces of a box of the player model, unwrapped like in the game."""
-    width, height, depth = size
+    width, _, depth = size
+
+    def paint(left: int, top: int, rows: list, light: float) -> None:
+        for y, row in enumerate(rows):
+            for x, letter in enumerate(row):
+                # What is painted over something leaves the rest as it is
+                if letter != ".":
+                    image[top + y][left + x] = color(colors, letter, left + x, top + y, light)
+
     front = faces.get("front", faces.get("all"))
     side = faces.get("side", faces.get("all"))
     back = faces.get("back", front)
     if "up" in faces:
-        paint(image, u + depth, v, faces["up"], 1.0)
+        paint(u + depth, v, faces["up"], 1.0)
     if "down" in faces:
-        paint(image, u + depth + width, v, faces["down"], 0.8)
+        paint(u + depth + width, v, faces["down"], 0.8)
     # The front edge of a side touches the front: right side at the end of its rows, left side at the start
-    paint(image, u, v + depth, side, 0.93)
-    paint(image, u + depth, v + depth, front, 1.0)
-    paint(image, u + depth + width, v + depth, [row[::-1] for row in side], 0.93)
-    paint(image, u + 2 * depth + width, v + depth, back, 0.96)
+    paint(u, v + depth, side, 0.93)
+    paint(u + depth, v + depth, front, 1.0)
+    paint(u + depth + width, v + depth, [row[::-1] for row in side], 0.93)
+    paint(u + 2 * depth + width, v + depth, back, 0.96)
 
 
-def outer_layer() -> list:
-    """Helmet, chestplate and boots."""
-    image = blank(WIDTH, HEIGHT)
-    box(image, 0, 0, (8, 8, 8), HEAD | {"down": ["ssssssss"] * 8})
-    box(image, 16, 16, (8, 12, 4), BODY)
-    box(image, 40, 16, (4, 12, 4), ARM)
-    box(image, 0, 16, (4, 12, 4), BOOT)
+def outer_layer(suit: str, over: dict | None = None) -> list:
+    """Helmet, chestplate and boots. ``over`` lies on the chestplate."""
+    image, colors = blank(WIDTH, HEIGHT), palette(suit)
+    box(image, colors, 0, 0, (8, 8, 8), HEAD | {"down": ["ssssssss"] * 8})
+    box(image, colors, 16, 16, (8, 12, 4), BODY)
+    if over:
+        box(image, colors, 16, 16, (8, 12, 4), over)
+    box(image, colors, 40, 16, (4, 12, 4), ARM)
+    box(image, colors, 0, 16, (4, 12, 4), BOOT)
     return image
 
 
-def inner_layer() -> list:
+def inner_layer(suit: str) -> list:
     """Leggings."""
-    image = blank(WIDTH, HEIGHT)
-    box(image, 16, 16, (8, 12, 4), HIPS)
-    box(image, 0, 16, (4, 12, 4), LEG)
+    image, colors = blank(WIDTH, HEIGHT), palette(suit)
+    box(image, colors, 16, 16, (8, 12, 4), HIPS)
+    box(image, colors, 0, 16, (4, 12, 4), LEG)
+    return image
+
+
+def backpack_layer(suit: str) -> list:
+    """The chestplate for Bedrock, with the boxes of the backpack."""
+    image, colors = outer_layer(suit, STRAPS), palette(suit)
+    for _, size, (u, v), faces in BOXES:
+        box(image, colors, u, v, size, faces)
     return image
 
 
@@ -244,10 +299,28 @@ ICONS = {
 }
 
 
-def icon(piece: str) -> list:
-    rows = [row.ljust(16, ".")[:16] for row in ICONS[piece]]
+# Over the icon of the chestplate: the bag behind the shoulders and the straps
+ICON_BACKPACK = [
+    ".....mmmmmm.....",
+    "...PPmmPPmmPP...",
+    "................",
+    "....P......P....",
+    "....P......P....",
+    "....P......P....",
+    "....P......P....",
+    "....P......P....",
+    "....P......P....",
+    "....PPPPPPPP....",
+]
+
+
+def icon(suit: str, piece: str, has_backpack: bool = False) -> list:
+    rows, colors = [row.ljust(16, ".")[:16] for row in ICONS[piece]], palette(suit)
+    if has_backpack:
+        over = ICON_BACKPACK + ["." * 16] * (16 - len(ICON_BACKPACK))
+        rows = ["".join(a if a != "." else b for a, b in zip(*pair, strict=True)) for pair in zip(over, rows, strict=True)]
     # The outline is darker than a seam, so white is seen on every background
-    return [[(0x5B, 0x63, 0x70, 255) if c == "s" else color(c, x, y) for x, c in enumerate(row)] for y, row in enumerate(rows)]
+    return [[(0x5B, 0x63, 0x70, 255) if c == "s" else color(colors, c, x, y) for x, c in enumerate(row)] for y, row in enumerate(rows)]
 
 
 # ---------------------------------------------------------------- Files
@@ -273,14 +346,24 @@ def write_png(path: Path, pixels: list) -> None:
     path.write_bytes(png)
 
 
+def items():
+    """Every item: its name, suit, piece and whether it has a backpack."""
+    for suit in MATERIALS:
+        for piece in PIECES:
+            yield f"{suit}_{piece}", suit, piece, False
+        yield f"{suit}_chestplate{BACKPACK}", suit, "chestplate", True
+
+
 def java() -> None:
     assets = ROOT / "java/assets/cyberente"
-    texture = [{"texture": f"cyberente:{NAME}"}]
-    write_json(assets / f"equipment/{NAME}.json", {"layers": {"humanoid": texture, "humanoid_leggings": texture}})
-    write_png(assets / f"textures/entity/equipment/humanoid/{NAME}.png", outer_layer())
-    write_png(assets / f"textures/entity/equipment/humanoid_leggings/{NAME}.png", inner_layer())
-    for piece in PIECES:
-        item = f"{NAME}_{piece}"
+    worn = assets / "textures/entity/equipment"
+    for suit in MATERIALS:
+        for name, over in ((suit, None), (suit + BACKPACK, BAG)):
+            outer, inner = [{"texture": f"cyberente:{name}"}], [{"texture": f"cyberente:{suit}"}]
+            write_json(assets / f"equipment/{name}.json", {"layers": {"humanoid": outer, "humanoid_leggings": inner}})
+            write_png(worn / f"humanoid/{name}.png", outer_layer(suit, over))
+        write_png(worn / f"humanoid_leggings/{suit}.png", inner_layer(suit))
+    for item, suit, piece, has_backpack in items():
         write_json(
             assets / f"items/{item}.json", {"model": {"type": "minecraft:model", "model": f"cyberente:item/{item}"}}
         )
@@ -288,21 +371,62 @@ def java() -> None:
             assets / f"models/item/{item}.json",
             {"parent": "minecraft:item/generated", "textures": {"layer0": f"cyberente:item/{item}"}},
         )
-        write_png(assets / f"textures/item/{item}.png", icon(piece))
+        write_png(assets / f"textures/item/{item}.png", icon(suit, piece, has_backpack))
+
+
+def bedrock_geometry() -> None:
+    """The chestplate of Bedrock itself has no place for more boxes, so this one has its body and arms too."""
+
+    def bone(name: str, pivot: list, cubes: list) -> dict:
+        return {"name": name, "pivot": pivot, "cubes": cubes}
+
+    arm = {"size": [4, 12, 4], "uv": [40, 16], "inflate": 1}
+    body = [{"origin": [-4, 12, -2], "size": [8, 12, 4], "uv": [16, 16], "inflate": 1.01}]
+    body += [{"origin": list(origin), "size": list(size), "uv": list(uv)} for origin, size, uv, _ in BOXES]
+    write_json(
+        ROOT / f"bedrock/models/entity/geometry.cyberente.suit{BACKPACK}.geo.json",
+        {
+            "format_version": "1.12.0",
+            "minecraft:geometry": [
+                {
+                    "description": {
+                        "identifier": f"geometry.cyberente.suit{BACKPACK}",
+                        "texture_width": WIDTH,
+                        "texture_height": HEIGHT,
+                        "visible_bounds_width": 3,
+                        "visible_bounds_height": 4,
+                        "visible_bounds_offset": [0, 1, 0],
+                    },
+                    # Named like those of the player, so they move with them
+                    "bones": [
+                        bone("body", [0, 24, 0], body),
+                        bone("rightArm", [-5, 22, 0], [{"origin": [-8, 12, -2], **arm}]),
+                        bone("leftArm", [5, 22, 0], [{"origin": [4, 12, -2], **arm, "mirror": True}]),
+                    ],
+                }
+            ],
+        },
+    )
 
 
 def bedrock() -> None:
     folder = ROOT / "bedrock"
-    write_png(folder / f"textures/entity/{NAME}.png", outer_layer())
-    write_png(folder / f"textures/entity/{NAME}_leggings.png", inner_layer())
+    for suit in MATERIALS:
+        write_png(folder / f"textures/entity/{suit}.png", outer_layer(suit))
+        write_png(folder / f"textures/entity/{suit}_leggings.png", inner_layer(suit))
+        write_png(folder / f"textures/entity/{suit}{BACKPACK}.png", backpack_layer(suit))
+    bedrock_geometry()
     icons_path = folder / "textures/item_texture.json"
     icons = json.loads(icons_path.read_text(encoding="utf-8"))
     mappings_path = ROOT / "geysermc/geyser_mappings.json"
     mappings = json.loads(mappings_path.read_text(encoding="utf-8"))
-    for piece, (base, armor, layer) in PIECES.items():
-        item = f"{NAME}_{piece}"
-        texture = f"{NAME}_leggings" if piece == "leggings" else NAME
-        # Material, geometry and render controller are those of Bedrock's own armor
+    for base in {f"minecraft:{MATERIALS[suit][0]}_{piece}" for _, suit, piece, _ in items()}:
+        mappings["items"].pop(base, None)
+    for item, suit, piece, has_backpack in items():
+        material, armor = MATERIALS[suit][:2]
+        texture = suit + (BACKPACK if has_backpack else "_leggings" if piece == "leggings" else "")
+        # Material, render controller and mostly the geometry are those of Bedrock's own armor
+        geometry = f"geometry.cyberente.suit{BACKPACK}" if has_backpack else f"geometry.humanoid.armor.{piece}"
         write_json(
             folder / f"attachables/cyberente.{item}.json",
             {
@@ -315,65 +439,88 @@ def bedrock() -> None:
                             "default": f"textures/entity/{texture}",
                             "enchanted": "textures/misc/enchanted_actor_glint",
                         },
-                        "geometry": {"default": f"geometry.humanoid.armor.{piece}"},
-                        "scripts": {"parent_setup": f"variable.{layer}_layer_visible = 0.0;"},
+                        "geometry": {"default": geometry},
+                        "scripts": {"parent_setup": f"variable.{PIECES[piece]}_layer_visible = 0.0;"},
                         "render_controllers": ["controller.render.armor"],
                     }
                 },
             },
         )
-        write_png(folder / f"textures/item/{item}.png", icon(piece))
+        write_png(folder / f"textures/item/{item}.png", icon(suit, piece, has_backpack))
         icons["texture_data"][f"cyberente.{item}"] = {"textures": f"textures/item/{item}"}
-        mappings["items"][base] = [
+        mappings["items"].setdefault(f"minecraft:{material}_{piece}", []).append(
             {
                 "bedrock_identifier": f"cyberente:{item}",
                 "model": f"cyberente:{item}",
                 "type": "definition",
-                "bedrock_options": {"allow_offhand": False, "protection_value": armor},
+                "bedrock_options": {"allow_offhand": False, "protection_value": armor[list(PIECES).index(piece)]},
             }
-        ]
+        )
     write_json(icons_path, icons)
     write_json(mappings_path, mappings)
 
 
 # ---------------------------------------------------------------- Preview
 
+BACKGROUND = (0x55, 0x60, 0x70, 255)
+
+
+def model_box(texture: list, uv: tuple, low: tuple, size: tuple, grow: float = 0.0, mirror: bool = False) -> list:
+    """A box of the player model with its faces unwrapped like in the game. Bedrock's x, so +x is its left arm."""
+    (u, v), (w, h, d) = uv, size
+    faces = {
+        "north": (u + d, v + d, u + d + w, v + d + h, texture),
+        "south": (u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h, texture),
+        "east": (u, v + d, u + d, v + d + h, texture),
+        "west": (u + d + w, v + d, u + 2 * d + w, v + d + h, texture),
+        "up": (u + d, v + d, u + d + w, v, texture),
+        "down": (u + d + w, v, u + d + 2 * w, v + d, texture),
+    }
+    if mirror:
+        faces["east"], faces["west"] = faces["west"], faces["east"]
+        faces = {side: (u1, v0, u0, v1, t) for side, (u0, v0, u1, v1, t) in faces.items()}
+    start = [low[0], low[1], low[2]]
+    return cuboid([c - grow for c in start], [c + s + grow for c, s in zip(start, size, strict=True)], faces)
+
+
+def figure(suit: str, has_backpack: bool, bedrock_shape: bool) -> list:
+    over = (STRAPS if bedrock_shape else BAG) if has_backpack else None
+    outer = backpack_layer(suit) if has_backpack and bedrock_shape else outer_layer(suit, over)
+    helmet, inner = outer_layer(suit), inner_layer(suit)
+    quads = model_box(helmet, (0, 0), (-4, 24, -4), (8, 8, 8), 1)
+    quads += model_box(inner, (16, 16), (-4, 12, -2), (8, 12, 4), 0.5) + model_box(outer, (16, 16), (-4, 12, -2), (8, 12, 4), 1)
+    for x, is_left in ((-8, True), (4, False)):
+        quads += model_box(outer, (40, 16), (x, 12, -2), (4, 12, 4), 1, is_left)
+    for x, is_left in ((-4, True), (0, False)):
+        quads += model_box(inner, (0, 16), (x, 0, -2), (4, 12, 4), 0.5, is_left)
+        quads += model_box(helmet, (0, 16), (x, 0, -2), (4, 12, 4), 1, is_left)
+    if has_backpack and bedrock_shape:
+        for low, size, uv, _ in BOXES:
+            quads += model_box(outer, uv, low, size)
+    return quads
+
 
 def preview(path: Path) -> None:
-    """The suit from the front and the back, and the icons."""
-    outer, inner = outer_layer(), inner_layer()
-    canvas = [[(0x55, 0x60, 0x70, 255)] * 60 for _ in range(36)]
-
-    def copy(image, u, v, width, height, x, y, mirror=False):
-        for dy in range(height):
-            for dx in range(width):
-                pixel = image[v + dy][u + (width - 1 - dx if mirror else dx)]
-                if pixel[3]:
-                    canvas[y + dy][x + dx] = pixel
-
-    for left, back in ((2, False), (22, True)):
-        copy(outer, 24 if back else 8, 8, 8, 8, left + 4, 2)
-        for image in (inner, outer):
-            leg = 12 if back else 4
-            copy(image, leg, 20, 4, 12, left + 4, 22)
-            copy(image, leg, 20, 4, 12, left + 8, 22, True)
-        body = 32 if back else 20
-        copy(inner, body, 20, 8, 12, left + 4, 10)
-        copy(outer, body, 20, 8, 12, left + 4, 10)
-        arm = 52 if back else 44
-        copy(outer, arm, 20, 4, 12, left, 10)
-        copy(outer, arm, 20, 4, 12, left + 12, 10, True)
-    scale = 14
-    big = [[canvas[y // scale][x // scale] for x in range(60 * scale)] for y in range(36 * scale)]
-    for index, piece in enumerate(PIECES):
-        for dy, row in enumerate(icon(piece)):
-            for dx, pixel in enumerate(row):
-                for sy in range(7):
-                    for sx in range(7):
-                        big[12 + index * 120 + dy * 7 + sy][640 + dx * 7 + sx] = (
-                            pixel if pixel[3] else (0x55, 0x60, 0x70, 255)
-                        )
-    write_png(path, big)
+    """A row for each suit: front, back, back with backpack on Java and on Bedrock, and the icons."""
+    cell, scale, size = 230, 5.6, 5
+    lines = []
+    for suit in MATERIALS:
+        views = [(False, False, 200), (False, False, 20), (True, False, 200), (True, False, 20), (True, True, 20), (True, True, 60)]
+        images = [
+            render(figure(suit, bag, shape), cell, cell, scale, yaw, 12, (0, 16, 0)) for bag, shape, yaw in views
+        ]
+        strip = [[BACKGROUND] * (6 * 16 * size) for _ in range(cell)]
+        for index, (_, _, piece, bag) in enumerate(entry for entry in items() if entry[1] == suit):
+            for y, row in enumerate(icon(suit, piece, bag)):
+                for x, pixel in enumerate(row):
+                    for offset in range(size * size):
+                        if pixel[3]:
+                            strip[70 + y * size + offset // size][index * 18 * size + x * size + offset % size] = pixel
+        for y in range(cell):
+            lines.append(
+                [tuple(map(int, p)) if p[3] else BACKGROUND for image in images for p in image[y]] + strip[y]
+            )
+    write_png(path, lines)
 
 
 if __name__ == "__main__":
@@ -382,4 +529,4 @@ if __name__ == "__main__":
     else:
         java()
         bedrock()
-        print("Space suit generated.")
+        print("Space suits generated.")
