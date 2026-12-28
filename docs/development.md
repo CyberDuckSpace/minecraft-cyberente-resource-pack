@@ -16,7 +16,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
 - `pnpm test` führt alle Prüfungen aus:
     - `validate:json` – Items, Modelle und Geyser-Mappings gegen die Schemas in `schemas/` (`scripts/validate-json.mjs`)
     - `check:pack` – Version in `package.json` = `bedrock/manifest.json`, Texturen, Eltern-Modelle, Item-Modelle und Rüstung
-      existieren (`scripts/check-pack.mjs`; Flaggen-Modelle erzeugt das Plugin zur Laufzeit)
+      existieren, ebenso alles, was die Bedrock-Attachables nennen (`scripts/check-pack.mjs`; Flaggen-Modelle erzeugt das Plugin zur Laufzeit)
     - `test:glyphs` – Glyphen Java/Bedrock (`scripts/test_glyphs.py`)
     - `test:logo` – die Dateien des Logos passen zu `images/cyberente.png`
 
@@ -61,6 +61,18 @@ Das Kampfauto hat vorne ein Maul. Auf Java beißt es mit der Zahl in `custom_mod
 | 0,95           | draußen und halb offen (kaut)                              |
 
 Auf Bedrock bleibt es zu: Das Modell erfährt nicht, wann der Server zubeißt.
+
+### 💡 Lichter für Bedrock
+
+`scripts/bedrock_lights.py` macht die Lichter für die Generatoren von Autos, UFO und Raumschiffen. Java-Spieler bekommen sie von der Mod.
+
+- **Lampen** an Autos, Booten, UFO und Schiffen leuchten immer; am Tag fällt das nicht auf.
+- **UFO:** weicher Schein um die Lampen und grünes Licht am Boden darunter.
+- **Schiffe:** Feuer hinter den Düsen, je schneller, desto länger. Unter 35 % der Höchstgeschwindigkeit ist es aus. Die
+  Höchstgeschwindigkeit steht in `ENGINES` (`scripts/ship_design.py`) und muss zu `ShipKind` im Plugin passen.
+
+Das Modell hängt an einem Rüstungsständer. Es kennt dessen Geschwindigkeit, aber nicht, ob jemand fährt, bremst oder ob es
+dunkel ist. Deshalb haben die Autos hier keinen Lichtkegel und keine Bremslichter.
 
 ### 🐄 Mondkuh-Helm
 
