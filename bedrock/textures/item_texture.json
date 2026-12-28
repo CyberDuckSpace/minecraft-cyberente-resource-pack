@@ -1219,6 +1219,9 @@
         },
         "cyberente.held_ufo_cyan": {
             "textures": "textures/item/ship/ufo_cyan"
+        },
+        "cyberente.space_coin": {
+            "textures": "textures/item/space_coin"
         }
     }
 }

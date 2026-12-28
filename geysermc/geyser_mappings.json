@@ -4148,6 +4148,21 @@
                     "allow_offhand": true
                 }
             }
+        ],
+        "minecraft:gold_nugget": [
+            {
+                "bedrock_identifier": "cyberente:space_coin",
+                "model": "minecraft:gold_nugget",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:space_coin"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            }
         ]
     }
 }
