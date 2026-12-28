@@ -86,10 +86,10 @@ def item_name(model: str, color: str) -> str:
     return f"{base_name(model)}_{color}"
 
 
-# Seite des Autos → Seite des Quaders. Das Auto schaut im Modell nach Norden (-Z), links ist auf Java Westen (-X).
-# Bedrock-Geometrien sind gespiegelt: Dort ist links +X (wie der linke Arm des Spielers) und Osten.
+# Seite des Autos → Seite des Quaders. Das Auto schaut im Modell nach Norden (-Z), links ist Westen: auf Java bei -X.
+# Bedrock-Geometrien sind gespiegelt, links ist dort +X (wie der linke Arm des Spielers). Die Seite beim größten X heißt
+# dort aber auch "west", so wie in den Modellen von Minecraft.
 JAVA_SIDES = {"left": "west", "right": "east", "top": "up", "bottom": "down", "front": "north", "back": "south"}
-BEDROCK_SIDES = dict(JAVA_SIDES, left="east", right="west")
 
 # Icons: Pixel pro Block vor dem Verkleinern auf ein Viertel; Kampfauto und Boote sind länger
 ICON_SCALE = 36
@@ -316,7 +316,7 @@ def bedrock_cube(part, driver) -> dict:
     cube["uv"] = {}
     for side in sides(part):
         u0, v0, u1, v1 = (round(value * TILE) for value in face_uv(part, side))
-        cube["uv"][BEDROCK_SIDES[side]] = {"uv": [slot_u + u0, slot_v + v0], "uv_size": [u1 - u0, v1 - v0]}
+        cube["uv"][JAVA_SIDES[side]] = {"uv": [slot_u + u0, slot_v + v0], "uv_size": [u1 - u0, v1 - v0]}
     return cube
 
 
