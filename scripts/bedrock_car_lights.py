@@ -162,17 +162,6 @@ LIGHTS = {
 }
 
 
-def exhaust_controller(name: str) -> dict:
-    return {
-        f"controller.render.cyberente.{name}.exhaust": {
-            "geometry": "Geometry.default",
-            "materials": [{"*": "Material.glass"}],
-            "textures": ["Texture.light"],
-            "part_visibility": [{"*": False}, *({bone: "v.driven"} for bone in CLOUD_BONES)],
-        }
-    }
-
-
 def exhaust_animation() -> dict:
     """The clouds of a pipe come one after the other: they go back and up, grow and disappear."""
     animated = {}

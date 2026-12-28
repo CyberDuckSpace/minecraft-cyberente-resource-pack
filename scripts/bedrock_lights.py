@@ -1,5 +1,6 @@
 """
-Lights of the vehicles for Bedrock: lamps that glow in the dark, soft light around them and the fire of engines.
+Lights of the vehicles for Bedrock: soft light around the lamps and the fire of engines. **Off at the moment**, see
+``render_controllers``: the parts are in the models, but nobody sees them.
 ``generate_car.py``, ``generate_ufo.py`` and ``generate_ships.py`` use it. Java players get the same from the mod.
 
 On the server a vehicle is what an invisible armor stand wears. Such an attachable asks the armor stand, not the ship or
@@ -12,10 +13,6 @@ import math
 from dataclasses import dataclass
 
 from ship_design import Part
-
-# Adds its picture, hides nothing and glows in the dark. Minecraft uses it for the end of the ender dragon.
-LIGHT_MATERIAL = "entity_beam_additive"
-
 
 @dataclass(frozen=True)
 class Sheet:
@@ -167,44 +164,27 @@ def _flame(u: float, v: float) -> float:
 # ---------------------------------------------------------------- Client
 
 
-def render_controllers(name: str, glass: str, lamps: list, lights: dict = None, strength="1.0", hidden=()) -> dict:
+def render_controllers(name: str, glass: str, lights) -> dict:
     """
+    One for the whole vehicle: Bedrock puts only the first render controller of an attachable on the head of the armor stand,
+    everything that a second one draws is 1.5 blocks too low (seen in the game, 2026-12-28).
+
     :param name: ``controller.render.cyberente.<name>``
     :param glass: the translucent bone
-    :param lamps: bones that glow
-    :param lights: bones with the texture of the lights, and when they are visible
-    :param strength: of the lights, 0 to 1
-    :param hidden: bones that another render controller draws
+    :param lights: bones with the texture of the lights. They are off until there is a way to draw them with the same render
+        controller; ``entity_beam_additive`` also ignores textures.
     """
-    lights = lights or {}
-    base = f"controller.render.cyberente.{name}"
-    not_solid = [{bone: False} for bone in (*lamps, *lights, *hidden)]
-    controllers = {
-        # Before the glass, or what glows behind it would be missing
-        f"{base}.lamps": {
-            "geometry": "Geometry.default",
-            "materials": [{"*": "Material.default"}],
-            "textures": ["Texture.default"],
-            "part_visibility": [{"*": False}, *({bone: True} for bone in lamps)],
-            "ignore_lighting": True,
-        },
-        base: {
-            "geometry": "Geometry.default",
-            "materials": [{"*": "Material.default"}, {glass: "Material.glass"}],
-            "textures": ["Texture.default"],
-            "part_visibility": [{"*": True}, *not_solid],
+    return {
+        "format_version": "1.10.0",
+        "render_controllers": {
+            f"controller.render.cyberente.{name}": {
+                "geometry": "Geometry.default",
+                "materials": [{"*": "Material.default"}, {glass: "Material.glass"}],
+                "textures": ["Texture.default"],
+                "part_visibility": [{"*": True}, *({bone: False} for bone in lights)],
+            }
         },
     }
-    if lights:
-        controllers[f"{base}.lights"] = {
-            "geometry": "Geometry.default",
-            "materials": [{"*": "Material.light"}],
-            "textures": ["Texture.light"],
-            "part_visibility": [{"*": False}, *({bone: visible} for bone, visible in lights.items())],
-            "color": {"r": 1.0, "g": 1.0, "b": 1.0, "a": strength},
-            "ignore_lighting": True,
-        }
-    return {"format_version": "1.10.0", "render_controllers": controllers}
 
 
 def state_variables() -> list:

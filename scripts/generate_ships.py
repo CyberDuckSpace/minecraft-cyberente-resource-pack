@@ -410,7 +410,7 @@ def bedrock_shared() -> None:
     )
     write_json(
         ROOT / "bedrock/render_controllers/cyberente.ship.render_controllers.json",
-        bedrock_lights.render_controllers("ship", "ship_glass", ["ship_lamps"], {"ship_fire": "v.fire > 0.0"}),
+        bedrock_lights.render_controllers("ship", "ship_glass", ["ship_fire"]),
     )
     for glow in {engine.glow for engine in ENGINES.values()}:
         write_png(ROOT / f"bedrock/{fire_texture(glow)}.png", bedrock_lights.texture(FIRE[glow], FIRE[glow]))
@@ -432,7 +432,6 @@ def bedrock_attachable(name: str, model: str) -> None:
                     "materials": {
                         "default": "entity_alphatest_one_sided",
                         "glass": "entity_alphablend",
-                        "light": bedrock_lights.LIGHT_MATERIAL,
                         "enchanted": "entity_alphatest_glint",
                     },
                     "textures": {
@@ -454,11 +453,7 @@ def bedrock_attachable(name: str, model: str) -> None:
                         "fire": "animation.cyberente.ship.fire",
                         "hide": "animation.cyberente.ship.hide",
                     },
-                    "render_controllers": [
-                        "controller.render.cyberente.ship.lamps",
-                        "controller.render.cyberente.ship",
-                        "controller.render.cyberente.ship.lights",
-                    ],
+                    "render_controllers": ["controller.render.cyberente.ship"],
                 }
             },
         },

@@ -372,7 +372,7 @@ def bedrock_model_geometry(model: str, parts) -> None:
                         "binding": "c.item_slot == 'head' ? 'head' : q.item_slot_to_bone_name(c.item_slot)",
                         "pivot": [0, 0, 0],
                     },
-                    # Im Render-Controller wird car_glass halbtransparent, und car_lamps leuchtet
+                    # Im Render-Controller wird car_glass halbtransparent
                     *(
                         {"name": bone, "parent": "car", "pivot": [0, 0, 0], "cubes": cubes}
                         for bone, cubes in bones.items()
@@ -407,9 +407,8 @@ def bedrock_shared() -> None:
     write_json(ROOT / "bedrock/animations/cyberente.car.animation.json", animations)
 
     controllers = bedrock_lights.render_controllers(
-        "car", "car_glass", ["car_lamps"], bedrock_car_lights.LIGHTS, hidden=bedrock_car_lights.CLOUD_BONES
+        "car", "car_glass", [*bedrock_car_lights.LIGHTS, *bedrock_car_lights.CLOUD_BONES]
     )
-    controllers["render_controllers"].update(bedrock_car_lights.exhaust_controller("car"))
     write_json(ROOT / "bedrock/render_controllers/cyberente.car.render_controllers.json", controllers)
     write_png(ROOT / f"bedrock/{BEDROCK_LIGHT_TEXTURE}.png", bedrock_car_lights.texture())
 
@@ -424,7 +423,6 @@ def bedrock_attachable(model: str, color: str) -> None:
                 "materials": {
                     "default": "entity_alphatest_one_sided",
                     "glass": "entity_alphablend",
-                    "light": bedrock_lights.LIGHT_MATERIAL,
                     "enchanted": "entity_alphatest_glint",
                 },
                 "textures": {
@@ -445,12 +443,7 @@ def bedrock_attachable(model: str, color: str) -> None:
                     "exhaust": "animation.cyberente.car.exhaust",
                     "hide": "animation.cyberente.car.hide",
                 },
-                "render_controllers": [
-                    "controller.render.cyberente.car.lamps",
-                    "controller.render.cyberente.car",
-                    "controller.render.cyberente.car.exhaust",
-                    "controller.render.cyberente.car.lights",
-                ],
+                "render_controllers": ["controller.render.cyberente.car"],
             }
         },
     }

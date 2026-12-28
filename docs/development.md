@@ -65,6 +65,11 @@ Auf Bedrock bleibt es zu: Das Modell erfährt nicht, wann der Server zubeißt.
 
 ### 💡 Lichter für Bedrock
 
+> **Zurzeit aus.** Bedrock setzt nur auf den Kopf des Rüstungsständers, was der **erste** Render-Controller eines Attachables zeichnet. Alles aus
+> einem zweiten liegt 1,5 Blöcke zu tief: Mit eigenen Controllern für Lampen und Licht steckten alle Fahrzeuge im Boden (gesehen im Spiel, 2026-12-28).
+> Jedes Fahrzeug hat deshalb genau einen, `test_lights.py` prüft das. Außerdem beachtet das Material `entity_beam_additive` keine Texturen.
+> Die Teile für das Licht sind in den Modellen, aber ausgeblendet, bis es einen Weg mit einem Controller gibt.
+
 `scripts/bedrock_lights.py` macht die Lichter für die Generatoren von Autos, UFO und Raumschiffen, `scripts/bedrock_car_lights.py`
 Scheinwerfer und Auspuff. Java-Spieler bekommen sie von der Mod.
 

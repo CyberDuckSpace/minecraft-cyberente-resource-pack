@@ -6,7 +6,6 @@
             "materials": {
                 "default": "entity_alphatest_one_sided",
                 "glass": "entity_alphablend",
-                "light": "entity_beam_additive",
                 "enchanted": "entity_alphatest_glint"
             },
             "textures": {
@@ -38,11 +37,7 @@
                 "spin": "animation.cyberente.ufo.spin",
                 "hide": "animation.cyberente.ufo.hide"
             },
-            "render_controllers": [
-                "controller.render.cyberente.ufo.lamps",
-                "controller.render.cyberente.ufo",
-                "controller.render.cyberente.ufo.lights"
-            ]
+            "render_controllers": ["controller.render.cyberente.ufo"]
         }
     }
 }

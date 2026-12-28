@@ -233,8 +233,6 @@ SHINE_GAP = 0.14  # a little outside of the lamp
 POOL_HEIGHT = 0.12
 POOL_WIDTH = 6.0
 SHINE_COLOR, POOL_COLOR = (0xD8, 0xF7, 0xFF), (0x7D, 0xFF, 0xB2)
-# Goes up and down once in 2.5 seconds
-SHINE_STRENGTH = "0.5 + 0.12 * math.sin(q.life_time * 144.0)"
 
 GLOWING = {"red", "yellow", "blue", "cyan", "green", "front_line"}
 
@@ -695,13 +693,7 @@ def bedrock_shared() -> None:
     )
     write_json(
         ROOT / f"bedrock/render_controllers/cyberente.{NAME}.render_controllers.json",
-        bedrock_lights.render_controllers(
-            NAME,
-            "ufo_glass",
-            ["ufo_lamps", "ufo_ring_lamps"],
-            {"ufo_shine": True, "ufo_ring_shine": True},
-            SHINE_STRENGTH,
-        ),
+        bedrock_lights.render_controllers(NAME, "ufo_glass", ["ufo_shine", "ufo_ring_shine"]),
     )
     write_png(ROOT / f"bedrock/{LIGHT_TEXTURE}.png", bedrock_lights.texture(SHINE_COLOR, POOL_COLOR))
 
@@ -718,7 +710,6 @@ def bedrock_attachable(name: str, texture: str) -> None:
                     "materials": {
                         "default": "entity_alphatest_one_sided",
                         "glass": "entity_alphablend",
-                        "light": bedrock_lights.LIGHT_MATERIAL,
                         "enchanted": "entity_alphatest_glint",
                     },
                     "textures": {
@@ -736,11 +727,7 @@ def bedrock_attachable(name: str, texture: str) -> None:
                         "spin": f"animation.cyberente.{NAME}.spin",
                         "hide": f"animation.cyberente.{NAME}.hide",
                     },
-                    "render_controllers": [
-                        f"controller.render.cyberente.{NAME}.lamps",
-                        f"controller.render.cyberente.{NAME}",
-                        f"controller.render.cyberente.{NAME}.lights",
-                    ],
+                    "render_controllers": [f"controller.render.cyberente.{NAME}"],
                 }
             },
         },

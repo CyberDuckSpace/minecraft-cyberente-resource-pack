@@ -5,6 +5,7 @@ Checks which lights Bedrock players see in each state that the plugin tells (``b
 Run from the repo root: ``python3 -I scripts/test_lights.py``.
 """
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -20,8 +21,27 @@ from ship_design import ENGINES  # noqa: E402
 FRONT = set(FRONT_BONES)
 CLOUDS = set(CLOUD_BONES)
 CARS = [item_name(model, "red") for model in MODELS]
+BEDROCK = Path(__file__).resolve().parent.parent / "bedrock"
+OFF = "the lights are off, see bedrock_lights.render_controllers"
 
 
+class OneDrawing(unittest.TestCase):
+    """Bedrock puts only what the first render controller draws on the head of the armor stand."""
+
+    def test_one_render_controller(self) -> None:
+        for path in (BEDROCK / "attachables").glob("*.json"):
+            description = json.loads(path.read_text(encoding="utf-8"))["minecraft:attachable"]["description"]
+            self.assertEqual(1, len(description["render_controllers"]), path.name)
+
+    def test_lights_are_hidden(self) -> None:
+        for name, lights in {"car": FRONT | CLOUDS | {REAR_BONE, BRAKE_BONE}, "ship": {"ship_fire"}, "ufo": {"ufo_shine", "ufo_ring_shine"}}.items():
+            path = BEDROCK / f"render_controllers/cyberente.{name}.render_controllers.json"
+            (controller,) = json.loads(path.read_text(encoding="utf-8"))["render_controllers"].values()
+            hidden = {bone for rule in controller["part_visibility"] for bone, shown in rule.items() if shown is False}
+            self.assertEqual(lights, hidden, name)
+
+
+@unittest.skip(OFF)
 class CarLights(unittest.TestCase):
     def check(self, expected: set, **state) -> None:
         for name in CARS:
@@ -63,6 +83,7 @@ class CarLights(unittest.TestCase):
                 self.assertAlmostEqual(beams["pivot"][2], cube["origin"][2] + cube["size"][2], delta=1, msg=name)
 
 
+@unittest.skip(OFF)
 class ShipFire(unittest.TestCase):
     def test_fire(self) -> None:
         for ship, engine in ENGINES.items():
