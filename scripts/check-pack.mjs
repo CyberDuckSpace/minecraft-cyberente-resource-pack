@@ -181,6 +181,67 @@ function checkBedrockTextures(file) {
     }
 }
 
+/** Attachables: textures, geometry, animations and render controllers of the pack exist, and so do the bones they show or hide. */
+function checkAttachables() {
+    const bones = new Map(
+        globSync("bedrock/models/entity/*.json")
+            .flatMap((file) => readJson(file)["minecraft:geometry"] ?? [])
+            .map((geometry) => [
+                geometry.description.identifier,
+                new Set(geometry.bones.map((bone) => bone.name)),
+            ]),
+    );
+    const animations = new Set(
+        globSync("bedrock/animations/*.json").flatMap((file) =>
+            Object.keys(readJson(file).animations),
+        ),
+    );
+    const controllers = new Map(
+        globSync("bedrock/render_controllers/*.json").flatMap((file) =>
+            Object.entries(readJson(file).render_controllers),
+        ),
+    );
+    forEachFile("bedrock/attachables/*.json", (file) => {
+        const description = readJson(file)["minecraft:attachable"].description;
+        for (const [name, path] of Object.entries(description.textures)) {
+            // textures/misc is from the game
+            if (
+                !path.startsWith("textures/misc/") &&
+                !existsSync(`bedrock/${path}.png`)
+            )
+                fail(file, `textures.${name}`, `missing bedrock/${path}.png`);
+        }
+        for (const [name, id] of Object.entries(description.animations ?? {})) {
+            if (id.includes("cyberente") && !animations.has(id))
+                fail(file, `animations.${name}`, `"${id}" does not exist`);
+        }
+        for (const id of description.render_controllers) {
+            if (!id.includes("cyberente")) continue;
+            const controller = controllers.get(id);
+            if (!controller) {
+                fail(file, "render_controllers", `"${id}" does not exist`);
+                continue;
+            }
+            const used = (controller.part_visibility ?? []).flatMap(
+                Object.keys,
+            );
+            for (const [name, geometry] of Object.entries(
+                description.geometry,
+            )) {
+                if (!geometry.includes("cyberente")) continue;
+                for (const bone of used) {
+                    if (bone !== "*" && !bones.get(geometry)?.has(bone))
+                        fail(
+                            file,
+                            `geometry.${name}`,
+                            `"${geometry}" has no bone "${bone}" for ${id}`,
+                        );
+                }
+            }
+        }
+    });
+}
+
 function checkGeyserMappings(file) {
     for (const [item, definitions] of Object.entries(
         readJson(file).items ?? {},
@@ -246,6 +307,7 @@ function main() {
     forEachFile("java/assets/*/blockstates/*.json", checkBlockstates);
     forEachFile("bedrock/textures/item_texture.json", checkBedrockTextures);
     forEachFile("bedrock/textures/terrain_texture.json", checkBedrockTextures);
+    checkAttachables();
     forEachFile("geysermc/geyser_mappings.json", checkGeyserMappings);
     forEachFile("geysermc/geyser_block_mappings.json", checkGeyserBlocks);
     if (errors.length > 0) {
