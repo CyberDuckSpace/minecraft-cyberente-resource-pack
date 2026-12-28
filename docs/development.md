@@ -84,8 +84,8 @@ Im Inventar ist das UFO ein Netherstern mit `cyberente:ufo` in `custom_model_dat
 zeigt dafür das eigene Icon, alle anderen Nethersterne bleiben, wie sie sind. Für Bedrock steht es als `cyberente:held_ufo`
 in den Geyser-Mappings. Ohne Pack sieht man den Netherstern.
 
-Der leuchtende blaue Streifen mit weißem Rand (`front_stripe`) zeigt dem Piloten, wo vorne ist. Am Rand der Scheibe ist er höher, sonst
-verdeckt ihn vom Sitz aus der Fuß der Kuppel. Er gehört zum Rumpf und wird nicht mit umgefärbt.
+Die blaue Linie im Cockpit (`front_line`) zeigt dem Piloten, wo vorne ist: flach auf dem Boden vom Sitz bis zum Fuß der Kuppel, mit hellem Rand.
+Sie hat eine eigene Textur, weil der Boden die Farbe des UFOs annimmt. In Java leuchtet sie.
 
 Vorschau von vorn, oben und unten: `python3 -I scripts/generate_ufo.py vorschau.png` (danach `pnpm format`).
 
