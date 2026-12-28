@@ -1770,6 +1770,27 @@
                 "bedrock_options": {
                     "allow_offhand": false
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rocket",
+                "model": "cyberente:ship_rocket",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_ship_rocket",
+                "model": "minecraft:firework_rocket",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:ship_rocket"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
             }
         ],
         "minecraft:flow_banner_pattern": [

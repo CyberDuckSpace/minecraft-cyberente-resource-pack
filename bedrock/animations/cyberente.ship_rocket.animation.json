@@ -1,0 +1,21 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.cyberente.ship_rocket.hide": {
+            "loop": true,
+            "bones": {
+                "rocket": {
+                    "scale": 0
+                }
+            }
+        },
+        "animation.cyberente.ship_rocket.fly": {
+            "loop": true,
+            "bones": {
+                "rocket": {
+                    "rotation": ["v.pitch", 0, 0]
+                }
+            }
+        }
+    }
+}

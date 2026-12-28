@@ -1234,6 +1234,12 @@
         },
         "cyberente.space_coin": {
             "textures": "textures/item/space_coin"
+        },
+        "cyberente.ship_rocket": {
+            "textures": "textures/item/ship_rocket"
+        },
+        "cyberente.held_ship_rocket": {
+            "textures": "textures/item/ship_rocket"
         }
     }
 }

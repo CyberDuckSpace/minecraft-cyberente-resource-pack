@@ -6,7 +6,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, schwere Objekte, Raumanzug, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -140,6 +140,21 @@ Bedrock-Spieler trägt sie ein unsichtbarer Rüstungsständer. Texturen und Baut
 Dateien für Bedrock.
 
 Der Laser ist eine Böenrute (`minecraft:breeze_rod`) mit `cyberente:gravity_laser` in `custom_model_data`; ohne Pack sieht man die Rute.
+
+### 🚀 Rakete des Jägers
+
+`pnpm run generate:rocket` (`scripts/generate_rocket.py`) erzeugt `cyberente:ship_rocket`: die Munition im Inventar und die Rakete im
+Flug. Java-Spieler sehen sie als Item-Display (16 Pixel = 1 Block, die Mitte der Rakete ist die Mitte des Items), für Bedrock-Spieler
+trägt sie ein unsichtbarer Rüstungsständer. Wie steil sie fliegt, sagt das Plugin Bedrock über dessen linkes Bein, wie bei den Lichtern
+der Fahrzeuge.
+
+![Rakete von vorne, hinten und der Seite, daneben das Icon](../images/rocket.png)
+
+`python3 -I scripts/generate_rocket.py --preview images/rocket.png` zeichnet das Bild neu, `--preview-bedrock <Datei>` dasselbe aus den
+Dateien für Bedrock.
+
+Die Munition ist Papier mit dem Aussehen `minecraft:firework_rocket` und `cyberente:ship_rocket` in `custom_model_data`; ohne Pack sieht
+man eine Feuerwerksrakete.
 
 ### 🧑‍🚀 Raumanzug
 
