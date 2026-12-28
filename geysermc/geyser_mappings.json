@@ -1268,6 +1268,30 @@
                 }
             },
             {
+                "bedrock_identifier": "cyberente:heavy_container",
+                "model": "cyberente:heavy_container",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:heavy_engine",
+                "model": "cyberente:heavy_engine",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:heavy_satellite",
+                "model": "cyberente:heavy_satellite",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
                 "bedrock_identifier": "cyberente:ship_scout_red",
                 "model": "cyberente:ship_scout_red",
                 "type": "definition",
@@ -4146,6 +4170,22 @@
                 },
                 "bedrock_options": {
                     "allow_offhand": true
+                }
+            }
+        ],
+        "minecraft:breeze_rod": [
+            {
+                "bedrock_identifier": "cyberente:gravity_laser",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:gravity_laser"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": true
                 }
             }
         ]

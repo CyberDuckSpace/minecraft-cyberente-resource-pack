@@ -1,0 +1,440 @@
+#!/usr/bin/env python3
+"""
+Generates the gravity laser and the heavy objects it moves: container, engine and satellite.
+
+The laser is a breeze rod with ``cyberente:gravity_laser`` in ``custom_model_data``; without the pack players see the rod.
+Java players see the objects as item displays (transform ``FIXED``, one block is 16 pixels, the ground is at pixel 0).
+Bedrock knows no displays: there an invisible armor stand with its feet on the ground wears the item, and Geyser shows it as
+a Bedrock item with an attachable.
+
+Shape and size are those of ``HeavyKind`` in CyberEnte-Space, whose simple boxes players without the pack see. All
+coordinates are in blocks: +Z is the front, Y goes up from the ground.
+
+Run from the main folder: ``pnpm run generate:gravity && pnpm format``.
+Preview of the finished files: ``python3 -I scripts/generate_gravity.py --preview images/gravity.png``.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import generate_ships as ships  # noqa: E402
+from car_render import cuboid, render, shrink  # noqa: E402
+from generate_ufo import mix, noise, r, shade, write_json, write_png  # noqa: E402
+from ship_design import both, box, tube  # noqa: E402
+
+LASER = "gravity_laser"
+LASER_ITEM = "minecraft:breeze_rod"
+
+# ---------------------------------------------------------------- Shapes
+
+
+def corners(role, x, y, z, width, height, depth) -> list:
+    return both(box(role, x, y, z, width, height, depth) + box(role, x, y, -z, width, height, depth))
+
+
+def edges(role, y, outer, thick) -> list:
+    """A square frame that lies flat."""
+    middle = outer - thick / 2
+    return (
+        box(role, 0, y, middle, 2 * (outer - thick), thick, thick)
+        + box(role, 0, y, -middle, 2 * (outer - thick), thick, thick)
+        + both(box(role, middle, y, 0, thick, thick, 2 * (outer - thick)))
+    )
+
+
+CONTAINER = (
+    box("cargo", 0, 0.75, 0, 1.46, 1.3, 1.46)
+    + box("cargo_band", 0, 0.98, 0, 1.5, 0.24, 1.5)
+    + corners("dark", 0.72, 0.75, 0.72, 0.16, 1.18, 0.16)
+    + corners("yellow_paint", 0.71, 0.08, 0.71, 0.18, 0.16, 0.18)
+    + corners("yellow_paint", 0.71, 1.42, 0.71, 0.18, 0.16, 0.18)
+    + edges("dark", 0.08, 0.78, 0.13)
+    + edges("dark", 1.42, 0.78, 0.13)
+    # The doors in the front: a gap and four bars with handles
+    + box("dark", 0, 0.75, 0.75, 0.05, 1.18, 0.02)
+    + both(box("trim", 0.16, 0.75, 0.765, 0.05, 1.18, 0.05) + box("trim", 0.44, 0.75, 0.765, 0.05, 1.18, 0.05))
+    + both(box("signal", 0.3, 0.6, 0.78, 0.24, 0.05, 0.03))
+    # Behind: what is in it is dangerous
+    + box("stripes", 0, 0.4, -0.76, 1.1, 0.22, 0.03)
+    + box("vent", 0.36, 0.72, -0.745, 0.42, 0.22, 0.03)
+    + both(box("vent", 0.745, 0.42, 0, 0.03, 0.26, 0.6))
+    + box("cyan", 0.5, 1.44, 0, 0.14, 0.1, 0.14)
+)
+
+ENGINE = (
+    # The cradle it is moved on
+    both(box("yellow_paint", 0.62, 0.09, 0, 0.18, 0.18, 1.86))
+    + box("dark", 0, 0.12, 0.58, 1.5, 0.16, 0.22)
+    + box("dark", 0, 0.12, -0.4, 1.5, 0.16, 0.22)
+    + both(box("trim", 0.5, 0.34, 0.58, 0.14, 0.4, 0.2) + box("trim", 0.5, 0.34, -0.4, 0.14, 0.4, 0.2))
+    # Hull with rings, the intake in front
+    + tube("hull", 0, 0.84, 0.22, 0.54, 0.96)
+    + tube("signal", 0, 0.84, 0.34, 0.565, 0.12)
+    + tube("trim", 0, 0.84, 0.7, 0.6, 0.14)
+    + tube("dark", 0, 0.84, 0.84, 0.46, 0.2)
+    + tube("vent", 0, 0.84, 0.95, 0.3, 0.06)
+    # The nozzle gets wider and glows inside
+    + tube("trim", 0, 0.84, -0.3, 0.6, 0.12)
+    + tube("dark", 0, 0.84, -0.46, 0.44, 0.24)
+    + tube("nozzle", 0, 0.84, -0.66, 0.58, 0.2)
+    + tube("nozzle", 0, 0.84, -0.86, 0.7, 0.22)
+    + tube("orange", 0, 0.84, -0.94, 0.54, 0.09)
+    # Pipes and a pump
+    + both(box("copper", 0.58, 0.98, 0.2, 0.09, 0.09, 0.9) + box("copper", 0.56, 0.7, 0.2, 0.09, 0.09, 0.9))
+    + box("white", 0, 1.43, 0.1, 0.44, 0.16, 0.42)
+    + box("copper", 0.12, 1.44, -0.22, 0.1, 0.1, 0.3)
+    + box("cyan", -0.1, 1.51, 0.16, 0.12, 0.04, 0.12)
+)
+
+SATELLITE = (
+    # Adapter and body in gold foil
+    box("dark", 0, 0.05, 0, 0.8, 0.1, 0.8)
+    + box("trim", 0, 0.2, 0, 0.6, 0.22, 0.6)
+    + box("foil", 0, 0.83, 0, 0.98, 1.06, 0.98)
+    + corners("trim", 0.48, 0.83, 0.48, 0.09, 1.08, 0.09)
+    + edges("trim", 0.33, 0.54, 0.08)
+    + edges("trim", 1.34, 0.54, 0.08)
+    # Folded solar panels on both sides
+    + both(box("dark", 0.55, 0.85, 0, 0.12, 0.12, 0.2) + box("trim", 0.61, 0.85, 0, 0.06, 0.94, 0.12))
+    + both(box("trim", 0.95, 0.85, 0, 0.7, 1.02, 0.05) + box("solar", 0.95, 0.85, 0, 0.62, 0.94, 0.08))
+    # The dish looks up, its receiver on three legs
+    + box("dark", 0, 1.42, 0, 0.26, 0.12, 0.26)
+    + box("white", 0, 1.5, 0, 0.62, 0.06, 0.62)
+    + edges("white", 1.56, 0.42, 0.13)
+    + edges("white", 1.64, 0.5, 0.1)
+    + box("trim", 0, 1.68, 0, 0.05, 0.3, 0.05)
+    + box("signal", 0, 1.84, 0, 0.12, 0.1, 0.12)
+    # Instruments in front, thruster behind
+    + box("dark", 0, 0.95, 0.52, 0.36, 0.36, 0.1)
+    + box("blue", 0, 0.95, 0.575, 0.22, 0.22, 0.03)
+    + box("white", 0.28, 0.56, 0.51, 0.16, 0.16, 0.06)
+    + box("red", -0.3, 1.2, 0.505, 0.08, 0.08, 0.04)
+    + box("green", 0.3, 1.2, 0.505, 0.08, 0.08, 0.04)
+    + tube("nozzle", 0, 0.72, -0.54, 0.15, 0.14)
+    + box("vent", 0, 1.1, -0.5, 0.5, 0.2, 0.03)
+)
+
+OBJECTS = {"container": CONTAINER, "engine": ENGINE, "satellite": SATELLITE}
+
+# ---------------------------------------------------------------- Textures
+
+ORANGE = (0xE0, 0x7A, 0x1F)
+CARGO = (0xDD, 0xE2, 0xE8)
+COPPER = (0xC0, 0x6C, 0x4A)
+NOZZLE = (0x5B, 0x56, 0x5A)
+GOLD = (0xE3, 0xA9, 0x2C)
+SOLAR = (0x1D, 0x35, 0x7E)
+
+
+def pixel(role: str, x: int, y: int, width: int, height: int, side: str) -> tuple:
+    if role in ("cargo", "cargo_band"):
+        return shade(CARGO if role == "cargo" else ORANGE, ships.corrugated(x, y, width, height, side))
+    if role == "copper":
+        return shade(COPPER, (1.25, 1.0, 0.75)[min(2, 3 * y // max(1, height))] + 0.06 * noise(x, y, 4))
+    if role == "nozzle":
+        hot = max(0.0, 1 - x / max(1, width - 1)) if side == "side" else 0.4
+        return shade(mix(NOZZLE, (0x8A, 0x5A, 0x3C), 0.5 * hot), 0.84 + 0.2 * (y % 3 == 0) + 0.08 * noise(x, y, 6))
+    if role == "foil":
+        # Crumpled: small areas that catch the light in their own way
+        fold = noise((x + y // 2) // 3, (y + x // 3) // 3, 11)
+        crease = 0.22 if (x * 2 + y * 3) % 11 == 0 else 0
+        return shade(mix(GOLD, (0xFF, 0xE6, 0x9A), 0.55 * fold), 0.76 + 0.32 * fold - crease)
+    if role == "solar":
+        if x % 5 == 4 or y % 5 == 4:
+            return shade((0x9D, 0xB2, 0xD8), 0.9)
+        return shade(mix(SOLAR, (0x4E, 0x86, 0xE8), 0.35 * (1 - y / max(1, height)) + 0.25 * ((x + y) % 7 == 0)), 1.0)
+    return ships.pixel(role, x, y, width, height, side)
+
+
+# ---------------------------------------------------------------- Java
+
+
+def java_object(name: str, parts, atlas) -> None:
+    write_json(
+        ROOT / f"java/assets/cyberente/models/item/{name}.json",
+        {
+            "textures": {"ship": f"cyberente:item/{name}", "particle": "#ship"},
+            "elements": [ships.java_element(part, atlas, 16, 0) for part in parts],
+            "display": {
+                "gui": {"rotation": [30, 225, 0], "scale": [0.45, 0.45, 0.45]},
+                "ground": {"translation": [0, 2, 0], "scale": [0.4, 0.4, 0.4]},
+                # Item display in the plugin: 16 pixels are one block
+                "fixed": {"scale": [1, 1, 1]},
+                "thirdperson_righthand": {"scale": [0.4, 0.4, 0.4]},
+                "thirdperson_lefthand": {"scale": [0.4, 0.4, 0.4]},
+                "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.4, 0.4, 0.4]},
+                "firstperson_lefthand": {"rotation": [0, 225, 0], "scale": [0.4, 0.4, 0.4]},
+            },
+        },
+    )
+    write_json(
+        ROOT / f"java/assets/cyberente/items/{name}.json",
+        {"model": {"type": "minecraft:model", "model": f"cyberente:item/{name}"}},
+    )
+    write_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png", atlas.image(paint=pixel))
+
+
+def java_laser() -> None:
+    """The breeze rod whose custom model data names the laser; all others stay as they are."""
+    write_json(
+        ROOT / f"java/assets/cyberente/models/item/{LASER}.json",
+        {"parent": "minecraft:item/handheld", "textures": {"layer0": f"cyberente:item/{LASER}"}},
+    )
+    rod = LASER_ITEM.removeprefix("minecraft:")
+    write_json(
+        ROOT / f"java/assets/minecraft/items/{rod}.json",
+        {
+            "model": {
+                "type": "minecraft:select",
+                "property": "minecraft:custom_model_data",
+                "cases": [
+                    {
+                        "when": f"cyberente:{LASER}",
+                        "model": {"type": "minecraft:model", "model": f"cyberente:item/{LASER}"},
+                    }
+                ],
+                "fallback": {"type": "minecraft:model", "model": f"minecraft:item/{rod}"},
+            }
+        },
+    )
+
+
+# ---------------------------------------------------------------- Bedrock
+
+
+def bedrock_geometry(name: str, parts, atlas) -> None:
+    write_json(
+        ROOT / f"bedrock/models/entity/geometry.cyberente.{name}.geo.json",
+        {
+            "format_version": "1.16.0",
+            "minecraft:geometry": [
+                {
+                    "description": {
+                        "identifier": f"geometry.cyberente.{name}",
+                        "texture_width": atlas.size,
+                        "texture_height": atlas.size,
+                        "visible_bounds_width": 4,
+                        "visible_bounds_height": 3,
+                        "visible_bounds_offset": [0, 1, 0],
+                    },
+                    "bones": [
+                        {
+                            "name": "heavy",
+                            "binding": "c.item_slot == 'head' ? 'head' : q.item_slot_to_bone_name(c.item_slot)",
+                            "pivot": [0, 0, 0],
+                            # The origin are the feet of the armor stand, like the laser head
+                            "cubes": [ships.bedrock_cube(part, atlas) for part in parts],
+                        }
+                    ],
+                }
+            ],
+        },
+    )
+    write_png(ROOT / f"bedrock/textures/entity/{name}.png", atlas.image(paint=pixel))
+
+
+def bedrock_attachable(name: str) -> None:
+    write_json(
+        ROOT / f"bedrock/attachables/cyberente.{name}.json",
+        {
+            "format_version": "1.10.0",
+            "minecraft:attachable": {
+                "description": {
+                    "identifier": f"cyberente:{name}",
+                    "materials": {"default": "entity_alphatest_one_sided", "enchanted": "entity_alphatest_glint"},
+                    "textures": {
+                        "default": f"textures/entity/{name}",
+                        "enchanted": "textures/misc/enchanted_item_glint",
+                    },
+                    "geometry": {"default": f"geometry.cyberente.{name}"},
+                    "scripts": {
+                        "pre_animation": ["v.head = c.item_slot == 'head' && !c.is_first_person;"],
+                        "animate": [{"hide": "!v.head"}],
+                    },
+                    "animations": {"hide": "animation.cyberente.heavy.hide"},
+                    "render_controllers": ["controller.render.cyberente.heavy"],
+                }
+            },
+        },
+    )
+
+
+def bedrock_shared() -> None:
+    write_json(
+        ROOT / "bedrock/animations/cyberente.heavy.animation.json",
+        {
+            "format_version": "1.8.0",
+            # In the hand or in first person: do not show it
+            "animations": {"animation.cyberente.heavy.hide": {"loop": True, "bones": {"heavy": {"scale": 0}}}},
+        },
+    )
+    write_json(
+        ROOT / "bedrock/render_controllers/cyberente.heavy.render_controllers.json",
+        {
+            "format_version": "1.10.0",
+            "render_controllers": {
+                "controller.render.cyberente.heavy": {
+                    "geometry": "Geometry.default",
+                    "materials": [{"*": "Material.default"}],
+                    "textures": ["Texture.default"],
+                }
+            },
+        },
+    )
+
+
+def item_textures(names) -> None:
+    path = ROOT / "bedrock/textures/item_texture.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for name in names:
+        data["texture_data"][f"cyberente.{name}"] = {"textures": f"textures/item/{name}"}
+    write_json(path, data)
+
+
+def geyser_mappings(names) -> None:
+    path = ROOT / "geysermc/geyser_mappings.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    paper = data["items"]["minecraft:paper"]
+    known = {definition.get("model") for definition in paper}
+    for name in names:
+        identifier = f"cyberente:{name}"
+        if identifier not in known:
+            paper.append(
+                {
+                    "bedrock_identifier": identifier,
+                    "model": identifier,
+                    "type": "definition",
+                    "bedrock_options": {"allow_offhand": False},
+                }
+            )
+    data["items"][LASER_ITEM] = [
+        {
+            "bedrock_identifier": f"cyberente:{LASER}",
+            "model": LASER_ITEM,
+            "type": "definition",
+            "predicate": {"type": "match", "property": "custom_model_data", "value": f"cyberente:{LASER}"},
+            "bedrock_options": {"allow_offhand": True, "display_handheld": True},
+        }
+    ]
+    write_json(path, data)
+
+
+# ---------------------------------------------------------------- Icon of the laser
+
+LASER_COLORS = {
+    ".": (0, 0, 0, 0),
+    "o": (0x18, 0x1C, 0x28, 255),
+    "d": (0x3A, 0x41, 0x52, 255),
+    "D": (0x55, 0x5E, 0x73, 255),
+    "h": (0xB4, 0xBC, 0xC8, 255),
+    "H": (0xE4, 0xE9, 0xEE, 255),
+    "y": (0xE8, 0xB9, 0x24, 255),
+    "Y": (0xA8, 0x7E, 0x14, 255),
+    "c": (0x1F, 0xA8, 0xC8, 255),
+    "C": (0x4F, 0xE3, 0xFF, 255),
+    "W": (0xDC, 0xFB, 0xFF, 255),
+}
+
+# Points up to the right like every tool: grip, body with a yellow ring, and two prongs that hold the light
+LASER_ICON = [
+    "...........oo...",
+    "..........oHho..",
+    ".........oHhoC..",
+    "........oHhoCWC.",
+    "........ohoCWWCo",
+    ".......ooycCWCoh",
+    "......oHyYycCohh",
+    ".....oHhoyYyohho",
+    "....oHhcCoyyhho.",
+    "....ohhCcoohho..",
+    "....oohhhhhho...",
+    "...oDdohhhho....",
+    "..oDdo.oooo.....",
+    ".oDdo...........",
+    ".oddo...........",
+    "..oo............",
+]
+
+
+def laser_icon() -> None:
+    if {len(row) for row in LASER_ICON} != {16} or len(LASER_ICON) != 16:
+        raise ValueError("The icon is not 16×16")
+    picture = [[LASER_COLORS[c] for c in row] for row in LASER_ICON]
+    write_png(ROOT / f"java/assets/cyberente/textures/item/{LASER}.png", picture)
+    write_png(ROOT / f"bedrock/textures/item/{LASER}.png", picture)
+
+
+# ---------------------------------------------------------------- Preview of the finished files
+
+
+def java_quads(name: str) -> list:
+    from car_render import read_png
+
+    model = ships.read(f"java/assets/cyberente/models/item/{name}.json")
+    image = read_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png")
+
+    def blocks(point) -> tuple:
+        return ((point[0] - 8) / 16, point[1] / 16, (point[2] - 8) / 16)
+
+    quads = []
+    for element in model["elements"]:
+        faces = {side: ships.cut(image, *(v * len(image) / 16 for v in face["uv"])) for side, face in element["faces"].items()}
+        turn = element.get("rotation", {"origin": [8, 8, 8], "axis": "x", "angle": 0})
+        quads += cuboid(
+            blocks(element["from"]), blocks(element["to"]), faces, blocks(turn["origin"]), "xyz".index(turn["axis"]), turn["angle"]
+        )
+    return quads
+
+
+def preview(path: Path, quads_of) -> None:
+    """Every object from the front, from behind and from the side, below that the laser."""
+    paper = (0x5C, 0x78, 0x96)
+
+    def flat(px) -> tuple:
+        return (*(round(paper[i] + (px[i] - paper[i]) * px[3] / 255) for i in range(3)), 255)
+
+    rows = []
+    for name in OBJECTS:
+        quads = quads_of(f"heavy_{name}")
+        views = [
+            shrink(render(quads, 680, 560, 190, yaw=yaw, pitch=pitch, center=(0, 0.85, 0)), 2)
+            for yaw, pitch in ((145, 24), (-35, 28), (90, 6))
+        ]
+        for lines in zip(*views):
+            rows.append([flat(px) for view in lines for px in view])
+    size = 14
+    for line in LASER_ICON:
+        pixels = [flat(LASER_COLORS[c]) for c in line for _ in range(size)]
+        rows += [pixels + [flat((0, 0, 0, 0))] * (len(rows[0]) - len(pixels))] * size
+    write_png(path, rows)
+
+
+def main() -> None:
+    names = []
+    bedrock_shared()
+    for kind, parts in OBJECTS.items():
+        name = f"heavy_{kind}"
+        names.append(name)
+        atlas = ships.Atlas(parts)
+        java_object(name, parts, atlas)
+        bedrock_geometry(name, parts, atlas)
+        bedrock_attachable(name)
+        write_png(ROOT / f"bedrock/textures/item/{name}.png", ships.icon(java_quads(name)))
+        print(f"{name}: {len(parts)} parts, texture {atlas.size}")
+    java_laser()
+    laser_icon()
+    item_textures([*names, LASER])
+    geyser_mappings(names)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--preview":
+        preview(Path(sys.argv[2]), java_quads)
+    elif len(sys.argv) == 3 and sys.argv[1] == "--preview-bedrock":
+        preview(Path(sys.argv[2]), ships.bedrock_quads)
+    else:
+        main()

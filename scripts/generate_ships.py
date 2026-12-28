@@ -198,13 +198,13 @@ class Atlas:
             x, row = x + width, max(row, height)
         return True
 
-    def image(self, color=None) -> list:
-        """Painted parts in this color, or gray for the tint."""
+    def image(self, color=None, paint=pixel) -> list:
+        """Painted parts in this color, or gray for the tint. ``paint`` draws one pixel of a role."""
         rows = [[(0, 0, 0, 0)] * self.size for _ in range(self.size)]
         for (role, width, height, side), (left, top) in self.places.items():
             for y in range(-1, height + 1):
                 for x in range(-1, width + 1):
-                    px = pixel(role, min(max(x, 0), width - 1), min(max(y, 0), height - 1), width, height, side)
+                    px = paint(role, min(max(x, 0), width - 1), min(max(y, 0), height - 1), width, height, side)
                     if color and role in PAINTED:
                         px = (*(round(px[i] * tint(color)[i] / 255) for i in range(3)), px[3])
                     rows[top + y][left + x] = px
@@ -233,18 +233,18 @@ JAVA_GROUND = 8 - JAVA_SCALE
 JAVA_FACES = {"+x": "west", "-x": "east", "+y": "up", "-y": "down", "+z": "north", "-z": "south"}
 
 
-def java_point(point) -> list:
-    return [8 - point[0] * JAVA_SCALE, JAVA_GROUND + point[1] * JAVA_SCALE, 8 - point[2] * JAVA_SCALE]
+def java_point(point, scale: float = JAVA_SCALE, ground: float = JAVA_GROUND) -> list:
+    return [8 - point[0] * scale, ground + point[1] * scale, 8 - point[2] * scale]
 
 
-def java_element(part, atlas: Atlas) -> dict:
-    center, half = java_point(part.center), [size / 2 * JAVA_SCALE for size in part.size]
+def java_element(part, atlas: Atlas, scale: float = JAVA_SCALE, ground: float = JAVA_GROUND) -> dict:
+    center, half = java_point(part.center, scale, ground), [size / 2 * scale for size in part.size]
     element = {"from": [r(c - h) for c, h in zip(center, half)], "to": [r(c + h) for c, h in zip(center, half)]}
     if min(element["from"]) < -16 or max(element["to"]) > 32:
         raise ValueError(f"Too big for a Java model: {part}")
     if part.angle:
         element["rotation"] = {
-            "origin": [r(c) for c in java_point(part.pivot or part.center)],
+            "origin": [r(c) for c in java_point(part.pivot or part.center, scale, ground)],
             "axis": part.axis,
             "angle": part.angle if part.axis == "y" else -part.angle,
         }

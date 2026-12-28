@@ -860,6 +860,18 @@
         "cyberente.held_car_fishingboat_cyan": {
             "textures": "textures/item/car/car_fishingboat_cyan"
         },
+        "cyberente.heavy_container": {
+            "textures": "textures/item/heavy_container"
+        },
+        "cyberente.heavy_engine": {
+            "textures": "textures/item/heavy_engine"
+        },
+        "cyberente.heavy_satellite": {
+            "textures": "textures/item/heavy_satellite"
+        },
+        "cyberente.gravity_laser": {
+            "textures": "textures/item/gravity_laser"
+        },
         "cyberente.ship_scout_red": {
             "textures": "textures/item/ship/ship_scout_red"
         },
