@@ -20,8 +20,12 @@
             "scripts": {
                 "pre_animation": [
                     "v.head = c.item_slot == 'head' && !c.is_first_person;",
+                    "v.state = v.head ? math.mod(math.floor(q.skin_id / 10.0), 10.0) : 0.0;",
+                    "v.driven = math.mod(math.floor(v.state / 1.0), 2.0) > 0.5;",
+                    "v.dark = math.mod(math.floor(v.state / 2.0), 2.0) > 0.5;",
+                    "v.brakes = math.mod(math.floor(v.state / 4.0), 2.0) > 0.5;",
                     "v.thrust = math.clamp(math.max(q.ground_speed / 32.4, q.vertical_speed / 15), 0.0, 1.0);",
-                    "v.fire = v.head && v.thrust > 0.35 ? v.thrust : 0.0;"
+                    "v.fire = v.head && v.thrust > 0.35 ? v.thrust : (v.driven ? 0.12 : 0.0);"
                 ],
                 "animate": [
                     {

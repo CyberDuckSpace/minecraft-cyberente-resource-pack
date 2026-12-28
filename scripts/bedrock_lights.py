@@ -3,23 +3,41 @@ Lights of the vehicles for Bedrock: lamps that glow in the dark, soft light arou
 ``generate_car.py``, ``generate_ufo.py`` and ``generate_ships.py`` use it. Java players get the same from the mod.
 
 On the server a vehicle is what an invisible armor stand wears. Such an attachable asks the armor stand, not the ship or
-its pilot: it knows how fast it moves, but not whether somebody drives, brakes or how dark it is. So lamps always glow (by
-day that is not visible), and fire is only there while the ship really flies. If a client does not know the speed either,
-there is no fire, never too much.
+its pilot: it knows how fast it moves, but not whether somebody drives, brakes or how dark it is. The plugin tells that with
+the left leg of the armor stand (``state_variables``). A plugin that does not leaves everything off that needs it: then lamps
+always glow (by day that is not visible), and fire is only there while the ship really flies.
 """
 
 import math
+from dataclasses import dataclass
 
 from ship_design import Part
 
 # Adds its picture, hides nothing and glows in the dark. Minecraft uses it for the end of the ender dragon.
 LIGHT_MATERIAL = "entity_beam_additive"
 
-# Pictures on the texture of the lights: (left, top, width, height)
-TEXTURE_WIDTH, TEXTURE_HEIGHT = 128, 64
-GLOW, SECOND_GLOW = (0, 0, 32, 32), (32, 0, 32, 32)
-FLAME, WHITE_FLAME = (64, 0, 32, 64), (96, 0, 32, 64)
-PICTURES = {"glow": GLOW, "second_glow": SECOND_GLOW, "flame": FLAME, "white_flame": WHITE_FLAME}
+
+@dataclass(frozen=True)
+class Sheet:
+    """A texture with pictures of light: (left, top, width, height)."""
+
+    width: int
+    height: int
+    pictures: dict
+    # Lying pictures whose upper edge is at the back of the vehicle; the others start in front
+    from_behind: tuple = ()
+
+
+SHEET = Sheet(
+    128,
+    64,
+    {"glow": (0, 0, 32, 32), "second_glow": (32, 0, 32, 32), "flame": (64, 0, 32, 64), "white_flame": (96, 0, 32, 64)},
+)
+
+# The plugin turns the left leg of the armor stand by STEP * state + STEP / 2 degrees around Z (BedrockSignal), Geyser puts the
+# degrees into the skin ID. The half step keeps the state right however the number is rounded. State = sum of these:
+STEP = 10
+DRIVEN, DARK, BRAKES = 1, 2, 4
 
 # Parts of the width of the nozzle, the same as in the Java mod (ShipLights)
 FIRE_WIDTH, CORE_WIDTH, FIRE_LENGTH = 1.25, 0.65, 5.0
@@ -29,8 +47,9 @@ SPOKES = 4
 
 TICKS_PER_SECOND = 20
 CLIMB_SPEED = 15  # blocks per second that need full fire; ships climb with 9
-# No fire below this part of the top speed. Backwards a ship reaches a third of it.
+# Below this part of the top speed there is only the small flame of a ship with a pilot. Backwards it reaches a third of it.
 MIN_THRUST = 0.35
+HOVER_THRUST = 0.12  # as in the Java mod (ShipMotion)
 
 
 # ---------------------------------------------------------------- Shapes
@@ -64,7 +83,10 @@ def fire(nozzles: list, width: float) -> list:
     return parts + [Part("glow", nozzle, (size, size, 0), faces=("+z", "-z")) for nozzle in nozzles]
 
 
-def cube(part: Part, atlas_size: int) -> dict:
+SIDES = {"+x": "west", "-x": "east", "+y": "up", "-y": "down", "+z": "north", "-z": "south"}
+
+
+def cube(part: Part, atlas_size: int, sheet: Sheet = SHEET) -> dict:
     """
     A picture of the light texture in a geometry whose UVs count for a square texture of this size.
 
@@ -80,12 +102,12 @@ def cube(part: Part, atlas_size: int) -> dict:
     if part.angle:
         result["pivot"] = [rounded(c) for c in center]
         result["rotation"] = [0, rounded(-part.angle), 0] if part.axis == "y" else [0, 0, rounded(-part.angle)]
-    across, along = atlas_size / TEXTURE_WIDTH, atlas_size / TEXTURE_HEIGHT
-    left, top, width, height = PICTURES[part.role]
-    for face in part.faces:
-        side = {"+y": "up", "-y": "down", "+z": "north", "-z": "south"}[face]
+    across, along = atlas_size / sheet.width, atlas_size / sheet.height
+    left, top, width, height = sheet.pictures[part.role]
+    for face in part.faces or SIDES:
+        side = SIDES[face]
         # Seen from above the pictures start at the back, fire has to start in front
-        turned = side == "up"
+        turned = side == ("down" if part.role in sheet.from_behind else "up")
         result["uv"][side] = {
             "uv": [rounded(left * across), rounded((top + height if turned else top) * along)],
             "uv_size": [rounded(width * across), rounded((-height if turned else height) * along)],
@@ -101,15 +123,30 @@ def rounded(value: float) -> float:
 
 
 def texture(glow: tuple, second: tuple) -> list:
-    """Rows of (r, g, b, a). Only the opacity changes, the client adds the color to what is behind it."""
-    rows = [[(0, 0, 0, 0)] * TEXTURE_WIDTH for _ in range(TEXTURE_HEIGHT)]
     white = (255, 255, 255)
-    for picture, color, opacity in ((GLOW, glow, _glow), (SECOND_GLOW, second, _glow), (FLAME, glow, _flame), (WHITE_FLAME, white, _flame)):
-        left, top, width, height = picture
+    return picture_rows(
+        SHEET, {"glow": (glow, _glow), "second_glow": (second, _glow), "flame": (glow, _flame), "white_flame": (white, _flame)}
+    )
+
+
+def picture_rows(sheet: Sheet, drawings: dict) -> list:
+    """
+    Rows of (r, g, b, a). Only the opacity changes, the client adds the color to what is behind it.
+
+    :param drawings: picture → (color, opacity at (u, v))
+    """
+    rows = [[(0, 0, 0, 0)] * sheet.width for _ in range(sheet.height)]
+    for picture, (color, opacity) in drawings.items():
+        left, top, width, height = sheet.pictures[picture]
         for y in range(height):
             for x in range(width):
                 rows[top + y][left + x] = (*color, round(255 * opacity((x + 0.5) / width, (y + 0.5) / height)))
     return rows
+
+
+def spot(u: float, v: float) -> bool:
+    """Every second square of a small checkerboard."""
+    return (int(u * 4) + int(v * 4)) % 2 == 0
 
 
 def _smooth(value: float) -> float:
@@ -130,17 +167,18 @@ def _flame(u: float, v: float) -> float:
 # ---------------------------------------------------------------- Client
 
 
-def render_controllers(name: str, glass: str, lamps: list, lights: dict = None, strength="1.0") -> dict:
+def render_controllers(name: str, glass: str, lamps: list, lights: dict = None, strength="1.0", hidden=()) -> dict:
     """
     :param name: ``controller.render.cyberente.<name>``
     :param glass: the translucent bone
     :param lamps: bones that glow
     :param lights: bones with the texture of the lights, and when they are visible
     :param strength: of the lights, 0 to 1
+    :param hidden: bones that another render controller draws
     """
     lights = lights or {}
     base = f"controller.render.cyberente.{name}"
-    hidden = [{bone: False} for bone in (*lamps, *lights)]
+    not_solid = [{bone: False} for bone in (*lamps, *lights, *hidden)]
     controllers = {
         # Before the glass, or what glows behind it would be missing
         f"{base}.lamps": {
@@ -154,7 +192,7 @@ def render_controllers(name: str, glass: str, lamps: list, lights: dict = None, 
             "geometry": "Geometry.default",
             "materials": [{"*": "Material.default"}, {glass: "Material.glass"}],
             "textures": ["Texture.default"],
-            "part_visibility": [{"*": True}, *hidden],
+            "part_visibility": [{"*": True}, *not_solid],
         },
     }
     if lights:
@@ -169,12 +207,23 @@ def render_controllers(name: str, glass: str, lamps: list, lights: dict = None, 
     return {"format_version": "1.10.0", "render_controllers": controllers}
 
 
+def state_variables() -> list:
+    """``v.driven``, ``v.dark`` and ``v.brakes``: what the plugin tells, all 0 if it tells nothing."""
+    return [
+        f"v.state = v.head ? math.mod(math.floor(q.skin_id / {STEP}.0), {STEP}.0) : 0.0;",
+        *(
+            f"v.{name} = math.mod(math.floor(v.state / {value}.0), 2.0) > 0.5;"
+            for name, value in (("driven", DRIVEN), ("dark", DARK), ("brakes", BRAKES))
+        ),
+    ]
+
+
 def fire_variables(top_speed: float) -> list:
-    """``v.fire`` = length of the fire, 0 = off. ``top_speed`` in blocks per tick as in the plugin."""
+    """``v.fire`` = length of the fire, 0 = off. Needs ``state_variables`` before. ``top_speed`` in blocks per tick as in the plugin."""
     blocks_per_second = round(top_speed * TICKS_PER_SECOND, 2)
     return [
         f"v.thrust = math.clamp(math.max(q.ground_speed / {blocks_per_second}, q.vertical_speed / {CLIMB_SPEED}), 0.0, 1.0);",
-        f"v.fire = v.head && v.thrust > {MIN_THRUST} ? v.thrust : 0.0;",
+        f"v.fire = v.head && v.thrust > {MIN_THRUST} ? v.thrust : (v.driven ? {HOVER_THRUST} : 0.0);",
     ]
 
 

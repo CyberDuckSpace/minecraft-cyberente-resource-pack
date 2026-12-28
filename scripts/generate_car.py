@@ -27,6 +27,7 @@ Erzeugt bzw. aktualisiert:
 - bedrock/attachables/cyberente.<name>.json               ein Attachable pro Modell und Farbe
 - bedrock/render_controllers/cyberente.car.render_controllers.json
                                                           Glas halbtransparent, Rest deckend
+- bedrock/textures/entity/car/lights.png                  Lichtkegel, Schein und Rauch (bedrock_car_lights.py)
 - bedrock/textures/entity/car/car_<farbe>.png             Textur-Atlas (32×32 pro Material, alle Modelle)
 - bedrock/textures/item/car/<name>.png                    Inventar-Icon
 - bedrock/textures/item_texture.json                      Icon-Einträge cyberente.car_*
@@ -45,8 +46,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import bedrock_car_lights  # noqa: E402
 import bedrock_lights  # noqa: E402
-from car_design import design  # noqa: E402
+from car_design import design, pipes  # noqa: E402
 from car_render import cuboid, render, shrink, write_png  # noqa: E402
 from car_textures import FIXED_COLORS, MATERIALS, TILE, tile  # noqa: E402
 
@@ -86,10 +88,10 @@ def item_name(model: str, color: str) -> str:
     return f"{base_name(model)}_{color}"
 
 
-# Seite des Autos → Seite des Quaders. Das Auto schaut im Modell nach Norden (-Z), links ist auf Java Westen (-X).
-# Bedrock-Geometrien sind gespiegelt: Dort ist links +X (wie der linke Arm des Spielers) und Osten.
+# Seite des Autos → Seite des Quaders. Das Auto schaut im Modell nach Norden (-Z), links ist Westen: auf Java bei -X.
+# Bedrock-Geometrien sind gespiegelt, links ist dort +X (wie der linke Arm des Spielers). Die Seite beim größten X heißt
+# dort aber auch "west", so wie in den Modellen von Minecraft.
 JAVA_SIDES = {"left": "west", "right": "east", "top": "up", "bottom": "down", "front": "north", "back": "south"}
-BEDROCK_SIDES = dict(JAVA_SIDES, left="east", right="west")
 
 # Icons: Pixel pro Block vor dem Verkleinern auf ein Viertel; Kampfauto und Boote sind länger
 ICON_SCALE = 36
@@ -136,6 +138,7 @@ MOUTH_STAGES = (
 BEDROCK_Y_OFFSET = -5.4  # Pixel
 # Eigene Knochen für das Maul. Auf Bedrock bleibt es zu: Das Attachable erfährt nicht, wann der Server zubeißt.
 MOUTH_BONES = {"frame": "car_mouth", "upper": "car_jaw_upper", "lower": "car_jaw_lower"}
+BEDROCK_LIGHT_TEXTURE = "textures/entity/car/lights"
 
 
 def write_json(path: Path, data) -> None:
@@ -316,7 +319,7 @@ def bedrock_cube(part, driver) -> dict:
     cube["uv"] = {}
     for side in sides(part):
         u0, v0, u1, v1 = (round(value * TILE) for value in face_uv(part, side))
-        cube["uv"][BEDROCK_SIDES[side]] = {"uv": [slot_u + u0, slot_v + v0], "uv_size": [u1 - u0, v1 - v0]}
+        cube["uv"][JAVA_SIDES[side]] = {"uv": [slot_u + u0, slot_v + v0], "uv_size": [u1 - u0, v1 - v0]}
     return cube
 
 
@@ -344,6 +347,15 @@ def bedrock_model_geometry(model: str, parts) -> None:
     bones = {"car_body": [], "car_lamps": [], **{bone: [] for bone in MOUTH_BONES.values()}, "car_glass": []}
     for part in parts:
         bones[bedrock_bone(part)].append(bedrock_cube(part, DRIVERS[model]))
+    lamps = [part for part in parts if is_lamp(part)]
+    lights = bedrock_car_lights.bones(
+        [lamp for lamp in lamps if lamp.role == "headlight"],
+        [lamp for lamp in lamps if lamp.role == "taillight"],
+        pipes(parts),
+        DRIVERS[model],
+        _MODEL_DATA[model].get("kind") == "boat",
+        ATLAS_SIZE,
+    )
     geometry = {
         "format_version": "1.16.0",
         "minecraft:geometry": [
@@ -352,9 +364,7 @@ def bedrock_model_geometry(model: str, parts) -> None:
                     "identifier": f"geometry.cyberente.{base_name(model)}",
                     "texture_width": ATLAS_SIZE,
                     "texture_height": ATLAS_SIZE,
-                    "visible_bounds_width": 6,
-                    "visible_bounds_height": 4,
-                    "visible_bounds_offset": [0, 1, 0],
+                    **bedrock_car_lights.BOUNDS,
                 },
                 "bones": [
                     {
@@ -368,6 +378,7 @@ def bedrock_model_geometry(model: str, parts) -> None:
                         for bone, cubes in bones.items()
                         if cubes
                     ),
+                    *lights,
                 ],
             }
         ],
@@ -390,14 +401,17 @@ def bedrock_shared() -> None:
                 "loop": True,
                 "bones": {"car": {"scale": 0}},
             },
+            "animation.cyberente.car.exhaust": bedrock_car_lights.exhaust_animation(),
         },
     }
     write_json(ROOT / "bedrock/animations/cyberente.car.animation.json", animations)
 
-    write_json(
-        ROOT / "bedrock/render_controllers/cyberente.car.render_controllers.json",
-        bedrock_lights.render_controllers("car", "car_glass", ["car_lamps"]),
+    controllers = bedrock_lights.render_controllers(
+        "car", "car_glass", ["car_lamps"], bedrock_car_lights.LIGHTS, hidden=bedrock_car_lights.CLOUD_BONES
     )
+    controllers["render_controllers"].update(bedrock_car_lights.exhaust_controller("car"))
+    write_json(ROOT / "bedrock/render_controllers/cyberente.car.render_controllers.json", controllers)
+    write_png(ROOT / f"bedrock/{BEDROCK_LIGHT_TEXTURE}.png", bedrock_car_lights.texture())
 
 
 def bedrock_attachable(model: str, color: str) -> None:
@@ -410,22 +424,33 @@ def bedrock_attachable(model: str, color: str) -> None:
                 "materials": {
                     "default": "entity_alphatest_one_sided",
                     "glass": "entity_alphablend",
+                    "light": bedrock_lights.LIGHT_MATERIAL,
                     "enchanted": "entity_alphatest_glint",
                 },
                 "textures": {
                     "default": f"textures/entity/car/car_{color}",
+                    "light": BEDROCK_LIGHT_TEXTURE,
                     "enchanted": "textures/misc/enchanted_item_glint",
                 },
                 "geometry": {"default": f"geometry.cyberente.{base_name(model)}"},
                 "scripts": {
-                    "pre_animation": ["v.head = c.item_slot == 'head' && !c.is_first_person;"],
-                    "animate": [{"head": "v.head"}, {"hide": "!v.head"}],
+                    "pre_animation": [
+                        "v.head = c.item_slot == 'head' && !c.is_first_person;",
+                        *bedrock_lights.state_variables(),
+                    ],
+                    "animate": [{"head": "v.head"}, {"exhaust": "v.driven"}, {"hide": "!v.head"}],
                 },
                 "animations": {
                     "head": "animation.cyberente.car.head",
+                    "exhaust": "animation.cyberente.car.exhaust",
                     "hide": "animation.cyberente.car.hide",
                 },
-                "render_controllers": ["controller.render.cyberente.car.lamps", "controller.render.cyberente.car"],
+                "render_controllers": [
+                    "controller.render.cyberente.car.lamps",
+                    "controller.render.cyberente.car",
+                    "controller.render.cyberente.car.exhaust",
+                    "controller.render.cyberente.car.lights",
+                ],
             }
         },
     }

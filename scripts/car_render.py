@@ -15,6 +15,9 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from bedrock_car_lights import CLOUD_BONES, LIGHTS  # noqa: E402
 
 # Seite → Ecken in Lesereihenfolge der Textur (oben links, oben rechts, unten rechts, unten links), je 0/1 pro Achse.
 # Wie bei Minecraft-Quadern: Norden ist -Z, Osten +X.
@@ -223,19 +226,21 @@ def java_model_quads(model_id: str) -> list:
 
 
 def bedrock_quads(name: str, color: str) -> list:
-    """Alle Flächen einer Bedrock-Geometrie; dort ist +X links (gespiegelt zu Java), Drehungen um X andersherum."""
+    """Alle Flächen einer Bedrock-Geometrie; dort ist +X links und "west" (gespiegelt zu Java), Drehungen um X andersherum."""
     path = ROOT / f"bedrock/models/entity/geometry.cyberente.{name}.geo.json"
     geometry = json.loads(path.read_text(encoding="utf-8"))["minecraft:geometry"][0]
     image = read_png(ROOT / f"bedrock/textures/entity/car/car_{color}.png")
     quads = []
     for bone in geometry["bones"]:
+        if bone["name"] in (*LIGHTS, *CLOUD_BONES):
+            continue  # eigene Textur und nur mit Fahrer zu sehen, siehe bedrock_preview.py
         for cube in bone.get("cubes", []):
             (x, y, z), (sx, sy, sz) = cube["origin"], cube["size"]
             faces = {}
             for side, uv in cube["uv"].items():
                 (u, v), (du, dv) = uv["uv"], uv["uv_size"]
                 tile = [row[u // 32 * 32 : u // 32 * 32 + 32] for row in image[v // 32 * 32 : v // 32 * 32 + 32]]
-                faces[{"east": "west", "west": "east"}.get(side, side)] = (u % 32, v % 32, u % 32 + du, v % 32 + dv, tile)
+                faces[side] = (u % 32, v % 32, u % 32 + du, v % 32 + dv, tile)
             pivot = cube.get("pivot", [0, 0, 0])
             quads += cuboid(
                 (-(x + sx) / 16, y / 16, z / 16),
