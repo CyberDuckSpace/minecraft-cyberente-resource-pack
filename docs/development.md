@@ -19,6 +19,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
       existieren, ebenso alles, was die Bedrock-Attachables nennen (`scripts/check-pack.mjs`; Flaggen-Modelle erzeugt das Plugin zur Laufzeit)
     - `test:glyphs` – Glyphen Java/Bedrock (`scripts/test_glyphs.py`)
     - `test:logo` – die Dateien des Logos passen zu `images/cyberente.png`
+    - `test:lights` – welche Lichter Bedrock-Spieler in welchem Zustand sehen (`scripts/test_lights.py`)
 
 ## Generatoren
 
@@ -64,15 +65,26 @@ Auf Bedrock bleibt es zu: Das Modell erfährt nicht, wann der Server zubeißt.
 
 ### 💡 Lichter für Bedrock
 
-`scripts/bedrock_lights.py` macht die Lichter für die Generatoren von Autos, UFO und Raumschiffen. Java-Spieler bekommen sie von der Mod.
+`scripts/bedrock_lights.py` macht die Lichter für die Generatoren von Autos, UFO und Raumschiffen, `scripts/bedrock_car_lights.py`
+Scheinwerfer und Auspuff. Java-Spieler bekommen sie von der Mod.
 
-- **Lampen** an Autos, Booten, UFO und Schiffen leuchten immer; am Tag fällt das nicht auf.
-- **UFO:** weicher Schein um die Lampen und grünes Licht am Boden darunter.
-- **Schiffe:** Feuer hinter den Düsen, je schneller, desto länger. Unter 35 % der Höchstgeschwindigkeit ist es aus. Die
-  Höchstgeschwindigkeit steht in `ENGINES` (`scripts/ship_design.py`) und muss zu `ShipKind` im Plugin passen.
+| Licht                                                                      | wann                              |
+| -------------------------------------------------------------------------- | --------------------------------- |
+| Lampen an allen Fahrzeugen, Schein am UFO und grünes Licht darunter        | immer; am Tag fällt das nicht auf |
+| Lichtkegel, Schein auf der Straße (nicht bei Booten), schwache Rücklichter | mit Fahrer im Dunkeln             |
+| Bremslichter                                                               | mit Fahrer beim Bremsen           |
+| Wolken aus dem Auspuff (nicht beim Raumauto und bei Booten)                | mit Fahrer                        |
+| Kleine Flamme hinter den Düsen der Schiffe                                 | mit Pilot                         |
+| Feuer hinter den Düsen, je schneller, desto länger                         | ab 35 % der Höchstgeschwindigkeit |
 
-Das Modell hängt an einem Rüstungsständer. Es kennt dessen Geschwindigkeit, aber nicht, ob jemand fährt, bremst oder ob es
-dunkel ist. Deshalb haben die Autos hier keinen Lichtkegel und keine Bremslichter.
+Die Höchstgeschwindigkeit steht in `ENGINES` (`scripts/ship_design.py`) und muss zu `ShipKind` im Plugin passen.
+
+Das Modell hängt an einem unsichtbaren Rüstungsständer. Es kennt dessen Geschwindigkeit, aber nicht Fahrer, Bremse und Dunkelheit. Die
+sagt ihm CyberEnte-Space mit dem linken Bein des Ständers (`BedrockSignal`), das niemand sieht: Zustand × 10 + 5 Grad um Z,
+Zustand = Summe aus 1 (Fahrer), 2 (dunkel) und 4 (bremst). Geyser macht daraus `q.skin_id`, `state_variables` liest sie. Ein Plugin, das
+nichts sagt, lässt alles aus, was einen Fahrer braucht; ein altes Pack beachtet das Bein nicht.
+
+`pnpm run preview:bedrock <Datei>` zeichnet die Zustände aus den fertigen Dateien. Es rechnet deren Molang selbst aus, ist aber kein Bedrock-Client.
 
 ### 🐄 Mondkuh-Helm
 
