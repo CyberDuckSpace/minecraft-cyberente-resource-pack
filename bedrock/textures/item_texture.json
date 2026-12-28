@@ -1234,6 +1234,9 @@
         },
         "cyberente.space_coin": {
             "textures": "textures/item/space_coin"
+        },
+        "cyberente.laser_gun": {
+            "textures": "textures/item/laser_gun"
         }
     }
 }

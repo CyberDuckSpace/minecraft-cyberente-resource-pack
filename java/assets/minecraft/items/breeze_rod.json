@@ -9,6 +9,13 @@
                     "type": "minecraft:model",
                     "model": "cyberente:item/gravity_laser"
                 }
+            },
+            {
+                "when": "cyberente:laser_gun",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/laser_gun"
+                }
             }
         ],
         "fallback": {
