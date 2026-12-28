@@ -1,0 +1,19 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:gravity_laser",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/gravity_laser"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/breeze_rod"
+        }
+    }
+}

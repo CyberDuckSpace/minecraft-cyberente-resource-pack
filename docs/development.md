@@ -6,7 +6,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, schwere Objekte, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -126,6 +126,20 @@ Farben der Autos, dazu die Farben des UFOs (danach `pnpm format`; nach `generate
   `items/ship_<art>_<farbe>.json`, für Bedrock gibt es je Farbe eine Textur und ein Attachable.
 - Im Inventar ist jedes Schiff ein Netherstern mit seinem Namen in `custom_model_data`, wie das UFO.
 - Vorschau: `python3 -I scripts/generate_ships.py --preview <Datei>`, mit `--preview-bedrock` aus den Bedrock-Dateien.
+
+### 📦 Gravitationslaser und schwere Objekte
+
+`pnpm run generate:gravity` (`scripts/generate_gravity.py`) erzeugt den Laser und was er bewegt: `cyberente:heavy_container`,
+`cyberente:heavy_engine` und `cyberente:heavy_satellite`. Größe und Form passen zu `HeavyKind` in CyberEnte-Space, dessen einfache Blöcke
+Spieler ohne Pack sehen. Java-Spieler sehen die Objekte als Item-Display (16 Pixel = 1 Block, der Boden ist Pixel 0), für
+Bedrock-Spieler trägt sie ein unsichtbarer Rüstungsständer. Texturen und Bauteile kommen zum Teil aus `generate_ships.py`.
+
+![Container, Triebwerk und Satellit von vorne, hinten und der Seite, darunter der Laser](../images/gravity.png)
+
+`python3 -I scripts/generate_gravity.py --preview images/gravity.png` zeichnet das Bild neu, `--preview-bedrock <Datei>` dasselbe aus den
+Dateien für Bedrock.
+
+Der Laser ist eine Böenrute (`minecraft:breeze_rod`) mit `cyberente:gravity_laser` in `custom_model_data`; ohne Pack sieht man die Rute.
 
 ### 🧑‍🚀 Raumanzug
 
