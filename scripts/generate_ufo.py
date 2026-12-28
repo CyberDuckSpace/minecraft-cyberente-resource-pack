@@ -183,12 +183,32 @@ def ring_lights() -> list:
 
 
 def struts() -> list:
-    """Four fins on the hull that hold the dome."""
-    parts = []
+    """Three fins on the hull that hold the dome; at the front there is the stripe."""
+    parts = [("trim", (-0.09, 0.09), (1.05, 1.18), (-1.95, -1.5), None)]
     for sign in (1, -1):
-        along = tuple(sorted((sign * 1.5, sign * 1.95)))
-        parts.append(("trim", along, (1.05, 1.18), (-0.09, 0.09), None))
-        parts.append(("trim", (-0.09, 0.09), (1.05, 1.18), along, None))
+        parts.append(("trim", tuple(sorted((sign * 1.5, sign * 1.95))), (1.05, 1.18), (-0.09, 0.09), None))
+    return parts
+
+
+def front_stripe() -> list:
+    """
+    The glowing blue stripe that shows the pilot where the front is: from the floor in the dome to the rim. It gets higher
+    at the rim, or the foot of the dome would hide it from the seat. The white edges set it off from a blue hull.
+    """
+    half, edge = 0.16, 0.05
+    # from z, to z, from y, to y
+    segments = [
+        (0.6, 1.39, 1.05, 1.08),
+        (1.39, 1.56, 1.05, 1.21),
+        (1.56, 1.91, 1.05, 1.12),
+        (1.91, 2.21, 0.95, 1.15),
+        (2.21, 2.45, 0.84, 1.26),
+    ]
+    parts = []
+    for z0, z1, y0, y1 in segments:
+        parts.append(("front", (-half, half), (y0, y1), (z0, z1), None))
+        for x in ((-half - edge, -half), (half, half + edge)):
+            parts.append(("front_edge", x, (y0, y1 - 0.01), (z0, z1), None))
     return parts
 
 
@@ -202,13 +222,16 @@ HULL = (
     + slab("hull", 1.9, 0.95, 1.05)
     + rim_lights(RIM_RADIUS)
     + struts()
+    + front_stripe()
     + base_ring(1.55, 1.05, 1.2, 0.15)
     + dome()
 )
 # Only here is the lower step of the ring below y 0.35, so it stays clear of the lights
 RING = slab("dark", 1.5, 0.35, 0.5) + slab("dark", 1.0, 0.2, 0.35) + ring_lights()
 
-GLOWING = {"red", "yellow", "blue", "cyan", "green"}
+GLOWING = {"red", "yellow", "blue", "cyan", "green", "front", "front_edge"}
+# These glow evenly, without a bright spot in the middle
+EVEN = {"front", "front_edge"}
 
 # ---------------------------------------------------------------- Textures
 
@@ -232,6 +255,8 @@ TILES = {
     "blue": (80, 200, 16),
     "cyan": (96, 200, 16),
     "green": (112, 200, 16),
+    "front": (128, 200, 16),
+    "front_edge": (144, 200, 16),
 }
 COLORS = {
     "hull": (0xC4, 0xCB, 0xD6),
@@ -244,6 +269,8 @@ COLORS = {
     "blue": (0x3D, 0x7B, 0xFF),
     "cyan": (0x30, 0xF2, 0xFF),
     "green": (0x4C, 0xFF, 0x6A),
+    "front": (0x1E, 0x6B, 0xFF),
+    "front_edge": (0xF4, 0xF8, 0xFF),
 }
 ACCENT = (0x2F, 0xC9, 0xE8)
 
@@ -358,6 +385,8 @@ def tile(role: str, size: int) -> list:
             if role == "glass":
                 shine = 1 - y / (size - 1)
                 row.append(shade(mix(COLORS[role], (255, 255, 255), 0.5 * shine**2), 1.0, round(GLASS_ALPHA + 45 * shine**2)))
+            elif role in EVEN:
+                row.append(shade(COLORS[role], 1.0))
             elif role in GLOWING:
                 distance = math.hypot(x - (size - 1) / 2, y - (size - 1) / 2) / (size / 2)
                 row.append(shade(mix((255, 255, 255), COLORS[role], min(1, distance * 1.3)), 0.8 if edge == 0 else 1.0))
