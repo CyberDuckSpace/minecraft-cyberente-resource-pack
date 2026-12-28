@@ -444,6 +444,7 @@ def bedrock_attachable(name: str, model: str) -> None:
                     "scripts": {
                         "pre_animation": [
                             "v.head = c.item_slot == 'head' && !c.is_first_person;",
+                            *bedrock_lights.state_variables(),
                             *bedrock_lights.fire_variables(engine.top_speed),
                         ],
                         "animate": [{"head": "v.head"}, {"fire": "v.head"}, {"hide": "!v.head"}],

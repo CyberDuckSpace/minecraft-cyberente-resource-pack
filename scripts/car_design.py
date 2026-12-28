@@ -169,12 +169,21 @@ def mirrors(x: float, y: float, z: float, role: str = "body") -> list:
     ]
 
 
+# Das Loch im Auspuffrohr, daran findet ``pipes`` es wieder
+OUTLET = (0.065, 0.065, 0.005)
+
+
 def exhaust(x: float, y: float, back: float, both: bool = False) -> list:
     parts = []
     for side in (1, -1) if both else (1,):
         parts.append(Part("trim", (x * side, y, back), (0.1, 0.1, 0.22)))
-        parts.append(Part("black", (x * side, y, back - 0.112), (0.065, 0.065, 0.005)))
+        parts.append(Part("black", (x * side, y, back - 0.112), OUTLET))
     return parts
+
+
+def pipes(parts: list) -> list:
+    """Wo aus dem fertigen Modell Rauch kommt; leer bei Booten und elektrischen Autos."""
+    return [part.center for part in parts if part.size == OUTLET]
 
 
 def sills(x: float, front: float, back: float) -> list:

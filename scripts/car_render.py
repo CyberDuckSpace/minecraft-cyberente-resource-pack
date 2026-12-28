@@ -15,6 +15,9 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from bedrock_car_lights import CLOUD_BONES, LIGHTS  # noqa: E402
 
 # Seite → Ecken in Lesereihenfolge der Textur (oben links, oben rechts, unten rechts, unten links), je 0/1 pro Achse.
 # Wie bei Minecraft-Quadern: Norden ist -Z, Osten +X.
@@ -229,6 +232,8 @@ def bedrock_quads(name: str, color: str) -> list:
     image = read_png(ROOT / f"bedrock/textures/entity/car/car_{color}.png")
     quads = []
     for bone in geometry["bones"]:
+        if bone["name"] in (*LIGHTS, *CLOUD_BONES):
+            continue  # eigene Textur und nur mit Fahrer zu sehen, siehe bedrock_preview.py
         for cube in bone.get("cubes", []):
             (x, y, z), (sx, sy, sz) = cube["origin"], cube["size"]
             faces = {}

@@ -36,6 +36,101 @@
                 },
                 {
                     "car_lamps": false
+                },
+                {
+                    "car_headlights": false
+                },
+                {
+                    "car_beams": false
+                },
+                {
+                    "car_rear_lights": false
+                },
+                {
+                    "car_brake_lights": false
+                },
+                {
+                    "car_cloud_0_0": false
+                },
+                {
+                    "car_cloud_0_1": false
+                },
+                {
+                    "car_cloud_0_2": false
+                },
+                {
+                    "car_cloud_1_0": false
+                },
+                {
+                    "car_cloud_1_1": false
+                },
+                {
+                    "car_cloud_1_2": false
+                }
+            ]
+        },
+        "controller.render.cyberente.car.lights": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.light"
+                }
+            ],
+            "textures": ["Texture.light"],
+            "part_visibility": [
+                {
+                    "*": false
+                },
+                {
+                    "car_headlights": "v.driven && v.dark"
+                },
+                {
+                    "car_beams": "v.driven && v.dark"
+                },
+                {
+                    "car_rear_lights": "v.driven && v.dark && !v.brakes"
+                },
+                {
+                    "car_brake_lights": "v.driven && v.brakes"
+                }
+            ],
+            "color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": "1.0"
+            },
+            "ignore_lighting": true
+        },
+        "controller.render.cyberente.car.exhaust": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.glass"
+                }
+            ],
+            "textures": ["Texture.light"],
+            "part_visibility": [
+                {
+                    "*": false
+                },
+                {
+                    "car_cloud_0_0": "v.driven"
+                },
+                {
+                    "car_cloud_0_1": "v.driven"
+                },
+                {
+                    "car_cloud_0_2": "v.driven"
+                },
+                {
+                    "car_cloud_1_0": "v.driven"
+                },
+                {
+                    "car_cloud_1_1": "v.driven"
+                },
+                {
+                    "car_cloud_1_2": "v.driven"
                 }
             ]
         }
