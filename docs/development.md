@@ -139,7 +139,8 @@ Bedrock-Spieler trägt sie ein unsichtbarer Rüstungsständer. Texturen und Baut
 `python3 -I scripts/generate_gravity.py --preview images/gravity.png` zeichnet das Bild neu, `--preview-bedrock <Datei>` dasselbe aus den
 Dateien für Bedrock.
 
-Der Laser ist eine Böenrute (`minecraft:breeze_rod`) mit `cyberente:gravity_laser` in `custom_model_data`; ohne Pack sieht man die Rute.
+Der Laser und die Laser Gun sind Böenruten (`minecraft:breeze_rod`) mit `cyberente:gravity_laser` oder `cyberente:laser_gun` in
+`custom_model_data`; ohne Pack sieht man die Rute.
 
 ### 🚀 Rakete des Jägers
 

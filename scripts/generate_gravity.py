@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Generates the gravity laser and the heavy objects it moves: container, engine and satellite.
+Generates the gravity laser, the heavy objects it moves (container, engine and satellite) and the laser gun.
 
-The laser is a breeze rod with ``cyberente:gravity_laser`` in ``custom_model_data``; without the pack players see the rod.
+Both devices are breeze rods with ``cyberente:gravity_laser`` or ``cyberente:laser_gun`` in ``custom_model_data``; without the
+pack players see the rod.
 Java players see the objects as item displays (transform ``FIXED``, one block is 16 pixels, the ground is at pixel 0).
 Bedrock knows no displays: there an invisible armor stand with its feet on the ground wears the item, and Geyser shows it as
 a Bedrock item with an attachable.
@@ -27,6 +28,7 @@ from generate_ufo import mix, noise, r, shade, write_json, write_png  # noqa: E4
 from ship_design import both, box, tube  # noqa: E402
 
 LASER = "gravity_laser"
+GUN = "laser_gun"
 LASER_ITEM = "minecraft:breeze_rod"
 
 # ---------------------------------------------------------------- Shapes
@@ -178,12 +180,13 @@ def java_object(name: str, parts, atlas) -> None:
     write_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png", atlas.image(paint=pixel))
 
 
-def java_laser() -> None:
-    """The breeze rod whose custom model data names the laser; all others stay as they are."""
-    write_json(
-        ROOT / f"java/assets/cyberente/models/item/{LASER}.json",
-        {"parent": "minecraft:item/handheld", "textures": {"layer0": f"cyberente:item/{LASER}"}},
-    )
+def java_tools() -> None:
+    """The breeze rods whose custom model data names a device; all others stay as they are."""
+    for name in TOOLS:
+        write_json(
+            ROOT / f"java/assets/cyberente/models/item/{name}.json",
+            {"parent": "minecraft:item/handheld", "textures": {"layer0": f"cyberente:item/{name}"}},
+        )
     rod = LASER_ITEM.removeprefix("minecraft:")
     write_json(
         ROOT / f"java/assets/minecraft/items/{rod}.json",
@@ -193,9 +196,10 @@ def java_laser() -> None:
                 "property": "minecraft:custom_model_data",
                 "cases": [
                     {
-                        "when": f"cyberente:{LASER}",
-                        "model": {"type": "minecraft:model", "model": f"cyberente:item/{LASER}"},
+                        "when": f"cyberente:{name}",
+                        "model": {"type": "minecraft:model", "model": f"cyberente:item/{name}"},
                     }
+                    for name in TOOLS
                 ],
                 "fallback": {"type": "minecraft:model", "model": f"minecraft:item/{rod}"},
             }
@@ -313,17 +317,18 @@ def geyser_mappings(names) -> None:
             )
     data["items"][LASER_ITEM] = [
         {
-            "bedrock_identifier": f"cyberente:{LASER}",
+            "bedrock_identifier": f"cyberente:{name}",
             "model": LASER_ITEM,
             "type": "definition",
-            "predicate": {"type": "match", "property": "custom_model_data", "value": f"cyberente:{LASER}"},
+            "predicate": {"type": "match", "property": "custom_model_data", "value": f"cyberente:{name}"},
             "bedrock_options": {"allow_offhand": True, "display_handheld": True},
         }
+        for name in TOOLS
     ]
     write_json(path, data)
 
 
-# ---------------------------------------------------------------- Icon of the laser
+# ---------------------------------------------------------------- Icons of the devices
 
 LASER_COLORS = {
     ".": (0, 0, 0, 0),
@@ -360,12 +365,42 @@ LASER_ICON = [
 ]
 
 
-def laser_icon() -> None:
-    if {len(row) for row in LASER_ICON} != {16} or len(LASER_ICON) != 16:
-        raise ValueError("The icon is not 16×16")
-    picture = [[LASER_COLORS[c] for c in row] for row in LASER_ICON]
-    write_png(ROOT / f"java/assets/cyberente/textures/item/{LASER}.png", picture)
-    write_png(ROOT / f"bedrock/textures/item/{LASER}.png", picture)
+# A pistol: grip and trigger below, a green cell in the body, the barrel with cooling rings and a glowing muzzle
+GUN_ICON = [
+    "............ooo.",
+    "...........oGLGo",
+    "..........oHoLLo",
+    ".........oHhdoGo",
+    "........oHhdhoo.",
+    ".......oHodhho..",
+    "......oHhdoho...",
+    ".....oHgGhho....",
+    "....oHgLGho.....",
+    "...oHhGghhoo....",
+    "..oHhhhhooooo...",
+    ".oHhhhhDoo.oo...",
+    ".ohhhoDDDooo....",
+    "..ooo.oDDDdo....",
+    ".......oDDDdo...",
+    "........oooo....",
+]
+
+LASER_COLORS |= {
+    "g": (0x1E, 0x8C, 0x2A, 255),
+    "G": (0x4F, 0xE0, 0x3C, 255),
+    "L": (0xD8, 0xFF, 0xC4, 255),
+}
+
+TOOLS = {LASER: LASER_ICON, GUN: GUN_ICON}
+
+
+def tool_icons() -> None:
+    for name, icon in TOOLS.items():
+        if {len(row) for row in icon} != {16} or len(icon) != 16:
+            raise ValueError(f"The icon {name} is not 16×16")
+        picture = [[LASER_COLORS[c] for c in row] for row in icon]
+        write_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png", picture)
+        write_png(ROOT / f"bedrock/textures/item/{name}.png", picture)
 
 
 # ---------------------------------------------------------------- Preview of the finished files
@@ -391,7 +426,7 @@ def java_quads(name: str) -> list:
 
 
 def preview(path: Path, quads_of) -> None:
-    """Every object from the front, from behind and from the side, below that the laser."""
+    """Every object from the front, from behind and from the side, below that the devices."""
     paper = (0x5C, 0x78, 0x96)
 
     def flat(px) -> tuple:
@@ -407,8 +442,8 @@ def preview(path: Path, quads_of) -> None:
         for lines in zip(*views):
             rows.append([flat(px) for view in lines for px in view])
     size = 14
-    for line in LASER_ICON:
-        pixels = [flat(LASER_COLORS[c]) for c in line for _ in range(size)]
+    for lines in zip(*TOOLS.values()):
+        pixels = [flat(LASER_COLORS[c]) for line in lines for c in line for _ in range(size)]
         rows += [pixels + [flat((0, 0, 0, 0))] * (len(rows[0]) - len(pixels))] * size
     write_png(path, rows)
 
@@ -425,9 +460,9 @@ def main() -> None:
         bedrock_attachable(name)
         write_png(ROOT / f"bedrock/textures/item/{name}.png", ships.icon(java_quads(name)))
         print(f"{name}: {len(parts)} parts, texture {atlas.size}")
-    java_laser()
-    laser_icon()
-    item_textures([*names, LASER])
+    java_tools()
+    tool_icons()
+    item_textures([*names, *TOOLS])
     geyser_mappings(names)
 
 

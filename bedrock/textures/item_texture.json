@@ -1316,6 +1316,9 @@
         "cyberente.suit_module_magnet": {
             "textures": "textures/item/suit_module_magnet"
         },
+        "cyberente.laser_gun": {
+            "textures": "textures/item/laser_gun"
+        },
         "cyberente.ship_rocket": {
             "textures": "textures/item/ship_rocket"
         },
