@@ -1,0 +1,19 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:energy_blade",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/energy_blade"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/iron_sword"
+        }
+    }
+}

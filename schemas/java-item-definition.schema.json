@@ -65,6 +65,10 @@
             "description": "Chooses between two models based on a boolean property.",
             "properties": {
                 "type": { "type": "string", "const": "minecraft:condition" },
+                "transformation": {
+                    "type": "object",
+                    "description": "Moves, turns and scales the model, since 26.1."
+                },
                 "property": { "type": "string" },
                 "on_true": { "$ref": "#/definitions/modelSelector" },
                 "on_false": { "$ref": "#/definitions/modelSelector" }
