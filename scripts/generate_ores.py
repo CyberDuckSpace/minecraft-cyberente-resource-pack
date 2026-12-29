@@ -9,7 +9,7 @@ Erzeugt die Erze der Planeten mit ihren Items und den Datenspeicher der Sonden (
 
 Ein Erzblock ist im Plugin (``space/ores/PlanetOre``) ein Pilzblock, der auf keiner Seite Rinde hat. Dieser
 Zustand entsteht sonst nur, wenn ein Pilzblock rundum von gleichen Pilzblöcken umgeben war. Alle anderen
-Zustände sehen aus wie in Vanilla. Der braune Pilzblock ohne Rinde ist die Anzugbank, das Leuchtharz hat deshalb oben Rinde; seinen
+Zustände sehen aus wie in Vanilla. Der braune Pilzblock ohne Rinde ist die Upgrade-Bank, das Leuchtharz hat deshalb oben Rinde; seinen
 Zustand und seinen Geyser-Eintrag schreibt ``generate_suit_modules.py`` mit denen der Bank.
 
 Erzeugt bzw. aktualisiert (NAME = Name des Items, BLOCK = Pilzblock):

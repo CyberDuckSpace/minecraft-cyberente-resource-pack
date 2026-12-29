@@ -289,9 +289,9 @@ Texturen am Körper. Streifen und Visier haben je Material eine andere Farbe.
   Kasten in `geometry.cyberente.suit_backpack`.
 - Vorschau: `python3 -I scripts/generate_suit.py --preview images/suit.png`.
 
-![Die Module und die Anzugbank](../images/suit-modules.png)
+![Die Module und die Upgrade-Bank](../images/suit-modules.png)
 
-`pnpm run generate:suit-modules` (`scripts/generate_suit_modules.py`) erzeugt die Module als Items und die Anzugbank. Module
+`pnpm run generate:suit-modules` (`scripts/generate_suit_modules.py`) erzeugt die Module als Items und die Upgrade-Bank. Module
 sind Echosplitter mit `cyberente:suit_module_<modul>` in `custom_model_data`, normale Echosplitter ändern sich nicht. Die
 Bank ist ein brauner Pilzblock ohne Rinde, wie die Erze. `--preview <datei>` schreibt nur ein großes Bild.
 
@@ -305,7 +305,7 @@ aus sechs Materialien mit wuchtigen Platten und schmalem Visier. Immer nach `gen
 - Namen: `combat_<material>_<teil>`, das Oberteil auch mit `_backpack` am Ende.
 - **Farbe:** Akzente und Visierglas. Java färbt die graue Ebene `…_accent` mit `dyed_color`. Bedrock kann das bei eigenen Items nicht,
   deshalb gibt es dort je Farbe ein Attachable und eine Textur; `custom_model_data` nennt den Farbstoff. Ohne Farbe ist er orange.
-- `empty_suit_<teil>` und `empty_suit_module_<modul>` sind blasse Bilder für leere Plätze der Anzugbank (nur Java).
+- `empty_suit_<teil>` und `empty_suit_module_<modul>` sind blasse Bilder für leere Plätze der Upgrade-Bank (nur Java).
 - Vorschau: `python3 -I scripts/generate_combat_suit.py --preview images/combat-suit.png`.
 
 ### 🧑 NPCs
@@ -323,7 +323,7 @@ Java-Spielern mit diesem Pack; alle anderen sehen eine Figur aus dem Spiel in fa
 `pnpm run generate:ores` (`scripts/generate_ores.py`) erzeugt die Items `cyberente:moon_crystal`, `cyberente:mars_ore`, `cyberente:glow_resin` (Verdania) und
 `cyberente:probe_data` (Datenspeicher der Sonden) und die Erzblöcke. Ein Erzblock ist ein Pilzblock, der auf keiner
 Seite Rinde hat: der Pilzstiel für den Mondkristall, der rote Pilzblock für das Marserz. Das Leuchtharz ist ein brauner Pilzblock, der nur oben
-Rinde hat, denn ohne Rinde ist er die Anzugbank; beide schreibt `generate:suit-modules`. Alle anderen Pilzblöcke sehen aus wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
+Rinde hat, denn ohne Rinde ist er die Upgrade-Bank; beide schreibt `generate:suit-modules`. Alle anderen Pilzblöcke sehen aus wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
 Items im Format 2.
 
 ### 🪙 Geld als Item
