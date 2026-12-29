@@ -242,20 +242,20 @@ aus sechs Materialien mit wuchtigen Platten und schmalem Visier. Immer nach `gen
 
 ### 🧑 NPCs
 
-![Luna, Ares, Orion, Nova, Vega und der Gefangene von vorne und hinten](../images/npcs.png)
+![Luna, Ares, Gaia, Silva, Orion, Nova, Vega und der Gefangene von vorne und hinten](../images/npcs.png)
 
 `pnpm run generate:npcs` (`scripts/generate_npcs.py`) zeichnet die Skins der Figuren in den Stationen: `luna` (Mond), `ares`
-(Mars), `orion` (Pilot in der Hauptstation), `nova` (Shop), `vega` (Ankauf) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
+(Mars), `gaia` (Erde), `silva` (Verdania), `orion` (Pilot in der Hauptstation), `nova` (Shop), `vega` (Ankauf) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
 breite Modell in `java/assets/cyberente/textures/entity/npc/`. Das Plugin zeigt sie als `cyberente:entity/npc/<id>`, aber nur
 Java-Spielern mit diesem Pack; alle anderen sehen eine Figur aus dem Spiel in farbiger Kleidung.
 `python3 -I scripts/generate_npcs.py --preview images/npcs.png` zeichnet das Bild oben neu.
 
 ### 💎 Erze der Planeten und Datenspeicher
 
-`pnpm run generate:ores` (`scripts/generate_ores.py`) erzeugt die Items `cyberente:moon_crystal`, `cyberente:mars_ore` und
-`cyberente:probe_data` (Datenspeicher der Sonden) und die beiden Erzblöcke. Ein Erzblock ist ein Pilzblock, der auf keiner
-Seite Rinde hat: der Pilzstiel für den Mondkristall, der rote Pilzblock für das Marserz. Alle anderen Pilzblöcke sehen aus
-wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
+`pnpm run generate:ores` (`scripts/generate_ores.py`) erzeugt die Items `cyberente:moon_crystal`, `cyberente:mars_ore`, `cyberente:glow_resin` (Verdania) und
+`cyberente:probe_data` (Datenspeicher der Sonden) und die Erzblöcke. Ein Erzblock ist ein Pilzblock, der auf keiner
+Seite Rinde hat: der Pilzstiel für den Mondkristall, der rote Pilzblock für das Marserz. Das Leuchtharz ist ein brauner Pilzblock, der nur oben
+Rinde hat, denn ohne Rinde ist er die Anzugbank; beide schreibt `generate:suit-modules`. Alle anderen Pilzblöcke sehen aus wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
 Items im Format 2.
 
 ### 🪙 Geld als Item
