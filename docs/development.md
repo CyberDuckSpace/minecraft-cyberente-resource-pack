@@ -214,6 +214,19 @@ Texturen am Körper. Streifen und Visier haben je Material eine andere Farbe.
 sind Echosplitter mit `cyberente:suit_module_<modul>` in `custom_model_data`, normale Echosplitter ändern sich nicht. Die
 Bank ist ein brauner Pilzblock ohne Rinde, wie die Erze. `--preview <datei>` schreibt nur ein großes Bild.
 
+### 🛡️ Kampfanzug
+
+![Die Kampfanzüge aus Leder, Kette, Kupfer, Eisen, Diamant und Netherit, mit Rucksack und in anderen Farben](../images/combat-suit.png)
+
+`pnpm run generate:combat-suit` (`scripts/generate_combat_suit.py`, gezeichnet in `scripts/combat_suit_design.py`) erzeugt die Anzüge
+aus sechs Materialien mit wuchtigen Platten und schmalem Visier. Immer nach `generate:suit` und `generate:suit-modules` ausführen.
+
+- Namen: `combat_<material>_<teil>`, das Oberteil auch mit `_backpack` am Ende.
+- **Farbe:** Akzente und Visierglas. Java färbt die graue Ebene `…_accent` mit `dyed_color`. Bedrock kann das bei eigenen Items nicht,
+  deshalb gibt es dort je Farbe ein Attachable und eine Textur; `custom_model_data` nennt den Farbstoff. Ohne Farbe ist er orange.
+- `empty_suit_<teil>` und `empty_suit_module_<modul>` sind blasse Bilder für leere Plätze der Anzugbank (nur Java).
+- Vorschau: `python3 -I scripts/generate_combat_suit.py --preview images/combat-suit.png`.
+
 ### 🧑 NPCs
 
 ![Luna, Ares, Orion, Nova, Vega und der Gefangene von vorne und hinten](../images/npcs.png)

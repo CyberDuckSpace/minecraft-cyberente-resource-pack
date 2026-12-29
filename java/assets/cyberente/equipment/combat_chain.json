@@ -1,0 +1,26 @@
+{
+    "layers": {
+        "humanoid": [
+            {
+                "texture": "cyberente:combat_chain"
+            },
+            {
+                "texture": "cyberente:combat_chain_accent",
+                "dyeable": {
+                    "color_when_undyed": -425955
+                }
+            }
+        ],
+        "humanoid_leggings": [
+            {
+                "texture": "cyberente:combat_chain"
+            },
+            {
+                "texture": "cyberente:combat_chain_accent",
+                "dyeable": {
+                    "color_when_undyed": -425955
+                }
+            }
+        ]
+    }
+}

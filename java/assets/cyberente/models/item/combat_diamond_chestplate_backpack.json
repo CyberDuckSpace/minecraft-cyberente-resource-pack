@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "cyberente:item/combat_diamond_chestplate_backpack",
+        "layer1": "cyberente:item/combat_diamond_chestplate_backpack_accent"
+    }
+}
