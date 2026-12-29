@@ -459,6 +459,454 @@
                 }
             },
             {
+                "when": "cyberente:plane_sport_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_red_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_light_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_green_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_yellow_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_orange_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_purple_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_pink_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_black_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_white_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_brown_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_light_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_lime_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_sport_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_sport_magenta_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_red_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_light_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_green_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_yellow_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_orange_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_purple_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_pink_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_black_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_white_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_brown_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_light_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_lime_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_travel_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_travel_magenta_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_red_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_light_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_green_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_yellow_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_orange_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_purple_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_pink_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_black_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_white_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_brown_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_light_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_lime_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_cargo_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_cargo_magenta_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_red_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_light_blue_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_green_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_yellow_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_orange_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_purple_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_pink_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_black_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_white_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_brown_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_light_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_lime_icon"
+                }
+            },
+            {
+                "when": "cyberente:plane_combat_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/plane_combat_magenta_icon"
+                }
+            },
+            {
                 "when": "cyberente:ufo_red",
                 "model": {
                     "type": "minecraft:model",

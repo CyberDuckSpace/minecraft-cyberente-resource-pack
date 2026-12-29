@@ -1,0 +1,49 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "cyberente:plane_travel_orange",
+            "materials": {
+                "default": "entity_alphatest_one_sided",
+                "glass": "entity_alphablend",
+                "enchanted": "entity_alphatest_glint"
+            },
+            "textures": {
+                "default": "textures/entity/ship/plane_travel_orange",
+                "light": "textures/entity/ship/fire_cyan",
+                "enchanted": "textures/misc/enchanted_item_glint"
+            },
+            "geometry": {
+                "default": "geometry.cyberente.plane_travel"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.head = c.item_slot == 'head' && !c.is_first_person;",
+                    "v.state = v.head ? math.mod(math.floor(q.skin_id / 10.0), 10.0) : 0.0;",
+                    "v.driven = math.mod(math.floor(v.state / 1.0), 2.0) > 0.5;",
+                    "v.dark = math.mod(math.floor(v.state / 2.0), 2.0) > 0.5;",
+                    "v.brakes = math.mod(math.floor(v.state / 4.0), 2.0) > 0.5;",
+                    "v.thrust = math.clamp(math.max(q.ground_speed / 23.4, q.vertical_speed / 15), 0.0, 1.0);",
+                    "v.fire = v.head && v.thrust > 0.35 ? v.thrust : (v.driven ? 0.12 : 0.0);"
+                ],
+                "animate": [
+                    {
+                        "head": "v.head"
+                    },
+                    {
+                        "fire": "v.head"
+                    },
+                    {
+                        "hide": "!v.head"
+                    }
+                ]
+            },
+            "animations": {
+                "head": "animation.cyberente.ship.head",
+                "fire": "animation.cyberente.ship.fire",
+                "hide": "animation.cyberente.ship.hide"
+            },
+            "render_controllers": ["controller.render.cyberente.ship"]
+        }
+    }
+}

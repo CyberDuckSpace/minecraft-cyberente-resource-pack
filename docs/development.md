@@ -139,6 +139,16 @@ Farben der Autos, dazu die Farben des UFOs (danach `pnpm format`; nach `generate
   `items/ship_<art>_<farbe>.json`, für Bedrock gibt es je Farbe eine Textur und ein Attachable.
 - Im Inventar ist jedes Schiff ein Netherstern mit seinem Namen in `custom_model_data`, wie das UFO.
 - Vorschau: `python3 -I scripts/generate_ships.py --preview <Datei>`, mit `--preview-bedrock` aus den Bedrock-Dateien.
+- Danach `generate_rocket.py` und `generate_menu_pictures.py` laufen lassen: das Skript räumt auch die Rakete `ship_rocket` weg.
+
+#### Flugzeuge
+
+Dasselbe Skript macht die vier Flugzeuge `plane_sport`, `plane_travel`, `plane_cargo` und `plane_combat`, genauso in 16 Farben und auch
+als Netherstern. Ihre Bauteile stehen in `scripts/plane_design.py`, die einfachen Blöcke ebenfalls in `ship-models.json`.
+
+![Sport-, Reise-, Fracht- und Kampfflugzeug von vorne, hinten und der Seite](../images/planes.png)
+
+`--preview=planes` und `--preview-bedrock=planes` zeichnen sie statt der Schiffe.
 
 ### 📦 Gravitationslaser und schwere Objekte
 

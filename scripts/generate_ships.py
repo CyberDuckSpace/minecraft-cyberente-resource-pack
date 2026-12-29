@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Generates the four spaceships of the plugin (``ship_scout``, ``ship_rescue``, ``ship_freighter``, ``ship_fighter``) in the
-16 colors of the cars, and the UFO of ``generate_ufo.py`` in the same colors. The shapes are in ``ship_design.py``.
+16 colors of the cars, and the UFO of ``generate_ufo.py`` in the same colors. The shapes are in ``ship_design.py``. The planes
+(``plane_sport``, ``plane_travel``, ``plane_cargo``, ``plane_combat``, shapes in ``plane_design.py``) are made in the same way.
 
 Java players with the pack see an item display (transform ``FIXED``) with the item model ``cyberente:<ship>_<color>``.
 Bedrock has no display entities: an invisible armor stand wears the same item (base item ``minecraft:paper``), Geyser
@@ -25,7 +26,8 @@ Writes or updates:
 - bedrock/textures/item_texture.json, geysermc/geyser_mappings.json     entries of the ships
 
 Run from the repo root after generate_ufo.py: ``python3 -I scripts/generate_ships.py && pnpm format``. With
-``--preview <file>`` it only draws the finished files of the pack, with ``--preview-bedrock <file>`` those for Bedrock.
+``--preview <file>`` it only draws the finished files of the pack, with ``--preview-bedrock <file>`` those for Bedrock; both
+draw the planes instead with ``=planes`` after them.
 No dependencies besides the standard library.
 """
 
@@ -41,7 +43,13 @@ import bedrock_lights  # noqa: E402
 import generate_ufo as ufo  # noqa: E402
 from car_render import cuboid, render, shrink  # noqa: E402
 from generate_ufo import mix, noise, r, shade, write_json, write_png  # noqa: E402
-from ship_design import ENGINES, SHIPS  # noqa: E402
+from plane_design import PLANE_ENGINES, PLANES  # noqa: E402
+from ship_design import ENGINES as SHIP_ENGINES  # noqa: E402
+from ship_design import SHIPS  # noqa: E402
+
+# A plane is made like a ship
+CRAFTS = SHIPS | PLANES
+ENGINES = SHIP_ENGINES | PLANE_ENGINES
 
 # The colors of the concrete the ships are made of without the pack (CarColors in the plugin), as in generate_car.py
 COLORS = {
@@ -478,7 +486,7 @@ def item_texture_json(names) -> None:
 
 def is_ship(name: str) -> bool:
     """Whether this script makes it; the UFO without a color comes from generate_ufo.py."""
-    return name.startswith("ship_") or name.startswith("ufo_")
+    return name.startswith(("ship_", "plane_", "ufo_"))
 
 
 def geyser_mappings(names) -> None:
@@ -619,14 +627,14 @@ def bedrock_quads(name: str) -> list:
     return quads
 
 
-def preview(path: Path, quads_of, names) -> None:
+def preview(path: Path, quads_of, names, middle: float = 1.2) -> None:
     """Every ship from the front, from behind and from the side."""
     paper = (0x5C, 0x78, 0x96)
     rows = []
     for name in names:
         quads = quads_of(name)
         views = [
-            shrink(render(quads, 1000, 720, 128, yaw=yaw, pitch=pitch, center=(0, 1.2, 0)), 2)
+            shrink(render(quads, 1000, 720, 128, yaw=yaw, pitch=pitch, center=(0, middle, 0)), 2)
             for yaw, pitch in ((145, 24), (-35, 30), (90, 6))
         ]
         for lines in zip(*views):
@@ -655,11 +663,13 @@ def remove_old() -> None:
     """Nothing of earlier versions stays behind."""
     for pattern in (
         "java/assets/cyberente/items/ship_*.json",
+        "java/assets/cyberente/items/plane_*.json",
         "java/assets/cyberente/models/item/ship/*.json",
         "java/assets/cyberente/textures/item/ship/*.png",
         "bedrock/textures/entity/ship/*.png",
         "bedrock/textures/item/ship/*.png",
         "bedrock/attachables/cyberente.ship_*.json",
+        "bedrock/attachables/cyberente.plane_*.json",
         "bedrock/attachables/cyberente.ufo_*.json",
     ):
         for path in ROOT.glob(pattern):
@@ -670,7 +680,7 @@ def main() -> None:
     remove_old()
     bedrock_shared()
     names = []
-    for ship, (parts, _) in SHIPS.items():
+    for ship, (parts, _) in CRAFTS.items():
         atlas = Atlas(parts)
         java_model(ship, parts, atlas)
         bedrock_geometry(ship, parts, atlas)
@@ -692,10 +702,10 @@ def main() -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1].startswith("--preview"):
-        shown = [f"{ship}_{color}" for ship, (_, color) in SHIPS.items()]
-        if sys.argv[1] == "--preview":
-            preview(Path(sys.argv[2]), java_quads, shown)
-        else:
-            preview(Path(sys.argv[2]), bedrock_quads, shown)
+        # --preview=planes or --preview-bedrock=planes: only the planes
+        planes = sys.argv[1].endswith("=planes")
+        shown = [f"{craft}_{color}" for craft, (_, color) in (PLANES if planes else SHIPS).items()]
+        quads_of = java_quads if sys.argv[1].removesuffix("=planes") == "--preview" else bedrock_quads
+        preview(Path(sys.argv[2]), quads_of, shown, 1.6 if planes else 1.2)
     else:
         main()
