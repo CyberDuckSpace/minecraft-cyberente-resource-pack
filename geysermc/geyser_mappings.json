@@ -2441,6 +2441,11 @@
                 "bedrock_options": {
                     "allow_offhand": true
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:glow_resin",
+                "model": "cyberente:glow_resin",
+                "type": "definition"
             }
         ],
         "minecraft:flow_banner_pattern": [

@@ -1894,6 +1894,9 @@
         },
         "cyberente.cargo_box_large": {
             "textures": "textures/item/cargo_box_large"
+        },
+        "cyberente.glow_resin": {
+            "textures": "textures/item/glow_resin"
         }
     }
 }
