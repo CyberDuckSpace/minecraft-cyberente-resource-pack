@@ -1792,6 +1792,96 @@
         },
         "cyberente.med_kit": {
             "textures": "textures/item/med_kit"
+        },
+        "cyberente.combat_leather_helmet": {
+            "textures": "textures/item/combat_leather_helmet"
+        },
+        "cyberente.combat_leather_chestplate": {
+            "textures": "textures/item/combat_leather_chestplate"
+        },
+        "cyberente.combat_leather_leggings": {
+            "textures": "textures/item/combat_leather_leggings"
+        },
+        "cyberente.combat_leather_boots": {
+            "textures": "textures/item/combat_leather_boots"
+        },
+        "cyberente.combat_leather_chestplate_backpack": {
+            "textures": "textures/item/combat_leather_chestplate_backpack"
+        },
+        "cyberente.combat_chain_helmet": {
+            "textures": "textures/item/combat_chain_helmet"
+        },
+        "cyberente.combat_chain_chestplate": {
+            "textures": "textures/item/combat_chain_chestplate"
+        },
+        "cyberente.combat_chain_leggings": {
+            "textures": "textures/item/combat_chain_leggings"
+        },
+        "cyberente.combat_chain_boots": {
+            "textures": "textures/item/combat_chain_boots"
+        },
+        "cyberente.combat_chain_chestplate_backpack": {
+            "textures": "textures/item/combat_chain_chestplate_backpack"
+        },
+        "cyberente.combat_copper_helmet": {
+            "textures": "textures/item/combat_copper_helmet"
+        },
+        "cyberente.combat_copper_chestplate": {
+            "textures": "textures/item/combat_copper_chestplate"
+        },
+        "cyberente.combat_copper_leggings": {
+            "textures": "textures/item/combat_copper_leggings"
+        },
+        "cyberente.combat_copper_boots": {
+            "textures": "textures/item/combat_copper_boots"
+        },
+        "cyberente.combat_copper_chestplate_backpack": {
+            "textures": "textures/item/combat_copper_chestplate_backpack"
+        },
+        "cyberente.combat_iron_helmet": {
+            "textures": "textures/item/combat_iron_helmet"
+        },
+        "cyberente.combat_iron_chestplate": {
+            "textures": "textures/item/combat_iron_chestplate"
+        },
+        "cyberente.combat_iron_leggings": {
+            "textures": "textures/item/combat_iron_leggings"
+        },
+        "cyberente.combat_iron_boots": {
+            "textures": "textures/item/combat_iron_boots"
+        },
+        "cyberente.combat_iron_chestplate_backpack": {
+            "textures": "textures/item/combat_iron_chestplate_backpack"
+        },
+        "cyberente.combat_diamond_helmet": {
+            "textures": "textures/item/combat_diamond_helmet"
+        },
+        "cyberente.combat_diamond_chestplate": {
+            "textures": "textures/item/combat_diamond_chestplate"
+        },
+        "cyberente.combat_diamond_leggings": {
+            "textures": "textures/item/combat_diamond_leggings"
+        },
+        "cyberente.combat_diamond_boots": {
+            "textures": "textures/item/combat_diamond_boots"
+        },
+        "cyberente.combat_diamond_chestplate_backpack": {
+            "textures": "textures/item/combat_diamond_chestplate_backpack"
+        },
+        "cyberente.combat_netherite_helmet": {
+            "textures": "textures/item/combat_netherite_helmet"
+        },
+        "cyberente.combat_netherite_chestplate": {
+            "textures": "textures/item/combat_netherite_chestplate"
+        },
+        "cyberente.combat_netherite_leggings": {
+            "textures": "textures/item/combat_netherite_leggings"
+        },
+        "cyberente.combat_netherite_boots": {
+            "textures": "textures/item/combat_netherite_boots"
+        },
+        "cyberente.combat_netherite_chestplate_backpack": {
+            "textures": "textures/item/combat_netherite_chestplate_backpack"
         }
     }
 }

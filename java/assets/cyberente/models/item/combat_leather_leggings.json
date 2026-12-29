@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "cyberente:item/combat_leather_leggings",
+        "layer1": "cyberente:item/combat_leather_leggings_accent"
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "layers": {
+        "humanoid": [
+            {
+                "texture": "cyberente:combat_netherite"
+            },
+            {
+                "texture": "cyberente:combat_netherite_accent",
+                "dyeable": {
+                    "color_when_undyed": -425955
+                }
+            }
+        ],
+        "humanoid_leggings": [
+            {
+                "texture": "cyberente:combat_netherite"
+            },
+            {
+                "texture": "cyberente:combat_netherite_accent",
+                "dyeable": {
+                    "color_when_undyed": -425955
+                }
+            }
+        ]
+    }
+}

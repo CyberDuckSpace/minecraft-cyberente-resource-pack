@@ -421,7 +421,9 @@ def bedrock() -> None:
     mappings_path = ROOT / "geysermc/geyser_mappings.json"
     mappings = json.loads(mappings_path.read_text(encoding="utf-8"))
     for base in {f"minecraft:{MATERIALS[suit][0]}_{piece}" for _, suit, piece, _ in items()}:
-        mappings["items"].pop(base, None)
+        # In its old place; combat suits are made of the same armor
+        entries = mappings["items"].get(base, [])
+        mappings["items"][base] = [entry for entry in entries if entry["model"].startswith("cyberente:combat_")]
     for item, suit, piece, has_backpack in items():
         material, armor = MATERIALS[suit][:2]
         texture = suit + (BACKPACK if has_backpack else "_leggings" if piece == "leggings" else "")
@@ -465,8 +467,13 @@ def bedrock() -> None:
 BACKGROUND = (0x55, 0x60, 0x70, 255)
 
 
-def model_box(texture: list, uv: tuple, low: tuple, size: tuple, grow: float = 0.0, mirror: bool = False) -> list:
-    """A box of the player model with its faces unwrapped like in the game. Bedrock's x, so +x is its left arm."""
+def model_box(
+    texture: list, uv: tuple, low: tuple, size: tuple, grow: float = 0.0, mirror: bool = False, scale: int = 1
+) -> list:
+    """
+    A box of the player model with its faces unwrapped like in the game. Bedrock's x, so +x is its left arm.
+    ``scale``: pixels of the texture for each unit of the model.
+    """
     (u, v), (w, h, d) = uv, size
     faces = {
         "north": (u + d, v + d, u + d + w, v + d + h, texture),
@@ -479,6 +486,7 @@ def model_box(texture: list, uv: tuple, low: tuple, size: tuple, grow: float = 0
     if mirror:
         faces["east"], faces["west"] = faces["west"], faces["east"]
         faces = {side: (u1, v0, u0, v1, t) for side, (u0, v0, u1, v1, t) in faces.items()}
+    faces = {side: (*(c * scale for c in face[:4]), face[4]) for side, face in faces.items()}
     start = [low[0], low[1], low[2]]
     return cuboid([c - grow for c in start], [c + s + grow for c, s in zip(start, size, strict=True)], faces)
 
