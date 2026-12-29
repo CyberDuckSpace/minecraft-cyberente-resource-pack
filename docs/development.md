@@ -189,10 +189,10 @@ Bank ist ein brauner Pilzblock ohne Rinde, wie die Erze. `--preview <datei>` sch
 
 ### 🧑 NPCs
 
-![Luna, Ares, Orion, Nova und der Gefangene von vorne und hinten](../images/npcs.png)
+![Luna, Ares, Orion, Nova, Vega und der Gefangene von vorne und hinten](../images/npcs.png)
 
 `pnpm run generate:npcs` (`scripts/generate_npcs.py`) zeichnet die Skins der Figuren in den Stationen: `luna` (Mond), `ares`
-(Mars), `orion` (Pilot in der Hauptstation), `nova` (Shop) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
+(Mars), `orion` (Pilot in der Hauptstation), `nova` (Shop), `vega` (Ankauf) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
 breite Modell in `java/assets/cyberente/textures/entity/npc/`. Das Plugin zeigt sie als `cyberente:entity/npc/<id>`, aber nur
 Java-Spielern mit diesem Pack; alle anderen sehen eine Figur aus dem Spiel in farbiger Kleidung.
 `python3 -I scripts/generate_npcs.py --preview images/npcs.png` zeichnet das Bild oben neu.

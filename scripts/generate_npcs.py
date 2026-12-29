@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generates the skins of the NPCs in the stations: Luna (moon), Ares (Mars), Orion (pilot in the main station), Nova
-(shop) and a prisoner. All of them are drawn here, letter by letter.
+(shop), Vega (buys things) and a prisoner. All of them are drawn here, letter by letter.
 
 The plugin shows a mannequin with the skin ``cyberente:entity/npc/<id>``, but only to Java players with this pack.
 Everybody else, also Bedrock players, sees a figure of the game in colored clothes.
@@ -318,6 +318,71 @@ NOVA = {
     },
 }
 
+VEGA = {
+    "colors": {
+        "s": 0xB97C56, "S": 0x96603F, "f": 0xA56C49, "m": 0x8A4038, "W": 0xFFFFFF, "i": 0x8A4FD0, "e": 0x2A2030,
+        "h": 0x2E2A3A, "H": 0x4B4560, "k": 0x1D1A26,
+        "v": 0x8A4FD0, "V": 0xA873E8, "u": 0x6535A3, "U": 0x47237A,
+        "b": 0x333A48, "B": 0x475062, "D": 0x232833, "n": 0xE4E1EC, "N": 0xC2BDD0,
+        "g": 0xE2B13C, "G": 0xF6D264, "q": 0xB07F1F, "y": 0xFFE36B, "Y": 0xFFF6BF, "c": 0x7CE7FF,
+        "l": 0x3A2A24, "L": 0x271B17,
+    },
+    "head": {
+        "front": ["hhhhHhhh", "hhhHHhhh", "hsssssHh", "seessees", "sWissiWs", "sssSSsss", "sssmmsss", "SsssssSS"],
+        "side": ["hhhHHhhh", "hhhHhhhh", "khhhhhhs", "khhhhsss", "kkhhSsss", "SkkhSsss", "SSSSssss", "SSSSSSss"],
+        "back": ["hhhHHhhh", "hhHHHHhh", "hhhhhhhh", "khhhhhhk", "kkhhhhkk", "SkkkkkkS", "SSSSSSSS", "SSSSSSSS"],
+        "up": ["hhhHHhhh"] * 8,
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["hhHHhhhh", "vvvvvvvv", "h......h", "........", "........", "........", "........", "........"],
+        "side": ["hhHHhhhh", "vvvvvvvv", "hhhh....", "..ggg...", "..gcg...", "..ggg...", "....g...", ".....ggc"],
+        "back": ["hhHHHHhh", "vvvggvvv", "..hHHh..", ".hhHHhh.", ".hhHHhh.", ".hhhhhh.", "..khhk..", "...kk..."],
+        "up": ["hhhHHhhh", "hhHHHHhh", "hhHHHHhh", "hhhHHhhh", "hhhHHhhh", "hhHHHHhh", "hHHhhHHh", "hhhHHhhh"],
+    },
+    "body": {
+        "front": rows("vVnssnVv", "vVnnnnVv", "vVunnuVv", "vvunnuvv", "vvunnuvv", "vvunnuvv", "vvunnuvv", "vvunnuvv",
+                      "vvunnuvv", "llllllll", "vvubbuvv", "vvubbuvv"),
+        "side": rows(("vvvv", 8), "uvvv", "llll", ("uvvv", 2)),
+        "back": rows("vvVVVVvv", "vvvVVvvv", ("vvvvvvvv", 6), "uvvvvvvu", "llllllll", ("uvvuuvvu", 2)),
+        "up": ["vvvvvvvv"] * 4,
+        "down": ["bbbbbbbb"] * 4,
+    },
+    "jacket": {
+        "front": ["VV....VV", "Vg....gV", ".g....g.", ".g....g.", ".g....g.", "gg....gg", "........", "........",
+                  "........", "LLLyyLLL", "vg....gv", "vg....gv"],
+        "side": rows("VVVV", ("....", 8), "LLLL", ("vvvv", 2)),
+        "back": rows("VVVVVVVV", "........", "..gggg..", ".gGyyGg.", ".gyYYyg.", ".gyYYyg.", ".gGyyGg.", "..gggg..",
+                     "........", "LLLLLLLL", ("vvv..vvv", 2)),
+    },
+    "arm": {
+        "front": rows(("vVvv", 2), ("vvvv", 5), "uuuu", "nnnn", ("ssss", 2), "SssS"),
+        "outer": rows(("vvVv", 2), ("vvvv", 5), "uuuu", "nNnn", ("ssss", 2), "SSSS"),
+        "up": ["vVVv"] * 4,
+        "down": ["SSSS"] * 4,
+    },
+    "sleeve": {
+        "front": rows("gggg", ("....", 5), "gggg", "vvvv", ("....", 4)),
+        "outer": rows("gGGg", "....", ".gg.", "gyYg", ".gg.", "....", "gggg", "vvvv", ("....", 4)),
+        "inner": rows("gggg", ("....", 5), "gggg", "vvvv", ("....", 4)),
+        "back": rows("gggg", ("....", 5), "gggg", "vvvv", ("....", 4)),
+    },
+    "leg": {
+        "front": rows(("bBBb", 8), ("lllL", 3), "LLLL"),
+        "outer": rows(("bbBb", 8), ("Llll", 3), "LLLL"),
+        "inner": rows(("bbbb", 8), ("lllL", 3), "LLLL"),
+        "back": rows(("bbbb", 8), ("LllL", 3), "LLLL"),
+        "up": ["bbbb"] * 4,
+        "down": ["LLLL"] * 4,
+    },
+    "trousers": {
+        "front": rows("v...", "v...", "v...", "g...", ("....", 4), "gggg", ("....", 3)),
+        "outer": rows(("vvvv", 3), "gggg", ("....", 4), "gggg", ("....", 3)),
+        "inner": rows(("....", 8), "gggg", ("....", 3)),
+        "back": rows(("vvvv", 3), "gggg", ("....", 4), "gggg", ("....", 3)),
+    },
+}
+
 PRISONER = {
     "colors": {
         "s": 0xE9C7AE, "S": 0xC79C83, "z": 0xB08A7C, "m": 0x9C6157, "W": 0xF1EFEA, "i": 0x5B6B4A, "e": 0x4A3527,
@@ -380,7 +445,7 @@ PRISONER = {
     },
 }
 
-NPCS = {"luna": LUNA, "ares": ARES, "orion": ORION, "nova": NOVA, "prisoner": PRISONER}
+NPCS = {"luna": LUNA, "ares": ARES, "orion": ORION, "nova": NOVA, "vega": VEGA, "prisoner": PRISONER}
 
 # What a character calls a part, for both layers
 NAMES = {
