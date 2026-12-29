@@ -2148,6 +2148,118 @@
                 }
             },
             {
+                "when": "cyberente:car_armored_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_red"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_green"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_black"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_white"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_brown"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_light_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_lime"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_magenta"
+                }
+            },
+            {
                 "when": "cyberente:car_speedboat_red",
                 "model": {
                     "type": "minecraft:model",

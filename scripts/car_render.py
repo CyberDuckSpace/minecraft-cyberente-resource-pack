@@ -275,7 +275,7 @@ def main() -> None:
     edition = sys.argv[1] if len(sys.argv) > 1 else "java"
     target = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "images/cars.png"
     models = json.loads((ROOT / "scripts/car_models.json").read_text(encoding="utf-8"))
-    colors = ("red", "yellow", "blue", "light_blue", "orange", "white", "gray", "red", "blue", "green")
+    colors = ("red", "yellow", "blue", "light_blue", "orange", "white", "gray", "green", "red", "blue", "green")
     cars = []
     for model, color in zip(models, colors):
         color = sys.argv[3] if len(sys.argv) > 3 else color
