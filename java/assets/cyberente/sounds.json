@@ -41,6 +41,34 @@
             }
         ]
     },
+    "vehicle/engine.car": {
+        "sounds": [
+            {
+                "name": "cyberente:vehicle/engine/car"
+            }
+        ]
+    },
+    "vehicle/engine.boat": {
+        "sounds": [
+            {
+                "name": "cyberente:vehicle/engine/boat"
+            }
+        ]
+    },
+    "vehicle/engine.plane": {
+        "sounds": [
+            {
+                "name": "cyberente:vehicle/engine/plane"
+            }
+        ]
+    },
+    "vehicle/engine.ship": {
+        "sounds": [
+            {
+                "name": "cyberente:vehicle/engine/ship"
+            }
+        ]
+    },
     "animal.glow_panda": {
         "sounds": [
             {

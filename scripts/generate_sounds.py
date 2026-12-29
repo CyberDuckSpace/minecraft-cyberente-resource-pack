@@ -1,5 +1,5 @@
-"""Generates the car horn sounds of the CyberEnte plugin (vehicle.json "packSound") the calls of the animals of Verdania and
-the shot of the laser rifle.
+"""Generates the car horn sounds of the CyberEnte plugin (vehicle.json "packSound"), the engines of the vehicles, the calls of the
+animals of Verdania and the shot of the laser rifle.
 
 Every sound is synthesized from sine partials and noise (no recordings, no licences), written as mono WAV and
 converted to Ogg Vorbis with ffmpeg. Mono matters: Java only plays mono sounds positionally.
@@ -7,11 +7,11 @@ converted to Ogg Vorbis with ffmpeg. Mono matters: Java only plays mono sounds p
 Writes:
   java/assets/cyberente/sounds/vehicle/horn/<name>.ogg   + java/assets/cyberente/sounds.json
   bedrock/sounds/vehicle/horn/<name>.ogg                 + bedrock/sounds/sound_definitions.json
-  the same with animal/<name>.ogg and gun/<name>.ogg
+  the same with vehicle/engine/<name>.ogg, animal/<name>.ogg and gun/<name>.ogg
 
 Sound IDs: cyberente:vehicle/horn.<name> (Java event vehicle/horn.<name> in namespace cyberente; Geyser passes the
-Java ID unchanged to Bedrock, so the Bedrock definition has the same name), cyberente:animal.<name> and
-cyberente:gun.<name>.
+Java ID unchanged to Bedrock, so the Bedrock definition has the same name), cyberente:vehicle/engine.<name>,
+cyberente:animal.<name> and cyberente:gun.<name>.
 
 Usage (from the repository root): python3 -I scripts/generate_sounds.py
 Needs ffmpeg with libvorbis. Only the Python standard library otherwise.
@@ -252,6 +252,104 @@ HORNS = {
 # endregion
 
 
+# region The engines
+# The plugin (EngineKind in CyberEnte-Space) starts the next sound this long after the last one, at the usual pitch. Both overlap
+# for the fade: one gets louder while the other gets quieter.
+ENGINE_PERIOD = 1.1
+ENGINE_FADE = 0.4
+# Average level (about -22 dBFS), far below the horns; the plugin makes it even quieter for slow vehicles
+ENGINE_LEVEL = 0.08
+# Changes slower than this would be heard as a beat that comes back with every sound
+ENGINE_FLAT = 0.12
+
+
+def rumble(seconds, partials, wander=0.015, seed=1):
+    """Deep tones (frequency, level) that each drift a little on their own, so two sounds never cancel each other out."""
+    rng = random.Random(seed)
+    out = silence(seconds)
+    for freq, level in partials:
+        phase, drift = rng.uniform(0, 2 * math.pi), 0.0
+        for i in range(len(out)):
+            # About 5 changes per second
+            drift += (rng.gauss(0, 1) * 38 - drift) * 31 / RATE
+            phase += 2 * math.pi * freq * (1 + wander * drift) / RATE
+            out[i] += level * math.sin(phase)
+    return out
+
+
+def rush(seconds, low, high, seed=1):
+    """Air or water: noise between two frequencies, with an average level of 1."""
+    rng = random.Random(seed)
+    noise = lowpass(lowpass([rng.gauss(0, 1) for _ in range(int(seconds * RATE))], high), high)
+    deep = lowpass(noise, low)
+    out = [value - below for value, below in zip(noise, deep)]
+    average = rms(out)
+    return [value / average for value in out]
+
+
+def rms(samples):
+    return math.sqrt(sum(value * value for value in samples) / len(samples))
+
+
+def flatten(samples):
+    """Takes out slow changes of the loudness."""
+    half = int(ENGINE_FLAT * RATE / 2)
+    sums = [0.0]
+    for value in samples:
+        sums.append(sums[-1] + value * value)
+    out = []
+    for i, value in enumerate(samples):
+        start, end = max(0, i - half), min(len(samples), i + half)
+        out.append(value / math.sqrt((sums[end] - sums[start]) / (end - start)))
+    return out
+
+
+def engine(build):
+    """The same loudness all the time, with a fade at both ends that adds up with the next sound."""
+    seconds = ENGINE_PERIOD + ENGINE_FADE
+    samples = flatten(build(seconds))
+    fade = int(ENGINE_FADE * RATE)
+    last = len(samples) - 1
+    return [
+        value * ENGINE_LEVEL * math.sin(math.pi / 2 * min(1.0, i / fade, (last - i) / fade))
+        for i, value in enumerate(samples)
+    ]
+
+
+def car_engine(seconds):
+    """A calm, round purr."""
+    tones = rumble(seconds, [(55 * k, 1 / k**0.7) for k in range(1, 9)], seed=11)
+    return lowpass(mix(tones, rush(seconds, 90, 380, 12), 0, 0.7), 600)
+
+
+def boat_engine(seconds):
+    """Deeper than the car, with water around it."""
+    tones = rumble(seconds, [(41 * k, 1 / k**0.6) for k in range(1, 9)], seed=21)
+    return lowpass(mix(tones, rush(seconds, 250, 700, 22), 0, 0.6), 700)
+
+
+def plane_engine(seconds):
+    """A propeller: a hum that trembles softly, and the wind."""
+    tones = rumble(seconds, [(78 * k, 1 / k**0.8) for k in range(1, 8)], seed=31)
+    tremble = [value * (1 + 0.2 * math.sin(2 * math.pi * 19 * i / RATE)) for i, value in enumerate(tones)]
+    return lowpass(mix(tremble, rush(seconds, 150, 600, 32), 0, 0.8), 750)
+
+
+def ship_engine(seconds):
+    """Thrusters: a soft rush over a deep fifth."""
+    tones = rumble(seconds, [(65, 0.7), (97.5, 0.6), (130, 0.35), (195, 0.2)], seed=41)
+    return lowpass(mix(tones, rush(seconds, 110, 480, 42), 0, 1.1), 800)
+
+
+ENGINES = {
+    "car": lambda: engine(car_engine),
+    "boat": lambda: engine(boat_engine),
+    "plane": lambda: engine(plane_engine),
+    "ship": lambda: engine(ship_engine),
+}
+# endregion
+
+
 # region The animals of Verdania
 def voice(freq_at, level_at, seconds, partials, breath=0.0, seed=1):
     """A soft voice: partials (multiple of the tone, level) on a gliding tone, with a bit of breath."""
@@ -357,11 +455,12 @@ def laser_rifle():
 GUNS = {"laser_rifle": laser_rifle}
 # endregion
 
-# Prefix of the event, folder below sounds/, sounds, Bedrock: distance at which it fades out completely
+# Prefix of the event, folder below sounds/, sounds, how loud (None: as built), Bedrock: distance at which it fades out completely
 GROUPS = (
-    (EVENT_PREFIX, FOLDER, HORNS, BEDROCK_MAX_DISTANCE),
-    ("animal.", "animal", ANIMALS, 20.0),
-    ("gun.", "gun", GUNS, 32.0),
+    (EVENT_PREFIX, FOLDER, HORNS, normalize, BEDROCK_MAX_DISTANCE),
+    ("vehicle/engine.", "vehicle/engine", ENGINES, None, 16.0),
+    ("animal.", "animal", ANIMALS, normalize, 20.0),
+    ("gun.", "gun", GUNS, normalize, 32.0),
 )
 
 
@@ -397,9 +496,9 @@ def main():
     java_events = {}
     bedrock_definitions = {}
     with tempfile.TemporaryDirectory() as tmp:
-        for prefix, folder, sounds, distance in GROUPS:
+        for prefix, folder, sounds, level, distance in GROUPS:
             for name, build in sounds.items():
-                samples = normalize(build())
+                samples = level(build()) if level else build()
                 wav = Path(tmp) / f"{name}.wav"
                 write_wav(wav, samples)
                 to_ogg(wav, JAVA_SOUNDS / folder / f"{name}.ogg")

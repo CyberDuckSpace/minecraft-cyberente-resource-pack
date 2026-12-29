@@ -7,7 +7,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Tiere von Verdania, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Tiere von Verdania, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen und Motoren) und Prüfungen
 
 ## Prüfen
 
@@ -332,9 +332,14 @@ Items im Format 2.
 `cyberente:space_coin` in `custom_model_data`: Ohne Pack bleibt er ein Goldklumpen, normale Goldklumpen ändern sich nicht.
 `--preview <datei>` schreibt nur ein großes Bild.
 
-### 🔊 Hupen-Sounds
+### 🔊 Hupen und Motoren
 
 Die sechs Autohupen des Plugins (`cyberente:vehicle/horn.classic`, `.melody`, `.siren`, `.truck`, `.bell`, `.boat`) sind
 synthetisch erzeugt, ohne Aufnahmen: `pnpm run generate:sounds` (`scripts/generate_sounds.py`, braucht `ffmpeg` mit
 libvorbis) schreibt die Mono-Ogg-Dateien für Java (`java/assets/cyberente/sounds.json`) und Bedrock
 (`bedrock/sounds/sound_definitions.json`, gleiche Namen, Geyser reicht sie durch).
+
+Dasselbe Skript macht die Motoren `cyberente:vehicle/engine.car`, `.boat`, `.plane` und `.ship`: je 1,5 Sekunden, leise und tief. Das Plugin
+startet nach 1,1 Sekunden den nächsten Ton (`EngineKind` in Space), die 0,4 Sekunden Blende gleichen sich dabei aus. Länge und Blende also nur
+zusammen mit dem Plugin ändern. `pnpm run test:sounds` rechnet nach, dass am Übergang nichts knackt oder lauter wird, dass nichts pfeift und
+dass jeder Motor leiser als jede Hupe ist.

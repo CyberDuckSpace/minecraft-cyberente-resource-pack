@@ -61,6 +61,46 @@
                 }
             ]
         },
+        "cyberente:vehicle/engine.car": {
+            "category": "neutral",
+            "max_distance": 16.0,
+            "sounds": [
+                {
+                    "name": "sounds/vehicle/engine/car",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:vehicle/engine.boat": {
+            "category": "neutral",
+            "max_distance": 16.0,
+            "sounds": [
+                {
+                    "name": "sounds/vehicle/engine/boat",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:vehicle/engine.plane": {
+            "category": "neutral",
+            "max_distance": 16.0,
+            "sounds": [
+                {
+                    "name": "sounds/vehicle/engine/plane",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:vehicle/engine.ship": {
+            "category": "neutral",
+            "max_distance": 16.0,
+            "sounds": [
+                {
+                    "name": "sounds/vehicle/engine/ship",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
         "cyberente:animal.glow_panda": {
             "category": "neutral",
             "max_distance": 20.0,
