@@ -421,10 +421,9 @@ def bedrock() -> None:
     mappings_path = ROOT / "geysermc/geyser_mappings.json"
     mappings = json.loads(mappings_path.read_text(encoding="utf-8"))
     for base in {f"minecraft:{MATERIALS[suit][0]}_{piece}" for _, suit, piece, _ in items()}:
-        # Combat suits are made of the same armor
-        others = [entry for entry in mappings["items"].pop(base, []) if entry["model"].startswith("cyberente:combat_")]
-        if others:
-            mappings["items"][base] = others
+        # In its old place; combat suits are made of the same armor
+        entries = mappings["items"].get(base, [])
+        mappings["items"][base] = [entry for entry in entries if entry["model"].startswith("cyberente:combat_")]
     for item, suit, piece, has_backpack in items():
         material, armor = MATERIALS[suit][:2]
         texture = suit + (BACKPACK if has_backpack else "_leggings" if piece == "leggings" else "")

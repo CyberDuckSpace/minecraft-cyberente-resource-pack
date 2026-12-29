@@ -5761,245 +5761,6 @@
                 }
             }
         ],
-        "minecraft:echo_shard": [
-            {
-                "bedrock_identifier": "cyberente:suit_module_night_vision",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_night_vision"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_scanner",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_scanner"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_air",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_air"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_backpack",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_backpack"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_jetpack",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_jetpack"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_shield",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_shield"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_speed",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_speed"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_mining",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_mining"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_jump_jets",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_jump_jets"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_soft_landing",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_soft_landing"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:suit_module_magnet",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:suit_module_magnet"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            }
-        ],
-        "minecraft:breeze_rod": [
-            {
-                "bedrock_identifier": "cyberente:gravity_laser",
-                "model": "minecraft:breeze_rod",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:gravity_laser"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true,
-                    "display_handheld": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:laser_gun",
-                "model": "minecraft:breeze_rod",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:laser_gun"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true,
-                    "display_handheld": true
-                }
-            }
-        ],
-        "minecraft:iron_sword": [
-            {
-                "bedrock_identifier": "cyberente:energy_blade",
-                "model": "minecraft:iron_sword",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:energy_blade"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true,
-                    "display_handheld": true
-                }
-            }
-        ],
-        "minecraft:shield": [
-            {
-                "bedrock_identifier": "cyberente:energy_shield",
-                "model": "minecraft:shield",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:energy_shield"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true,
-                    "display_handheld": false
-                }
-            }
-        ],
-        "minecraft:cooked_beef": [
-            {
-                "bedrock_identifier": "cyberente:space_ration",
-                "model": "minecraft:cooked_beef",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:space_ration"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true,
-                    "display_handheld": false
-                }
-            }
-        ],
-        "minecraft:golden_apple": [
-            {
-                "bedrock_identifier": "cyberente:med_kit",
-                "model": "minecraft:golden_apple",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:med_kit"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true,
-                    "display_handheld": false
-                }
-            }
-        ],
         "minecraft:leather_helmet": [
             {
                 "bedrock_identifier": "cyberente:suit_leather_helmet",
@@ -10909,6 +10670,245 @@
                     "icon": "cyberente.combat_netherite_boots",
                     "allow_offhand": false,
                     "protection_value": 3
+                }
+            }
+        ],
+        "minecraft:echo_shard": [
+            {
+                "bedrock_identifier": "cyberente:suit_module_night_vision",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_night_vision"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_scanner",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_scanner"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_air",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_air"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_backpack",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_backpack"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_jetpack",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_jetpack"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_shield",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_shield"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_speed",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_speed"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_mining",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_mining"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_jump_jets",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_jump_jets"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_soft_landing",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_soft_landing"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:suit_module_magnet",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_magnet"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            }
+        ],
+        "minecraft:breeze_rod": [
+            {
+                "bedrock_identifier": "cyberente:gravity_laser",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:gravity_laser"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_gun",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:laser_gun"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            }
+        ],
+        "minecraft:iron_sword": [
+            {
+                "bedrock_identifier": "cyberente:energy_blade",
+                "model": "minecraft:iron_sword",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:energy_blade"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            }
+        ],
+        "minecraft:shield": [
+            {
+                "bedrock_identifier": "cyberente:energy_shield",
+                "model": "minecraft:shield",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:energy_shield"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:cooked_beef": [
+            {
+                "bedrock_identifier": "cyberente:space_ration",
+                "model": "minecraft:cooked_beef",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:space_ration"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:golden_apple": [
+            {
+                "bedrock_identifier": "cyberente:med_kit",
+                "model": "minecraft:golden_apple",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:med_kit"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": false
                 }
             }
         ],
