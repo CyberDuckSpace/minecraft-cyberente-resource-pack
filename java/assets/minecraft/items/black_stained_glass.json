@@ -1,0 +1,19 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:raider_leader_helmet",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/raider_leader_helmet"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:block/black_stained_glass"
+        }
+    }
+}

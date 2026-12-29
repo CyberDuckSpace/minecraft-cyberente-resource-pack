@@ -6,7 +6,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -91,10 +91,18 @@ nichts sagt, lässt alles aus, was einen Fahrer braucht; ein altes Pack beachtet
 
 `pnpm run preview:bedrock <Datei>` zeichnet die Zustände aus den fertigen Dateien. Es rechnet deren Molang selbst aus, ist aber kein Bedrock-Client.
 
-### 🐄 Mondkuh-Helm
+### 🐄 Mondkuh-Helm und Anzug
 
 `pnpm run generate:cow-helmet` (`scripts/generate_cow_helmet.py`) erzeugt den Glashelm `cyberente:cow_helmet`. Ihn trägt
 für Bedrock-Spieler ein unsichtbarer Rüstungsständer auf der Kuh; Java-Spieler sehen im Plugin einen Glasblock.
+Zum Modell für Bedrock gehört auch der Raumanzug, vereinfacht.
+
+### 👾 Leben auf Mond und Mars
+
+`pnpm run generate:space-life` (`scripts/generate_space_life.py`) erzeugt für Java den Anzug der Mondkühe, die Helme der Plünderer und
+den Kopf des Felsbrockens. Das Plugin gibt ihnen Blöcke des Spiels (weißer Beton, rotes und schwarzes Glas, gemeißelter roter Sandstein)
+mit einem Namen in `custom_model_data`; nur die mit Namen sehen anders aus. Ohne Pack bleibt der Block, es fehlt nie eine Textur.
+`python3 -I scripts/generate_space_life.py --preview <Datei>` zeichnet sie.
 
 ### 🔫 Laserkopf
 
