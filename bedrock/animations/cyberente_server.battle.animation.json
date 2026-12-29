@@ -1,0 +1,73 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.cyberente_server.strike": {
+            "animation_length": 0.8,
+            "bones": {
+                "car_body": {
+                    "rotation": {
+                        "0.0": [0, 0, 0],
+                        "0.15": [-3, 0, 0],
+                        "0.25": [3, 0, 0],
+                        "0.4": [-1, 0, 0],
+                        "0.55": [0, 0, 0]
+                    }
+                },
+                "car_ram": {
+                    "position": {
+                        "0.0": [0, 0, 0.0],
+                        "0.15": [0, 0, 1.92],
+                        "0.25": [0, 0, -12.8],
+                        "0.45": [0, 0, -12.8],
+                        "0.8": [0, 0, 0.0]
+                    }
+                },
+                "car_jaw_upper": {
+                    "rotation": {
+                        "0.0": [0, 0, 0],
+                        "0.15": [-40, 0, 0],
+                        "0.2": [-40, 0, 0],
+                        "0.25": [0, 0, 0],
+                        "0.35": [-16.0, 0, 0],
+                        "0.4": [0, 0, 0]
+                    }
+                },
+                "car_jaw_lower": {
+                    "rotation": {
+                        "0.0": [0, 0, 0],
+                        "0.15": [18, 0, 0],
+                        "0.2": [18, 0, 0],
+                        "0.25": [0, 0, 0],
+                        "0.35": [7.2, 0, 0],
+                        "0.4": [0, 0, 0]
+                    }
+                }
+            }
+        },
+        "animation.cyberente_server.wheels": {
+            "loop": true,
+            "bones": {
+                "car_wheel_front_left": {
+                    "rotation": ["v.roll", "v.steering", 0]
+                },
+                "car_wheel_front_right": {
+                    "rotation": ["v.roll", "v.steering", 0]
+                },
+                "car_wheel_back_left": {
+                    "rotation": ["v.roll", 0, 0]
+                },
+                "car_wheel_back_right": {
+                    "rotation": ["v.roll", 0, 0]
+                }
+            }
+        },
+        "animation.cyberente_server.steering": {
+            "loop": true,
+            "bones": {
+                "car_steering_wheel": {
+                    "rotation": [0, 0, "-v.steering * 4"]
+                }
+            }
+        }
+    }
+}

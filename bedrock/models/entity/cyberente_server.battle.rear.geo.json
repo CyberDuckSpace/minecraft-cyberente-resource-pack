@@ -1,0 +1,84 @@
+{
+    "format_version": "1.16.0",
+    "minecraft:geometry": [
+        {
+            "description": {
+                "identifier": "geometry.cyberente_server.battle.rear",
+                "texture_width": 256,
+                "texture_height": 256,
+                "visible_bounds_width": 27,
+                "visible_bounds_height": 5,
+                "visible_bounds_offset": [0, 1.5, 0]
+            },
+            "bones": [
+                {
+                    "name": "car",
+                    "pivot": [-9.92, 0, 0.8]
+                },
+                {
+                    "name": "car_body",
+                    "parent": "car",
+                    "pivot": [-4.96, 8, -3.2],
+                    "cubes": [
+                        {
+                            "origin": [-15.96, 11.0, 23.35],
+                            "size": [5.0, 3.0, 0],
+                            "uv": {
+                                "north": {
+                                    "uv": [0, 64],
+                                    "uv_size": [16, 16]
+                                },
+                                "south": {
+                                    "uv": [0, 64],
+                                    "uv_size": [16, 16]
+                                }
+                            }
+                        },
+                        {
+                            "origin": [-20.76, 6.2, 23.5],
+                            "size": [14.6, 12.6, 0],
+                            "uv": {
+                                "north": {
+                                    "uv": [0, 0],
+                                    "uv_size": [64, 64]
+                                },
+                                "south": {
+                                    "uv": [0, 0],
+                                    "uv_size": [64, 64]
+                                }
+                            }
+                        },
+                        {
+                            "origin": [1.04, 11.0, 23.35],
+                            "size": [5.0, 3.0, 0],
+                            "uv": {
+                                "north": {
+                                    "uv": [0, 64],
+                                    "uv_size": [16, 16]
+                                },
+                                "south": {
+                                    "uv": [0, 64],
+                                    "uv_size": [16, 16]
+                                }
+                            }
+                        },
+                        {
+                            "origin": [-3.76, 6.2, 23.5],
+                            "size": [14.6, 12.6, 0],
+                            "uv": {
+                                "north": {
+                                    "uv": [0, 0],
+                                    "uv_size": [64, 64]
+                                },
+                                "south": {
+                                    "uv": [0, 0],
+                                    "uv_size": [64, 64]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

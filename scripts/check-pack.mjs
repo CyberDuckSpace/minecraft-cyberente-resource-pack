@@ -1,5 +1,5 @@
 // Consistency checks that JSON schemas cannot express:
-// version sync (package.json = bedrock/manifest.json), referenced textures/models/sounds exist,
+// version sync (package.json = manifests of the Bedrock packs), referenced textures/models/sounds exist,
 // glyph escapes in Java fonts are valid.
 // Usage: node scripts/check-pack.mjs
 // Exits with 1 and prints file + key for every problem.
@@ -7,6 +7,11 @@
 import { existsSync, globSync, readFileSync } from "node:fs";
 
 const errors = [];
+
+const BEDROCK_MANIFESTS = [
+    "bedrock/manifest.json",
+    "bedrock-forms/manifest.json",
+];
 
 function fail(file, key, message) {
     errors.push(`${file} ${key}: ${message}`);
@@ -44,21 +49,23 @@ function checkVersions() {
         .version.split(".")
         .map(Number);
     const expected = JSON.stringify([major, minor, patch]);
-    const manifest = readJson("bedrock/manifest.json");
-    const versions = [
-        ["header.version", manifest.header?.version],
-        ...(manifest.modules ?? []).map((module, i) => [
-            `modules[${i}].version`,
-            module.version,
-        ]),
-    ];
-    for (const [key, value] of versions) {
-        if (JSON.stringify(value) !== expected) {
-            fail(
-                "bedrock/manifest.json",
-                key,
-                `${JSON.stringify(value)} differs from package.json version ${expected}`,
-            );
+    for (const file of BEDROCK_MANIFESTS) {
+        const manifest = readJson(file);
+        const versions = [
+            ["header.version", manifest.header?.version],
+            ...(manifest.modules ?? []).map((module, i) => [
+                `modules[${i}].version`,
+                module.version,
+            ]),
+        ];
+        for (const [key, value] of versions) {
+            if (JSON.stringify(value) !== expected) {
+                fail(
+                    file,
+                    key,
+                    `${JSON.stringify(value)} differs from package.json version ${expected}`,
+                );
+            }
         }
     }
 }
@@ -297,6 +304,64 @@ function forEachFile(pattern, check) {
     for (const file of globSync(pattern).sort()) check(file);
 }
 
+/** Names that the files of one kind define, e.g. all animations of the Bedrock pack. */
+function definedIn(files, namesOf) {
+    return new Set(globSync(files).flatMap((file) => namesOf(readJson(file))));
+}
+
+/** Own entities of Bedrock: every texture, model, animation, controller and particle is in the pack. */
+function checkClientEntities() {
+    const animations = definedIn(
+        "bedrock/{animations,animation_controllers}/*.json",
+        (json) =>
+            Object.keys(json.animations ?? json.animation_controllers ?? {}),
+    );
+    const models = definedIn("bedrock/models/entity/*.json", (json) =>
+        (json["minecraft:geometry"] ?? []).map(
+            (model) => model.description.identifier,
+        ),
+    );
+    const controllers = definedIn("bedrock/render_controllers/*.json", (json) =>
+        Object.keys(json.render_controllers),
+    );
+    const particles = definedIn("bedrock/particles/*.json", (json) => [
+        json.particle_effect.description.identifier,
+    ]);
+    for (const file of globSync("bedrock/entity/*.json")) {
+        const { description } = readJson(file)["minecraft:client_entity"];
+        const references = [
+            [
+                "animations",
+                Object.values(description.animations ?? {}),
+                animations,
+            ],
+            ["geometry", Object.values(description.geometry ?? {}), models],
+            [
+                "render_controllers",
+                (description.render_controllers ?? []).map((entry) =>
+                    typeof entry === "string" ? entry : Object.keys(entry)[0],
+                ),
+                controllers,
+            ],
+            [
+                "particle_effects",
+                Object.values(description.particle_effects ?? {}),
+                particles,
+            ],
+        ];
+        for (const [key, names, known] of references) {
+            for (const name of names) {
+                if (!known.has(name))
+                    fail(file, key, `"${name}" is not in the pack`);
+            }
+        }
+        for (const texture of Object.values(description.textures ?? {})) {
+            if (!existsSync(`bedrock/${texture}.png`))
+                fail(file, "textures", `missing bedrock/${texture}.png`);
+        }
+    }
+}
+
 function main() {
     checkVersions();
     forEachFile("java/assets/*/models/**/*.json", checkModelFile);
@@ -308,6 +373,7 @@ function main() {
     forEachFile("bedrock/textures/item_texture.json", checkBedrockTextures);
     forEachFile("bedrock/textures/terrain_texture.json", checkBedrockTextures);
     checkAttachables();
+    checkClientEntities();
     forEachFile("geysermc/geyser_mappings.json", checkGeyserMappings);
     forEachFile("geysermc/geyser_block_mappings.json", checkGeyserBlocks);
     if (errors.length > 0) {

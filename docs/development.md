@@ -3,6 +3,7 @@
 ## Ordner
 
 - 📁 **`bedrock/`** – Texturenpack für **Minecraft Bedrock Edition**
+- 📁 **`bedrock-forms/`** – eigenes kleines Bedrock-Pack für das Aussehen der Formulare ([Versuch](#-formulare-auf-bedrock-versuch))
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
@@ -15,11 +16,12 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
 - `pnpm run format` formatiert mit Prettier (4 Leerzeichen, LF), `pnpm run format:check` prüft nur.
 - `pnpm test` führt alle Prüfungen aus:
     - `validate:json` – Items, Modelle und Geyser-Mappings gegen die Schemas in `schemas/` (`scripts/validate-json.mjs`)
-    - `check:pack` – Version in `package.json` = `bedrock/manifest.json`, Texturen, Eltern-Modelle, Item-Modelle und Rüstung
-      existieren, ebenso alles, was die Bedrock-Attachables nennen (`scripts/check-pack.mjs`; Flaggen-Modelle erzeugt das Plugin zur Laufzeit)
+    - `check:pack` – Version in `package.json` = Manifeste der beiden Bedrock-Packs, Texturen, Eltern-Modelle, Item-Modelle und Rüstung
+      existieren, ebenso alles, was Bedrock-Attachables und eigene Bedrock-Entities nennen (`scripts/check-pack.mjs`; Flaggen-Modelle erzeugt das Plugin zur Laufzeit)
     - `test:glyphs` – Glyphen Java/Bedrock (`scripts/test_glyphs.py`)
     - `test:logo` – die Dateien des Logos passen zu `images/cyberente.png`
     - `test:lights` – welche Lichter Bedrock-Spieler in welchem Zustand sehen (`scripts/test_lights.py`)
+    - `test:forms` – `bedrock-forms/` passt zu `scripts/generate_bedrock_forms.py`
 
 ## Generatoren
 
@@ -90,6 +92,28 @@ Zustand = Summe aus 1 (Fahrer), 2 (dunkel) und 4 (bremst). Geyser macht daraus `
 nichts sagt, lässt alles aus, was einen Fahrer braucht; ein altes Pack beachtet das Bein nicht.
 
 `pnpm run preview:bedrock <Datei>` zeichnet die Zustände aus den fertigen Dateien. Es rechnet deren Molang selbst aus, ist aber kein Bedrock-Client.
+
+### 🧪 Kampfauto als eigene Entity (Versuch)
+
+Die Dateien `cyberente_server.*` und `textures/cyberente/server_car/` in `bedrock/` erzeugt `scripts/server_car.py` im
+[Bedrock-Addon](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon), nicht von Hand ändern. Zu sehen sind sie nur mit der
+Geyser-Erweiterung von CyberEnte-Space und eingeschaltetem `bedrock_cars`; ohne beides bleibt das Modell am Rüstungsständer.
+
+### 🧪 Formulare auf Bedrock (Versuch)
+
+`pnpm run generate:bedrock-forms` (`scripts/generate_bedrock_forms.py`) erzeugt `bedrock-forms/`: Formulare dunkel mit Türkis. Es ist ein
+eigenes Pack und noch in keinem Release, damit sich ohne Zutun für niemanden etwas ändert.
+
+- **Erkennen:** Nur Formulare mit `§o§l§k§l§o` am Ende des Titels sehen so aus. Das Zeichen ist unsichtbar. Alle anderen (andere Plugins,
+  das Spiel selbst) zeigt das Pack wie immer: Es ergänzt `server_form.json` mit `modifications` und ersetzt nichts.
+- **Zwei Schalter:** Das Pack muss in Geysers Ordner `packs/` liegen, und Core muss das Zeichen anhängen. Fehlt eines, bleibt alles wie heute.
+- **Ausprobieren:** `(cd bedrock-forms && zip -r ../CyberEnte-Forms-Bedrock.mcpack .)`, nach `Geyser-Spigot/packs/` legen, neu starten.
+- **Eingabefelder** und Schieber behalten das Aussehen von Minecraft, nur Fenster, Titel und Absenden sind neu.
+- **Haltbarkeit:** Microsoft [beschreibt JSON UI](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/jsonuireference/examples/jsonuilist)
+  weiter und nennt kein Ende. Das [Bedrock Wiki](https://wiki.bedrock.dev/json-ui/json-ui-intro) rechnet damit, dass Ore UI es in den nächsten Jahren ablöst und
+  solche Packs dann nicht mehr gehen. Nach jedem großen Bedrock-Update also kurz nachsehen; im Zweifel das Pack herausnehmen.
+- **Geprüft** (2026-12-29): Verweise gegen Mojangs `bedrock-samples` 1.26.70, das Zeichen in den Paketen von Geyser 2.12.2. **Nicht geprüft:** das Aussehen
+  auf einem echten Gerät.
 
 ### 🐄 Mondkuh-Helm und Anzug
 
