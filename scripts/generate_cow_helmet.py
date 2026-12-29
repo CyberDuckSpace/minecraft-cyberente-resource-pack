@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Erzeugt den Glashelm der Mondkühe (``cyberente:cow_helmet``, Basis-Item ``minecraft:paper``).
+Erzeugt den Glashelm und den Raumanzug der Mondkühe (``cyberente:cow_helmet``, Basis-Item ``minecraft:paper``).
 
-Java-Spieler sehen den Helm im Plugin als Glasblock (Item-Display). Bedrock kennt keine
+Java-Spieler sehen den Helm im Plugin als Glasblock (Display) und den Anzug aus ``generate_space_life.py``. Bedrock kennt keine
 Display-Entities, deshalb reitet ein unsichtbarer Rüstungsständer (Marker) auf der Kuh und trägt
 das Item auf dem Kopf. Geyser bildet es auf ein Bedrock-Item mit Attachable (3D-Modell) ab.
 
@@ -10,12 +10,12 @@ Erzeugt bzw. aktualisiert:
 
 - java/assets/cyberente/items/cow_helmet.json                    Item-Definition
 - java/assets/cyberente/models/item/cow_helmet.json              Glaswürfel
-- bedrock/models/entity/geometry.cyberente.cow_helmet.geo.json   Geometrie (Glas und Rahmen)
+- bedrock/models/entity/geometry.cyberente.cow_helmet.geo.json   Geometrie (Glas, Rahmen, Anzug)
 - bedrock/animations/cyberente.cow_helmet.animation.json         in der Hand ausblenden
 - bedrock/attachables/cyberente.cow_helmet.json                  Attachable
 - bedrock/render_controllers/cyberente.cow_helmet.render_controllers.json
-                                                                 Glas halbtransparent, Rahmen deckend
-- bedrock/textures/entity/cow_helmet.png                         Textur (Glas, Rahmen)
+                                                                 Glas halbtransparent, der Rest deckend
+- bedrock/textures/entity/cow_helmet.png                         Textur (Glas, Rahmen, Farben des Anzugs)
 - bedrock/textures/item/cow_helmet.png                           Inventar-Icon
 - bedrock/textures/item_texture.json                             Icon-Eintrag cyberente.cow_helmet
 - geysermc/geyser_mappings.json                                  Eintrag unter minecraft:paper
@@ -48,10 +48,18 @@ FRAME_WIDTH = 0.05
 # zu hoch oder zu tief, nur diesen Wert anpassen und neu erzeugen.
 BEDROCK_Y_OFFSET = -1.05 * PIXELS  # Pixel
 
-# Textur 32×16: links das Glas, rechts der Rahmen
+# Textur 96×16: das Glas, der Rahmen und die Farben des Anzugs
 TILE = 16
 GLASS_UV = (0, 0)
 FRAME_UV = (16, 0)
+SUIT_COLORS = {"steel": (0xAE, 0xB8, 0xC6), "blue": (0x2F, 0xA9, 0xC9), "orange": (0xF0, 0x8A, 0x24), "red": (0xD8, 0x32, 0x2C)}
+SUIT_UV = {name: (32 + 16 * index, 0) for index, name in enumerate(SUIT_COLORS)}
+TEXTURE_WIDTH = 32 + 16 * len(SUIT_COLORS)
+
+# Mitte des Anzugs auf dem Körper der Kuh, wie COAT_HEIGHT und COAT_BACK in CowHelmet
+COAT_HEIGHT = 1.0625
+COAT_BACK = 0.03
+COAT = (12.8, 10.88, 15.04)  # Pixel
 GLASS_COLOR = (0xC4, 0xE4, 0xF2)
 FRAME_COLOR = (0xE6, 0xEA, 0xEC)
 GLASS_ALPHA = 60
@@ -114,6 +122,25 @@ def cube(center, size, uv) -> dict:
     }
 
 
+def suit_cubes() -> list:
+    """Vereinfacht wie ``cow_suit`` in generate_space_life.py; von der Mitte des Anzugs aus, vorne ist -Z."""
+    x, y, z = (side / 2 for side in COAT)
+    parts = [
+        ((0, 0, 0), COAT, FRAME_UV),
+        ((0, 1.27, -z - 0.35), (9.6, 8.94, 0.7), SUIT_UV["blue"]),
+        ((0, 0.03, 3.2), (COAT[0] + 0.5, COAT[1] + 0.45, 2), SUIT_UV["blue"]),
+        ((0, 0, z - 0.3), (COAT[0] + 0.3, COAT[1] + 0.3, 0.95), SUIT_UV["steel"]),
+        ((4.85, y + 3.25, 5.25), (0.5, 6.5, 0.5), SUIT_UV["steel"]),
+        ((4.85, y + 7.15, 5.25), (1.3, 1.3, 1.3), SUIT_UV["red"]),
+    ]
+    for left in (-2.5, 2.5):
+        parts.append(((left, y + 1.8, -1.2), (3.8, 3.6, 5.6), FRAME_UV))
+        for end in (-4.0, 1.2):
+            parts.append(((left, y + 1.87, end), (4.1, 3.75, 1.2), SUIT_UV["orange"]))
+    middle = (0, COAT_HEIGHT * PIXELS + BEDROCK_Y_OFFSET, COAT_BACK * PIXELS)
+    return [cube([m + c for m, c in zip(middle, center)], size, uv) for center, size, uv in parts]
+
+
 def bedrock_geometry() -> None:
     # Bedrock-Modelle schauen nach -Z
     center = (0, HELMET_HEIGHT * PIXELS + BEDROCK_Y_OFFSET, -HELMET_FORWARD * PIXELS)
@@ -143,10 +170,10 @@ def bedrock_geometry() -> None:
                 {
                     "description": {
                         "identifier": f"geometry.cyberente.{NAME}",
-                        "texture_width": 2 * TILE,
+                        "texture_width": TEXTURE_WIDTH,
                         "texture_height": TILE,
                         "visible_bounds_width": 3,
-                        "visible_bounds_height": 3,
+                        "visible_bounds_height": 4,
                         "visible_bounds_offset": [0, 0.5, 0],
                     },
                     "bones": [
@@ -156,6 +183,7 @@ def bedrock_geometry() -> None:
                             "pivot": [0, 0, 0],
                         },
                         {"name": "helmet_frame", "parent": "helmet", "pivot": [0, 0, 0], "cubes": frame},
+                        {"name": "helmet_suit", "parent": "helmet", "pivot": [0, 0, 0], "cubes": suit_cubes()},
                         # Eigener Knochen: bekommt im Render-Controller das halbtransparente Material
                         {"name": "helmet_glass", "parent": "helmet", "pivot": [0, 0, 0], "cubes": glass},
                     ],
@@ -226,7 +254,8 @@ def glass_pixel(x: int, y: int) -> tuple:
 
 def bedrock_textures() -> None:
     frame = (*FRAME_COLOR, 255)
-    texture = [[glass_pixel(x, y) for x in range(TILE)] + [frame] * TILE for y in range(TILE)]
+    suit = [(*color, 255) for color in SUIT_COLORS.values() for _ in range(TILE)]
+    texture = [[glass_pixel(x, y) for x in range(TILE)] + [frame] * TILE + suit for y in range(TILE)]
     write_png(ROOT / f"bedrock/textures/entity/{NAME}.png", texture)
 
     # Icon: Glaswürfel von vorne mit hellem Rahmen und durchsichtigem Rand
