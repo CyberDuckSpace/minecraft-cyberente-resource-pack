@@ -155,6 +155,19 @@ Dateien für Bedrock.
 Der Laser und die Laser Gun sind Böenruten (`minecraft:breeze_rod`) mit `cyberente:gravity_laser` oder `cyberente:laser_gun` in
 `custom_model_data`; ohne Pack sieht man die Rute.
 
+### 🧰 Frachtboxen
+
+`pnpm run generate:cargo-boxes` (`scripts/generate_cargo_boxes.py`) erzeugt die kleine und die große Frachtbox der Spieler: in der Welt
+`cyberente:heavy_cargo_box_small` und `cyberente:heavy_cargo_box_large`, gebaut wie die schweren Objekte oben, dazu das Bild im Inventar.
+
+![Kleine und große Frachtbox von vorne, hinten und der Seite, daneben das Icon](../images/cargo_boxes.png)
+
+`python3 -I scripts/generate_cargo_boxes.py --preview images/cargo_boxes.png` zeichnet das Bild neu, `--preview-bedrock <Datei>` dasselbe
+aus den Dateien für Bedrock.
+
+Das Item ist Papier mit dem Aussehen `minecraft:barrel` und `cyberente:cargo_box_small` oder `cyberente:cargo_box_large` in
+`custom_model_data`; ohne Pack sieht man ein Fass.
+
 ### 🚀 Rakete von Jäger und Panzerwagen
 
 `pnpm run generate:rocket` (`scripts/generate_rocket.py`) erzeugt `cyberente:ship_rocket`: die Munition im Inventar und die Rakete im

@@ -1882,6 +1882,18 @@
         },
         "cyberente.combat_netherite_chestplate_backpack": {
             "textures": "textures/item/combat_netherite_chestplate_backpack"
+        },
+        "cyberente.heavy_cargo_box_small": {
+            "textures": "textures/item/heavy_cargo_box_small"
+        },
+        "cyberente.heavy_cargo_box_large": {
+            "textures": "textures/item/heavy_cargo_box_large"
+        },
+        "cyberente.cargo_box_small": {
+            "textures": "textures/item/cargo_box_small"
+        },
+        "cyberente.cargo_box_large": {
+            "textures": "textures/item/cargo_box_large"
         }
     }
 }

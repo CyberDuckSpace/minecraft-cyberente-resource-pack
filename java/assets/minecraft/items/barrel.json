@@ -1,0 +1,26 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:cargo_box_small",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/cargo_box_small_icon"
+                }
+            },
+            {
+                "when": "cyberente:cargo_box_large",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/cargo_box_large_icon"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:block/barrel"
+        }
+    }
+}

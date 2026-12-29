@@ -155,7 +155,7 @@ def pixel(role: str, x: int, y: int, width: int, height: int, side: str) -> tupl
 # ---------------------------------------------------------------- Java
 
 
-def java_object(name: str, parts, atlas) -> None:
+def java_object(name: str, parts, atlas, paint=pixel) -> None:
     write_json(
         ROOT / f"java/assets/cyberente/models/item/{name}.json",
         {
@@ -177,7 +177,7 @@ def java_object(name: str, parts, atlas) -> None:
         ROOT / f"java/assets/cyberente/items/{name}.json",
         {"model": {"type": "minecraft:model", "model": f"cyberente:item/{name}"}},
     )
-    write_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png", atlas.image(paint=pixel))
+    write_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png", atlas.image(paint=paint))
 
 
 def java_tools() -> None:
@@ -210,7 +210,7 @@ def java_tools() -> None:
 # ---------------------------------------------------------------- Bedrock
 
 
-def bedrock_geometry(name: str, parts, atlas) -> None:
+def bedrock_geometry(name: str, parts, atlas, paint=pixel) -> None:
     write_json(
         ROOT / f"bedrock/models/entity/geometry.cyberente.{name}.geo.json",
         {
@@ -238,7 +238,7 @@ def bedrock_geometry(name: str, parts, atlas) -> None:
             ],
         },
     )
-    write_png(ROOT / f"bedrock/textures/entity/{name}.png", atlas.image(paint=pixel))
+    write_png(ROOT / f"bedrock/textures/entity/{name}.png", atlas.image(paint=paint))
 
 
 def bedrock_attachable(name: str) -> None:
@@ -299,7 +299,8 @@ def item_textures(names) -> None:
     write_json(path, data)
 
 
-def geyser_mappings(names) -> None:
+def heavy_mappings(names) -> None:
+    """The items that armor stands wear."""
     path = ROOT / "geysermc/geyser_mappings.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     paper = data["items"]["minecraft:paper"]
@@ -315,6 +316,12 @@ def geyser_mappings(names) -> None:
                     "bedrock_options": {"allow_offhand": False},
                 }
             )
+    write_json(path, data)
+
+
+def device_mappings() -> None:
+    path = ROOT / "geysermc/geyser_mappings.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
     data["items"][LASER_ITEM] = [
         {
             "bedrock_identifier": f"cyberente:{name}",
@@ -463,7 +470,8 @@ def main() -> None:
     java_tools()
     tool_icons()
     item_textures([*names, *TOOLS])
-    geyser_mappings(names)
+    heavy_mappings(names)
+    device_mappings()
 
 
 if __name__ == "__main__":

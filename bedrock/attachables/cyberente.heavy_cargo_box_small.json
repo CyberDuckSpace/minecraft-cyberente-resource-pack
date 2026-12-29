@@ -1,0 +1,33 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "cyberente:heavy_cargo_box_small",
+            "materials": {
+                "default": "entity_alphatest_one_sided",
+                "enchanted": "entity_alphatest_glint"
+            },
+            "textures": {
+                "default": "textures/entity/heavy_cargo_box_small",
+                "enchanted": "textures/misc/enchanted_item_glint"
+            },
+            "geometry": {
+                "default": "geometry.cyberente.heavy_cargo_box_small"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.head = c.item_slot == 'head' && !c.is_first_person;"
+                ],
+                "animate": [
+                    {
+                        "hide": "!v.head"
+                    }
+                ]
+            },
+            "animations": {
+                "hide": "animation.cyberente.heavy.hide"
+            },
+            "render_controllers": ["controller.render.cyberente.heavy"]
+        }
+    }
+}
