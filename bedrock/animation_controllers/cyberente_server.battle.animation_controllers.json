@@ -1,0 +1,118 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.cyberente_server.exhaust_2": {
+            "initial_state": "off",
+            "states": {
+                "off": {
+                    "transitions": [
+                        {
+                            "faster": "q.property('cyberente_server:driven') && v.gain > 0.5"
+                        },
+                        {
+                            "driving": "q.property('cyberente_server:driven') && v.gain <= 0.5 && math.abs(v.forward) >= 0.4"
+                        },
+                        {
+                            "idle": "q.property('cyberente_server:driven') && v.gain <= 0.5 && math.abs(v.forward) < 0.4"
+                        }
+                    ]
+                },
+                "faster": {
+                    "particle_effects": [
+                        {
+                            "effect": "exhaust",
+                            "locator": "exhaust_0",
+                            "pre_effect_script": "v.rate = 10;"
+                        },
+                        {
+                            "effect": "exhaust",
+                            "locator": "exhaust_1",
+                            "pre_effect_script": "v.rate = 10;"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "off": "!q.property('cyberente_server:driven')"
+                        },
+                        {
+                            "driving": "q.property('cyberente_server:driven') && v.gain <= 0.5 && math.abs(v.forward) >= 0.4"
+                        },
+                        {
+                            "idle": "q.property('cyberente_server:driven') && v.gain <= 0.5 && math.abs(v.forward) < 0.4"
+                        }
+                    ]
+                },
+                "driving": {
+                    "particle_effects": [
+                        {
+                            "effect": "exhaust",
+                            "locator": "exhaust_0",
+                            "pre_effect_script": "v.rate = 3.3;"
+                        },
+                        {
+                            "effect": "exhaust",
+                            "locator": "exhaust_1",
+                            "pre_effect_script": "v.rate = 3.3;"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "off": "!q.property('cyberente_server:driven')"
+                        },
+                        {
+                            "faster": "q.property('cyberente_server:driven') && v.gain > 0.5"
+                        },
+                        {
+                            "idle": "q.property('cyberente_server:driven') && v.gain <= 0.5 && math.abs(v.forward) < 0.4"
+                        }
+                    ]
+                },
+                "idle": {
+                    "particle_effects": [
+                        {
+                            "effect": "exhaust",
+                            "locator": "exhaust_0",
+                            "pre_effect_script": "v.rate = 1.4;"
+                        },
+                        {
+                            "effect": "exhaust",
+                            "locator": "exhaust_1",
+                            "pre_effect_script": "v.rate = 1.4;"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "off": "!q.property('cyberente_server:driven')"
+                        },
+                        {
+                            "faster": "q.property('cyberente_server:driven') && v.gain > 0.5"
+                        },
+                        {
+                            "driving": "q.property('cyberente_server:driven') && v.gain <= 0.5 && math.abs(v.forward) >= 0.4"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.cyberente_server.bite": {
+            "initial_state": "rest",
+            "states": {
+                "rest": {
+                    "transitions": [
+                        {
+                            "bite": "q.property('cyberente_server:bite')"
+                        }
+                    ]
+                },
+                "bite": {
+                    "animations": ["strike"],
+                    "transitions": [
+                        {
+                            "rest": "!q.property('cyberente_server:bite')"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

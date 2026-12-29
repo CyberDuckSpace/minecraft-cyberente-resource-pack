@@ -1,0 +1,71 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.cyberente_server": {
+            "arrays": {
+                "textures": {
+                    "Array.colors": [
+                        "Texture.black",
+                        "Texture.blue",
+                        "Texture.brown",
+                        "Texture.cyan",
+                        "Texture.gray",
+                        "Texture.green",
+                        "Texture.light_blue",
+                        "Texture.light_gray",
+                        "Texture.lime",
+                        "Texture.magenta",
+                        "Texture.orange",
+                        "Texture.pink",
+                        "Texture.purple",
+                        "Texture.red",
+                        "Texture.white",
+                        "Texture.yellow"
+                    ]
+                }
+            },
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                },
+                {
+                    "car_glass": "Material.glass"
+                }
+            ],
+            "textures": ["Array.colors[q.property('cyberente_server:color')]"]
+        },
+        "controller.render.cyberente_server.headlights": {
+            "geometry": "Geometry.headlights",
+            "materials": [
+                {
+                    "*": "Material.light"
+                }
+            ],
+            "textures": ["Texture.headlights"],
+            "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": "v.headlights"
+            },
+            "ignore_lighting": true
+        },
+        "controller.render.cyberente_server.rear": {
+            "geometry": "Geometry.rear",
+            "materials": [
+                {
+                    "*": "Material.light"
+                }
+            ],
+            "textures": ["Texture.rear"],
+            "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": "v.rear"
+            },
+            "ignore_lighting": true
+        }
+    }
+}

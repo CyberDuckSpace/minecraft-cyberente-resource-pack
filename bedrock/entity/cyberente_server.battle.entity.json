@@ -1,0 +1,87 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "cyberente_server:battle",
+            "materials": {
+                "default": "entity_alphatest_one_sided",
+                "glass": "entity_alphablend",
+                "light": "entity_alphablend"
+            },
+            "textures": {
+                "black": "textures/cyberente/server_car/black",
+                "blue": "textures/cyberente/server_car/blue",
+                "brown": "textures/cyberente/server_car/brown",
+                "cyan": "textures/cyberente/server_car/cyan",
+                "gray": "textures/cyberente/server_car/gray",
+                "green": "textures/cyberente/server_car/green",
+                "light_blue": "textures/cyberente/server_car/light_blue",
+                "light_gray": "textures/cyberente/server_car/light_gray",
+                "lime": "textures/cyberente/server_car/lime",
+                "magenta": "textures/cyberente/server_car/magenta",
+                "orange": "textures/cyberente/server_car/orange",
+                "pink": "textures/cyberente/server_car/pink",
+                "purple": "textures/cyberente/server_car/purple",
+                "red": "textures/cyberente/server_car/red",
+                "white": "textures/cyberente/server_car/white",
+                "yellow": "textures/cyberente/server_car/yellow",
+                "headlights": "textures/cyberente/server_car/headlights",
+                "rear": "textures/cyberente/server_car/rear"
+            },
+            "geometry": {
+                "default": "geometry.cyberente_server.battle",
+                "headlights": "geometry.cyberente_server.battle.headlights",
+                "rear": "geometry.cyberente_server.battle.rear"
+            },
+            "render_controllers": [
+                "controller.render.cyberente_server",
+                {
+                    "controller.render.cyberente_server.headlights": "v.headlights > 0"
+                },
+                {
+                    "controller.render.cyberente_server.rear": "v.rear > 0"
+                }
+            ],
+            "animations": {
+                "strike": "animation.cyberente_server.strike",
+                "bite": "controller.animation.cyberente_server.bite",
+                "steering": "animation.cyberente_server.steering",
+                "wheels": "animation.cyberente_server.wheels",
+                "exhaust": "controller.animation.cyberente_server.exhaust_2"
+            },
+            "scripts": {
+                "animate": ["bite", "steering", "wheels", "exhaust"],
+                "initialize": [
+                    "v.steering = 0;",
+                    "v.last_yaw = q.body_y_rotation;",
+                    "v.quick_speed = 0;",
+                    "v.slow_speed = 0;",
+                    "v.gain = 0;",
+                    "v.roll = 0;",
+                    "v.headlights = 0;",
+                    "v.rear = 0;"
+                ],
+                "pre_animation": [
+                    "v.forward = q.property('cyberente_server:speed') / 2;",
+                    "v.direction = v.forward < 0 ? -1 : 1;",
+                    "v.turn = q.delta_time > 0 ? math.min_angle(q.body_y_rotation - v.last_yaw) / q.delta_time : 0;",
+                    "v.last_yaw = q.body_y_rotation;",
+                    "v.wanted_steering = math.clamp(v.direction * v.turn * 0.3, -30, 30);",
+                    "v.steering = v.steering + (v.wanted_steering - v.steering) * math.min(q.delta_time * 8, 1);",
+                    "v.quick_speed = v.quick_speed + (math.abs(v.forward) - v.quick_speed) * math.min(q.delta_time * 12, 1);",
+                    "v.slow_speed = v.slow_speed + (math.abs(v.forward) - v.slow_speed) * math.min(q.delta_time * 4, 1);",
+                    "v.gain = v.quick_speed - v.slow_speed;",
+                    "v.roll_speed = math.min(math.abs(v.forward) * 183.35, 1200);",
+                    "v.roll = math.mod(v.roll + v.direction * v.roll_speed * q.delta_time, 360);",
+                    "v.lit = q.property('cyberente_server:driven') && q.property('cyberente_server:dark');",
+                    "v.brakes = q.property('cyberente_server:braking');",
+                    "v.headlights = v.headlights + math.clamp((v.lit ? 1 : 0) - v.headlights, -q.delta_time * 4, q.delta_time * 4);",
+                    "v.rear = v.rear + math.clamp((v.brakes ? 1 : (v.lit ? 0.45 : 0)) - v.rear, -q.delta_time * 7, q.delta_time * 7);"
+                ]
+            },
+            "particle_effects": {
+                "exhaust": "cyberente_server:exhaust"
+            }
+        }
+    }
+}
