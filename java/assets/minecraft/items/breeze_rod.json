@@ -16,6 +16,13 @@
                     "type": "minecraft:model",
                     "model": "cyberente:item/laser_gun"
                 }
+            },
+            {
+                "when": "cyberente:mining_laser",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/mining_laser"
+                }
             }
         ],
         "fallback": {

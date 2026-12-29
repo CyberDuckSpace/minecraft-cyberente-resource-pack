@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Generates the gravity laser, the heavy objects it moves (container, engine and satellite) and the laser gun.
+Generates the gravity laser, the heavy objects it moves (container, engine and satellite), the laser gun and the mining tools.
 
-Both devices are breeze rods with ``cyberente:gravity_laser`` or ``cyberente:laser_gun`` in ``custom_model_data``; without the
-pack players see the rod.
+All devices are breeze rods with their name, like ``cyberente:gravity_laser``, in ``custom_model_data``; without the pack
+players see the rod. Only the drill has the item model of an iron pickaxe, so without the pack it looks like one.
 Java players see the objects as item displays (transform ``FIXED``, one block is 16 pixels, the ground is at pixel 0).
 Bedrock knows no displays: there an invisible armor stand with its feet on the ground wears the item, and Geyser shows it as
 a Bedrock item with an attachable.
@@ -29,7 +29,12 @@ from ship_design import both, box, tube  # noqa: E402
 
 LASER = "gravity_laser"
 GUN = "laser_gun"
+DRILL = "mining_drill"
+MINING_LASER = "mining_laser"
 LASER_ITEM = "minecraft:breeze_rod"
+
+# What a device looks like without the pack, if that is not the rod
+LOOKS = {DRILL: "minecraft:iron_pickaxe"}
 
 # ---------------------------------------------------------------- Shapes
 
@@ -181,30 +186,32 @@ def java_object(name: str, parts, atlas, paint=pixel) -> None:
 
 
 def java_tools() -> None:
-    """The breeze rods whose custom model data names a device; all others stay as they are."""
+    """The items whose custom model data names a device; all others stay as they are."""
     for name in TOOLS:
         write_json(
             ROOT / f"java/assets/cyberente/models/item/{name}.json",
             {"parent": "minecraft:item/handheld", "textures": {"layer0": f"cyberente:item/{name}"}},
         )
-    rod = LASER_ITEM.removeprefix("minecraft:")
-    write_json(
-        ROOT / f"java/assets/minecraft/items/{rod}.json",
-        {
-            "model": {
-                "type": "minecraft:select",
-                "property": "minecraft:custom_model_data",
-                "cases": [
-                    {
-                        "when": f"cyberente:{name}",
-                        "model": {"type": "minecraft:model", "model": f"cyberente:item/{name}"},
-                    }
-                    for name in TOOLS
-                ],
-                "fallback": {"type": "minecraft:model", "model": f"minecraft:item/{rod}"},
-            }
-        },
-    )
+    for item in dict.fromkeys([LASER_ITEM, *LOOKS.values()]):
+        plain = item.removeprefix("minecraft:")
+        write_json(
+            ROOT / f"java/assets/minecraft/items/{plain}.json",
+            {
+                "model": {
+                    "type": "minecraft:select",
+                    "property": "minecraft:custom_model_data",
+                    "cases": [
+                        {
+                            "when": f"cyberente:{name}",
+                            "model": {"type": "minecraft:model", "model": f"cyberente:item/{name}"},
+                        }
+                        for name in TOOLS
+                        if LOOKS.get(name, LASER_ITEM) == item
+                    ],
+                    "fallback": {"type": "minecraft:model", "model": f"minecraft:item/{plain}"},
+                }
+            },
+        )
 
 
 # ---------------------------------------------------------------- Bedrock
@@ -325,7 +332,7 @@ def device_mappings() -> None:
     data["items"][LASER_ITEM] = [
         {
             "bedrock_identifier": f"cyberente:{name}",
-            "model": LASER_ITEM,
+            "model": LOOKS.get(name, LASER_ITEM),
             "type": "definition",
             "predicate": {"type": "match", "property": "custom_model_data", "value": f"cyberente:{name}"},
             "bedrock_options": {"allow_offhand": True, "display_handheld": True},
@@ -392,13 +399,56 @@ GUN_ICON = [
     "........oooo....",
 ]
 
+# A bit with ridges in a dark chuck, the yellow body with its grip
+DRILL_ICON = [
+    "..............o.",
+    "............ooHo",
+    "..........oodho.",
+    ".........oHHhdo.",
+    ".......ooHdhho..",
+    ".....oodHHhdho..",
+    "....oDHHdhhho...",
+    "....odDHhdhho...",
+    "...oyydDhhdo....",
+    "..oyyyydDhho....",
+    ".odyyyYYdDo.....",
+    ".oDdyYYDdo......",
+    ".oDDdYYDdo......",
+    "..oDdooDdo......",
+    "...oo.oDdo......",
+    ".......oo.......",
+]
+
+# Like the laser gun, but heavier: two claws around the orange light, a window in the white body
+MINING_LASER_ICON = [
+    "............ooo.",
+    "...........oHRwo",
+    "..........oHRwRo",
+    ".........oHdRRho",
+    ".........oHddho.",
+    "......ooodhhho..",
+    ".....oddHhdoo...",
+    "....oHHddho.....",
+    "...oHHRhddo.....",
+    "..oHHRwhhdo.....",
+    ".oHrhRhhho......",
+    "oDHhrhhhDdo.....",
+    "oDDDhrhDDdo.....",
+    ".oDDdhooDdo.....",
+    "..oooo.oDdo.....",
+    "........oo......",
+]
+
 LASER_COLORS |= {
     "g": (0x1E, 0x8C, 0x2A, 255),
     "G": (0x4F, 0xE0, 0x3C, 255),
     "L": (0xD8, 0xFF, 0xC4, 255),
+    "r": (0xB8, 0x4A, 0x10, 255),
+    "R": (0xFF, 0x8A, 0x1E, 255),
+    "w": (0xFF, 0xE2, 0xA8, 255),
 }
 
-TOOLS = {LASER: LASER_ICON, GUN: GUN_ICON}
+TOOLS = {LASER: LASER_ICON, GUN: GUN_ICON, DRILL: DRILL_ICON, MINING_LASER: MINING_LASER_ICON}
 
 
 def tool_icons() -> None:
@@ -448,7 +498,7 @@ def preview(path: Path, quads_of) -> None:
         ]
         for lines in zip(*views):
             rows.append([flat(px) for view in lines for px in view])
-    size = 14
+    size = min(14, len(rows[0]) // (16 * len(TOOLS)))
     for lines in zip(*TOOLS.values()):
         pixels = [flat(LASER_COLORS[c]) for line in lines for c in line for _ in range(size)]
         rows += [pixels + [flat((0, 0, 0, 0))] * (len(rows[0]) - len(pixels))] * size

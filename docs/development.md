@@ -204,8 +204,9 @@ Bedrock-Spieler trägt sie ein unsichtbarer Rüstungsständer. Texturen und Baut
 `python3 -I scripts/generate_gravity.py --preview images/gravity.png` zeichnet das Bild neu, `--preview-bedrock <Datei>` dasselbe aus den
 Dateien für Bedrock.
 
-Der Laser und die Laser Gun sind Böenruten (`minecraft:breeze_rod`) mit `cyberente:gravity_laser` oder `cyberente:laser_gun` in
-`custom_model_data`; ohne Pack sieht man die Rute.
+Gravitationslaser, Laser Gun, Bohrer und Mining-Laser sind Böenruten (`minecraft:breeze_rod`) mit `cyberente:gravity_laser`, `cyberente:laser_gun`,
+`cyberente:mining_drill` oder `cyberente:mining_laser` in `custom_model_data`; ohne Pack sieht man die Rute. Nur der Bohrer hat das Item-Modell der Eisenspitzhacke
+und sieht ohne Pack so aus, darum überschreibt das Pack auch `items/iron_pickaxe.json`. Ein neues Gerät ist ein Eintrag in `TOOLS`.
 
 ### 🧰 Frachtboxen
 
