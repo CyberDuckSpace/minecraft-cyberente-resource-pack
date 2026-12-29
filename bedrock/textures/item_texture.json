@@ -2296,6 +2296,12 @@
         },
         "cyberente.laser_rifle": {
             "textures": "textures/item/laser_rifle"
+        },
+        "cyberente.mining_drill": {
+            "textures": "textures/item/mining_drill"
+        },
+        "cyberente.mining_laser": {
+            "textures": "textures/item/mining_laser"
         }
     }
 }
