@@ -60,6 +60,46 @@
                     "load_on_low_memory": true
                 }
             ]
+        },
+        "cyberente:animal.glow_panda": {
+            "category": "neutral",
+            "max_distance": 20.0,
+            "sounds": [
+                {
+                    "name": "sounds/animal/glow_panda",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:animal.crystal_deer": {
+            "category": "neutral",
+            "max_distance": 20.0,
+            "sounds": [
+                {
+                    "name": "sounds/animal/crystal_deer",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:animal.glow_parrot": {
+            "category": "neutral",
+            "max_distance": 20.0,
+            "sounds": [
+                {
+                    "name": "sounds/animal/glow_parrot",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:animal.fog_cat": {
+            "category": "neutral",
+            "max_distance": 20.0,
+            "sounds": [
+                {
+                    "name": "sounds/animal/fog_cat",
+                    "load_on_low_memory": true
+                }
+            ]
         }
     }
 }
