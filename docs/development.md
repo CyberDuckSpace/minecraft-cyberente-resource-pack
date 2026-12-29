@@ -65,6 +65,18 @@ Das Kampfauto hat vorne ein Maul. Auf Java beißt es mit der Zahl in `custom_mod
 
 Auf Bedrock bleibt es zu: Das Modell erfährt nicht, wann der Server zubeißt.
 
+Der Panzerwagen hat einen Turm, der sich auf Java dreht. Er liegt in eigenen Modellen (`car_armored_turret_<farbe>` und die Kanone `car_armored_gun`), an derselben Stelle
+wie am Auto. Das Plugin zeichnet sie als eigene Item-Displays: `minecraft:air` mit diesem Namen in `custom_model_data` (`items/air.json`). Dazu schickt es am Auto die
+Zahl 1, dann lässt das Auto seinen festen Turm weg. So passt jede Mischung:
+
+| Pack | Plugin | Turm                                                |
+| ---- | ------ | --------------------------------------------------- |
+| neu  | neu    | dreht sich                                          |
+| alt  | neu    | fest am Auto; die eigenen Displays zeigen nichts    |
+| neu  | alt    | fest am Auto, wie im Inventar und immer auf Bedrock |
+
+`python3 scripts/car_render.py turret <Datei> [Farbe]` zeichnet ihn in mehreren Winkeln.
+
 ### 💡 Lichter für Bedrock
 
 > **Zurzeit aus.** Bedrock setzt nur auf den Kopf des Rüstungsständers, was der **erste** Render-Controller eines Attachables zeichnet. Alles aus

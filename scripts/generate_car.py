@@ -20,6 +20,7 @@ Erzeugt bzw. aktualisiert:
 
 - java/assets/cyberente/items/<name>.json                 Item-Definitionen der Autos in der Welt
 - java/assets/minecraft/items/minecart.json               Lore, oder das Auto aus custom_model_data
+- java/assets/minecraft/items/air.json                    nichts, oder ein Teil des Panzerturms aus custom_model_data
 - java/assets/cyberente/models/item/car/*.json            Basismodell pro Modell + eins pro Farbe, Stufen des Mauls
 - java/assets/cyberente/textures/item/car/*.png           eine Textur pro Material und Lackfarbe
 - bedrock/models/entity/geometry.cyberente.car*.geo.json  Geometrie pro Modell
@@ -132,6 +133,14 @@ MOUTH_STAGES = (
     (1.0, 1.0, SHUT),
 )
 
+# Der Turm des Panzerwagens: "base" dreht sich, "gun" (die Kanone) geht dazu hoch und runter. So heißen die Teile in den
+# Namen der Modelle (CarModel.TurretPart im Plugin). Die Kanone hat keinen Lack, es gibt sie nur einmal.
+TURRET_MODELS = {"base": "turret", "gun": "gun"}
+# Ab dieser Zahl in custom_model_data zeichnet das Plugin den Turm selbst (PackTurret schickt 1), das Auto lässt ihn weg.
+TURRET_APART = 0.5
+# Zeigt nichts; auch die Mod kann es lesen, anders als "minecraft:empty"
+NOTHING = {"type": "minecraft:model", "model": "minecraft:item/air"}
+
 # Bedrock: Ursprung der Geometrie sind die Füße des Rüstungsständers (Marker). Der Ständer fährt
 # als Passagier des Sitz-Schweins mit. Geyser setzt ihn auf Hitbox-Höhe des Baby-Schweins × 0,75
 # = 0,45 × 0,75 = 0,3375 Blöcke über den Boden (EntityUtils.updateMountOffset; das SCALE-Attribut
@@ -200,19 +209,33 @@ def java_models() -> None:
     folder = ROOT / "java/assets/cyberente"
     for model, parts in MODELS.items():
         base_model = base_name(model)
-        java_model(base_model, [part for part in parts if not part.mouth])
+        java_model(base_model, [part for part in parts if not part.mouth and not part.turret])
         mouth = [part for part in parts if part.mouth]
         if mouth:
             for stage, (_, reach, jaws) in enumerate(MOUTH_STAGES):
                 java_model(f"{base_model}_mouth_{stage}", mouth, reach * MOUTH_REACH, jaws)
+        if has_turret(model):
+            for kind, name in TURRET_MODELS.items():
+                java_model(f"{base_model}_{name}", [part for part in parts if part.turret == kind])
+            for color in COLORS:
+                java_painted(f"{base_model}_{TURRET_MODELS['base']}", color)
         for color in COLORS:
-            name = item_name(model, color)
-            write_json(
-                folder / f"models/item/car/{name}.json",
-                {"parent": f"cyberente:item/car/{base_model}", "textures": {"body": f"cyberente:item/car/body_{color}"}},
-            )
-            write_json(folder / f"items/{name}.json", {"model": java_item(model, color)})
+            java_painted(base_model, color)
+            write_json(folder / f"items/{item_name(model, color)}.json", {"model": java_item(model, color)})
     java_held_item()
+    java_turret_item()
+
+
+def java_painted(name: str, color: str) -> None:
+    """Ein Modell mit dem Lack einer Farbe."""
+    write_json(
+        ROOT / f"java/assets/cyberente/models/item/car/{name}_{color}.json",
+        {"parent": f"cyberente:item/car/{name}", "textures": {"body": f"cyberente:item/car/body_{color}"}},
+    )
+
+
+def has_turret(model: str) -> bool:
+    return any(part.turret for part in MODELS[model])
 
 
 def java_element(part, reach: float, jaws: dict) -> dict:
@@ -257,8 +280,16 @@ def java_model(name: str, parts, reach: float = 0, jaws: dict = SHUT) -> None:
 
 
 def java_item(model: str, color: str) -> dict:
-    """Item-Modell eines Autos; das Maul beißt mit der Zahl in custom_model_data."""
+    """Item-Modell eines Autos; das Maul beißt mit der Zahl in custom_model_data, den Turm lässt sie weg."""
     body = {"type": "minecraft:model", "model": f"cyberente:item/car/{item_name(model, color)}"}
+    if has_turret(model):
+        turret = {
+            "type": "minecraft:range_dispatch",
+            "property": "minecraft:custom_model_data",
+            "entries": [{"threshold": TURRET_APART, "model": NOTHING}],
+            "fallback": {"type": "minecraft:composite", "models": list(java_turret(model, color).values())},
+        }
+        return {"type": "minecraft:composite", "models": [body, turret]}
     if not any(part.mouth for part in MODELS[model]):
         return body
     values = [value for value, _, _ in MOUTH_STAGES]
@@ -277,6 +308,30 @@ def java_item(model: str, color: str) -> dict:
 
 def java_mouth(model: str, stage: int) -> dict:
     return {"type": "minecraft:model", "model": f"cyberente:item/car/{base_name(model)}_mouth_{stage}"}
+
+
+def java_turret(model: str, color: str) -> dict:
+    """Die Teile des Turms: Name in custom_model_data → Modell. Sie liegen im Modell so wie am Auto."""
+    names = (f"{base_name(model)}_{TURRET_MODELS['base']}_{color}", f"{base_name(model)}_{TURRET_MODELS['gun']}")
+    return {f"cyberente:{name}": {"type": "minecraft:model", "model": f"cyberente:item/car/{name}"} for name in names}
+
+
+def java_turret_item() -> None:
+    """
+    Der Turm in der Welt: Luft mit dem Namen des Teils in custom_model_data (PackTurret im Plugin). Mit einem Pack, das
+    ihn nicht kennt, sieht man dort nichts statt eines schwarz-violetten Würfels.
+    """
+    parts = {}
+    for model in filter(has_turret, MODELS):
+        for color in COLORS:
+            parts.update(java_turret(model, color))
+    select = {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [{"when": name, "model": part} for name, part in parts.items()],
+        "fallback": NOTHING,
+    }
+    write_json(ROOT / "java/assets/minecraft/items/air.json", {"model": select})
 
 
 def java_held_item() -> None:

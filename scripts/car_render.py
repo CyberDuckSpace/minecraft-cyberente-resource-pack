@@ -2,9 +2,9 @@
 """
 Zeichnet die Automodelle ohne Minecraft: Icons für ``generate_car.py`` und die Vorschau ``images/cars.png``.
 
-Aufruf aus dem Repo-Hauptordner: ``python3 scripts/car_render.py [java|bedrock] [Datei] [Farbe]``. ``java`` (Standard)
-liest die Item-Modelle aus ``java/``, ``bedrock`` die Geometrien aus ``bedrock/``: So sieht man, was wirklich im Pack
-steht. Nur Standardbibliothek.
+Aufruf aus dem Repo-Hauptordner: ``python3 scripts/car_render.py [java|bedrock|turret] [Datei] [Farbe]``. ``java``
+(Standard) liest die Item-Modelle aus ``java/``, ``bedrock`` die Geometrien aus ``bedrock/``: So sieht man, was wirklich
+im Pack steht. ``turret`` zeichnet den Panzerwagen mit gedrehtem Turm. Nur Standardbibliothek.
 """
 
 import json
@@ -182,15 +182,41 @@ def read_png(path: Path) -> list:
 def java_quads(name: str, value: float = 0) -> list:
     """
     Alle Flächen eines Java-Item-Modells in Blöcken, die Räder stehen auf Y = 0. ``value`` ist die Zahl in
-    ``custom_model_data``, mit der das Kampfauto beißt.
+    ``custom_model_data``: Mit ihr beißt das Kampfauto, und der Panzerwagen lässt den Turm weg.
     """
-    definition = json.loads((ROOT / f"java/assets/cyberente/items/{name}.json").read_text(encoding="utf-8"))["model"]
-    quads = []
-    for model in definition.get("models", [definition]):
-        if "entries" in model:
-            reached = [entry["model"] for entry in model["entries"] if entry["threshold"] <= value]
-            model = reached[-1] if reached else model["fallback"]
-        quads += java_model_quads(model["model"])
+    path = ROOT / f"java/assets/cyberente/items/{name}.json"
+    return java_item_quads(json.loads(path.read_text(encoding="utf-8"))["model"], value)
+
+
+def java_item_quads(item: dict, value: float) -> list:
+    if "models" in item:
+        return [quad for model in item["models"] for quad in java_item_quads(model, value)]
+    if "entries" in item:
+        reached = [entry["model"] for entry in item["entries"] if entry["threshold"] <= value]
+        return java_item_quads(reached[-1] if reached else item["fallback"], value)
+    return [] if item["model"] == "minecraft:item/air" else java_model_quads(item["model"])
+
+
+def turret_quads(color: str, yaw: float, pitch: float) -> list:
+    """
+    Der Panzerwagen mit gedrehtem Turm, zusammengesetzt wie im Plugin (CarModel.Turret). ``yaw``: über 0 nach rechts,
+    ``pitch``: über 0 nach unten.
+    """
+    data = json.loads((ROOT / "scripts/car_models.json").read_text(encoding="utf-8"))["armored"]["turret"]
+    parts = json.loads((ROOT / "java/assets/minecraft/items/air.json").read_text(encoding="utf-8"))["model"]["cases"]
+    models = {part["when"]: part["model"]["model"] for part in parts}
+    # Im Modell ist links -X und vorne -Z
+    _, hinge_y, hinge_z = data["hinge"]
+    x, z = data["center"]
+
+    def turn(point, is_gun: bool):
+        lifted = rotate(point, (0, hinge_y, -hinge_z), 0, -pitch) if is_gun else point
+        return rotate(lifted, (-x, 0, -z), 1, -yaw)
+
+    quads = java_quads(f"car_armored_{color}", 1)
+    for name in (f"cyberente:car_armored_turret_{color}", "cyberente:car_armored_gun"):
+        for points, uvs, texture in java_model_quads(models[name]):
+            quads.append(([turn(point, name.endswith("gun")) for point in points], uvs, texture))
     return quads
 
 
@@ -271,9 +297,29 @@ def sheet(cars, columns: int = 4, width: int = 400, height: int = 330) -> list:
     return rows
 
 
+# Drehung und Neigung des Turms, Blick auf das Auto
+TURRET_VIEWS = (
+    (0, 0, 148),
+    (45, 0, 148),
+    (90, 0, 148),
+    (180, 0, 148),
+    (-90, -45, 148),
+    (0, -45, 148),
+    (0, 45, 148),
+    (-60, 45, 148),
+    (0, 0, 90),
+    (0, -45, 90),
+    (0, 45, 90),
+    (135, -20, -35),
+)
+
+
 def main() -> None:
     edition = sys.argv[1] if len(sys.argv) > 1 else "java"
     target = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "images/cars.png"
+    if edition == "turret":
+        write_png(target, sheet([(turret_quads(sys.argv[3] if len(sys.argv) > 3 else "red", *pose), view) for *pose, view in TURRET_VIEWS]))
+        return
     models = json.loads((ROOT / "scripts/car_models.json").read_text(encoding="utf-8"))
     colors = ("red", "yellow", "blue", "light_blue", "orange", "white", "gray", "green", "red", "blue", "green")
     cars = []

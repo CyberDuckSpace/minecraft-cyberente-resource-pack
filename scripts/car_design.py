@@ -26,6 +26,8 @@ class Part:
     faces: tuple = None
     # Teil des Mauls: "frame" (Rachen, fährt nur vor), "upper" oder "lower" (Kiefer, klappen auch auf); None = fest
     mouth: str = None
+    # Teil des Panzerturms: "base" (dreht sich) oder "gun" (Kanone, geht auch hoch und runter); None = fest
+    turret: str = None
 
 
 def pair(role: str, center: tuple, size: tuple, angle: float = 0) -> list:
@@ -374,11 +376,19 @@ def armored(data: dict) -> list:
         *pair("grille", (0.35, 1.2, -1.81), (0.3, 0.3, 0.02)),
         *exhaust(0.55, 0.4, -1.84, both=True),
         *mirrors(0.93, 1.42, 0.72, "black"),
-        # Turm: Kragen, Luke, Mündung der Laserkanone und Antenne
+        *turret(),
+    ]
+
+
+def turret() -> list:
+    """Feinheiten am Turm: Kragen und Mündung der Laserkanone, dazu Luke, Raketenwerfer und Antenne."""
+    gun = [
         Part("trim", (0, 2.27, 0.3), (0.3, 0.2, 0.12)),
         Part("trim", (0, 2.27, 0.62), (0.18, 0.18, 0.08)),
         Part("trim", (0, 2.27, 0.86), (0.18, 0.18, 0.08)),
         Part("mouth", (0, 2.27, 1.155), (0.08, 0.08, 0.02)),
+    ]
+    base = [
         Part("trim", (0.12, 2.415, -0.25), (0.32, 0.04, 0.32)),
         Part("black", (0.12, 2.44, -0.25), (0.12, 0.03, 0.2)),
         *pair("black", (0.6, 2.24, 0.306), (0.26, 0.24, 0.02)),
@@ -386,6 +396,7 @@ def armored(data: dict) -> list:
         Part("black", (-0.28, 2.6, -0.45), (0.03, 0.44, 0.03)),
         Part("indicator", (-0.28, 2.83, -0.45), (0.05, 0.05, 0.05)),
     ]
+    return [replace(part, turret="gun") for part in gun] + [replace(part, turret="base") for part in base]
 
 
 def mouth() -> list:
@@ -552,7 +563,13 @@ def design(model: str, data: dict) -> list:
     lights = []
     for source in data["parts"]:
         note = source.get("note", "")
-        part = Part(source["role"], tuple(source["center"]), tuple(source["size"]), mouth=source.get("mouth"))
+        part = Part(
+            source["role"],
+            tuple(source["center"]),
+            tuple(source["size"]),
+            mouth=source.get("mouth"),
+            turret=source.get("turret"),
+        )
         if part.role == "wheel":
             parts += wheel(part)
             if model not in NO_FENDERS:

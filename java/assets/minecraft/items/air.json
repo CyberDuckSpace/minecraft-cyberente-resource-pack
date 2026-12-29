@@ -1,0 +1,131 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:car_armored_turret_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_red"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_gun",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_gun"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_green"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_black"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_white"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_brown"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_light_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_lime"
+                }
+            },
+            {
+                "when": "cyberente:car_armored_turret_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_armored_turret_magenta"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/air"
+        }
+    }
+}

@@ -1,6 +1,37 @@
 {
     "model": {
-        "type": "minecraft:model",
-        "model": "cyberente:item/car/car_armored_yellow"
+        "type": "minecraft:composite",
+        "models": [
+            {
+                "type": "minecraft:model",
+                "model": "cyberente:item/car/car_armored_yellow"
+            },
+            {
+                "type": "minecraft:range_dispatch",
+                "property": "minecraft:custom_model_data",
+                "entries": [
+                    {
+                        "threshold": 0.5,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "minecraft:item/air"
+                        }
+                    }
+                ],
+                "fallback": {
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_turret_yellow"
+                        },
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_gun"
+                        }
+                    ]
+                }
+            }
+        ]
     }
 }

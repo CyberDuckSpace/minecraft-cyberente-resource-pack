@@ -2150,113 +2150,609 @@
             {
                 "when": "cyberente:car_armored_red",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_red"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_red"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_red"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_blue",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_blue"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_blue"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_blue"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_light_blue",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_light_blue"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_light_blue"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_light_blue"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_green",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_green"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_green"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_green"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_yellow",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_yellow"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_yellow"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_yellow"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_orange",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_orange"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_orange"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_orange"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_purple",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_purple"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_purple"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_purple"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_pink",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_pink"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_pink"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_pink"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_black",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_black"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_black"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_black"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_white",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_white"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_white"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_white"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_gray",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_gray"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_gray"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_gray"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_cyan",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_cyan"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_cyan"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_cyan"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_brown",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_brown"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_brown"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_brown"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_light_gray",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_light_gray"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_light_gray"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_light_gray"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_lime",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_lime"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_lime"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_lime"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
                 "when": "cyberente:car_armored_magenta",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/car/car_armored_magenta"
+                    "type": "minecraft:composite",
+                    "models": [
+                        {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_armored_magenta"
+                        },
+                        {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "minecraft:item/air"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:composite",
+                                "models": [
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_turret_magenta"
+                                    },
+                                    {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/car/car_armored_gun"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
                 }
             },
             {
