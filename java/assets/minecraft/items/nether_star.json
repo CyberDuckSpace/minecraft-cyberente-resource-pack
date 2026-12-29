@@ -95,6 +95,34 @@
                 }
             },
             {
+                "when": "cyberente:ship_scout_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_brown_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_light_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_lime_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_scout_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_scout_magenta_icon"
+                }
+            },
+            {
                 "when": "cyberente:ship_rescue_red",
                 "model": {
                     "type": "minecraft:model",
@@ -176,6 +204,34 @@
                 "model": {
                     "type": "minecraft:model",
                     "model": "cyberente:item/ship/ship_rescue_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_brown_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_light_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_lime_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_rescue_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_rescue_magenta_icon"
                 }
             },
             {
@@ -263,6 +319,34 @@
                 }
             },
             {
+                "when": "cyberente:ship_freighter_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_brown_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_light_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_lime_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_freighter_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_freighter_magenta_icon"
+                }
+            },
+            {
                 "when": "cyberente:ship_fighter_red",
                 "model": {
                     "type": "minecraft:model",
@@ -347,6 +431,34 @@
                 }
             },
             {
+                "when": "cyberente:ship_fighter_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_brown_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_light_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_lime_icon"
+                }
+            },
+            {
+                "when": "cyberente:ship_fighter_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ship_fighter_magenta_icon"
+                }
+            },
+            {
                 "when": "cyberente:ufo_red",
                 "model": {
                     "type": "minecraft:model",
@@ -428,6 +540,34 @@
                 "model": {
                     "type": "minecraft:model",
                     "model": "cyberente:item/ship/ufo_cyan_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_brown_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_light_gray_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_lime_icon"
+                }
+            },
+            {
+                "when": "cyberente:ufo_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/ship/ufo_magenta_icon"
                 }
             }
         ],

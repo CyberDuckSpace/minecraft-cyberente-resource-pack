@@ -392,470 +392,110 @@
         "cyberente.probe_data": {
             "textures": "textures/item/probe_data"
         },
-        "cyberente.car_red": {
-            "textures": "textures/item/car/car_red"
-        },
-        "cyberente.car_blue": {
-            "textures": "textures/item/car/car_blue"
-        },
-        "cyberente.car_light_blue": {
-            "textures": "textures/item/car/car_light_blue"
-        },
-        "cyberente.car_green": {
-            "textures": "textures/item/car/car_green"
-        },
-        "cyberente.car_yellow": {
-            "textures": "textures/item/car/car_yellow"
-        },
-        "cyberente.car_orange": {
-            "textures": "textures/item/car/car_orange"
-        },
-        "cyberente.car_purple": {
-            "textures": "textures/item/car/car_purple"
-        },
-        "cyberente.car_pink": {
-            "textures": "textures/item/car/car_pink"
-        },
-        "cyberente.car_black": {
-            "textures": "textures/item/car/car_black"
-        },
-        "cyberente.car_white": {
-            "textures": "textures/item/car/car_white"
-        },
-        "cyberente.car_gray": {
-            "textures": "textures/item/car/car_gray"
-        },
-        "cyberente.car_cyan": {
-            "textures": "textures/item/car/car_cyan"
-        },
-        "cyberente.car_sports_red": {
-            "textures": "textures/item/car/car_sports_red"
-        },
-        "cyberente.car_sports_blue": {
-            "textures": "textures/item/car/car_sports_blue"
-        },
-        "cyberente.car_sports_light_blue": {
-            "textures": "textures/item/car/car_sports_light_blue"
-        },
-        "cyberente.car_sports_green": {
-            "textures": "textures/item/car/car_sports_green"
-        },
-        "cyberente.car_sports_yellow": {
-            "textures": "textures/item/car/car_sports_yellow"
-        },
-        "cyberente.car_sports_orange": {
-            "textures": "textures/item/car/car_sports_orange"
-        },
-        "cyberente.car_sports_purple": {
-            "textures": "textures/item/car/car_sports_purple"
-        },
-        "cyberente.car_sports_pink": {
-            "textures": "textures/item/car/car_sports_pink"
-        },
-        "cyberente.car_sports_black": {
-            "textures": "textures/item/car/car_sports_black"
-        },
-        "cyberente.car_sports_white": {
-            "textures": "textures/item/car/car_sports_white"
-        },
-        "cyberente.car_sports_gray": {
-            "textures": "textures/item/car/car_sports_gray"
-        },
-        "cyberente.car_sports_cyan": {
-            "textures": "textures/item/car/car_sports_cyan"
-        },
-        "cyberente.car_sedan_red": {
-            "textures": "textures/item/car/car_sedan_red"
-        },
-        "cyberente.car_sedan_blue": {
-            "textures": "textures/item/car/car_sedan_blue"
-        },
-        "cyberente.car_sedan_light_blue": {
-            "textures": "textures/item/car/car_sedan_light_blue"
-        },
-        "cyberente.car_sedan_green": {
-            "textures": "textures/item/car/car_sedan_green"
-        },
-        "cyberente.car_sedan_yellow": {
-            "textures": "textures/item/car/car_sedan_yellow"
-        },
-        "cyberente.car_sedan_orange": {
-            "textures": "textures/item/car/car_sedan_orange"
-        },
-        "cyberente.car_sedan_purple": {
-            "textures": "textures/item/car/car_sedan_purple"
-        },
-        "cyberente.car_sedan_pink": {
-            "textures": "textures/item/car/car_sedan_pink"
-        },
-        "cyberente.car_sedan_black": {
-            "textures": "textures/item/car/car_sedan_black"
-        },
-        "cyberente.car_sedan_white": {
-            "textures": "textures/item/car/car_sedan_white"
-        },
-        "cyberente.car_sedan_gray": {
-            "textures": "textures/item/car/car_sedan_gray"
-        },
-        "cyberente.car_sedan_cyan": {
-            "textures": "textures/item/car/car_sedan_cyan"
-        },
-        "cyberente.car_compact_red": {
-            "textures": "textures/item/car/car_compact_red"
-        },
-        "cyberente.car_compact_blue": {
-            "textures": "textures/item/car/car_compact_blue"
-        },
-        "cyberente.car_compact_light_blue": {
-            "textures": "textures/item/car/car_compact_light_blue"
-        },
-        "cyberente.car_compact_green": {
-            "textures": "textures/item/car/car_compact_green"
-        },
-        "cyberente.car_compact_yellow": {
-            "textures": "textures/item/car/car_compact_yellow"
-        },
-        "cyberente.car_compact_orange": {
-            "textures": "textures/item/car/car_compact_orange"
-        },
-        "cyberente.car_compact_purple": {
-            "textures": "textures/item/car/car_compact_purple"
-        },
-        "cyberente.car_compact_pink": {
-            "textures": "textures/item/car/car_compact_pink"
-        },
-        "cyberente.car_compact_black": {
-            "textures": "textures/item/car/car_compact_black"
-        },
-        "cyberente.car_compact_white": {
-            "textures": "textures/item/car/car_compact_white"
-        },
-        "cyberente.car_compact_gray": {
-            "textures": "textures/item/car/car_compact_gray"
-        },
-        "cyberente.car_compact_cyan": {
-            "textures": "textures/item/car/car_compact_cyan"
-        },
-        "cyberente.car_van_red": {
-            "textures": "textures/item/car/car_van_red"
-        },
-        "cyberente.car_van_blue": {
-            "textures": "textures/item/car/car_van_blue"
-        },
-        "cyberente.car_van_light_blue": {
-            "textures": "textures/item/car/car_van_light_blue"
-        },
-        "cyberente.car_van_green": {
-            "textures": "textures/item/car/car_van_green"
-        },
-        "cyberente.car_van_yellow": {
-            "textures": "textures/item/car/car_van_yellow"
-        },
-        "cyberente.car_van_orange": {
-            "textures": "textures/item/car/car_van_orange"
-        },
-        "cyberente.car_van_purple": {
-            "textures": "textures/item/car/car_van_purple"
-        },
-        "cyberente.car_van_pink": {
-            "textures": "textures/item/car/car_van_pink"
-        },
-        "cyberente.car_van_black": {
-            "textures": "textures/item/car/car_van_black"
-        },
-        "cyberente.car_van_white": {
-            "textures": "textures/item/car/car_van_white"
-        },
-        "cyberente.car_van_gray": {
-            "textures": "textures/item/car/car_van_gray"
-        },
-        "cyberente.car_van_cyan": {
-            "textures": "textures/item/car/car_van_cyan"
-        },
-        "cyberente.car_rover_red": {
-            "textures": "textures/item/car/car_rover_red"
-        },
-        "cyberente.car_rover_blue": {
-            "textures": "textures/item/car/car_rover_blue"
-        },
-        "cyberente.car_rover_light_blue": {
-            "textures": "textures/item/car/car_rover_light_blue"
-        },
-        "cyberente.car_rover_green": {
-            "textures": "textures/item/car/car_rover_green"
-        },
-        "cyberente.car_rover_yellow": {
-            "textures": "textures/item/car/car_rover_yellow"
-        },
-        "cyberente.car_rover_orange": {
-            "textures": "textures/item/car/car_rover_orange"
-        },
-        "cyberente.car_rover_purple": {
-            "textures": "textures/item/car/car_rover_purple"
-        },
-        "cyberente.car_rover_pink": {
-            "textures": "textures/item/car/car_rover_pink"
-        },
-        "cyberente.car_rover_black": {
-            "textures": "textures/item/car/car_rover_black"
-        },
-        "cyberente.car_rover_white": {
-            "textures": "textures/item/car/car_rover_white"
-        },
-        "cyberente.car_rover_gray": {
-            "textures": "textures/item/car/car_rover_gray"
-        },
-        "cyberente.car_rover_cyan": {
-            "textures": "textures/item/car/car_rover_cyan"
-        },
-        "cyberente.car_battle_red": {
-            "textures": "textures/item/car/car_battle_red"
-        },
-        "cyberente.car_battle_blue": {
-            "textures": "textures/item/car/car_battle_blue"
-        },
-        "cyberente.car_battle_light_blue": {
-            "textures": "textures/item/car/car_battle_light_blue"
-        },
-        "cyberente.car_battle_green": {
-            "textures": "textures/item/car/car_battle_green"
-        },
-        "cyberente.car_battle_yellow": {
-            "textures": "textures/item/car/car_battle_yellow"
-        },
-        "cyberente.car_battle_orange": {
-            "textures": "textures/item/car/car_battle_orange"
-        },
-        "cyberente.car_battle_purple": {
-            "textures": "textures/item/car/car_battle_purple"
-        },
-        "cyberente.car_battle_pink": {
-            "textures": "textures/item/car/car_battle_pink"
-        },
-        "cyberente.car_battle_black": {
-            "textures": "textures/item/car/car_battle_black"
-        },
-        "cyberente.car_battle_white": {
-            "textures": "textures/item/car/car_battle_white"
-        },
-        "cyberente.car_battle_gray": {
-            "textures": "textures/item/car/car_battle_gray"
-        },
-        "cyberente.car_battle_cyan": {
-            "textures": "textures/item/car/car_battle_cyan"
-        },
-        "cyberente.car_speedboat_red": {
-            "textures": "textures/item/car/car_speedboat_red"
-        },
         "cyberente.held_car_speedboat_red": {
             "textures": "textures/item/car/car_speedboat_red"
-        },
-        "cyberente.car_speedboat_blue": {
-            "textures": "textures/item/car/car_speedboat_blue"
         },
         "cyberente.held_car_speedboat_blue": {
             "textures": "textures/item/car/car_speedboat_blue"
         },
-        "cyberente.car_speedboat_light_blue": {
-            "textures": "textures/item/car/car_speedboat_light_blue"
-        },
         "cyberente.held_car_speedboat_light_blue": {
             "textures": "textures/item/car/car_speedboat_light_blue"
-        },
-        "cyberente.car_speedboat_green": {
-            "textures": "textures/item/car/car_speedboat_green"
         },
         "cyberente.held_car_speedboat_green": {
             "textures": "textures/item/car/car_speedboat_green"
         },
-        "cyberente.car_speedboat_yellow": {
-            "textures": "textures/item/car/car_speedboat_yellow"
-        },
         "cyberente.held_car_speedboat_yellow": {
             "textures": "textures/item/car/car_speedboat_yellow"
-        },
-        "cyberente.car_speedboat_orange": {
-            "textures": "textures/item/car/car_speedboat_orange"
         },
         "cyberente.held_car_speedboat_orange": {
             "textures": "textures/item/car/car_speedboat_orange"
         },
-        "cyberente.car_speedboat_purple": {
-            "textures": "textures/item/car/car_speedboat_purple"
-        },
         "cyberente.held_car_speedboat_purple": {
             "textures": "textures/item/car/car_speedboat_purple"
-        },
-        "cyberente.car_speedboat_pink": {
-            "textures": "textures/item/car/car_speedboat_pink"
         },
         "cyberente.held_car_speedboat_pink": {
             "textures": "textures/item/car/car_speedboat_pink"
         },
-        "cyberente.car_speedboat_black": {
-            "textures": "textures/item/car/car_speedboat_black"
-        },
         "cyberente.held_car_speedboat_black": {
             "textures": "textures/item/car/car_speedboat_black"
-        },
-        "cyberente.car_speedboat_white": {
-            "textures": "textures/item/car/car_speedboat_white"
         },
         "cyberente.held_car_speedboat_white": {
             "textures": "textures/item/car/car_speedboat_white"
         },
-        "cyberente.car_speedboat_gray": {
-            "textures": "textures/item/car/car_speedboat_gray"
-        },
         "cyberente.held_car_speedboat_gray": {
             "textures": "textures/item/car/car_speedboat_gray"
-        },
-        "cyberente.car_speedboat_cyan": {
-            "textures": "textures/item/car/car_speedboat_cyan"
         },
         "cyberente.held_car_speedboat_cyan": {
             "textures": "textures/item/car/car_speedboat_cyan"
         },
-        "cyberente.car_motorboat_red": {
-            "textures": "textures/item/car/car_motorboat_red"
-        },
         "cyberente.held_car_motorboat_red": {
             "textures": "textures/item/car/car_motorboat_red"
-        },
-        "cyberente.car_motorboat_blue": {
-            "textures": "textures/item/car/car_motorboat_blue"
         },
         "cyberente.held_car_motorboat_blue": {
             "textures": "textures/item/car/car_motorboat_blue"
         },
-        "cyberente.car_motorboat_light_blue": {
-            "textures": "textures/item/car/car_motorboat_light_blue"
-        },
         "cyberente.held_car_motorboat_light_blue": {
             "textures": "textures/item/car/car_motorboat_light_blue"
-        },
-        "cyberente.car_motorboat_green": {
-            "textures": "textures/item/car/car_motorboat_green"
         },
         "cyberente.held_car_motorboat_green": {
             "textures": "textures/item/car/car_motorboat_green"
         },
-        "cyberente.car_motorboat_yellow": {
-            "textures": "textures/item/car/car_motorboat_yellow"
-        },
         "cyberente.held_car_motorboat_yellow": {
             "textures": "textures/item/car/car_motorboat_yellow"
-        },
-        "cyberente.car_motorboat_orange": {
-            "textures": "textures/item/car/car_motorboat_orange"
         },
         "cyberente.held_car_motorboat_orange": {
             "textures": "textures/item/car/car_motorboat_orange"
         },
-        "cyberente.car_motorboat_purple": {
-            "textures": "textures/item/car/car_motorboat_purple"
-        },
         "cyberente.held_car_motorboat_purple": {
             "textures": "textures/item/car/car_motorboat_purple"
-        },
-        "cyberente.car_motorboat_pink": {
-            "textures": "textures/item/car/car_motorboat_pink"
         },
         "cyberente.held_car_motorboat_pink": {
             "textures": "textures/item/car/car_motorboat_pink"
         },
-        "cyberente.car_motorboat_black": {
-            "textures": "textures/item/car/car_motorboat_black"
-        },
         "cyberente.held_car_motorboat_black": {
             "textures": "textures/item/car/car_motorboat_black"
-        },
-        "cyberente.car_motorboat_white": {
-            "textures": "textures/item/car/car_motorboat_white"
         },
         "cyberente.held_car_motorboat_white": {
             "textures": "textures/item/car/car_motorboat_white"
         },
-        "cyberente.car_motorboat_gray": {
-            "textures": "textures/item/car/car_motorboat_gray"
-        },
         "cyberente.held_car_motorboat_gray": {
             "textures": "textures/item/car/car_motorboat_gray"
-        },
-        "cyberente.car_motorboat_cyan": {
-            "textures": "textures/item/car/car_motorboat_cyan"
         },
         "cyberente.held_car_motorboat_cyan": {
             "textures": "textures/item/car/car_motorboat_cyan"
         },
-        "cyberente.car_fishingboat_red": {
-            "textures": "textures/item/car/car_fishingboat_red"
-        },
         "cyberente.held_car_fishingboat_red": {
             "textures": "textures/item/car/car_fishingboat_red"
-        },
-        "cyberente.car_fishingboat_blue": {
-            "textures": "textures/item/car/car_fishingboat_blue"
         },
         "cyberente.held_car_fishingboat_blue": {
             "textures": "textures/item/car/car_fishingboat_blue"
         },
-        "cyberente.car_fishingboat_light_blue": {
-            "textures": "textures/item/car/car_fishingboat_light_blue"
-        },
         "cyberente.held_car_fishingboat_light_blue": {
             "textures": "textures/item/car/car_fishingboat_light_blue"
-        },
-        "cyberente.car_fishingboat_green": {
-            "textures": "textures/item/car/car_fishingboat_green"
         },
         "cyberente.held_car_fishingboat_green": {
             "textures": "textures/item/car/car_fishingboat_green"
         },
-        "cyberente.car_fishingboat_yellow": {
-            "textures": "textures/item/car/car_fishingboat_yellow"
-        },
         "cyberente.held_car_fishingboat_yellow": {
             "textures": "textures/item/car/car_fishingboat_yellow"
-        },
-        "cyberente.car_fishingboat_orange": {
-            "textures": "textures/item/car/car_fishingboat_orange"
         },
         "cyberente.held_car_fishingboat_orange": {
             "textures": "textures/item/car/car_fishingboat_orange"
         },
-        "cyberente.car_fishingboat_purple": {
-            "textures": "textures/item/car/car_fishingboat_purple"
-        },
         "cyberente.held_car_fishingboat_purple": {
             "textures": "textures/item/car/car_fishingboat_purple"
-        },
-        "cyberente.car_fishingboat_pink": {
-            "textures": "textures/item/car/car_fishingboat_pink"
         },
         "cyberente.held_car_fishingboat_pink": {
             "textures": "textures/item/car/car_fishingboat_pink"
         },
-        "cyberente.car_fishingboat_black": {
-            "textures": "textures/item/car/car_fishingboat_black"
-        },
         "cyberente.held_car_fishingboat_black": {
             "textures": "textures/item/car/car_fishingboat_black"
-        },
-        "cyberente.car_fishingboat_white": {
-            "textures": "textures/item/car/car_fishingboat_white"
         },
         "cyberente.held_car_fishingboat_white": {
             "textures": "textures/item/car/car_fishingboat_white"
         },
-        "cyberente.car_fishingboat_gray": {
-            "textures": "textures/item/car/car_fishingboat_gray"
-        },
         "cyberente.held_car_fishingboat_gray": {
             "textures": "textures/item/car/car_fishingboat_gray"
-        },
-        "cyberente.car_fishingboat_cyan": {
-            "textures": "textures/item/car/car_fishingboat_cyan"
         },
         "cyberente.held_car_fishingboat_cyan": {
             "textures": "textures/item/car/car_fishingboat_cyan"
@@ -871,366 +511,6 @@
         },
         "cyberente.gravity_laser": {
             "textures": "textures/item/gravity_laser"
-        },
-        "cyberente.ship_scout_red": {
-            "textures": "textures/item/ship/ship_scout_red"
-        },
-        "cyberente.held_ship_scout_red": {
-            "textures": "textures/item/ship/ship_scout_red"
-        },
-        "cyberente.ship_scout_blue": {
-            "textures": "textures/item/ship/ship_scout_blue"
-        },
-        "cyberente.held_ship_scout_blue": {
-            "textures": "textures/item/ship/ship_scout_blue"
-        },
-        "cyberente.ship_scout_light_blue": {
-            "textures": "textures/item/ship/ship_scout_light_blue"
-        },
-        "cyberente.held_ship_scout_light_blue": {
-            "textures": "textures/item/ship/ship_scout_light_blue"
-        },
-        "cyberente.ship_scout_green": {
-            "textures": "textures/item/ship/ship_scout_green"
-        },
-        "cyberente.held_ship_scout_green": {
-            "textures": "textures/item/ship/ship_scout_green"
-        },
-        "cyberente.ship_scout_yellow": {
-            "textures": "textures/item/ship/ship_scout_yellow"
-        },
-        "cyberente.held_ship_scout_yellow": {
-            "textures": "textures/item/ship/ship_scout_yellow"
-        },
-        "cyberente.ship_scout_orange": {
-            "textures": "textures/item/ship/ship_scout_orange"
-        },
-        "cyberente.held_ship_scout_orange": {
-            "textures": "textures/item/ship/ship_scout_orange"
-        },
-        "cyberente.ship_scout_purple": {
-            "textures": "textures/item/ship/ship_scout_purple"
-        },
-        "cyberente.held_ship_scout_purple": {
-            "textures": "textures/item/ship/ship_scout_purple"
-        },
-        "cyberente.ship_scout_pink": {
-            "textures": "textures/item/ship/ship_scout_pink"
-        },
-        "cyberente.held_ship_scout_pink": {
-            "textures": "textures/item/ship/ship_scout_pink"
-        },
-        "cyberente.ship_scout_black": {
-            "textures": "textures/item/ship/ship_scout_black"
-        },
-        "cyberente.held_ship_scout_black": {
-            "textures": "textures/item/ship/ship_scout_black"
-        },
-        "cyberente.ship_scout_white": {
-            "textures": "textures/item/ship/ship_scout_white"
-        },
-        "cyberente.held_ship_scout_white": {
-            "textures": "textures/item/ship/ship_scout_white"
-        },
-        "cyberente.ship_scout_gray": {
-            "textures": "textures/item/ship/ship_scout_gray"
-        },
-        "cyberente.held_ship_scout_gray": {
-            "textures": "textures/item/ship/ship_scout_gray"
-        },
-        "cyberente.ship_scout_cyan": {
-            "textures": "textures/item/ship/ship_scout_cyan"
-        },
-        "cyberente.held_ship_scout_cyan": {
-            "textures": "textures/item/ship/ship_scout_cyan"
-        },
-        "cyberente.ship_rescue_red": {
-            "textures": "textures/item/ship/ship_rescue_red"
-        },
-        "cyberente.held_ship_rescue_red": {
-            "textures": "textures/item/ship/ship_rescue_red"
-        },
-        "cyberente.ship_rescue_blue": {
-            "textures": "textures/item/ship/ship_rescue_blue"
-        },
-        "cyberente.held_ship_rescue_blue": {
-            "textures": "textures/item/ship/ship_rescue_blue"
-        },
-        "cyberente.ship_rescue_light_blue": {
-            "textures": "textures/item/ship/ship_rescue_light_blue"
-        },
-        "cyberente.held_ship_rescue_light_blue": {
-            "textures": "textures/item/ship/ship_rescue_light_blue"
-        },
-        "cyberente.ship_rescue_green": {
-            "textures": "textures/item/ship/ship_rescue_green"
-        },
-        "cyberente.held_ship_rescue_green": {
-            "textures": "textures/item/ship/ship_rescue_green"
-        },
-        "cyberente.ship_rescue_yellow": {
-            "textures": "textures/item/ship/ship_rescue_yellow"
-        },
-        "cyberente.held_ship_rescue_yellow": {
-            "textures": "textures/item/ship/ship_rescue_yellow"
-        },
-        "cyberente.ship_rescue_orange": {
-            "textures": "textures/item/ship/ship_rescue_orange"
-        },
-        "cyberente.held_ship_rescue_orange": {
-            "textures": "textures/item/ship/ship_rescue_orange"
-        },
-        "cyberente.ship_rescue_purple": {
-            "textures": "textures/item/ship/ship_rescue_purple"
-        },
-        "cyberente.held_ship_rescue_purple": {
-            "textures": "textures/item/ship/ship_rescue_purple"
-        },
-        "cyberente.ship_rescue_pink": {
-            "textures": "textures/item/ship/ship_rescue_pink"
-        },
-        "cyberente.held_ship_rescue_pink": {
-            "textures": "textures/item/ship/ship_rescue_pink"
-        },
-        "cyberente.ship_rescue_black": {
-            "textures": "textures/item/ship/ship_rescue_black"
-        },
-        "cyberente.held_ship_rescue_black": {
-            "textures": "textures/item/ship/ship_rescue_black"
-        },
-        "cyberente.ship_rescue_white": {
-            "textures": "textures/item/ship/ship_rescue_white"
-        },
-        "cyberente.held_ship_rescue_white": {
-            "textures": "textures/item/ship/ship_rescue_white"
-        },
-        "cyberente.ship_rescue_gray": {
-            "textures": "textures/item/ship/ship_rescue_gray"
-        },
-        "cyberente.held_ship_rescue_gray": {
-            "textures": "textures/item/ship/ship_rescue_gray"
-        },
-        "cyberente.ship_rescue_cyan": {
-            "textures": "textures/item/ship/ship_rescue_cyan"
-        },
-        "cyberente.held_ship_rescue_cyan": {
-            "textures": "textures/item/ship/ship_rescue_cyan"
-        },
-        "cyberente.ship_freighter_red": {
-            "textures": "textures/item/ship/ship_freighter_red"
-        },
-        "cyberente.held_ship_freighter_red": {
-            "textures": "textures/item/ship/ship_freighter_red"
-        },
-        "cyberente.ship_freighter_blue": {
-            "textures": "textures/item/ship/ship_freighter_blue"
-        },
-        "cyberente.held_ship_freighter_blue": {
-            "textures": "textures/item/ship/ship_freighter_blue"
-        },
-        "cyberente.ship_freighter_light_blue": {
-            "textures": "textures/item/ship/ship_freighter_light_blue"
-        },
-        "cyberente.held_ship_freighter_light_blue": {
-            "textures": "textures/item/ship/ship_freighter_light_blue"
-        },
-        "cyberente.ship_freighter_green": {
-            "textures": "textures/item/ship/ship_freighter_green"
-        },
-        "cyberente.held_ship_freighter_green": {
-            "textures": "textures/item/ship/ship_freighter_green"
-        },
-        "cyberente.ship_freighter_yellow": {
-            "textures": "textures/item/ship/ship_freighter_yellow"
-        },
-        "cyberente.held_ship_freighter_yellow": {
-            "textures": "textures/item/ship/ship_freighter_yellow"
-        },
-        "cyberente.ship_freighter_orange": {
-            "textures": "textures/item/ship/ship_freighter_orange"
-        },
-        "cyberente.held_ship_freighter_orange": {
-            "textures": "textures/item/ship/ship_freighter_orange"
-        },
-        "cyberente.ship_freighter_purple": {
-            "textures": "textures/item/ship/ship_freighter_purple"
-        },
-        "cyberente.held_ship_freighter_purple": {
-            "textures": "textures/item/ship/ship_freighter_purple"
-        },
-        "cyberente.ship_freighter_pink": {
-            "textures": "textures/item/ship/ship_freighter_pink"
-        },
-        "cyberente.held_ship_freighter_pink": {
-            "textures": "textures/item/ship/ship_freighter_pink"
-        },
-        "cyberente.ship_freighter_black": {
-            "textures": "textures/item/ship/ship_freighter_black"
-        },
-        "cyberente.held_ship_freighter_black": {
-            "textures": "textures/item/ship/ship_freighter_black"
-        },
-        "cyberente.ship_freighter_white": {
-            "textures": "textures/item/ship/ship_freighter_white"
-        },
-        "cyberente.held_ship_freighter_white": {
-            "textures": "textures/item/ship/ship_freighter_white"
-        },
-        "cyberente.ship_freighter_gray": {
-            "textures": "textures/item/ship/ship_freighter_gray"
-        },
-        "cyberente.held_ship_freighter_gray": {
-            "textures": "textures/item/ship/ship_freighter_gray"
-        },
-        "cyberente.ship_freighter_cyan": {
-            "textures": "textures/item/ship/ship_freighter_cyan"
-        },
-        "cyberente.held_ship_freighter_cyan": {
-            "textures": "textures/item/ship/ship_freighter_cyan"
-        },
-        "cyberente.ship_fighter_red": {
-            "textures": "textures/item/ship/ship_fighter_red"
-        },
-        "cyberente.held_ship_fighter_red": {
-            "textures": "textures/item/ship/ship_fighter_red"
-        },
-        "cyberente.ship_fighter_blue": {
-            "textures": "textures/item/ship/ship_fighter_blue"
-        },
-        "cyberente.held_ship_fighter_blue": {
-            "textures": "textures/item/ship/ship_fighter_blue"
-        },
-        "cyberente.ship_fighter_light_blue": {
-            "textures": "textures/item/ship/ship_fighter_light_blue"
-        },
-        "cyberente.held_ship_fighter_light_blue": {
-            "textures": "textures/item/ship/ship_fighter_light_blue"
-        },
-        "cyberente.ship_fighter_green": {
-            "textures": "textures/item/ship/ship_fighter_green"
-        },
-        "cyberente.held_ship_fighter_green": {
-            "textures": "textures/item/ship/ship_fighter_green"
-        },
-        "cyberente.ship_fighter_yellow": {
-            "textures": "textures/item/ship/ship_fighter_yellow"
-        },
-        "cyberente.held_ship_fighter_yellow": {
-            "textures": "textures/item/ship/ship_fighter_yellow"
-        },
-        "cyberente.ship_fighter_orange": {
-            "textures": "textures/item/ship/ship_fighter_orange"
-        },
-        "cyberente.held_ship_fighter_orange": {
-            "textures": "textures/item/ship/ship_fighter_orange"
-        },
-        "cyberente.ship_fighter_purple": {
-            "textures": "textures/item/ship/ship_fighter_purple"
-        },
-        "cyberente.held_ship_fighter_purple": {
-            "textures": "textures/item/ship/ship_fighter_purple"
-        },
-        "cyberente.ship_fighter_pink": {
-            "textures": "textures/item/ship/ship_fighter_pink"
-        },
-        "cyberente.held_ship_fighter_pink": {
-            "textures": "textures/item/ship/ship_fighter_pink"
-        },
-        "cyberente.ship_fighter_black": {
-            "textures": "textures/item/ship/ship_fighter_black"
-        },
-        "cyberente.held_ship_fighter_black": {
-            "textures": "textures/item/ship/ship_fighter_black"
-        },
-        "cyberente.ship_fighter_white": {
-            "textures": "textures/item/ship/ship_fighter_white"
-        },
-        "cyberente.held_ship_fighter_white": {
-            "textures": "textures/item/ship/ship_fighter_white"
-        },
-        "cyberente.ship_fighter_gray": {
-            "textures": "textures/item/ship/ship_fighter_gray"
-        },
-        "cyberente.held_ship_fighter_gray": {
-            "textures": "textures/item/ship/ship_fighter_gray"
-        },
-        "cyberente.ship_fighter_cyan": {
-            "textures": "textures/item/ship/ship_fighter_cyan"
-        },
-        "cyberente.held_ship_fighter_cyan": {
-            "textures": "textures/item/ship/ship_fighter_cyan"
-        },
-        "cyberente.ufo_red": {
-            "textures": "textures/item/ship/ufo_red"
-        },
-        "cyberente.held_ufo_red": {
-            "textures": "textures/item/ship/ufo_red"
-        },
-        "cyberente.ufo_blue": {
-            "textures": "textures/item/ship/ufo_blue"
-        },
-        "cyberente.held_ufo_blue": {
-            "textures": "textures/item/ship/ufo_blue"
-        },
-        "cyberente.ufo_light_blue": {
-            "textures": "textures/item/ship/ufo_light_blue"
-        },
-        "cyberente.held_ufo_light_blue": {
-            "textures": "textures/item/ship/ufo_light_blue"
-        },
-        "cyberente.ufo_green": {
-            "textures": "textures/item/ship/ufo_green"
-        },
-        "cyberente.held_ufo_green": {
-            "textures": "textures/item/ship/ufo_green"
-        },
-        "cyberente.ufo_yellow": {
-            "textures": "textures/item/ship/ufo_yellow"
-        },
-        "cyberente.held_ufo_yellow": {
-            "textures": "textures/item/ship/ufo_yellow"
-        },
-        "cyberente.ufo_orange": {
-            "textures": "textures/item/ship/ufo_orange"
-        },
-        "cyberente.held_ufo_orange": {
-            "textures": "textures/item/ship/ufo_orange"
-        },
-        "cyberente.ufo_purple": {
-            "textures": "textures/item/ship/ufo_purple"
-        },
-        "cyberente.held_ufo_purple": {
-            "textures": "textures/item/ship/ufo_purple"
-        },
-        "cyberente.ufo_pink": {
-            "textures": "textures/item/ship/ufo_pink"
-        },
-        "cyberente.held_ufo_pink": {
-            "textures": "textures/item/ship/ufo_pink"
-        },
-        "cyberente.ufo_black": {
-            "textures": "textures/item/ship/ufo_black"
-        },
-        "cyberente.held_ufo_black": {
-            "textures": "textures/item/ship/ufo_black"
-        },
-        "cyberente.ufo_white": {
-            "textures": "textures/item/ship/ufo_white"
-        },
-        "cyberente.held_ufo_white": {
-            "textures": "textures/item/ship/ufo_white"
-        },
-        "cyberente.ufo_gray": {
-            "textures": "textures/item/ship/ufo_gray"
-        },
-        "cyberente.held_ufo_gray": {
-            "textures": "textures/item/ship/ufo_gray"
-        },
-        "cyberente.ufo_cyan": {
-            "textures": "textures/item/ship/ufo_cyan"
-        },
-        "cyberente.held_ufo_cyan": {
-            "textures": "textures/item/ship/ufo_cyan"
         },
         "cyberente.space_coin": {
             "textures": "textures/item/space_coin"
@@ -1318,6 +598,1086 @@
         },
         "cyberente.laser_gun": {
             "textures": "textures/item/laser_gun"
+        },
+        "cyberente.car_red": {
+            "textures": "textures/item/car/car_red"
+        },
+        "cyberente.car_blue": {
+            "textures": "textures/item/car/car_blue"
+        },
+        "cyberente.car_light_blue": {
+            "textures": "textures/item/car/car_light_blue"
+        },
+        "cyberente.car_green": {
+            "textures": "textures/item/car/car_green"
+        },
+        "cyberente.car_yellow": {
+            "textures": "textures/item/car/car_yellow"
+        },
+        "cyberente.car_orange": {
+            "textures": "textures/item/car/car_orange"
+        },
+        "cyberente.car_purple": {
+            "textures": "textures/item/car/car_purple"
+        },
+        "cyberente.car_pink": {
+            "textures": "textures/item/car/car_pink"
+        },
+        "cyberente.car_black": {
+            "textures": "textures/item/car/car_black"
+        },
+        "cyberente.car_white": {
+            "textures": "textures/item/car/car_white"
+        },
+        "cyberente.car_gray": {
+            "textures": "textures/item/car/car_gray"
+        },
+        "cyberente.car_cyan": {
+            "textures": "textures/item/car/car_cyan"
+        },
+        "cyberente.car_brown": {
+            "textures": "textures/item/car/car_brown"
+        },
+        "cyberente.held_car_brown": {
+            "textures": "textures/item/car/car_brown"
+        },
+        "cyberente.car_light_gray": {
+            "textures": "textures/item/car/car_light_gray"
+        },
+        "cyberente.held_car_light_gray": {
+            "textures": "textures/item/car/car_light_gray"
+        },
+        "cyberente.car_lime": {
+            "textures": "textures/item/car/car_lime"
+        },
+        "cyberente.held_car_lime": {
+            "textures": "textures/item/car/car_lime"
+        },
+        "cyberente.car_magenta": {
+            "textures": "textures/item/car/car_magenta"
+        },
+        "cyberente.held_car_magenta": {
+            "textures": "textures/item/car/car_magenta"
+        },
+        "cyberente.car_sports_red": {
+            "textures": "textures/item/car/car_sports_red"
+        },
+        "cyberente.car_sports_blue": {
+            "textures": "textures/item/car/car_sports_blue"
+        },
+        "cyberente.car_sports_light_blue": {
+            "textures": "textures/item/car/car_sports_light_blue"
+        },
+        "cyberente.car_sports_green": {
+            "textures": "textures/item/car/car_sports_green"
+        },
+        "cyberente.car_sports_yellow": {
+            "textures": "textures/item/car/car_sports_yellow"
+        },
+        "cyberente.car_sports_orange": {
+            "textures": "textures/item/car/car_sports_orange"
+        },
+        "cyberente.car_sports_purple": {
+            "textures": "textures/item/car/car_sports_purple"
+        },
+        "cyberente.car_sports_pink": {
+            "textures": "textures/item/car/car_sports_pink"
+        },
+        "cyberente.car_sports_black": {
+            "textures": "textures/item/car/car_sports_black"
+        },
+        "cyberente.car_sports_white": {
+            "textures": "textures/item/car/car_sports_white"
+        },
+        "cyberente.car_sports_gray": {
+            "textures": "textures/item/car/car_sports_gray"
+        },
+        "cyberente.car_sports_cyan": {
+            "textures": "textures/item/car/car_sports_cyan"
+        },
+        "cyberente.car_sports_brown": {
+            "textures": "textures/item/car/car_sports_brown"
+        },
+        "cyberente.held_car_sports_brown": {
+            "textures": "textures/item/car/car_sports_brown"
+        },
+        "cyberente.car_sports_light_gray": {
+            "textures": "textures/item/car/car_sports_light_gray"
+        },
+        "cyberente.held_car_sports_light_gray": {
+            "textures": "textures/item/car/car_sports_light_gray"
+        },
+        "cyberente.car_sports_lime": {
+            "textures": "textures/item/car/car_sports_lime"
+        },
+        "cyberente.held_car_sports_lime": {
+            "textures": "textures/item/car/car_sports_lime"
+        },
+        "cyberente.car_sports_magenta": {
+            "textures": "textures/item/car/car_sports_magenta"
+        },
+        "cyberente.held_car_sports_magenta": {
+            "textures": "textures/item/car/car_sports_magenta"
+        },
+        "cyberente.car_sedan_red": {
+            "textures": "textures/item/car/car_sedan_red"
+        },
+        "cyberente.car_sedan_blue": {
+            "textures": "textures/item/car/car_sedan_blue"
+        },
+        "cyberente.car_sedan_light_blue": {
+            "textures": "textures/item/car/car_sedan_light_blue"
+        },
+        "cyberente.car_sedan_green": {
+            "textures": "textures/item/car/car_sedan_green"
+        },
+        "cyberente.car_sedan_yellow": {
+            "textures": "textures/item/car/car_sedan_yellow"
+        },
+        "cyberente.car_sedan_orange": {
+            "textures": "textures/item/car/car_sedan_orange"
+        },
+        "cyberente.car_sedan_purple": {
+            "textures": "textures/item/car/car_sedan_purple"
+        },
+        "cyberente.car_sedan_pink": {
+            "textures": "textures/item/car/car_sedan_pink"
+        },
+        "cyberente.car_sedan_black": {
+            "textures": "textures/item/car/car_sedan_black"
+        },
+        "cyberente.car_sedan_white": {
+            "textures": "textures/item/car/car_sedan_white"
+        },
+        "cyberente.car_sedan_gray": {
+            "textures": "textures/item/car/car_sedan_gray"
+        },
+        "cyberente.car_sedan_cyan": {
+            "textures": "textures/item/car/car_sedan_cyan"
+        },
+        "cyberente.car_sedan_brown": {
+            "textures": "textures/item/car/car_sedan_brown"
+        },
+        "cyberente.held_car_sedan_brown": {
+            "textures": "textures/item/car/car_sedan_brown"
+        },
+        "cyberente.car_sedan_light_gray": {
+            "textures": "textures/item/car/car_sedan_light_gray"
+        },
+        "cyberente.held_car_sedan_light_gray": {
+            "textures": "textures/item/car/car_sedan_light_gray"
+        },
+        "cyberente.car_sedan_lime": {
+            "textures": "textures/item/car/car_sedan_lime"
+        },
+        "cyberente.held_car_sedan_lime": {
+            "textures": "textures/item/car/car_sedan_lime"
+        },
+        "cyberente.car_sedan_magenta": {
+            "textures": "textures/item/car/car_sedan_magenta"
+        },
+        "cyberente.held_car_sedan_magenta": {
+            "textures": "textures/item/car/car_sedan_magenta"
+        },
+        "cyberente.car_compact_red": {
+            "textures": "textures/item/car/car_compact_red"
+        },
+        "cyberente.car_compact_blue": {
+            "textures": "textures/item/car/car_compact_blue"
+        },
+        "cyberente.car_compact_light_blue": {
+            "textures": "textures/item/car/car_compact_light_blue"
+        },
+        "cyberente.car_compact_green": {
+            "textures": "textures/item/car/car_compact_green"
+        },
+        "cyberente.car_compact_yellow": {
+            "textures": "textures/item/car/car_compact_yellow"
+        },
+        "cyberente.car_compact_orange": {
+            "textures": "textures/item/car/car_compact_orange"
+        },
+        "cyberente.car_compact_purple": {
+            "textures": "textures/item/car/car_compact_purple"
+        },
+        "cyberente.car_compact_pink": {
+            "textures": "textures/item/car/car_compact_pink"
+        },
+        "cyberente.car_compact_black": {
+            "textures": "textures/item/car/car_compact_black"
+        },
+        "cyberente.car_compact_white": {
+            "textures": "textures/item/car/car_compact_white"
+        },
+        "cyberente.car_compact_gray": {
+            "textures": "textures/item/car/car_compact_gray"
+        },
+        "cyberente.car_compact_cyan": {
+            "textures": "textures/item/car/car_compact_cyan"
+        },
+        "cyberente.car_compact_brown": {
+            "textures": "textures/item/car/car_compact_brown"
+        },
+        "cyberente.held_car_compact_brown": {
+            "textures": "textures/item/car/car_compact_brown"
+        },
+        "cyberente.car_compact_light_gray": {
+            "textures": "textures/item/car/car_compact_light_gray"
+        },
+        "cyberente.held_car_compact_light_gray": {
+            "textures": "textures/item/car/car_compact_light_gray"
+        },
+        "cyberente.car_compact_lime": {
+            "textures": "textures/item/car/car_compact_lime"
+        },
+        "cyberente.held_car_compact_lime": {
+            "textures": "textures/item/car/car_compact_lime"
+        },
+        "cyberente.car_compact_magenta": {
+            "textures": "textures/item/car/car_compact_magenta"
+        },
+        "cyberente.held_car_compact_magenta": {
+            "textures": "textures/item/car/car_compact_magenta"
+        },
+        "cyberente.car_van_red": {
+            "textures": "textures/item/car/car_van_red"
+        },
+        "cyberente.car_van_blue": {
+            "textures": "textures/item/car/car_van_blue"
+        },
+        "cyberente.car_van_light_blue": {
+            "textures": "textures/item/car/car_van_light_blue"
+        },
+        "cyberente.car_van_green": {
+            "textures": "textures/item/car/car_van_green"
+        },
+        "cyberente.car_van_yellow": {
+            "textures": "textures/item/car/car_van_yellow"
+        },
+        "cyberente.car_van_orange": {
+            "textures": "textures/item/car/car_van_orange"
+        },
+        "cyberente.car_van_purple": {
+            "textures": "textures/item/car/car_van_purple"
+        },
+        "cyberente.car_van_pink": {
+            "textures": "textures/item/car/car_van_pink"
+        },
+        "cyberente.car_van_black": {
+            "textures": "textures/item/car/car_van_black"
+        },
+        "cyberente.car_van_white": {
+            "textures": "textures/item/car/car_van_white"
+        },
+        "cyberente.car_van_gray": {
+            "textures": "textures/item/car/car_van_gray"
+        },
+        "cyberente.car_van_cyan": {
+            "textures": "textures/item/car/car_van_cyan"
+        },
+        "cyberente.car_van_brown": {
+            "textures": "textures/item/car/car_van_brown"
+        },
+        "cyberente.held_car_van_brown": {
+            "textures": "textures/item/car/car_van_brown"
+        },
+        "cyberente.car_van_light_gray": {
+            "textures": "textures/item/car/car_van_light_gray"
+        },
+        "cyberente.held_car_van_light_gray": {
+            "textures": "textures/item/car/car_van_light_gray"
+        },
+        "cyberente.car_van_lime": {
+            "textures": "textures/item/car/car_van_lime"
+        },
+        "cyberente.held_car_van_lime": {
+            "textures": "textures/item/car/car_van_lime"
+        },
+        "cyberente.car_van_magenta": {
+            "textures": "textures/item/car/car_van_magenta"
+        },
+        "cyberente.held_car_van_magenta": {
+            "textures": "textures/item/car/car_van_magenta"
+        },
+        "cyberente.car_rover_red": {
+            "textures": "textures/item/car/car_rover_red"
+        },
+        "cyberente.car_rover_blue": {
+            "textures": "textures/item/car/car_rover_blue"
+        },
+        "cyberente.car_rover_light_blue": {
+            "textures": "textures/item/car/car_rover_light_blue"
+        },
+        "cyberente.car_rover_green": {
+            "textures": "textures/item/car/car_rover_green"
+        },
+        "cyberente.car_rover_yellow": {
+            "textures": "textures/item/car/car_rover_yellow"
+        },
+        "cyberente.car_rover_orange": {
+            "textures": "textures/item/car/car_rover_orange"
+        },
+        "cyberente.car_rover_purple": {
+            "textures": "textures/item/car/car_rover_purple"
+        },
+        "cyberente.car_rover_pink": {
+            "textures": "textures/item/car/car_rover_pink"
+        },
+        "cyberente.car_rover_black": {
+            "textures": "textures/item/car/car_rover_black"
+        },
+        "cyberente.car_rover_white": {
+            "textures": "textures/item/car/car_rover_white"
+        },
+        "cyberente.car_rover_gray": {
+            "textures": "textures/item/car/car_rover_gray"
+        },
+        "cyberente.car_rover_cyan": {
+            "textures": "textures/item/car/car_rover_cyan"
+        },
+        "cyberente.car_rover_brown": {
+            "textures": "textures/item/car/car_rover_brown"
+        },
+        "cyberente.held_car_rover_brown": {
+            "textures": "textures/item/car/car_rover_brown"
+        },
+        "cyberente.car_rover_light_gray": {
+            "textures": "textures/item/car/car_rover_light_gray"
+        },
+        "cyberente.held_car_rover_light_gray": {
+            "textures": "textures/item/car/car_rover_light_gray"
+        },
+        "cyberente.car_rover_lime": {
+            "textures": "textures/item/car/car_rover_lime"
+        },
+        "cyberente.held_car_rover_lime": {
+            "textures": "textures/item/car/car_rover_lime"
+        },
+        "cyberente.car_rover_magenta": {
+            "textures": "textures/item/car/car_rover_magenta"
+        },
+        "cyberente.held_car_rover_magenta": {
+            "textures": "textures/item/car/car_rover_magenta"
+        },
+        "cyberente.car_battle_red": {
+            "textures": "textures/item/car/car_battle_red"
+        },
+        "cyberente.car_battle_blue": {
+            "textures": "textures/item/car/car_battle_blue"
+        },
+        "cyberente.car_battle_light_blue": {
+            "textures": "textures/item/car/car_battle_light_blue"
+        },
+        "cyberente.car_battle_green": {
+            "textures": "textures/item/car/car_battle_green"
+        },
+        "cyberente.car_battle_yellow": {
+            "textures": "textures/item/car/car_battle_yellow"
+        },
+        "cyberente.car_battle_orange": {
+            "textures": "textures/item/car/car_battle_orange"
+        },
+        "cyberente.car_battle_purple": {
+            "textures": "textures/item/car/car_battle_purple"
+        },
+        "cyberente.car_battle_pink": {
+            "textures": "textures/item/car/car_battle_pink"
+        },
+        "cyberente.car_battle_black": {
+            "textures": "textures/item/car/car_battle_black"
+        },
+        "cyberente.car_battle_white": {
+            "textures": "textures/item/car/car_battle_white"
+        },
+        "cyberente.car_battle_gray": {
+            "textures": "textures/item/car/car_battle_gray"
+        },
+        "cyberente.car_battle_cyan": {
+            "textures": "textures/item/car/car_battle_cyan"
+        },
+        "cyberente.car_battle_brown": {
+            "textures": "textures/item/car/car_battle_brown"
+        },
+        "cyberente.held_car_battle_brown": {
+            "textures": "textures/item/car/car_battle_brown"
+        },
+        "cyberente.car_battle_light_gray": {
+            "textures": "textures/item/car/car_battle_light_gray"
+        },
+        "cyberente.held_car_battle_light_gray": {
+            "textures": "textures/item/car/car_battle_light_gray"
+        },
+        "cyberente.car_battle_lime": {
+            "textures": "textures/item/car/car_battle_lime"
+        },
+        "cyberente.held_car_battle_lime": {
+            "textures": "textures/item/car/car_battle_lime"
+        },
+        "cyberente.car_battle_magenta": {
+            "textures": "textures/item/car/car_battle_magenta"
+        },
+        "cyberente.held_car_battle_magenta": {
+            "textures": "textures/item/car/car_battle_magenta"
+        },
+        "cyberente.car_speedboat_red": {
+            "textures": "textures/item/car/car_speedboat_red"
+        },
+        "cyberente.car_speedboat_blue": {
+            "textures": "textures/item/car/car_speedboat_blue"
+        },
+        "cyberente.car_speedboat_light_blue": {
+            "textures": "textures/item/car/car_speedboat_light_blue"
+        },
+        "cyberente.car_speedboat_green": {
+            "textures": "textures/item/car/car_speedboat_green"
+        },
+        "cyberente.car_speedboat_yellow": {
+            "textures": "textures/item/car/car_speedboat_yellow"
+        },
+        "cyberente.car_speedboat_orange": {
+            "textures": "textures/item/car/car_speedboat_orange"
+        },
+        "cyberente.car_speedboat_purple": {
+            "textures": "textures/item/car/car_speedboat_purple"
+        },
+        "cyberente.car_speedboat_pink": {
+            "textures": "textures/item/car/car_speedboat_pink"
+        },
+        "cyberente.car_speedboat_black": {
+            "textures": "textures/item/car/car_speedboat_black"
+        },
+        "cyberente.car_speedboat_white": {
+            "textures": "textures/item/car/car_speedboat_white"
+        },
+        "cyberente.car_speedboat_gray": {
+            "textures": "textures/item/car/car_speedboat_gray"
+        },
+        "cyberente.car_speedboat_cyan": {
+            "textures": "textures/item/car/car_speedboat_cyan"
+        },
+        "cyberente.car_speedboat_brown": {
+            "textures": "textures/item/car/car_speedboat_brown"
+        },
+        "cyberente.held_car_speedboat_brown": {
+            "textures": "textures/item/car/car_speedboat_brown"
+        },
+        "cyberente.car_speedboat_light_gray": {
+            "textures": "textures/item/car/car_speedboat_light_gray"
+        },
+        "cyberente.held_car_speedboat_light_gray": {
+            "textures": "textures/item/car/car_speedboat_light_gray"
+        },
+        "cyberente.car_speedboat_lime": {
+            "textures": "textures/item/car/car_speedboat_lime"
+        },
+        "cyberente.held_car_speedboat_lime": {
+            "textures": "textures/item/car/car_speedboat_lime"
+        },
+        "cyberente.car_speedboat_magenta": {
+            "textures": "textures/item/car/car_speedboat_magenta"
+        },
+        "cyberente.held_car_speedboat_magenta": {
+            "textures": "textures/item/car/car_speedboat_magenta"
+        },
+        "cyberente.car_motorboat_red": {
+            "textures": "textures/item/car/car_motorboat_red"
+        },
+        "cyberente.car_motorboat_blue": {
+            "textures": "textures/item/car/car_motorboat_blue"
+        },
+        "cyberente.car_motorboat_light_blue": {
+            "textures": "textures/item/car/car_motorboat_light_blue"
+        },
+        "cyberente.car_motorboat_green": {
+            "textures": "textures/item/car/car_motorboat_green"
+        },
+        "cyberente.car_motorboat_yellow": {
+            "textures": "textures/item/car/car_motorboat_yellow"
+        },
+        "cyberente.car_motorboat_orange": {
+            "textures": "textures/item/car/car_motorboat_orange"
+        },
+        "cyberente.car_motorboat_purple": {
+            "textures": "textures/item/car/car_motorboat_purple"
+        },
+        "cyberente.car_motorboat_pink": {
+            "textures": "textures/item/car/car_motorboat_pink"
+        },
+        "cyberente.car_motorboat_black": {
+            "textures": "textures/item/car/car_motorboat_black"
+        },
+        "cyberente.car_motorboat_white": {
+            "textures": "textures/item/car/car_motorboat_white"
+        },
+        "cyberente.car_motorboat_gray": {
+            "textures": "textures/item/car/car_motorboat_gray"
+        },
+        "cyberente.car_motorboat_cyan": {
+            "textures": "textures/item/car/car_motorboat_cyan"
+        },
+        "cyberente.car_motorboat_brown": {
+            "textures": "textures/item/car/car_motorboat_brown"
+        },
+        "cyberente.held_car_motorboat_brown": {
+            "textures": "textures/item/car/car_motorboat_brown"
+        },
+        "cyberente.car_motorboat_light_gray": {
+            "textures": "textures/item/car/car_motorboat_light_gray"
+        },
+        "cyberente.held_car_motorboat_light_gray": {
+            "textures": "textures/item/car/car_motorboat_light_gray"
+        },
+        "cyberente.car_motorboat_lime": {
+            "textures": "textures/item/car/car_motorboat_lime"
+        },
+        "cyberente.held_car_motorboat_lime": {
+            "textures": "textures/item/car/car_motorboat_lime"
+        },
+        "cyberente.car_motorboat_magenta": {
+            "textures": "textures/item/car/car_motorboat_magenta"
+        },
+        "cyberente.held_car_motorboat_magenta": {
+            "textures": "textures/item/car/car_motorboat_magenta"
+        },
+        "cyberente.car_fishingboat_red": {
+            "textures": "textures/item/car/car_fishingboat_red"
+        },
+        "cyberente.car_fishingboat_blue": {
+            "textures": "textures/item/car/car_fishingboat_blue"
+        },
+        "cyberente.car_fishingboat_light_blue": {
+            "textures": "textures/item/car/car_fishingboat_light_blue"
+        },
+        "cyberente.car_fishingboat_green": {
+            "textures": "textures/item/car/car_fishingboat_green"
+        },
+        "cyberente.car_fishingboat_yellow": {
+            "textures": "textures/item/car/car_fishingboat_yellow"
+        },
+        "cyberente.car_fishingboat_orange": {
+            "textures": "textures/item/car/car_fishingboat_orange"
+        },
+        "cyberente.car_fishingboat_purple": {
+            "textures": "textures/item/car/car_fishingboat_purple"
+        },
+        "cyberente.car_fishingboat_pink": {
+            "textures": "textures/item/car/car_fishingboat_pink"
+        },
+        "cyberente.car_fishingboat_black": {
+            "textures": "textures/item/car/car_fishingboat_black"
+        },
+        "cyberente.car_fishingboat_white": {
+            "textures": "textures/item/car/car_fishingboat_white"
+        },
+        "cyberente.car_fishingboat_gray": {
+            "textures": "textures/item/car/car_fishingboat_gray"
+        },
+        "cyberente.car_fishingboat_cyan": {
+            "textures": "textures/item/car/car_fishingboat_cyan"
+        },
+        "cyberente.car_fishingboat_brown": {
+            "textures": "textures/item/car/car_fishingboat_brown"
+        },
+        "cyberente.held_car_fishingboat_brown": {
+            "textures": "textures/item/car/car_fishingboat_brown"
+        },
+        "cyberente.car_fishingboat_light_gray": {
+            "textures": "textures/item/car/car_fishingboat_light_gray"
+        },
+        "cyberente.held_car_fishingboat_light_gray": {
+            "textures": "textures/item/car/car_fishingboat_light_gray"
+        },
+        "cyberente.car_fishingboat_lime": {
+            "textures": "textures/item/car/car_fishingboat_lime"
+        },
+        "cyberente.held_car_fishingboat_lime": {
+            "textures": "textures/item/car/car_fishingboat_lime"
+        },
+        "cyberente.car_fishingboat_magenta": {
+            "textures": "textures/item/car/car_fishingboat_magenta"
+        },
+        "cyberente.held_car_fishingboat_magenta": {
+            "textures": "textures/item/car/car_fishingboat_magenta"
+        },
+        "cyberente.ship_scout_red": {
+            "textures": "textures/item/ship/ship_scout_red"
+        },
+        "cyberente.held_ship_scout_red": {
+            "textures": "textures/item/ship/ship_scout_red"
+        },
+        "cyberente.ship_scout_blue": {
+            "textures": "textures/item/ship/ship_scout_blue"
+        },
+        "cyberente.held_ship_scout_blue": {
+            "textures": "textures/item/ship/ship_scout_blue"
+        },
+        "cyberente.ship_scout_light_blue": {
+            "textures": "textures/item/ship/ship_scout_light_blue"
+        },
+        "cyberente.held_ship_scout_light_blue": {
+            "textures": "textures/item/ship/ship_scout_light_blue"
+        },
+        "cyberente.ship_scout_green": {
+            "textures": "textures/item/ship/ship_scout_green"
+        },
+        "cyberente.held_ship_scout_green": {
+            "textures": "textures/item/ship/ship_scout_green"
+        },
+        "cyberente.ship_scout_yellow": {
+            "textures": "textures/item/ship/ship_scout_yellow"
+        },
+        "cyberente.held_ship_scout_yellow": {
+            "textures": "textures/item/ship/ship_scout_yellow"
+        },
+        "cyberente.ship_scout_orange": {
+            "textures": "textures/item/ship/ship_scout_orange"
+        },
+        "cyberente.held_ship_scout_orange": {
+            "textures": "textures/item/ship/ship_scout_orange"
+        },
+        "cyberente.ship_scout_purple": {
+            "textures": "textures/item/ship/ship_scout_purple"
+        },
+        "cyberente.held_ship_scout_purple": {
+            "textures": "textures/item/ship/ship_scout_purple"
+        },
+        "cyberente.ship_scout_pink": {
+            "textures": "textures/item/ship/ship_scout_pink"
+        },
+        "cyberente.held_ship_scout_pink": {
+            "textures": "textures/item/ship/ship_scout_pink"
+        },
+        "cyberente.ship_scout_black": {
+            "textures": "textures/item/ship/ship_scout_black"
+        },
+        "cyberente.held_ship_scout_black": {
+            "textures": "textures/item/ship/ship_scout_black"
+        },
+        "cyberente.ship_scout_white": {
+            "textures": "textures/item/ship/ship_scout_white"
+        },
+        "cyberente.held_ship_scout_white": {
+            "textures": "textures/item/ship/ship_scout_white"
+        },
+        "cyberente.ship_scout_gray": {
+            "textures": "textures/item/ship/ship_scout_gray"
+        },
+        "cyberente.held_ship_scout_gray": {
+            "textures": "textures/item/ship/ship_scout_gray"
+        },
+        "cyberente.ship_scout_cyan": {
+            "textures": "textures/item/ship/ship_scout_cyan"
+        },
+        "cyberente.held_ship_scout_cyan": {
+            "textures": "textures/item/ship/ship_scout_cyan"
+        },
+        "cyberente.ship_scout_brown": {
+            "textures": "textures/item/ship/ship_scout_brown"
+        },
+        "cyberente.held_ship_scout_brown": {
+            "textures": "textures/item/ship/ship_scout_brown"
+        },
+        "cyberente.ship_scout_light_gray": {
+            "textures": "textures/item/ship/ship_scout_light_gray"
+        },
+        "cyberente.held_ship_scout_light_gray": {
+            "textures": "textures/item/ship/ship_scout_light_gray"
+        },
+        "cyberente.ship_scout_lime": {
+            "textures": "textures/item/ship/ship_scout_lime"
+        },
+        "cyberente.held_ship_scout_lime": {
+            "textures": "textures/item/ship/ship_scout_lime"
+        },
+        "cyberente.ship_scout_magenta": {
+            "textures": "textures/item/ship/ship_scout_magenta"
+        },
+        "cyberente.held_ship_scout_magenta": {
+            "textures": "textures/item/ship/ship_scout_magenta"
+        },
+        "cyberente.ship_rescue_red": {
+            "textures": "textures/item/ship/ship_rescue_red"
+        },
+        "cyberente.held_ship_rescue_red": {
+            "textures": "textures/item/ship/ship_rescue_red"
+        },
+        "cyberente.ship_rescue_blue": {
+            "textures": "textures/item/ship/ship_rescue_blue"
+        },
+        "cyberente.held_ship_rescue_blue": {
+            "textures": "textures/item/ship/ship_rescue_blue"
+        },
+        "cyberente.ship_rescue_light_blue": {
+            "textures": "textures/item/ship/ship_rescue_light_blue"
+        },
+        "cyberente.held_ship_rescue_light_blue": {
+            "textures": "textures/item/ship/ship_rescue_light_blue"
+        },
+        "cyberente.ship_rescue_green": {
+            "textures": "textures/item/ship/ship_rescue_green"
+        },
+        "cyberente.held_ship_rescue_green": {
+            "textures": "textures/item/ship/ship_rescue_green"
+        },
+        "cyberente.ship_rescue_yellow": {
+            "textures": "textures/item/ship/ship_rescue_yellow"
+        },
+        "cyberente.held_ship_rescue_yellow": {
+            "textures": "textures/item/ship/ship_rescue_yellow"
+        },
+        "cyberente.ship_rescue_orange": {
+            "textures": "textures/item/ship/ship_rescue_orange"
+        },
+        "cyberente.held_ship_rescue_orange": {
+            "textures": "textures/item/ship/ship_rescue_orange"
+        },
+        "cyberente.ship_rescue_purple": {
+            "textures": "textures/item/ship/ship_rescue_purple"
+        },
+        "cyberente.held_ship_rescue_purple": {
+            "textures": "textures/item/ship/ship_rescue_purple"
+        },
+        "cyberente.ship_rescue_pink": {
+            "textures": "textures/item/ship/ship_rescue_pink"
+        },
+        "cyberente.held_ship_rescue_pink": {
+            "textures": "textures/item/ship/ship_rescue_pink"
+        },
+        "cyberente.ship_rescue_black": {
+            "textures": "textures/item/ship/ship_rescue_black"
+        },
+        "cyberente.held_ship_rescue_black": {
+            "textures": "textures/item/ship/ship_rescue_black"
+        },
+        "cyberente.ship_rescue_white": {
+            "textures": "textures/item/ship/ship_rescue_white"
+        },
+        "cyberente.held_ship_rescue_white": {
+            "textures": "textures/item/ship/ship_rescue_white"
+        },
+        "cyberente.ship_rescue_gray": {
+            "textures": "textures/item/ship/ship_rescue_gray"
+        },
+        "cyberente.held_ship_rescue_gray": {
+            "textures": "textures/item/ship/ship_rescue_gray"
+        },
+        "cyberente.ship_rescue_cyan": {
+            "textures": "textures/item/ship/ship_rescue_cyan"
+        },
+        "cyberente.held_ship_rescue_cyan": {
+            "textures": "textures/item/ship/ship_rescue_cyan"
+        },
+        "cyberente.ship_rescue_brown": {
+            "textures": "textures/item/ship/ship_rescue_brown"
+        },
+        "cyberente.held_ship_rescue_brown": {
+            "textures": "textures/item/ship/ship_rescue_brown"
+        },
+        "cyberente.ship_rescue_light_gray": {
+            "textures": "textures/item/ship/ship_rescue_light_gray"
+        },
+        "cyberente.held_ship_rescue_light_gray": {
+            "textures": "textures/item/ship/ship_rescue_light_gray"
+        },
+        "cyberente.ship_rescue_lime": {
+            "textures": "textures/item/ship/ship_rescue_lime"
+        },
+        "cyberente.held_ship_rescue_lime": {
+            "textures": "textures/item/ship/ship_rescue_lime"
+        },
+        "cyberente.ship_rescue_magenta": {
+            "textures": "textures/item/ship/ship_rescue_magenta"
+        },
+        "cyberente.held_ship_rescue_magenta": {
+            "textures": "textures/item/ship/ship_rescue_magenta"
+        },
+        "cyberente.ship_freighter_red": {
+            "textures": "textures/item/ship/ship_freighter_red"
+        },
+        "cyberente.held_ship_freighter_red": {
+            "textures": "textures/item/ship/ship_freighter_red"
+        },
+        "cyberente.ship_freighter_blue": {
+            "textures": "textures/item/ship/ship_freighter_blue"
+        },
+        "cyberente.held_ship_freighter_blue": {
+            "textures": "textures/item/ship/ship_freighter_blue"
+        },
+        "cyberente.ship_freighter_light_blue": {
+            "textures": "textures/item/ship/ship_freighter_light_blue"
+        },
+        "cyberente.held_ship_freighter_light_blue": {
+            "textures": "textures/item/ship/ship_freighter_light_blue"
+        },
+        "cyberente.ship_freighter_green": {
+            "textures": "textures/item/ship/ship_freighter_green"
+        },
+        "cyberente.held_ship_freighter_green": {
+            "textures": "textures/item/ship/ship_freighter_green"
+        },
+        "cyberente.ship_freighter_yellow": {
+            "textures": "textures/item/ship/ship_freighter_yellow"
+        },
+        "cyberente.held_ship_freighter_yellow": {
+            "textures": "textures/item/ship/ship_freighter_yellow"
+        },
+        "cyberente.ship_freighter_orange": {
+            "textures": "textures/item/ship/ship_freighter_orange"
+        },
+        "cyberente.held_ship_freighter_orange": {
+            "textures": "textures/item/ship/ship_freighter_orange"
+        },
+        "cyberente.ship_freighter_purple": {
+            "textures": "textures/item/ship/ship_freighter_purple"
+        },
+        "cyberente.held_ship_freighter_purple": {
+            "textures": "textures/item/ship/ship_freighter_purple"
+        },
+        "cyberente.ship_freighter_pink": {
+            "textures": "textures/item/ship/ship_freighter_pink"
+        },
+        "cyberente.held_ship_freighter_pink": {
+            "textures": "textures/item/ship/ship_freighter_pink"
+        },
+        "cyberente.ship_freighter_black": {
+            "textures": "textures/item/ship/ship_freighter_black"
+        },
+        "cyberente.held_ship_freighter_black": {
+            "textures": "textures/item/ship/ship_freighter_black"
+        },
+        "cyberente.ship_freighter_white": {
+            "textures": "textures/item/ship/ship_freighter_white"
+        },
+        "cyberente.held_ship_freighter_white": {
+            "textures": "textures/item/ship/ship_freighter_white"
+        },
+        "cyberente.ship_freighter_gray": {
+            "textures": "textures/item/ship/ship_freighter_gray"
+        },
+        "cyberente.held_ship_freighter_gray": {
+            "textures": "textures/item/ship/ship_freighter_gray"
+        },
+        "cyberente.ship_freighter_cyan": {
+            "textures": "textures/item/ship/ship_freighter_cyan"
+        },
+        "cyberente.held_ship_freighter_cyan": {
+            "textures": "textures/item/ship/ship_freighter_cyan"
+        },
+        "cyberente.ship_freighter_brown": {
+            "textures": "textures/item/ship/ship_freighter_brown"
+        },
+        "cyberente.held_ship_freighter_brown": {
+            "textures": "textures/item/ship/ship_freighter_brown"
+        },
+        "cyberente.ship_freighter_light_gray": {
+            "textures": "textures/item/ship/ship_freighter_light_gray"
+        },
+        "cyberente.held_ship_freighter_light_gray": {
+            "textures": "textures/item/ship/ship_freighter_light_gray"
+        },
+        "cyberente.ship_freighter_lime": {
+            "textures": "textures/item/ship/ship_freighter_lime"
+        },
+        "cyberente.held_ship_freighter_lime": {
+            "textures": "textures/item/ship/ship_freighter_lime"
+        },
+        "cyberente.ship_freighter_magenta": {
+            "textures": "textures/item/ship/ship_freighter_magenta"
+        },
+        "cyberente.held_ship_freighter_magenta": {
+            "textures": "textures/item/ship/ship_freighter_magenta"
+        },
+        "cyberente.ship_fighter_red": {
+            "textures": "textures/item/ship/ship_fighter_red"
+        },
+        "cyberente.held_ship_fighter_red": {
+            "textures": "textures/item/ship/ship_fighter_red"
+        },
+        "cyberente.ship_fighter_blue": {
+            "textures": "textures/item/ship/ship_fighter_blue"
+        },
+        "cyberente.held_ship_fighter_blue": {
+            "textures": "textures/item/ship/ship_fighter_blue"
+        },
+        "cyberente.ship_fighter_light_blue": {
+            "textures": "textures/item/ship/ship_fighter_light_blue"
+        },
+        "cyberente.held_ship_fighter_light_blue": {
+            "textures": "textures/item/ship/ship_fighter_light_blue"
+        },
+        "cyberente.ship_fighter_green": {
+            "textures": "textures/item/ship/ship_fighter_green"
+        },
+        "cyberente.held_ship_fighter_green": {
+            "textures": "textures/item/ship/ship_fighter_green"
+        },
+        "cyberente.ship_fighter_yellow": {
+            "textures": "textures/item/ship/ship_fighter_yellow"
+        },
+        "cyberente.held_ship_fighter_yellow": {
+            "textures": "textures/item/ship/ship_fighter_yellow"
+        },
+        "cyberente.ship_fighter_orange": {
+            "textures": "textures/item/ship/ship_fighter_orange"
+        },
+        "cyberente.held_ship_fighter_orange": {
+            "textures": "textures/item/ship/ship_fighter_orange"
+        },
+        "cyberente.ship_fighter_purple": {
+            "textures": "textures/item/ship/ship_fighter_purple"
+        },
+        "cyberente.held_ship_fighter_purple": {
+            "textures": "textures/item/ship/ship_fighter_purple"
+        },
+        "cyberente.ship_fighter_pink": {
+            "textures": "textures/item/ship/ship_fighter_pink"
+        },
+        "cyberente.held_ship_fighter_pink": {
+            "textures": "textures/item/ship/ship_fighter_pink"
+        },
+        "cyberente.ship_fighter_black": {
+            "textures": "textures/item/ship/ship_fighter_black"
+        },
+        "cyberente.held_ship_fighter_black": {
+            "textures": "textures/item/ship/ship_fighter_black"
+        },
+        "cyberente.ship_fighter_white": {
+            "textures": "textures/item/ship/ship_fighter_white"
+        },
+        "cyberente.held_ship_fighter_white": {
+            "textures": "textures/item/ship/ship_fighter_white"
+        },
+        "cyberente.ship_fighter_gray": {
+            "textures": "textures/item/ship/ship_fighter_gray"
+        },
+        "cyberente.held_ship_fighter_gray": {
+            "textures": "textures/item/ship/ship_fighter_gray"
+        },
+        "cyberente.ship_fighter_cyan": {
+            "textures": "textures/item/ship/ship_fighter_cyan"
+        },
+        "cyberente.held_ship_fighter_cyan": {
+            "textures": "textures/item/ship/ship_fighter_cyan"
+        },
+        "cyberente.ship_fighter_brown": {
+            "textures": "textures/item/ship/ship_fighter_brown"
+        },
+        "cyberente.held_ship_fighter_brown": {
+            "textures": "textures/item/ship/ship_fighter_brown"
+        },
+        "cyberente.ship_fighter_light_gray": {
+            "textures": "textures/item/ship/ship_fighter_light_gray"
+        },
+        "cyberente.held_ship_fighter_light_gray": {
+            "textures": "textures/item/ship/ship_fighter_light_gray"
+        },
+        "cyberente.ship_fighter_lime": {
+            "textures": "textures/item/ship/ship_fighter_lime"
+        },
+        "cyberente.held_ship_fighter_lime": {
+            "textures": "textures/item/ship/ship_fighter_lime"
+        },
+        "cyberente.ship_fighter_magenta": {
+            "textures": "textures/item/ship/ship_fighter_magenta"
+        },
+        "cyberente.held_ship_fighter_magenta": {
+            "textures": "textures/item/ship/ship_fighter_magenta"
+        },
+        "cyberente.ufo_red": {
+            "textures": "textures/item/ship/ufo_red"
+        },
+        "cyberente.held_ufo_red": {
+            "textures": "textures/item/ship/ufo_red"
+        },
+        "cyberente.ufo_blue": {
+            "textures": "textures/item/ship/ufo_blue"
+        },
+        "cyberente.held_ufo_blue": {
+            "textures": "textures/item/ship/ufo_blue"
+        },
+        "cyberente.ufo_light_blue": {
+            "textures": "textures/item/ship/ufo_light_blue"
+        },
+        "cyberente.held_ufo_light_blue": {
+            "textures": "textures/item/ship/ufo_light_blue"
+        },
+        "cyberente.ufo_green": {
+            "textures": "textures/item/ship/ufo_green"
+        },
+        "cyberente.held_ufo_green": {
+            "textures": "textures/item/ship/ufo_green"
+        },
+        "cyberente.ufo_yellow": {
+            "textures": "textures/item/ship/ufo_yellow"
+        },
+        "cyberente.held_ufo_yellow": {
+            "textures": "textures/item/ship/ufo_yellow"
+        },
+        "cyberente.ufo_orange": {
+            "textures": "textures/item/ship/ufo_orange"
+        },
+        "cyberente.held_ufo_orange": {
+            "textures": "textures/item/ship/ufo_orange"
+        },
+        "cyberente.ufo_purple": {
+            "textures": "textures/item/ship/ufo_purple"
+        },
+        "cyberente.held_ufo_purple": {
+            "textures": "textures/item/ship/ufo_purple"
+        },
+        "cyberente.ufo_pink": {
+            "textures": "textures/item/ship/ufo_pink"
+        },
+        "cyberente.held_ufo_pink": {
+            "textures": "textures/item/ship/ufo_pink"
+        },
+        "cyberente.ufo_black": {
+            "textures": "textures/item/ship/ufo_black"
+        },
+        "cyberente.held_ufo_black": {
+            "textures": "textures/item/ship/ufo_black"
+        },
+        "cyberente.ufo_white": {
+            "textures": "textures/item/ship/ufo_white"
+        },
+        "cyberente.held_ufo_white": {
+            "textures": "textures/item/ship/ufo_white"
+        },
+        "cyberente.ufo_gray": {
+            "textures": "textures/item/ship/ufo_gray"
+        },
+        "cyberente.held_ufo_gray": {
+            "textures": "textures/item/ship/ufo_gray"
+        },
+        "cyberente.ufo_cyan": {
+            "textures": "textures/item/ship/ufo_cyan"
+        },
+        "cyberente.held_ufo_cyan": {
+            "textures": "textures/item/ship/ufo_cyan"
+        },
+        "cyberente.ufo_brown": {
+            "textures": "textures/item/ship/ufo_brown"
+        },
+        "cyberente.held_ufo_brown": {
+            "textures": "textures/item/ship/ufo_brown"
+        },
+        "cyberente.ufo_light_gray": {
+            "textures": "textures/item/ship/ufo_light_gray"
+        },
+        "cyberente.held_ufo_light_gray": {
+            "textures": "textures/item/ship/ufo_light_gray"
+        },
+        "cyberente.ufo_lime": {
+            "textures": "textures/item/ship/ufo_lime"
+        },
+        "cyberente.held_ufo_lime": {
+            "textures": "textures/item/ship/ufo_lime"
+        },
+        "cyberente.ufo_magenta": {
+            "textures": "textures/item/ship/ufo_magenta"
+        },
+        "cyberente.held_ufo_magenta": {
+            "textures": "textures/item/ship/ufo_magenta"
         },
         "cyberente.ship_rocket": {
             "textures": "textures/item/ship_rocket"
