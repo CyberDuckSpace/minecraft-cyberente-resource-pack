@@ -2278,6 +2278,21 @@
         },
         "cyberente.held_ship_rocket": {
             "textures": "textures/item/ship_rocket"
+        },
+        "cyberente.glow_resin": {
+            "textures": "textures/item/glow_resin"
+        },
+        "cyberente.glow_panda": {
+            "textures": "textures/item/glow_panda"
+        },
+        "cyberente.crystal_deer": {
+            "textures": "textures/item/crystal_deer"
+        },
+        "cyberente.glow_parrot": {
+            "textures": "textures/item/glow_parrot"
+        },
+        "cyberente.fog_cat": {
+            "textures": "textures/item/fog_cat"
         }
     }
 }

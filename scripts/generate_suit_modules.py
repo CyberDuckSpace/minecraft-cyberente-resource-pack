@@ -10,7 +10,8 @@ any side, like the ores (``generate_ores.py``).
 Writes or updates:
 
 - java/assets/minecraft/items/echo_shard.json, brown_mushroom_block.json    vanilla, or ours from custom_model_data
-- java/assets/minecraft/blockstates/brown_mushroom_block.json               vanilla and the state of the bench
+- java/assets/minecraft/blockstates/brown_mushroom_block.json               vanilla, the state of the bench and that of the
+                                                                          glow resin (generate_ores.py)
 - java/assets/cyberente/models, textures                                    icons, block
 - bedrock/textures                                                          the same textures and their entries
 - geysermc/geyser_mappings.json, geyser_block_mappings.json                 entries
@@ -27,7 +28,16 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from car_render import cuboid, render  # noqa: E402
-from generate_ores import draw, mushroom_states, update_json, write_json, write_png  # noqa: E402
+from generate_ores import (  # noqa: E402
+    RESIN,
+    draw,
+    geyser_shape,
+    geyser_state,
+    mushroom_states,
+    update_json,
+    write_json,
+    write_png,
+)
 
 CLEAR = (0, 0, 0, 0)
 COLORS = {
@@ -287,7 +297,7 @@ def java() -> None:
         vanilla / f"items/{BENCH_BLOCK}.json",
         select({BENCH: f"block/{BENCH}"}, f"minecraft:block/{BENCH_BLOCK}_inventory"),
     )
-    write_json(vanilla / f"blockstates/{BENCH_BLOCK}.json", mushroom_states(BENCH_BLOCK, BENCH))
+    write_json(vanilla / f"blockstates/{BENCH_BLOCK}.json", mushroom_states(BENCH_BLOCK, BENCH, RESIN.name))
     write_json(
         own / f"models/block/{BENCH}.json",
         {
@@ -329,7 +339,7 @@ def bedrock() -> None:
     # Geyser compares the state as text, in the order of the alphabet
     state = ",".join(f"{side}=false" for side in ("down", "east", "north", "south", "up", "west"))
     shape = {"unit_cube": True, "material_instances": {"*": face("side"), "up": face("top"), "down": face("bottom")}}
-    block = {"name": BENCH, "only_override_states": True, "state_overrides": {state: shape}}
+    block = {"name": BENCH, "only_override_states": True, "state_overrides": {state: shape, geyser_state(RESIN): geyser_shape(RESIN)}}
     update_json(ROOT / "geysermc/geyser_block_mappings.json", "blocks", {f"minecraft:{BENCH_BLOCK}": block})
 
 

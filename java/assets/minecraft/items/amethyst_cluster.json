@@ -1,0 +1,19 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:crystal_antlers",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/crystal_antlers"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/amethyst_cluster"
+        }
+    }
+}

@@ -2953,6 +2953,43 @@
                 "bedrock_options": {
                     "allow_offhand": true
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:glow_resin",
+                "model": "cyberente:glow_resin",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:glow_panda",
+                "model": "cyberente:glow_panda",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:crystal_deer",
+                "model": "cyberente:crystal_deer",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:glow_parrot",
+                "model": "cyberente:glow_parrot",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:fog_cat",
+                "model": "cyberente:fog_cat",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
             }
         ],
         "minecraft:flow_banner_pattern": [

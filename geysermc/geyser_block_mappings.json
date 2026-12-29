@@ -61,6 +61,18 @@
                             "ambient_occlusion": true
                         }
                     }
+                },
+                "down=false,east=false,north=false,south=false,up=true,west=false": {
+                    "unit_cube": true,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.glow_resin_block",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    },
+                    "light_emission": 12
                 }
             }
         }

@@ -18,6 +18,9 @@
         },
         "cyberente.suit_bench_bottom": {
             "textures": "textures/blocks/suit_bench_bottom"
+        },
+        "cyberente.glow_resin_block": {
+            "textures": "textures/blocks/glow_resin_block"
         }
     }
 }

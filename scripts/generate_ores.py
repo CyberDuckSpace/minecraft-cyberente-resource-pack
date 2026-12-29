@@ -4,11 +4,13 @@ Erzeugt die Erze der Planeten mit ihren Items und den Datenspeicher der Sonden (
 
 - ``cyberente:moon_crystal``  Mondkristall, Erzblock: Pilzstiel
 - ``cyberente:mars_ore``      Marserz, Erzblock: roter Pilzblock
+- ``cyberente:glow_resin``    Leuchtharz von Verdania, Block: brauner Pilzblock
 - ``cyberente:probe_data``    Datenspeicher, ohne Block
 
 Ein Erzblock ist im Plugin (``space/ores/PlanetOre``) ein Pilzblock, der auf keiner Seite Rinde hat. Dieser
 Zustand entsteht sonst nur, wenn ein Pilzblock rundum von gleichen Pilzblöcken umgeben war. Alle anderen
-Zustände sehen aus wie in Vanilla.
+Zustände sehen aus wie in Vanilla. Der braune Pilzblock ohne Rinde ist die Anzugbank, das Leuchtharz hat deshalb oben Rinde; seinen
+Zustand und seinen Geyser-Eintrag schreibt ``generate_suit_modules.py`` mit denen der Bank.
 
 Erzeugt bzw. aktualisiert (NAME = Name des Items, BLOCK = Pilzblock):
 
@@ -53,6 +55,8 @@ ROTATIONS = {
 MOON_ROCK = [(0x3A, 0x3A, 0x40), (0x46, 0x46, 0x4C), (0x50, 0x50, 0x57), (0x5C, 0x5C, 0x64)]
 MARS_ROCK = [(0x9C, 0x4A, 0x1C), (0xAA, 0x54, 0x20), (0xB6, 0x5E, 0x27), (0xC2, 0x6A, 0x30)]
 
+VERDANIA_ROCK = [(0x4A, 0x3A, 0x2A), (0x58, 0x46, 0x33), (0x4B, 0x55, 0x35), (0x5C, 0x6A, 0x3E)]
+
 CRYSTAL_COLORS = {
     "o": (0x1F, 0x4E, 0x68),  # Rand
     "d": (0x3F, 0x9F, 0xC4),
@@ -67,6 +71,14 @@ MARS_COLORS = {
     "w": (0xFF, 0xC8, 0x7A),  # Glut
     "r": (0x7A, 0x38, 0x18),  # Gestein am Brocken
     "s": (0xA8, 0x54, 0x24),
+}
+
+RESIN_COLORS = {
+    "o": (0x0E, 0x4A, 0x3A),  # Rand
+    "d": (0x1F, 0x9A, 0x72),
+    "m": (0x5D, 0xFF, 0xB0),
+    "w": (0xEA, 0xFF, 0xE8),  # Glanz
+    "y": (0xD8, 0xFF, 0x6A),  # eingeschlossenes Licht
 }
 
 DATA_COLORS = {
@@ -155,6 +167,44 @@ MARS_ITEM_PIXELS = """
 ................
 """
 
+RESIN_ORE_PIXELS = """
+................
+...ooo..........
+..odmmo....oo...
+..omwmmo..odmo..
+..ommymo..omwmo.
+..odmmmo..odmmo.
+...odmo....omo..
+....omo....omo..
+....odo.....o...
+.....o...oo.....
+.......oodmoo...
+..oo..odmmmmdo..
+.odmo.ommwmymo..
+.ommo.odmmmmdo..
+..oo...oodmoo...
+.........oo.....
+"""
+
+RESIN_ITEM_PIXELS = """
+................
+.......oo.......
+......odmo......
+......ommo......
+.....odmmdo.....
+.....ommmmo.....
+....odmwmmdo....
+...odmwwmmmdo...
+...ommwmmmmmo...
+..odmmmmymmmdo..
+..ommmmyyymmmo..
+..ommmmmymmmmo..
+..odmmmmmmmmdo..
+...oddmmmmddo...
+....ooddddoo....
+......oooo......
+"""
+
 DATA_ITEM_PIXELS = """
 ................
 ................
@@ -177,13 +227,14 @@ DATA_ITEM_PIXELS = """
 
 @dataclass(frozen=True)
 class Ore:
-    """Ein Erzblock: der Pilzblock ohne Rinde."""
+    """Ein Erzblock: der Pilzblock ohne Rinde, oder nur oben mit Rinde (``top``)."""
 
     block: str
     name: str
     pixels: str
     rock: list
     seed: int
+    top: bool = False
 
 
 @dataclass(frozen=True)
@@ -207,9 +258,18 @@ ITEMS = (
         MARS_COLORS,
         Ore("red_mushroom_block", "mars_ore_block", MARS_ORE_PIXELS, MARS_ROCK, 4),
     ),
+    Item(
+        "glow_resin",
+        RESIN_ITEM_PIXELS,
+        RESIN_COLORS,
+        Ore("brown_mushroom_block", "glow_resin_block", RESIN_ORE_PIXELS, VERDANIA_ROCK, 7, True),
+    ),
     Item("probe_data", DATA_ITEM_PIXELS, DATA_COLORS),
 )
 ORES = tuple(item.ore for item in ITEMS if item.ore)
+RESIN = next(ore for ore in ORES if ore.top)
+
+GLOW = 12
 
 
 def write_json(path: Path, data) -> None:
@@ -279,27 +339,42 @@ def textures(item: Item) -> None:
 # ---------------------------------------------------------------- Java
 
 
-def mushroom_states(block: str, name: str) -> dict:
-    """Die Zustände eines Pilzblocks: ohne Rinde das eigene Modell ``name``, sonst wie in Vanilla."""
+def mushroom_states(block: str, name: str, top: str | None = None) -> dict:
+    """Die Zustände eines Pilzblocks: ohne Rinde das eigene Modell ``name``, nur oben mit Rinde ``top``, sonst wie in Vanilla."""
     parts = [
         {
             "when": {side: "false" for side in SIDES},
             "apply": {"model": f"cyberente:block/{name}"},
         }
     ]
+    if top:
+        parts.append(
+            {
+                "when": {side: str(side == "up").lower() for side in SIDES},
+                "apply": {"model": f"cyberente:block/{top}"},
+            }
+        )
     for side in SIDES:
         rotation = ROTATIONS[side]
         uvlock = {"uvlock": True} if rotation else {}
         parts.append(
             {
-                "when": {side: "true"},
+                "when": {"OR": [{"up": "true", other: "true"} for other in SIDES if other != "up"]}
+                if top and side == "up"
+                else {side: "true"},
                 "apply": {"model": f"minecraft:block/{block}", **uvlock, **rotation},
             }
         )
         # Vanilla zeigt die Poren auf jeder Seite ohne Rinde, hier nur, wenn es nicht das eigene Modell ist
         parts.append(
             {
-                "when": {"OR": [{side: "false", other: "true"} for other in SIDES if other != side]},
+                "when": {
+                    "OR": [
+                        {side: "false", other: "true"}
+                        for other in SIDES
+                        if other != side and not (top and other == "up")
+                    ]
+                },
                 "apply": {"model": "minecraft:block/mushroom_block_inside", **rotation},
             }
         )
@@ -307,12 +382,18 @@ def mushroom_states(block: str, name: str) -> dict:
 
 
 def java_block(ore: Ore) -> None:
+    model = ROOT / f"java/assets/cyberente/models/block/{ore.name}.json"
+    textures = {"all": f"cyberente:block/{ore.name}"}
+    if ore.top:
+        # Leuchtet im Dunkeln; der Block selbst gibt kein Licht
+        faces = {side: {"texture": "#all", "cullface": side} for side in SIDES}
+        element = {"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": GLOW, "faces": faces}
+        textures["particle"] = "#all"
+        write_json(model, {"parent": "minecraft:block/block", "textures": textures, "elements": [element]})
+        return
     states = mushroom_states(ore.block, ore.name)
     write_json(ROOT / f"java/assets/minecraft/blockstates/{ore.block}.json", states)
-    write_json(
-        ROOT / f"java/assets/cyberente/models/block/{ore.name}.json",
-        {"parent": "minecraft:block/cube_all", "textures": {"all": f"cyberente:block/{ore.name}"}},
-    )
+    write_json(model, {"parent": "minecraft:block/cube_all", "textures": textures})
 
 
 def java_item(item: Item) -> None:
@@ -349,30 +430,36 @@ def geyser_items() -> None:
 
 
 def geyser_blocks() -> None:
-    # Geyser vergleicht den Zustand als Text, die Eigenschaften müssen nach dem Alphabet stehen
-    state = ",".join(f"{side}=false" for side in sorted(SIDES))
-    blocks = {f"minecraft:{ore.block}": geyser_block(ore, state) for ore in ORES}
+    blocks = {
+        f"minecraft:{ore.block}": {
+            "name": ore.name,
+            "only_override_states": True,
+            "state_overrides": {geyser_state(ore): geyser_shape(ore)},
+        }
+        for ore in ORES
+        if not ore.top
+    }
     update_json(ROOT / "geysermc/geyser_block_mappings.json", "blocks", blocks)
 
 
-def geyser_block(ore: Ore, state: str) -> dict:
-    return {
-        "name": ore.name,
-        "only_override_states": True,
-        "state_overrides": {
-            state: {
-                "unit_cube": True,
-                "material_instances": {
-                    "*": {
-                        "texture": f"cyberente.{ore.name}",
-                        "render_method": "opaque",
-                        "face_dimming": True,
-                        "ambient_occlusion": True,
-                    }
-                },
+def geyser_state(ore: Ore) -> str:
+    """Geyser vergleicht den Zustand als Text, die Eigenschaften müssen nach dem Alphabet stehen."""
+    return ",".join(f"{side}={str(ore.top and side == 'up').lower()}" for side in sorted(SIDES))
+
+
+def geyser_shape(ore: Ore) -> dict:
+    shape = {
+        "unit_cube": True,
+        "material_instances": {
+            "*": {
+                "texture": f"cyberente.{ore.name}",
+                "render_method": "opaque",
+                "face_dimming": True,
+                "ambient_occlusion": True,
             }
         },
     }
+    return shape | {"light_emission": GLOW} if ore.top else shape
 
 
 if __name__ == "__main__":

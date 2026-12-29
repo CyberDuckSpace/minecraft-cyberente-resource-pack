@@ -15,6 +15,19 @@
         },
         {
             "when": {
+                "north": "false",
+                "east": "false",
+                "south": "false",
+                "west": "false",
+                "up": "true",
+                "down": "false"
+            },
+            "apply": {
+                "model": "cyberente:block/glow_resin_block"
+            }
+        },
+        {
+            "when": {
                 "north": "true"
             },
             "apply": {
@@ -35,10 +48,6 @@
                     {
                         "north": "false",
                         "west": "true"
-                    },
-                    {
-                        "north": "false",
-                        "up": "true"
                     },
                     {
                         "north": "false",
@@ -74,10 +83,6 @@
                     {
                         "east": "false",
                         "west": "true"
-                    },
-                    {
-                        "east": "false",
-                        "up": "true"
                     },
                     {
                         "east": "false",
@@ -117,10 +122,6 @@
                     },
                     {
                         "south": "false",
-                        "up": "true"
-                    },
-                    {
-                        "south": "false",
                         "down": "true"
                     }
                 ]
@@ -157,10 +158,6 @@
                     },
                     {
                         "west": "false",
-                        "up": "true"
-                    },
-                    {
-                        "west": "false",
                         "down": "true"
                     }
                 ]
@@ -172,7 +169,28 @@
         },
         {
             "when": {
-                "up": "true"
+                "OR": [
+                    {
+                        "up": "true",
+                        "north": "true"
+                    },
+                    {
+                        "up": "true",
+                        "east": "true"
+                    },
+                    {
+                        "up": "true",
+                        "south": "true"
+                    },
+                    {
+                        "up": "true",
+                        "west": "true"
+                    },
+                    {
+                        "up": "true",
+                        "down": "true"
+                    }
+                ]
             },
             "apply": {
                 "model": "minecraft:block/brown_mushroom_block",
@@ -238,10 +256,6 @@
                     {
                         "down": "false",
                         "west": "true"
-                    },
-                    {
-                        "down": "false",
-                        "up": "true"
                     }
                 ]
             },

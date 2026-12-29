@@ -7,7 +7,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Tiere von Verdania, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -127,6 +127,24 @@ Zum Modell für Bedrock gehört auch der Raumanzug, vereinfacht.
 den Kopf des Felsbrockens. Das Plugin gibt ihnen Blöcke des Spiels (weißer Beton, rotes und schwarzes Glas, gemeißelter roter Sandstein)
 mit einem Namen in `custom_model_data`; nur die mit Namen sehen anders aus. Ohne Pack bleibt der Block, es fehlt nie eine Textur.
 `python3 -I scripts/generate_space_life.py --preview <Datei>` zeichnet sie.
+
+### 🐼 Seltene Tiere von Verdania
+
+![Leuchtpanda, Kristallhirsch, Glühpapagei und Nebelkatze von vorne und hinten](../images/verdania-animals.png)
+
+`pnpm run generate:verdania-animals` (`scripts/generate_verdania_animals.py`) erzeugt, was an den Tieren leuchtet: Pilze und Streifen
+(`glow_panda`), Geweih und Rücken (`crystal_antlers`, `crystal_back`), Federn (`glow_parrot`) und Nebel (`fog_cat`). Die Körper sind Tiere des
+Spiels: Panda, Lama, Papagei und Katze.
+
+- Java: Das Plugin lässt Displays mitreiten, mit Blöcken und Pflanzen des Spiels und einem Namen in `custom_model_data`. Ohne Pack sieht man
+  Pilzlicht, Amethyst, Fackellilie und hellblaues Glas.
+- Bedrock: Ein unsichtbarer Rüstungsständer reitet mit und trägt alles als ein Item, `cyberente:glow_panda`, `cyberente:crystal_deer`,
+  `cyberente:glow_parrot` oder `cyberente:fog_cat`. Das Geweih dreht sich dort nicht mit dem Kopf. Sitzt etwas zu hoch oder zu tief, nur die
+  Höhe in `ANIMALS` ändern.
+- Größe und Mitte jedes Teils stehen in `PARTS` und müssen zu `VerdaniaAnimal` in CyberEnte-Space passen.
+- Vorschau: `python3 -I scripts/generate_verdania_animals.py --preview images/verdania-animals.png`, mit groben Körpern.
+
+Ihre Rufe `cyberente:animal.<tier>` macht `generate:sounds`.
 
 ### 🔫 Laserkopf
 
@@ -276,20 +294,20 @@ aus sechs Materialien mit wuchtigen Platten und schmalem Visier. Immer nach `gen
 
 ### 🧑 NPCs
 
-![Luna, Ares, Orion, Nova, Vega und der Gefangene von vorne und hinten](../images/npcs.png)
+![Luna, Ares, Gaia, Silva, Orion, Nova, Vega und der Gefangene von vorne und hinten](../images/npcs.png)
 
 `pnpm run generate:npcs` (`scripts/generate_npcs.py`) zeichnet die Skins der Figuren in den Stationen: `luna` (Mond), `ares`
-(Mars), `orion` (Pilot in der Hauptstation), `nova` (Shop), `vega` (Ankauf) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
+(Mars), `gaia` (Erde), `silva` (Verdania), `orion` (Pilot in der Hauptstation), `nova` (Shop), `vega` (Ankauf) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
 breite Modell in `java/assets/cyberente/textures/entity/npc/`. Das Plugin zeigt sie als `cyberente:entity/npc/<id>`, aber nur
 Java-Spielern mit diesem Pack; alle anderen sehen eine Figur aus dem Spiel in farbiger Kleidung.
 `python3 -I scripts/generate_npcs.py --preview images/npcs.png` zeichnet das Bild oben neu.
 
 ### 💎 Erze der Planeten und Datenspeicher
 
-`pnpm run generate:ores` (`scripts/generate_ores.py`) erzeugt die Items `cyberente:moon_crystal`, `cyberente:mars_ore` und
-`cyberente:probe_data` (Datenspeicher der Sonden) und die beiden Erzblöcke. Ein Erzblock ist ein Pilzblock, der auf keiner
-Seite Rinde hat: der Pilzstiel für den Mondkristall, der rote Pilzblock für das Marserz. Alle anderen Pilzblöcke sehen aus
-wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
+`pnpm run generate:ores` (`scripts/generate_ores.py`) erzeugt die Items `cyberente:moon_crystal`, `cyberente:mars_ore`, `cyberente:glow_resin` (Verdania) und
+`cyberente:probe_data` (Datenspeicher der Sonden) und die Erzblöcke. Ein Erzblock ist ein Pilzblock, der auf keiner
+Seite Rinde hat: der Pilzstiel für den Mondkristall, der rote Pilzblock für das Marserz. Das Leuchtharz ist ein brauner Pilzblock, der nur oben
+Rinde hat, denn ohne Rinde ist er die Anzugbank; beide schreibt `generate:suit-modules`. Alle anderen Pilzblöcke sehen aus wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
 Items im Format 2.
 
 ### 🪙 Geld als Item

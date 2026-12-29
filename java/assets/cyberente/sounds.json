@@ -40,5 +40,33 @@
                 "name": "cyberente:vehicle/horn/boat"
             }
         ]
+    },
+    "animal.glow_panda": {
+        "sounds": [
+            {
+                "name": "cyberente:animal/glow_panda"
+            }
+        ]
+    },
+    "animal.crystal_deer": {
+        "sounds": [
+            {
+                "name": "cyberente:animal/crystal_deer"
+            }
+        ]
+    },
+    "animal.glow_parrot": {
+        "sounds": [
+            {
+                "name": "cyberente:animal/glow_parrot"
+            }
+        ]
+    },
+    "animal.fog_cat": {
+        "sounds": [
+            {
+                "name": "cyberente:animal/fog_cat"
+            }
+        ]
     }
 }

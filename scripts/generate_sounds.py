@@ -1,14 +1,15 @@
-"""Generates the car horn sounds of the CyberEnte plugin (vehicle.json "packSound").
+"""Generates the car horn sounds of the CyberEnte plugin (vehicle.json "packSound") and the calls of the animals of Verdania.
 
-Every horn is synthesized from sine partials (no recordings, no licences), written as mono WAV and
+Every sound is synthesized from sine partials and noise (no recordings, no licences), written as mono WAV and
 converted to Ogg Vorbis with ffmpeg. Mono matters: Java only plays mono sounds positionally.
 
 Writes:
   java/assets/cyberente/sounds/vehicle/horn/<name>.ogg   + java/assets/cyberente/sounds.json
   bedrock/sounds/vehicle/horn/<name>.ogg                 + bedrock/sounds/sound_definitions.json
+  the same with animal/<name>.ogg
 
 Sound IDs: cyberente:vehicle/horn.<name> (Java event vehicle/horn.<name> in namespace cyberente; Geyser passes the
-Java ID unchanged to Bedrock, so the Bedrock definition has the same name).
+Java ID unchanged to Bedrock, so the Bedrock definition has the same name), and cyberente:animal.<name>.
 
 Usage (from the repository root): python3 -I scripts/generate_sounds.py
 Needs ffmpeg with libvorbis. Only the Python standard library otherwise.
@@ -249,6 +250,98 @@ HORNS = {
 # endregion
 
 
+# region The animals of Verdania
+def voice(freq_at, level_at, seconds, partials, breath=0.0, seed=1):
+    """A soft voice: partials (multiple of the tone, level) on a gliding tone, with a bit of breath."""
+    rng = random.Random(seed)
+    phase, air, out = 0.0, 0.0, []
+    for i in range(int(seconds * RATE)):
+        t = i / RATE
+        phase += 2 * math.pi * freq_at(t) / RATE
+        air += 0.12 * (rng.uniform(-1, 1) - air)
+        tone = sum(level * math.sin(multiple * phase) for multiple, level in partials)
+        out.append((tone + breath * air) * level_at(t))
+    return out
+
+
+def swell(seconds, attack):
+    """Rises quickly, falls softly to 0."""
+    return lambda t: min(1.0, t / attack) * max(0.0, 1 - t / seconds) ** 1.4
+
+
+def chime(freq, seconds=1.4):
+    """Struck crystal."""
+    partials = ((1.0, 1.0, 0.5), (2.76, 0.45, 0.28), (5.4, 0.2, 0.14))
+    n = int(seconds * RATE)
+    fade = envelope(n, 0.003, 0.2)
+    return [
+        fade[i] * sum(a * math.exp(-i / RATE / d) * math.sin(2 * math.pi * freq * m * i / RATE) for m, a, d in partials)
+        for i in range(n)
+    ]
+
+
+def glow_panda():
+    """A cosy, low double hum."""
+    out = silence(0.0)
+    for start, freq, length in ((0.0, 150.0, 0.45), (0.42, 185.0, 0.75)):
+        bend = lambda t, f=freq, l=length: f * (1 + 0.18 * math.sin(math.pi * t / l) + 0.012 * math.sin(2 * math.pi * 17 * t))
+        hum = voice(bend, swell(length, 0.08), length, ((1, 1.0), (2, 0.5), (3, 0.28), (4, 0.1)), 0.5)
+        mix(out, hum, start)
+    mix(out, chime(1318.5, 0.7), 0.5, 0.07)
+    return lowpass(out, 2200)
+
+
+def crystal_deer():
+    """A clear call over ringing crystals."""
+    call = voice(
+        lambda t: 392.0 * (1 + 0.5 * min(1.0, t / 0.3)) * (1 + 0.008 * math.sin(2 * math.pi * 6 * t)),
+        swell(1.1, 0.12), 1.1, ((1, 1.0), (2, 0.25), (3, 0.12)), 0.25,
+    )
+    out = silence(0.0)
+    mix(out, call, 0.0, 0.7)
+    for index, freq in enumerate((1174.7, 1568.0, 1760.0, 2349.3)):
+        mix(out, chime(freq), 0.12 + index * 0.13, 0.3)
+    return echo(lowpass(out, 6500), 0.17, 0.3, 2)
+
+
+def glow_parrot():
+    """Three warbling whistles and a trill."""
+    out = silence(0.0)
+    for start, low, high, length in ((0.0, 1500, 2500, 0.14), (0.17, 1800, 2900, 0.14), (0.36, 2600, 1700, 0.22)):
+        glide = lambda t, a=low, b=high, l=length: a + (b - a) * t / l
+        mix(out, voice(glide, swell(length, 0.015), length, ((1, 1.0), (2, 0.18)), 0.1), start)
+    trill = voice(
+        lambda t: 2100 + 420 * math.sin(2 * math.pi * 27 * t), swell(0.4, 0.03), 0.4, ((1, 1.0), (2, 0.12)), 0.1
+    )
+    mix(out, trill, 0.62, 0.8)
+    return lowpass(out, 7000)
+
+
+def fog_cat():
+    """A meow from far away, more breath than voice."""
+    seconds = 1.0
+    meow = voice(
+        lambda t: 430 + 330 * math.sin(math.pi * min(1.0, t / seconds) ** 0.8),
+        swell(seconds, 0.14), seconds, ((1, 0.8), (2, 0.6), (3, 0.35), (4, 0.15)), 2.2, 5,
+    )
+    return echo(lowpass(meow, 2600), 0.14, 0.45, 4)
+
+
+ANIMALS = {
+    "glow_panda": glow_panda,
+    "crystal_deer": crystal_deer,
+    "glow_parrot": glow_parrot,
+    "fog_cat": fog_cat,
+}
+# endregion
+
+# Prefix of the event, folder below sounds/, sounds, Bedrock: distance at which it fades out completely
+GROUPS = (
+    (EVENT_PREFIX, FOLDER, HORNS, BEDROCK_MAX_DISTANCE),
+    ("animal.", "animal", ANIMALS, 20.0),
+)
+
+
 def write_wav(path, samples):
     with wave.open(str(path), "wb") as out:
         out.setnchannels(1)
@@ -281,22 +374,23 @@ def main():
     java_events = {}
     bedrock_definitions = {}
     with tempfile.TemporaryDirectory() as tmp:
-        for name, build in HORNS.items():
-            samples = normalize(build())
-            wav = Path(tmp) / f"{name}.wav"
-            write_wav(wav, samples)
-            to_ogg(wav, JAVA_SOUNDS / FOLDER / f"{name}.ogg")
-            (BEDROCK_SOUNDS / FOLDER).mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(JAVA_SOUNDS / FOLDER / f"{name}.ogg", BEDROCK_SOUNDS / FOLDER / f"{name}.ogg")
-            java_events[f"{EVENT_PREFIX}{name}"] = {
-                "sounds": [{"name": f"cyberente:{FOLDER}/{name}"}],
-            }
-            bedrock_definitions[f"cyberente:{EVENT_PREFIX}{name}"] = {
-                "category": "neutral",
-                "max_distance": BEDROCK_MAX_DISTANCE,
-                "sounds": [{"name": f"sounds/{FOLDER}/{name}", "load_on_low_memory": True}],
-            }
-            print(f"{EVENT_PREFIX}{name}: {len(samples) / RATE:.2f} s")
+        for prefix, folder, sounds, distance in GROUPS:
+            for name, build in sounds.items():
+                samples = normalize(build())
+                wav = Path(tmp) / f"{name}.wav"
+                write_wav(wav, samples)
+                to_ogg(wav, JAVA_SOUNDS / folder / f"{name}.ogg")
+                (BEDROCK_SOUNDS / folder).mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(JAVA_SOUNDS / folder / f"{name}.ogg", BEDROCK_SOUNDS / folder / f"{name}.ogg")
+                java_events[f"{prefix}{name}"] = {
+                    "sounds": [{"name": f"cyberente:{folder}/{name}"}],
+                }
+                bedrock_definitions[f"cyberente:{prefix}{name}"] = {
+                    "category": "neutral",
+                    "max_distance": distance,
+                    "sounds": [{"name": f"sounds/{folder}/{name}", "load_on_low_memory": True}],
+                }
+                print(f"{prefix}{name}: {len(samples) / RATE:.2f} s")
     write_json(ROOT / "java" / "assets" / "cyberente" / "sounds.json", java_events)
     write_json(
         BEDROCK_SOUNDS / "sound_definitions.json",

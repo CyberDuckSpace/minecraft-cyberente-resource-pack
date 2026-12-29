@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Generates the skins of the NPCs in the stations: Luna (moon), Ares (Mars), Orion (pilot in the main station), Nova
-(shop), Vega (buys things) and a prisoner. All of them are drawn here, letter by letter.
+Generates the skins of the NPCs in the stations: Luna (moon), Ares (Mars), Gaia (earth), Silva (Verdania),
+Orion (pilot in the main station), Nova (shop), Vega (buys things) and a prisoner. All of them are drawn here, letter by letter.
 
 The plugin shows a mannequin with the skin ``cyberente:entity/npc/<id>``, but only to Java players with this pack.
 Everybody else, also Bedrock players, sees a figure of the game in colored clothes.
@@ -383,6 +383,129 @@ VEGA = {
     },
 }
 
+GAIA = {
+    "colors": {
+        "s": 0xF3CBAA, "S": 0xD9A584, "f": 0xE09A78, "m": 0xB9605A, "W": 0xFFFFFF, "i": 0x3E9A5A, "e": 0x8A4A24,
+        "h": 0xB5562A, "H": 0xD9783C, "k": 0x8A3D1E,
+        "y": 0xD9A93A, "Y": 0xF0C85A, "o": 0xB0832A, "O": 0x86621F,
+        "w": 0xF1EEE2, "n": 0x4E7F8F, "N": 0x3A6472, "D": 0x2B4A55, "r": 0x2F7A6A, "R": 0x215A4E, "g": 0xBFC6CC, "c": 0x7CE7FF,
+        "l": 0x5BBF5A,
+    },
+    "head": {
+        "front": ["hhHHhhhh", "hHhhhhhh", "hhssSshh", "hesssseh", "sWissiWs", "sfsSSsfs", "ssSmmSss", "SssssssS"],
+        "side": ["hhHHhhhh", "hhhHhhhh", "hhhhhhhh", "khhhhhss", "khhhSsss", "khhhSsss", "kkhhhsss", "kkhhhSSs"],
+        "back": ["hhhHHhhh", "hhHhhHhh", "hhhhhhhh", "khhhhhhk", "khhkkhhk", "khhkkhhk", "kkhhhhkk", "kkkhhkkk"],
+        "up": ["hhhHhhhh", "hhHhhhhh", "hHhhhkhh", "hHhhhkhh", "hHhhhkhh", "hhHhhkhh", "hhHhhhhh", "hhhHhhhh"],
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["yyYYyyyy", "yYYYYyyy", "ooooooOo", "h......h", "h......h", "........", "........", "........"],
+        "side": ["yyyYYyyy", "yyyYYyyy", "oooooooo", "hhhh....", "khhh....", "khhh....", ".hhh....", "..hl...."],
+        "back": ["yyyYYyyy", "yyyYYyyy", "oooooooo", "hhhhhhhh", "khhkkhhk", ".hhkkhh.", ".hh..hh.", ".ll..ll."],
+        "up": ["yyyYYyyy", "yyyYYyyy", "yyyYYyyy", "YYYYYYYY", "yyyYYyyy", "yyyYYyyy", "yyyYYyyy", "yyyYYyyy"],
+    },
+    "body": {
+        "front": rows("yywsswyy", "yyowwoyy", ("yyyooyyy", 7), "yyyooyyy", "oyyooyyo", "ooyooyoo"),
+        "side": rows("oyyo", ("yyyy", 9), "oyyo", "oooo"),
+        "back": rows("oyyyyyyo", ("yyyyyyyy", 9), "oyyyyyyo", "oooooooo"),
+        "up": ["yyyyyyyy"] * 4,
+        "down": ["nnnnnnnn"] * 4,
+    },
+    "jacket": {
+        "front": ["YY....YY", "oY....Yo", "...gg...", "........", "...gg...", ".lll....", ".l.lgg..", "........",
+                  "YYY..YYY", "yYy..yYy", "yyy..yyy", "OOO..OOO"],
+        "side": rows("YYYY", ("....", 7), "YYYY", ("yyyy", 2), "OOOO"),
+        "back": ["YYYYYYYY", "YoooooOY", "YooOOooY", ".YooooY.", "..YYYY..", "........", "........", "........",
+                 "YYYYYYYY", "yyyyyyyy", "yyyyyyyy", "OOOOOOOO"],
+        "up": ["YYYYYYYY", "Y......Y", "Y......Y", "YY....YY"],
+    },
+    "arm": {
+        "front": rows(("yYyy", 3), ("yyyy", 5), "oyyo", "OOOO", "ssss", "SssS"),
+        "outer": rows(("yyYy", 3), ("yyyy", 5), "oyyo", "OOOO", "ssss", "SSSS"),
+        "up": ["yYYy"] * 4,
+        "down": ["SSSS"] * 4,
+    },
+    "sleeve": {
+        "front": rows("YYYY", ("....", 5), "gggg", ("....", 1), "YYYY", ("....", 3)),
+        "outer": rows("YYYY", "....", ".ll.", "l..l", ".ll.", "....", "gggg", "....", "YYYY", ("....", 3)),
+    },
+    "leg": {
+        "front": rows(("nNnn", 6), "NNNN", ("rrRr", 4), "RRRR"),
+        "outer": rows(("nnNn", 6), "NNNN", ("rRrr", 4), "RRRR"),
+        "inner": rows(("nnnn", 6), "NNNN", ("rrrr", 4), "RRRR"),
+        "up": ["nnnn"] * 4,
+        "down": ["DDDD"] * 4,
+    },
+    "trousers": {
+        "front": rows(("....", 6), "wwww", ("....", 4), "RRRR"),
+        "outer": rows(("....", 6), "wwww", ("....", 4), "RRRR"),
+        "down": ["DDDD"] * 4,
+    },
+}
+
+SILVA = {
+    "colors": {
+        "s": 0x8E5B3C, "S": 0x6F442B, "f": 0xA06A48, "m": 0x6A2F33, "W": 0xF4FFF6, "i": 0x35D39A, "e": 0x1D1512,
+        "h": 0x23202B, "H": 0x3B3648, "k": 0x15131B,
+        "v": 0x1F6E5A, "V": 0x2F9176, "u": 0x15503F, "U": 0x0E382C,
+        "b": 0x6B4A2F, "B": 0x8A6442, "D": 0x452D1B, "t": 0xC8B68A, "T": 0xA4926A,
+        "c": 0x5DFFB0, "a": 0xB9FFE0, "A": 0x9C7BFF, "g": 0xB7C2BC,
+    },
+    "head": {
+        "front": ["hhhhhhhh", "hhhhhHhh", "hsssssSh", "seessees", "sWissiWs", "sfsSSsfs", "sssmmsss", "SsssssSS"],
+        "side": ["hhhhhhhh", "hhhHhhhh", "hhhhhhhs", "khhhhsss", "khhhSsss", "kkhhSsss", "kkhhssss", "kkkhSSSs"],
+        "back": ["hhhhhhhh", "hhHhhHhh", "hhhhhhhh", "khhhhhhk", "khhhhhhk", "kkhhhhkk", "kkkhhkkk", "SSkhhkSS"],
+        "up": ["hhhhhhhh"] * 8,
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["bbBBbbbb", "DDDDDDDD", "BbbbbbbB", "h......h", "h......h", "........", "........", "........"],
+        "side": ["bbbBBbbb", "DDcaDDDD", "BbacbbbB", "hhAh....", ".hhh....", ".hhh....", "..h.....", "..h....."],
+        "back": ["bbbBBbbb", "DDDDDDDD", "BbbbbbbB", "..hHHh..", "..hHHh..", "...HH...", "...hh...", "...cc..."],
+        "up": ["BbbbbbbB", "bbBBBBbb", "bBbbbbBb", "bBbDDbBb", "bBbDDbBb", "bBbbbbBb", "bbBBBBbb", "BbbbbbbB"],
+    },
+    "body": {
+        "front": rows("vvtsstvv", "vVttttVv", "vVvttvVv", "vvvuuvvv", "vvvuuvvv", "vvvuuvvv", "vvvuuvvv", "uvvuuvvu",
+                      "bbbbbbbb", "vvvuuvvv", "vvvuuvvv", "uvvuuvvu"),
+        "side": rows("uvvu", ("vvvv", 6), "uvvu", "bbbb", ("vvvv", 2), "uvvu"),
+        "back": rows("uvvvvvvu", ("vvvVVvvv", 6), "uvvvvvvu", "bbbbbbbb", ("vvvvvvvv", 2), "uvvvvvvu"),
+        "up": ["vvvvvvvv"] * 4,
+        "down": ["DDDDDDDD"] * 4,
+    },
+    "jacket": {
+        "front": ["VV....VV", "bV....VV", "bb......", ".bb..ac.", "..bb.cA.", "...bb...", "....bb..", ".....bb.",
+                  "DDDggDDD", "BB.....b", "Bb....BB", "......Bb"],
+        "side": rows("VVVV", ("....", 7), "DDDD", ("....", 3)),
+        "back": ["VVVVVVVV", "uVVVVVVb", "uu.VV.bb", ".u...bb.", "....bb..", "...bb...", "..bb....", ".bb.....",
+                 "DDDDDDDD", "vvv..vvv", "vvv..vvv", "UUU..UUU"],
+        "up": ["VVVVVVVV", "V......V", "V......V", "VV....VV"],
+    },
+    "arm": {
+        "front": rows(("vVvv", 3), ("vvvv", 2), "uvvu", ("tTtt", 3), "bbbb", ("ssss", 1), "SssS"),
+        "outer": rows(("vvVv", 3), ("vvvv", 2), "uvvu", ("ttTt", 3), "bbbb", ("ssss", 1), "SSSS"),
+        "up": ["vVVv"] * 4,
+        "down": ["SSSS"] * 4,
+    },
+    "sleeve": {
+        "front": rows("VVVV", ("....", 4), "UUUU", ("....", 3), "DBBD", ("....", 2)),
+        "outer": rows("VVVV", "....", ".cc.", "caac", ".cc.", "UUUU", ("....", 3), "DBBD", ("....", 2)),
+        "inner": rows("VVVV", ("....", 4), "UUUU", ("....", 3), "DBBD", ("....", 2)),
+        "back": rows("VVVV", ("....", 4), "UUUU", ("....", 3), "DBBD", ("....", 2)),
+    },
+    "leg": {
+        "front": rows(("tTtt", 6), "TTTT", ("bbBb", 4), "DDDD"),
+        "outer": rows(("ttTt", 6), "TTTT", ("bBbb", 4), "DDDD"),
+        "inner": rows(("tttt", 6), "TTTT", ("bbbb", 4), "DDDD"),
+        "up": ["tttt"] * 4,
+        "down": ["DDDD"] * 4,
+    },
+    "trousers": {
+        "front": rows(("....", 3), ".uu.", ".uu.", ("....", 1), "DDDD", ("....", 3), "DDDD", "...."),
+        "outer": rows(("....", 1), "bbbb", "bgBb", "bBBb", "bbbb", ("....", 1), "DDDD", ("....", 3), "DDDD", "...."),
+        "inner": rows(("....", 6), "DDDD", ("....", 3), "DDDD", "...."),
+    },
+}
+
 PRISONER = {
     "colors": {
         "s": 0xE9C7AE, "S": 0xC79C83, "z": 0xB08A7C, "m": 0x9C6157, "W": 0xF1EFEA, "i": 0x5B6B4A, "e": 0x4A3527,
@@ -445,7 +568,16 @@ PRISONER = {
     },
 }
 
-NPCS = {"luna": LUNA, "ares": ARES, "orion": ORION, "nova": NOVA, "vega": VEGA, "prisoner": PRISONER}
+NPCS = {
+    "luna": LUNA,
+    "ares": ARES,
+    "gaia": GAIA,
+    "silva": SILVA,
+    "orion": ORION,
+    "nova": NOVA,
+    "vega": VEGA,
+    "prisoner": PRISONER,
+}
 
 # What a character calls a part, for both layers
 NAMES = {
