@@ -528,14 +528,14 @@ def outlined(icon: list) -> list:
     return result
 
 
-def icon(quads) -> list:
-    """The ship from the front and above in 32×32, as large as it fits."""
+def icon(quads, scale=None) -> list:
+    """The ship from the front and above in 32×32, as large as it fits, or with so many of 256 pixels for a block."""
     # Glass would show the empty background of the slot
     solid = [(points, uvs, [[(*px[:3], 255) if px[3] else px for px in row] for row in image]) for points, uvs, image in quads]
     points = [point for quad in solid for point in quad[0]]
     middle = [(min(c) + max(c)) / 2 for c in zip(*points)]
     span = max(max(c) - min(c) for c in zip(*points))
-    return outlined(shrink(render(solid, 256, 256, 244 / span, yaw=140, pitch=32, center=middle), 8))
+    return outlined(shrink(render(solid, 256, 256, scale or 244 / span, yaw=140, pitch=32, center=middle), 8))
 
 
 def write_icon(name: str, picture: list) -> None:

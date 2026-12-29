@@ -2399,6 +2399,48 @@
                 "bedrock_options": {
                     "allow_offhand": false
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:heavy_cargo_box_small",
+                "model": "cyberente:heavy_cargo_box_small",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:heavy_cargo_box_large",
+                "model": "cyberente:heavy_cargo_box_large",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:cargo_box_small",
+                "model": "minecraft:barrel",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:cargo_box_small"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:cargo_box_large",
+                "model": "minecraft:barrel",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:cargo_box_large"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
             }
         ],
         "minecraft:flow_banner_pattern": [
