@@ -1,7 +1,7 @@
 {
     "format_version": 2,
     "header": {
-        "description": "§3Cyber§bEnte §a- §bFormulare im eigenen Aussehen (Versuch)",
+        "description": "§3Cyber§bEnte §a- §bFormulare im eigenen Aussehen",
         "name": "CyberEnte-Forms",
         "uuid": "5cbbdf4d-7102-47d2-a0fb-6dd63d858875",
         "version": [4, 2, 0],
@@ -9,7 +9,7 @@
     },
     "modules": [
         {
-            "description": "§3Cyber§bEnte §a- §bFormulare im eigenen Aussehen (Versuch)",
+            "description": "§3Cyber§bEnte §a- §bFormulare im eigenen Aussehen",
             "type": "resources",
             "uuid": "1c600825-5884-4328-9892-7b242a065bc3",
             "version": [4, 2, 0]

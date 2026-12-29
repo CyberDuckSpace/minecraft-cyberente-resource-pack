@@ -3,7 +3,7 @@
 ## Ordner
 
 - 📁 **`bedrock/`** – Texturenpack für **Minecraft Bedrock Edition**
-- 📁 **`bedrock-forms/`** – eigenes kleines Bedrock-Pack für das Aussehen der Formulare ([Versuch](#-formulare-auf-bedrock-versuch))
+- 📁 **`bedrock-forms/`** – eigenes kleines Bedrock-Pack für das Aussehen der Formulare ([aus, bis man es einschaltet](#-formulare-auf-bedrock-versuch))
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
@@ -114,12 +114,14 @@ Geyser-Erweiterung von CyberEnte-Space und eingeschaltetem `bedrock_cars`; ohne 
 ### 🧪 Formulare auf Bedrock (Versuch)
 
 `pnpm run generate:bedrock-forms` (`scripts/generate_bedrock_forms.py`) erzeugt `bedrock-forms/`: Formulare dunkel mit Türkis. Es ist ein
-eigenes Pack und noch in keinem Release, damit sich ohne Zutun für niemanden etwas ändert.
+eigenes Pack im Release, `CyberEnte-ResourcePack-BedrockForms.mcpack`. So ändert sich nichts, solange es niemand einschaltet, auch falls ein
+Bedrock-Update es unbrauchbar macht.
 
 - **Erkennen:** Nur Formulare mit `§o§l§k§l§o` am Ende des Titels sehen so aus. Das Zeichen ist unsichtbar. Alle anderen (andere Plugins,
   das Spiel selbst) zeigt das Pack wie immer: Es ergänzt `server_form.json` mit `modifications` und ersetzt nichts.
-- **Zwei Schalter:** Das Pack muss in Geysers Ordner `packs/` liegen, und Core muss das Zeichen anhängen. Fehlt eines, bleibt alles wie heute.
-- **Ausprobieren:** `(cd bedrock-forms && zip -r ../CyberEnte-Forms-Bedrock.mcpack .)`, nach `Geyser-Spigot/packs/` legen, neu starten.
+- **Ein- und ausschalten:** [Anleitung in Core](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/bedrock.md). Core installiert das Pack
+  in den eigenen Ordner, gibt es Geyser nur bei eingeschaltetem `bedrock_forms` und hängt nur dann das Zeichen an.
+- **Name, UUID und Zeichen** kennt auch Core (`BedrockPacks`, `BedrockForms`, `ResourcePackTarget`), nur zusammen ändern.
 - **Eingabefelder** und Schieber behalten das Aussehen von Minecraft, nur Fenster, Titel und Absenden sind neu.
 - **Haltbarkeit:** Microsoft [beschreibt JSON UI](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/jsonuireference/examples/jsonuilist)
   weiter und nennt kein Ende. Das [Bedrock Wiki](https://wiki.bedrock.dev/json-ui/json-ui-intro) rechnet damit, dass Ore UI es in den nächsten Jahren ablöst und

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Erzeugt das eigene Aussehen für Formulare auf Bedrock (Versuch, eigenes Pack ``bedrock-forms/``).
+Erzeugt das eigene Aussehen für Formulare auf Bedrock (eigenes Pack ``bedrock-forms/``).
 
 Formulare mit dem Zeichen ``MARKER`` im Titel sehen dunkel mit Türkis aus, alle anderen wie immer. Das Zeichen besteht nur
 aus Schriftarten ohne Text dahinter, man sieht es also nicht. Es muss zu dem von Core passen.
