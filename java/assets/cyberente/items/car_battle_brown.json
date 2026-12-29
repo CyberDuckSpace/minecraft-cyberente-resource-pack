@@ -1,0 +1,91 @@
+{
+    "model": {
+        "type": "minecraft:composite",
+        "models": [
+            {
+                "type": "minecraft:model",
+                "model": "cyberente:item/car/car_battle_brown"
+            },
+            {
+                "type": "minecraft:range_dispatch",
+                "property": "minecraft:custom_model_data",
+                "entries": [
+                    {
+                        "threshold": 0.025,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_1"
+                        }
+                    },
+                    {
+                        "threshold": 0.075,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_2"
+                        }
+                    },
+                    {
+                        "threshold": 0.15,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_3"
+                        }
+                    },
+                    {
+                        "threshold": 0.245,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_4"
+                        }
+                    },
+                    {
+                        "threshold": 0.36,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_5"
+                        }
+                    },
+                    {
+                        "threshold": 0.5,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_6"
+                        }
+                    },
+                    {
+                        "threshold": 0.64,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_7"
+                        }
+                    },
+                    {
+                        "threshold": 0.785,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_8"
+                        }
+                    },
+                    {
+                        "threshold": 0.905,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_9"
+                        }
+                    },
+                    {
+                        "threshold": 0.975,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/car/car_battle_mouth_10"
+                        }
+                    }
+                ],
+                "fallback": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_battle_mouth_0"
+                }
+            }
+        ]
+    }
+}

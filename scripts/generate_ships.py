@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generates the four spaceships of the plugin (``ship_scout``, ``ship_rescue``, ``ship_freighter``, ``ship_fighter``) in the
-12 colors of the cars, and the UFO of ``generate_ufo.py`` in the same colors. The shapes are in ``ship_design.py``.
+16 colors of the cars, and the UFO of ``generate_ufo.py`` in the same colors. The shapes are in ``ship_design.py``.
 
 Java players with the pack see an item display (transform ``FIXED``) with the item model ``cyberente:<ship>_<color>``.
 Bedrock has no display entities: an invisible armor stand wears the same item (base item ``minecraft:paper``), Geyser
@@ -57,6 +57,10 @@ COLORS = {
     "white": (0xCF, 0xD5, 0xD6),
     "gray": (0x4A, 0x4E, 0x54),
     "cyan": (0x15, 0x77, 0x88),
+    "brown": (0x60, 0x3B, 0x1F),
+    "light_gray": (0x7D, 0x7D, 0x73),
+    "lime": (0x5E, 0xA8, 0x18),
+    "magenta": (0xA9, 0x30, 0x9F),
 }
 
 # ---------------------------------------------------------------- Textures

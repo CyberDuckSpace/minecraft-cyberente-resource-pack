@@ -39,7 +39,7 @@ einfarbiger Hintergrund wird vom Rand aus entfernt. Daraus entstehen:
 
 ### 🚗 Autos und Boote
 
-Zehn Modelle in je 12 Farben: klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto, Rennboot, Motorboot
+Zehn Modelle in je 16 Farben, eine je Farbstoff: klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto, Rennboot, Motorboot
 und Fischerboot. Grundform und Sitze stehen in `scripts/car_models.json`, einer Kopie von `src/main/resources/storage/vehicle-models.json` aus CyberEnte-Space.
 `pnpm run generate:car` macht daraus die Modelle für Java und Bedrock, Texturen, Icons und Geyser-Mappings:
 
@@ -120,7 +120,7 @@ Vorschau von vorn, oben und unten: `python3 -I scripts/generate_ufo.py vorschau.
 
 ### 🚀 Raumschiffe
 
-`pnpm run generate:ships` (`scripts/generate_ships.py`) erzeugt Späher, Rettungsschiff, Frachter und Jäger in den zwölf
+`pnpm run generate:ships` (`scripts/generate_ships.py`) erzeugt Späher, Rettungsschiff, Frachter und Jäger in den 16
 Farben der Autos, dazu die Farben des UFOs (danach `pnpm format`; nach `generate:ufo` immer auch `generate:ships`):
 
 ![Die vier Raumschiffe von vorne, hinten und der Seite](../images/ships.png)
