@@ -1,0 +1,19 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:cow_suit",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/cow_suit"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:block/white_concrete"
+        }
+    }
+}
