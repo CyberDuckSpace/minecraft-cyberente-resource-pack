@@ -1,0 +1,28 @@
+{
+    "parent": "minecraft:item/handheld",
+    "textures": {
+        "layer0": "cyberente:item/laser_rifle"
+    },
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [0, -90, 55],
+            "translation": [0, 2.22, -3.08],
+            "scale": [1.275, 1.275, 1.275]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [0, 90, -55],
+            "translation": [0, 2.22, -3.08],
+            "scale": [1.275, 1.275, 1.275]
+        },
+        "firstperson_righthand": {
+            "rotation": [0, -90, 25],
+            "translation": [1.13, 3.4, -2.06],
+            "scale": [1.02, 1.02, 1.02]
+        },
+        "firstperson_lefthand": {
+            "rotation": [0, 90, -25],
+            "translation": [1.13, 3.4, -2.06],
+            "scale": [1.02, 1.02, 1.02]
+        }
+    }
+}

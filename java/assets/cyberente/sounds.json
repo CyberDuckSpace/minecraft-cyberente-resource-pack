@@ -68,5 +68,12 @@
                 "name": "cyberente:animal/fog_cat"
             }
         ]
+    },
+    "gun.laser_rifle": {
+        "sounds": [
+            {
+                "name": "cyberente:gun/laser_rifle"
+            }
+        ]
     }
 }

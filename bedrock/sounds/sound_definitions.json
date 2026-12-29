@@ -100,6 +100,16 @@
                     "load_on_low_memory": true
                 }
             ]
+        },
+        "cyberente:gun.laser_rifle": {
+            "category": "neutral",
+            "max_distance": 32.0,
+            "sounds": [
+                {
+                    "name": "sounds/gun/laser_rifle",
+                    "load_on_low_memory": true
+                }
+            ]
         }
     }
 }
