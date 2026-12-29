@@ -8,6 +8,6 @@ Pack betrifft.
   das Pack nur bei neuer Version neu.
 - **Version gleich** in `package.json` und `bedrock/manifest.json` (`header` und alle `modules`).
 - **Kopplung mit dem Plugin:** Item-Models, Glyphen, Sounds und Geyser-Mappings nutzt das Plugin; Namen nur ändern,
-  wenn das Plugin mitzieht. `scripts/car_models.json` ist eine Kopie von `car-models.json` aus dem Plugin.
+  wenn das Plugin mitzieht. `scripts/car_models.json` ist eine Kopie von `vehicle-models.json` aus Space.
 - **Java und Bedrock** immer beide bedenken (`java/`, `bedrock/`, `geysermc/`).
 - **Prüfen vor dem Commit:** `pnpm install`, `pnpm run format:check`, `pnpm test`.
