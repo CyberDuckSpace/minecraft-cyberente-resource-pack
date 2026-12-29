@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "cyberente:item/ship/plane_combat_yellow_icon"
+    }
+}

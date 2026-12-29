@@ -1,0 +1,12 @@
+{
+    "model": {
+        "type": "minecraft:model",
+        "model": "cyberente:item/ship/plane_cargo",
+        "tints": [
+            {
+                "type": "minecraft:constant",
+                "value": 8202435
+            }
+        ]
+    }
+}

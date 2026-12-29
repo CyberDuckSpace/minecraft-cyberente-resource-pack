@@ -87,8 +87,12 @@ ENGINES = {
 
 
 def engine(ship: str, length: float) -> list:
-    """A nozzle with a ring around it and a glow inside."""
-    x, y, z, radius, glow, _ = astuple(ENGINES[ship])
+    return nozzle(ENGINES[ship], length)
+
+
+def nozzle(of: Engine, length: float) -> list:
+    """The end of an engine: a tube with a ring around it and a glow inside."""
+    x, y, z, radius, glow, _ = astuple(of)
     middle = z + length / 2
     return (
         tube("dark", x, y, middle, radius, length)
