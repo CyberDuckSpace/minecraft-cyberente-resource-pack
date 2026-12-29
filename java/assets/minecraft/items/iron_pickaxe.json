@@ -6,8 +6,21 @@
             {
                 "when": "cyberente:mining_drill",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/mining_drill"
+                    "type": "minecraft:select",
+                    "property": "minecraft:display_context",
+                    "cases": [
+                        {
+                            "when": "gui",
+                            "model": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/mining_drill"
+                            }
+                        }
+                    ],
+                    "fallback": {
+                        "type": "minecraft:model",
+                        "model": "cyberente:item/mining_drill_held"
+                    }
                 }
             }
         ],

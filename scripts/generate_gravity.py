@@ -3,6 +3,8 @@
 Generates the gravity laser, the heavy objects it moves (container, engine and satellite), the laser gun, the heavy
 laser rifle and the mining tools.
 
+In the hand of Java players the devices are models (device_design.py), in the inventory and on Bedrock they are pictures.
+
 All devices are breeze rods with their name, like ``cyberente:gravity_laser``, in ``custom_model_data``; without the pack
 players see the rod. Only the drill has the item model of an iron pickaxe, so without the pack it looks like one.
 Java players see the objects as item displays (transform ``FIXED``, one block is 16 pixels, the ground is at pixel 0).
@@ -17,8 +19,8 @@ Preview of the finished files: ``python3 -I scripts/generate_gravity.py --previe
 """
 
 import json
-import math
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,6 +29,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import generate_ships as ships  # noqa: E402
 from car_render import cuboid, render, shrink  # noqa: E402
 from generate_ufo import mix, noise, r, shade, write_json, write_png  # noqa: E402
+from device_design import DEVICES  # noqa: E402
 from ship_design import both, box, tube  # noqa: E402
 
 LASER = "gravity_laser"
@@ -188,42 +191,61 @@ def java_object(name: str, parts, atlas, paint=pixel) -> None:
     write_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png", atlas.image(paint=paint))
 
 
-# How the game holds a tool: turn around z, place and size, see minecraft:item/handheld
-HELD = {"thirdperson": (55, (0, 4, 0.5), 0.85), "firstperson": (25, (1.13, 3.2, 1.13), 0.68)}
+# Devices are drawn twice as large as they are held, see device_design.py
+DEVICE_SCALE = 0.5
 
-# Pixels of a tool of 16×16 from its middle: there the hand is
-HAND = (-4.5, -4.5)
+# Models only reach 1.5 blocks from their middle, the rifle is longer in front of the hand: all devices are this far behind it
+DEVICE_BACK = 0.3
 
-# The rifle is that much larger, and the hand is at its grip: in pixels of 16 from the middle, too
-RIFLE_SCALE = 1.5
-RIFLE_GRIP = (-0.25, -4.5)
+# In pixels, where the game holds minecraft:item/handheld. In third person +Y is forward and +Z up along the arm, which
+# is lifted a bit; in first person -Z is forward. The game mirrors all of it for the left hand.
+DEVICE_DISPLAY = {
+    "thirdperson_righthand": {"rotation": [72, 0, 0], "translation": [0, 0.72, 0.77], "scale": [0.45] * 3},
+    "firstperson_righthand": {"rotation": [2, 4, 0], "translation": [0.96, 0.68, -1.4], "scale": [DEVICE_SCALE] * 3},
+    "ground": {"translation": [0, 2, 0], "scale": [0.35] * 3},
+    # Seen from the left side in an item frame
+    "fixed": {"rotation": [0, 90, 0], "scale": [DEVICE_SCALE] * 3},
+    "head": {"translation": [0, 13, 7], "scale": [DEVICE_SCALE] * 3},
+}
 
 
-def rifle_display() -> dict:
-    """Larger than other tools, but the grip stays in the hand."""
-    display = {}
-    for view, (turn, place, scale) in HELD.items():
-        size = scale * RIFLE_SCALE
-        x, y = (scale * hand - size * grip for hand, grip in zip(HAND, RIFLE_GRIP))
-        cos, sin = math.cos(math.radians(turn)), math.sin(math.radians(turn))
-        # Turned around z, then a quarter around y: x becomes z
-        moved = [place[0], place[1] + x * sin + y * cos, place[2] + x * cos - y * sin]
-        for hand, side in (("right", 1), ("left", -1)):
-            display[f"{view}_{hand}hand"] = {
-                "rotation": [0, -90 * side, turn * side],
-                "translation": [round(value, 2) for value in moved],
-                "scale": [round(size, 3)] * 3,
-            }
-    return display
+def held(name: str) -> str:
+    """The model in the hand; the one with the plain name is the picture in the inventory."""
+    return f"{name}_held"
+
+
+def java_device(name: str) -> None:
+    parts = [replace(part, center=(*part.center[:2], part.center[2] - DEVICE_BACK)) for part in DEVICES[name]]
+    atlas = ships.Atlas(parts)
+    write_json(
+        ROOT / f"java/assets/cyberente/models/item/{held(name)}.json",
+        {
+            "textures": {"ship": f"cyberente:item/{held(name)}", "particle": "#ship"},
+            "elements": [ships.java_element(part, atlas, 16, 8) for part in parts],
+            "display": DEVICE_DISPLAY,
+        },
+    )
+    write_png(ROOT / f"java/assets/cyberente/textures/item/{held(name)}.png", atlas.image(paint=pixel))
+    print(f"{held(name)}: {len(parts)} parts, texture {atlas.size}")
+
+
+def device_model(name: str) -> dict:
+    return {
+        "type": "minecraft:select",
+        "property": "minecraft:display_context",
+        "cases": [{"when": "gui", "model": {"type": "minecraft:model", "model": f"cyberente:item/{name}"}}],
+        "fallback": {"type": "minecraft:model", "model": f"cyberente:item/{held(name)}"},
+    }
 
 
 def java_tools() -> None:
     """The items whose custom model data names a device; all others stay as they are."""
     for name in TOOLS:
-        model = {"parent": "minecraft:item/handheld", "textures": {"layer0": f"cyberente:item/{name}"}}
-        if name == RIFLE:
-            model["display"] = rifle_display()
-        write_json(ROOT / f"java/assets/cyberente/models/item/{name}.json", model)
+        java_device(name)
+        write_json(
+            ROOT / f"java/assets/cyberente/models/item/{name}.json",
+            {"parent": "minecraft:item/generated", "textures": {"layer0": f"cyberente:item/{name}"}},
+        )
     for item in dict.fromkeys([LASER_ITEM, *LOOKS.values()]):
         plain = item.removeprefix("minecraft:")
         write_json(
@@ -235,7 +257,7 @@ def java_tools() -> None:
                     "cases": [
                         {
                             "when": f"cyberente:{name}",
-                            "model": {"type": "minecraft:model", "model": f"cyberente:item/{name}"},
+                            "model": device_model(name),
                         }
                         for name in TOOLS
                         if LOOKS.get(name, LASER_ITEM) == item
@@ -538,14 +560,15 @@ def tool_icons() -> None:
 # ---------------------------------------------------------------- Preview of the finished files
 
 
-def java_quads(name: str) -> list:
+def java_quads(name: str, ground: float = 0) -> list:
+    """:param ground: the height in the model that is y = 0, in pixels"""
     from car_render import read_png
 
     model = ships.read(f"java/assets/cyberente/models/item/{name}.json")
     image = read_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png")
 
     def blocks(point) -> tuple:
-        return ((point[0] - 8) / 16, point[1] / 16, (point[2] - 8) / 16)
+        return ((point[0] - 8) / 16, (point[1] - ground) / 16, (point[2] - 8) / 16)
 
     quads = []
     for element in model["elements"]:
@@ -555,6 +578,21 @@ def java_quads(name: str) -> list:
             blocks(element["from"]), blocks(element["to"]), faces, blocks(turn["origin"]), "xyz".index(turn["axis"]), turn["angle"]
         )
     return quads
+
+
+def held_rows(width: int, flat) -> list:
+    """The devices from the side, from the front and from behind. Only Java holds models."""
+    rows = []
+    for name in TOOLS:
+        quads = java_quads(held(name), 8)
+        scale = 300 if name == RIFLE else 380
+        views = [
+            shrink(render(quads, 2 * width, 480, scale, yaw=yaw, pitch=pitch, center=(0, 0.2, 0)), 2)
+            for yaw, pitch in ((90, 6), (145, 24), (-40, 28))
+        ]
+        for lines in zip(*views):
+            rows.append([flat(px) for view in lines for px in view])
+    return rows
 
 
 def preview(path: Path, quads_of) -> None:
@@ -573,13 +611,8 @@ def preview(path: Path, quads_of) -> None:
         ]
         for lines in zip(*views):
             rows.append([flat(px) for view in lines for px in view])
-    # All pixels are equally large, the smaller devices stand at the bottom
-    height = max(map(len, TOOLS.values()))
-    size = min(14, len(rows[0]) // sum(len(icon[0]) for icon in TOOLS.values()))
-    devices = [["." * len(icon[0])] * (height - len(icon)) + icon for icon in TOOLS.values()]
-    for lines in zip(*devices):
-        pixels = [flat(LASER_COLORS[c]) for line in lines for c in line for _ in range(size)]
-        rows += [pixels + [flat((0, 0, 0, 0))] * (len(rows[0]) - len(pixels))] * size
+    if quads_of is java_quads:
+        rows += held_rows(len(rows[0]) // 3, flat)
     write_png(path, rows)
 
 

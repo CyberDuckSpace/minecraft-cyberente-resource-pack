@@ -213,7 +213,7 @@ als Netherstern. Ihre Bauteile stehen in `scripts/plane_design.py`, die einfache
 Spieler ohne Pack sehen. Java-Spieler sehen die Objekte als Item-Display (16 Pixel = 1 Block, der Boden ist Pixel 0), für
 Bedrock-Spieler trägt sie ein unsichtbarer Rüstungsständer. Texturen und Bauteile kommen zum Teil aus `generate_ships.py`.
 
-![Container, Triebwerk und Satellit von vorne, hinten und der Seite, darunter Laser, Laser Gun und Lasergewehr](../images/gravity.png)
+![Container, Triebwerk und Satellit von vorne, hinten und der Seite, darunter die Geräte in der Hand](../images/gravity.png)
 
 `python3 -I scripts/generate_gravity.py --preview images/gravity.png` zeichnet das Bild neu, `--preview-bedrock <Datei>` dasselbe aus den
 Dateien für Bedrock.
@@ -221,7 +221,8 @@ Dateien für Bedrock.
 Gravitationslaser, Laser Gun, Lasergewehr, Bohrer und Mining-Laser sind Böenruten (`minecraft:breeze_rod`) mit `cyberente:gravity_laser`, `cyberente:laser_gun`, `cyberente:laser_rifle`,
 `cyberente:mining_drill` oder `cyberente:mining_laser` in `custom_model_data`; ohne Pack sieht man die Rute. Nur der Bohrer hat das Item-Modell der Eisenspitzhacke
 und sieht ohne Pack so aus, darum überschreibt das Pack auch `items/iron_pickaxe.json`. Ein neues Gerät ist ein Eintrag in `TOOLS`.
-Das Bild des Gewehrs hat 32×32 Pixel, in der Hand ist es auf Java anderthalbmal so groß wie die anderen. Seinen Schuss `cyberente:gun.laser_rifle` macht `generate:sounds`.
+In der Hand, am Boden und im Rahmen sind sie auf Java 3D-Modelle (`<gerät>_held`, Formen in `scripts/device_design.py`, Haltung in `DEVICE_DISPLAY`), im Inventar und auf Bedrock Bilder.
+Das Bild des Gewehrs hat 32×32 Pixel. Seinen Schuss `cyberente:gun.laser_rifle` macht `generate:sounds`.
 
 ### 🧰 Frachtboxen
 

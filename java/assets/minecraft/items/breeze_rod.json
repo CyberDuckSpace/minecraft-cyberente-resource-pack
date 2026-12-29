@@ -6,29 +6,81 @@
             {
                 "when": "cyberente:gravity_laser",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/gravity_laser"
+                    "type": "minecraft:select",
+                    "property": "minecraft:display_context",
+                    "cases": [
+                        {
+                            "when": "gui",
+                            "model": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/gravity_laser"
+                            }
+                        }
+                    ],
+                    "fallback": {
+                        "type": "minecraft:model",
+                        "model": "cyberente:item/gravity_laser_held"
+                    }
                 }
             },
             {
                 "when": "cyberente:laser_gun",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/laser_gun"
+                    "type": "minecraft:select",
+                    "property": "minecraft:display_context",
+                    "cases": [
+                        {
+                            "when": "gui",
+                            "model": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/laser_gun"
+                            }
+                        }
+                    ],
+                    "fallback": {
+                        "type": "minecraft:model",
+                        "model": "cyberente:item/laser_gun_held"
+                    }
                 }
             },
             {
                 "when": "cyberente:laser_rifle",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/laser_rifle"
+                    "type": "minecraft:select",
+                    "property": "minecraft:display_context",
+                    "cases": [
+                        {
+                            "when": "gui",
+                            "model": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/laser_rifle"
+                            }
+                        }
+                    ],
+                    "fallback": {
+                        "type": "minecraft:model",
+                        "model": "cyberente:item/laser_rifle_held"
+                    }
                 }
             },
             {
                 "when": "cyberente:mining_laser",
                 "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/mining_laser"
+                    "type": "minecraft:select",
+                    "property": "minecraft:display_context",
+                    "cases": [
+                        {
+                            "when": "gui",
+                            "model": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/mining_laser"
+                            }
+                        }
+                    ],
+                    "fallback": {
+                        "type": "minecraft:model",
+                        "model": "cyberente:item/mining_laser_held"
+                    }
                 }
             }
         ],
