@@ -6,7 +6,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente-resource-pack/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/actions)
 [![Lizenz](https://img.shields.io/github/license/keksgauner/minecraft-cyberente-resource-pack?label=Lizenz&style=for-the-badge)](LICENSE)
 
-![Die sieben Autos, das Kampfauto auch beim Zubeißen, und die drei Boote](images/cars.png)
+![Die acht Autos, das Kampfauto auch beim Zubeißen, und die drei Boote](images/cars.png)
 
 ## 📥 Installation
 

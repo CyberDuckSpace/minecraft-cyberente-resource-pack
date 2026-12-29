@@ -39,7 +39,7 @@ einfarbiger Hintergrund wird vom Rand aus entfernt. Daraus entstehen:
 
 ### 🚗 Autos und Boote
 
-Zehn Modelle in je 16 Farben, eine je Farbstoff: klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto, Rennboot, Motorboot
+Elf Modelle in je 16 Farben, eine je Farbstoff: klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto, Panzerwagen, Rennboot, Motorboot
 und Fischerboot. Grundform und Sitze stehen in `scripts/car_models.json`, einer Kopie von `src/main/resources/storage/vehicle-models.json` aus CyberEnte-Space.
 `pnpm run generate:car` macht daraus die Modelle für Java und Bedrock, Texturen, Icons und Geyser-Mappings:
 
@@ -155,7 +155,7 @@ Dateien für Bedrock.
 Der Laser und die Laser Gun sind Böenruten (`minecraft:breeze_rod`) mit `cyberente:gravity_laser` oder `cyberente:laser_gun` in
 `custom_model_data`; ohne Pack sieht man die Rute.
 
-### 🚀 Rakete des Jägers
+### 🚀 Rakete von Jäger und Panzerwagen
 
 `pnpm run generate:rocket` (`scripts/generate_rocket.py`) erzeugt `cyberente:ship_rocket`: die Munition im Inventar und die Rakete im
 Flug. Java-Spieler sehen sie als Item-Display (16 Pixel = 1 Block, die Mitte der Rakete ist die Mitte des Items), für Bedrock-Spieler
@@ -169,6 +169,25 @@ Dateien für Bedrock.
 
 Die Munition ist Papier mit dem Aussehen `minecraft:firework_rocket` und `cyberente:ship_rocket` in `custom_model_data`; ohne Pack sieht
 man eine Feuerwerksrakete.
+
+### ⚔️ Kampf-Sachen
+
+`pnpm run generate:combat` (`scripts/generate_combat.py`) erzeugt Energieklinge, Energieschild, Weltraum-Ration und Med-Kit. Es sind normale
+Items mit `cyberente:<name>` in `custom_model_data`, ohne Pack sieht man diese:
+
+| Name            | Item                     |
+| --------------- | ------------------------ |
+| `energy_blade`  | `minecraft:iron_sword`   |
+| `energy_shield` | `minecraft:shield`       |
+| `space_ration`  | `minecraft:cooked_beef`  |
+| `med_kit`       | `minecraft:golden_apple` |
+
+Den Schild zeichnet Java in 3D, er bewegt sich beim Blocken wie der normale. Bedrock zeigt alle vier als flaches Bild. Alle anderen
+Schwerter, Schilde, Steaks und goldenen Äpfel sehen aus wie immer.
+
+![Die vier Bilder, darunter der Schild von vorne und hinten](../images/combat.png)
+
+`python3 -I scripts/generate_combat.py --preview images/combat.png` zeichnet das Bild neu.
 
 ### 🖼️ Bilder für die Menüs
 

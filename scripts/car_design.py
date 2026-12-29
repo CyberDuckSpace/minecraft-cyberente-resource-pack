@@ -347,6 +347,47 @@ def battle(data: dict) -> list:
     ]
 
 
+def armored(data: dict) -> list:
+    return [
+        *seats(data, 0.82, 0.05, "black"),
+        *plates(1.935, -1.81, 0.5, 0.95),
+        # Panzerplatten mit Kanten: vorne, an den Seiten und am Heck
+        Part("body", (0, 1.02, 1.74), (1.62, 0.34, 0.1), LEAN),
+        *pair("trim", (0.935, 1.05, -0.05), (0.03, 0.06, 1.5)),
+        *pair("body", (0.935, 1.17, -0.05), (0.03, 0.16, 1.36)),
+        *pair("body", (0.935, 0.92, -0.05), (0.03, 0.16, 1.36)),
+        *[part for z in (-0.6, -0.05, 0.5) for part in pair("trim", (0.952, 1.17, z), (0.02, 0.05, 0.05))],
+        *[part for z in (-0.6, -0.05, 0.5) for part in pair("trim", (0.952, 0.92, z), (0.02, 0.05, 0.05))],
+        *pair("black", (0.93, 0.42, 0), (0.06, 0.12, 1.4)),  # Trittbretter
+        # Schlitze vor der Scheibe und Gitter an den Seiten
+        *[Part("black", (0, y, 0.72), (1.54, 0.05, 0.05)) for y in (1.14, 1.86)],
+        Part("black", (0, 1.5, 0.71), (0.05, 0.72, 0.04)),
+        *[part for z in (-0.35, 0.25) for part in pair("black", (0.89, 1.6, z), (0.03, 0.6, 0.04))],
+        # Rammschutz mit Warnstreifen und Haken
+        *pair("black", (0.72, 0.5, 1.94), (0.12, 0.44, 0.06)),
+        *pair("warning", (0.45, 0.5, 1.94), (0.16, 0.1, 0.03)),
+        *pair("grille", (0.42, 1.112, 1.15), (0.46, 0.02, 0.6)),
+        *[Part("trim", (0, 1.115, z), (0.18, 0.03, 0.08)) for z in (0.9, 1.15, 1.4)],
+        # Heck: Kisten, Kanister und Auspuff
+        *pair("black", (0.5, 1.56, -1.3), (0.5, 0.12, 0.7)),
+        Part("trim", (0, 1.58, -1.3), (0.34, 0.16, 0.5)),
+        *pair("grille", (0.35, 1.2, -1.81), (0.3, 0.3, 0.02)),
+        *exhaust(0.55, 0.4, -1.84, both=True),
+        *mirrors(0.93, 1.42, 0.72, "black"),
+        # Turm: Kragen, Luke, Mündung der Laserkanone und Antenne
+        Part("trim", (0, 2.27, 0.3), (0.3, 0.2, 0.12)),
+        Part("trim", (0, 2.27, 0.62), (0.18, 0.18, 0.08)),
+        Part("trim", (0, 2.27, 0.86), (0.18, 0.18, 0.08)),
+        Part("mouth", (0, 2.27, 1.155), (0.08, 0.08, 0.02)),
+        Part("trim", (0.12, 2.415, -0.25), (0.32, 0.04, 0.32)),
+        Part("black", (0.12, 2.44, -0.25), (0.12, 0.03, 0.2)),
+        *pair("black", (0.6, 2.24, 0.306), (0.26, 0.24, 0.02)),
+        *pair("trim", (0.42, 2.24, -0.1), (0.1, 0.12, 0.3)),
+        Part("black", (-0.28, 2.6, -0.45), (0.03, 0.44, 0.03)),
+        Part("indicator", (-0.28, 2.83, -0.45), (0.05, 0.05, 0.05)),
+    ]
+
+
 def mouth() -> list:
     """Feinheiten am Maul: Gaumen, Zunge, Zahnspitzen, Backenzähne, Nüstern und Scharniere."""
     frame = [
@@ -496,6 +537,7 @@ DETAILS = {
     "van": van,
     "rover": rover,
     "battle": battle,
+    "armored": armored,
     "speedboat": speedboat,
     "motorboat": motorboat,
     "fishingboat": fishingboat,

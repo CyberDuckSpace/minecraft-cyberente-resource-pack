@@ -97,9 +97,9 @@ def item_name(model: str, color: str) -> str:
 # dort aber auch "west", so wie in den Modellen von Minecraft.
 JAVA_SIDES = {"left": "west", "right": "east", "top": "up", "bottom": "down", "front": "north", "back": "south"}
 
-# Icons: Pixel pro Block vor dem Verkleinern auf ein Viertel; Kampfauto und Boote sind länger
+# Icons: Pixel pro Block vor dem Verkleinern auf ein Viertel; Kampfauto, Panzerwagen und Boote sind größer
 ICON_SCALE = 36
-ICON_SCALES = {"battle": 32, "motorboat": 31, "fishingboat": 28}
+ICON_SCALES = {"battle": 32, "armored": 31, "motorboat": 31, "fishingboat": 28}
 
 # Bedrock: ein Atlas 128×128 mit 16 Kacheln
 ATLAS_COLUMNS = 4
