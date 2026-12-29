@@ -2293,6 +2293,9 @@
         },
         "cyberente.fog_cat": {
             "textures": "textures/item/fog_cat"
+        },
+        "cyberente.laser_rifle": {
+            "textures": "textures/item/laser_rifle"
         }
     }
 }

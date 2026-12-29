@@ -12269,6 +12269,20 @@
                     "allow_offhand": true,
                     "display_handheld": true
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_rifle",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:laser_rifle"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
             }
         ],
         "minecraft:iron_sword": [

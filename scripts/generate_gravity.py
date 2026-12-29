@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Generates the gravity laser, the heavy objects it moves (container, engine and satellite) and the laser gun.
+Generates the gravity laser, the heavy objects it moves (container, engine and satellite), the laser gun and
+the heavy laser rifle.
 
-Both devices are breeze rods with ``cyberente:gravity_laser`` or ``cyberente:laser_gun`` in ``custom_model_data``; without the
-pack players see the rod.
+The devices are breeze rods with ``cyberente:gravity_laser``, ``cyberente:laser_gun`` or ``cyberente:laser_rifle`` in
+``custom_model_data``; without the pack players see the rod.
 Java players see the objects as item displays (transform ``FIXED``, one block is 16 pixels, the ground is at pixel 0).
 Bedrock knows no displays: there an invisible armor stand with its feet on the ground wears the item, and Geyser shows it as
 a Bedrock item with an attachable.
@@ -16,6 +17,7 @@ Preview of the finished files: ``python3 -I scripts/generate_gravity.py --previe
 """
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -29,6 +31,7 @@ from ship_design import both, box, tube  # noqa: E402
 
 LASER = "gravity_laser"
 GUN = "laser_gun"
+RIFLE = "laser_rifle"
 LASER_ITEM = "minecraft:breeze_rod"
 
 # ---------------------------------------------------------------- Shapes
@@ -180,13 +183,42 @@ def java_object(name: str, parts, atlas, paint=pixel) -> None:
     write_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png", atlas.image(paint=paint))
 
 
+# How the game holds a tool: turn around z, place and size, see minecraft:item/handheld
+HELD = {"thirdperson": (55, (0, 4, 0.5), 0.85), "firstperson": (25, (1.13, 3.2, 1.13), 0.68)}
+
+# Pixels of a tool of 16×16 from its middle: there the hand is
+HAND = (-4.5, -4.5)
+
+# The rifle is that much larger, and the hand is at its grip: in pixels of 16 from the middle, too
+RIFLE_SCALE = 1.5
+RIFLE_GRIP = (-0.25, -4.5)
+
+
+def rifle_display() -> dict:
+    """Larger than other tools, but the grip stays in the hand."""
+    display = {}
+    for view, (turn, place, scale) in HELD.items():
+        size = scale * RIFLE_SCALE
+        x, y = (scale * hand - size * grip for hand, grip in zip(HAND, RIFLE_GRIP))
+        cos, sin = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        # Turned around z, then a quarter around y: x becomes z
+        moved = [place[0], place[1] + x * sin + y * cos, place[2] + x * cos - y * sin]
+        for hand, side in (("right", 1), ("left", -1)):
+            display[f"{view}_{hand}hand"] = {
+                "rotation": [0, -90 * side, turn * side],
+                "translation": [round(value, 2) for value in moved],
+                "scale": [round(size, 3)] * 3,
+            }
+    return display
+
+
 def java_tools() -> None:
     """The breeze rods whose custom model data names a device; all others stay as they are."""
     for name in TOOLS:
-        write_json(
-            ROOT / f"java/assets/cyberente/models/item/{name}.json",
-            {"parent": "minecraft:item/handheld", "textures": {"layer0": f"cyberente:item/{name}"}},
-        )
+        model = {"parent": "minecraft:item/handheld", "textures": {"layer0": f"cyberente:item/{name}"}}
+        if name == RIFLE:
+            model["display"] = rifle_display()
+        write_json(ROOT / f"java/assets/cyberente/models/item/{name}.json", model)
     rod = LASER_ITEM.removeprefix("minecraft:")
     write_json(
         ROOT / f"java/assets/minecraft/items/{rod}.json",
@@ -398,13 +430,50 @@ LASER_COLORS |= {
     "L": (0xD8, 0xFF, 0xC4, 255),
 }
 
-TOOLS = {LASER: LASER_ICON, GUN: GUN_ICON}
+# The big brother of the pistol, with twice as many pixels: stock, scope, a green cell below and a long barrel
+RIFLE_ICON = [
+    "..........................oo....",
+    ".........................oDGo...",
+    "........................oDGLLo..",
+    ".......................oDDLLGo..",
+    ".......................oDDdGdo..",
+    ".....................ooHhdddo...",
+    "............oo......oddGGDdo....",
+    "...........oGGo....ooHddDoo.....",
+    "..........oDGGGo..odHGDddo......",
+    ".........oDDdGo.oooddGDoo.......",
+    "........oDDddo.oHHHhddo.........",
+    ".......oDDddddoHHhhDDdo.........",
+    "......oDDddoddHHhhhDoo..........",
+    ".....oDDddo.oHHhGhhDDo..........",
+    "....oDDddo.oHHhGGgDDDo..........",
+    "...oDDdddooHHhGLgDDDo...........",
+    "...oDdddddHHhGGgDDDGGo..........",
+    "....odoodHHhGGgDDDLGGGo.........",
+    ".....o.oHHhGLgDDDGLLGGgo........",
+    "......oHHhGGgDDDooGLLggo........",
+    ".....oDDhhGgDDDo.odGggo.........",
+    "....oHDDDhhDDDo.oddogo..........",
+    "...oHHhDDDDDDdooddo.o...........",
+    "....ohhhDDDDDddddo..............",
+    "...oDDhhDDDDDDddo...............",
+    "..odDddDDDooDDDddo..............",
+    ".oddddddDo..oDDDdo..............",
+    "oDDddddoo....oDDo...............",
+    ".oDDdddo......oo................",
+    "..oDDdddo.......................",
+    "...oDDdo........................",
+    "....oDo.........................",
+]
+
+TOOLS = {LASER: LASER_ICON, GUN: GUN_ICON, RIFLE: RIFLE_ICON}
 
 
 def tool_icons() -> None:
     for name, icon in TOOLS.items():
-        if {len(row) for row in icon} != {16} or len(icon) != 16:
-            raise ValueError(f"The icon {name} is not 16×16")
+        size = 32 if name == RIFLE else 16
+        if {len(row) for row in icon} != {size} or len(icon) != size:
+            raise ValueError(f"The icon {name} is not {size}×{size}")
         picture = [[LASER_COLORS[c] for c in row] for row in icon]
         write_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png", picture)
         write_png(ROOT / f"bedrock/textures/item/{name}.png", picture)
@@ -448,8 +517,10 @@ def preview(path: Path, quads_of) -> None:
         ]
         for lines in zip(*views):
             rows.append([flat(px) for view in lines for px in view])
-    size = 14
-    for lines in zip(*TOOLS.values()):
+    # All pixels are equally large, the smaller devices stand at the bottom
+    size, height = 14, max(map(len, TOOLS.values()))
+    devices = [["." * len(icon[0])] * (height - len(icon)) + icon for icon in TOOLS.values()]
+    for lines in zip(*devices):
         pixels = [flat(LASER_COLORS[c]) for line in lines for c in line for _ in range(size)]
         rows += [pixels + [flat((0, 0, 0, 0))] * (len(rows[0]) - len(pixels))] * size
     write_png(path, rows)

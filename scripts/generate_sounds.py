@@ -1,4 +1,5 @@
-"""Generates the car horn sounds of the CyberEnte plugin (vehicle.json "packSound") and the calls of the animals of Verdania.
+"""Generates the car horn sounds of the CyberEnte plugin (vehicle.json "packSound") the calls of the animals of Verdania and
+the shot of the laser rifle.
 
 Every sound is synthesized from sine partials and noise (no recordings, no licences), written as mono WAV and
 converted to Ogg Vorbis with ffmpeg. Mono matters: Java only plays mono sounds positionally.
@@ -6,10 +7,11 @@ converted to Ogg Vorbis with ffmpeg. Mono matters: Java only plays mono sounds p
 Writes:
   java/assets/cyberente/sounds/vehicle/horn/<name>.ogg   + java/assets/cyberente/sounds.json
   bedrock/sounds/vehicle/horn/<name>.ogg                 + bedrock/sounds/sound_definitions.json
-  the same with animal/<name>.ogg
+  the same with animal/<name>.ogg and gun/<name>.ogg
 
 Sound IDs: cyberente:vehicle/horn.<name> (Java event vehicle/horn.<name> in namespace cyberente; Geyser passes the
-Java ID unchanged to Bedrock, so the Bedrock definition has the same name), and cyberente:animal.<name>.
+Java ID unchanged to Bedrock, so the Bedrock definition has the same name), cyberente:animal.<name> and
+cyberente:gun.<name>.
 
 Usage (from the repository root): python3 -I scripts/generate_sounds.py
 Needs ffmpeg with libvorbis. Only the Python standard library otherwise.
@@ -335,10 +337,31 @@ ANIMALS = {
 }
 # endregion
 
+
+# region Weapons
+def laser_rifle():
+    """A heavy shot: a crack, a tone that falls fast from high to low, and a deep thump that rings out."""
+    rng = random.Random(3)
+    crack = lowpass([rng.uniform(-1, 1) * math.exp(-i / RATE / 0.018) for i in range(int(0.12 * RATE))], 6000)
+    beam = brass(
+        lambda t: 160 + 1900 * math.exp(-t / 0.07), 0.45, harmonics=8, rolloff=1.2, drive=2.0, attack=0.002, release=0.3
+    )
+    thump = voice(lambda t: 52 + 90 * math.exp(-t / 0.05), swell(0.55, 0.004), 0.55, ((1, 1.0), (2, 0.3)), 0.4, 3)
+    out = silence(0.0)
+    mix(out, crack, 0.0, 0.7)
+    mix(out, beam, 0.0, 0.6)
+    mix(out, thump, 0.0, 0.9)
+    return echo(lowpass(out, 5500), 0.11, 0.28, 3)
+
+
+GUNS = {"laser_rifle": laser_rifle}
+# endregion
+
 # Prefix of the event, folder below sounds/, sounds, Bedrock: distance at which it fades out completely
 GROUPS = (
     (EVENT_PREFIX, FOLDER, HORNS, BEDROCK_MAX_DISTANCE),
     ("animal.", "animal", ANIMALS, 20.0),
+    ("gun.", "gun", GUNS, 32.0),
 )
 
 
