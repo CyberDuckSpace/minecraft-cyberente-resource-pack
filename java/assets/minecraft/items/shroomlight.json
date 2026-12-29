@@ -1,0 +1,19 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:glow_panda",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/glow_panda"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:block/shroomlight"
+        }
+    }
+}

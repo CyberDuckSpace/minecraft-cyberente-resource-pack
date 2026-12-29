@@ -6,7 +6,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Tiere von Verdania, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen-Sounds) und Prüfungen
 
 ## Prüfen
 
@@ -103,6 +103,24 @@ Zum Modell für Bedrock gehört auch der Raumanzug, vereinfacht.
 den Kopf des Felsbrockens. Das Plugin gibt ihnen Blöcke des Spiels (weißer Beton, rotes und schwarzes Glas, gemeißelter roter Sandstein)
 mit einem Namen in `custom_model_data`; nur die mit Namen sehen anders aus. Ohne Pack bleibt der Block, es fehlt nie eine Textur.
 `python3 -I scripts/generate_space_life.py --preview <Datei>` zeichnet sie.
+
+### 🐼 Seltene Tiere von Verdania
+
+![Leuchtpanda, Kristallhirsch, Glühpapagei und Nebelkatze von vorne und hinten](../images/verdania-animals.png)
+
+`pnpm run generate:verdania-animals` (`scripts/generate_verdania_animals.py`) erzeugt, was an den Tieren leuchtet: Pilze und Streifen
+(`glow_panda`), Geweih und Rücken (`crystal_antlers`, `crystal_back`), Federn (`glow_parrot`) und Nebel (`fog_cat`). Die Körper sind Tiere des
+Spiels: Panda, Lama, Papagei und Katze.
+
+- Java: Das Plugin lässt Displays mitreiten, mit Blöcken und Pflanzen des Spiels und einem Namen in `custom_model_data`. Ohne Pack sieht man
+  Pilzlicht, Amethyst, Fackellilie und hellblaues Glas.
+- Bedrock: Ein unsichtbarer Rüstungsständer reitet mit und trägt alles als ein Item, `cyberente:glow_panda`, `cyberente:crystal_deer`,
+  `cyberente:glow_parrot` oder `cyberente:fog_cat`. Das Geweih dreht sich dort nicht mit dem Kopf. Sitzt etwas zu hoch oder zu tief, nur die
+  Höhe in `ANIMALS` ändern.
+- Größe und Mitte jedes Teils stehen in `PARTS` und müssen zu `VerdaniaAnimal` in CyberEnte-Space passen.
+- Vorschau: `python3 -I scripts/generate_verdania_animals.py --preview images/verdania-animals.png`, mit groben Körpern.
+
+Ihre Rufe `cyberente:animal.<tier>` macht `generate:sounds`.
 
 ### 🔫 Laserkopf
 
