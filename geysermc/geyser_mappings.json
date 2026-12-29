@@ -332,667 +332,6 @@
                 }
             },
             {
-                "bedrock_identifier": "cyberente:ship_scout_red",
-                "model": "cyberente:ship_scout_red",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_blue",
-                "model": "cyberente:ship_scout_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_light_blue",
-                "model": "cyberente:ship_scout_light_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_green",
-                "model": "cyberente:ship_scout_green",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_yellow",
-                "model": "cyberente:ship_scout_yellow",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_orange",
-                "model": "cyberente:ship_scout_orange",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_purple",
-                "model": "cyberente:ship_scout_purple",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_pink",
-                "model": "cyberente:ship_scout_pink",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_black",
-                "model": "cyberente:ship_scout_black",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_white",
-                "model": "cyberente:ship_scout_white",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_gray",
-                "model": "cyberente:ship_scout_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_cyan",
-                "model": "cyberente:ship_scout_cyan",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_brown",
-                "model": "cyberente:ship_scout_brown",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_light_gray",
-                "model": "cyberente:ship_scout_light_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_lime",
-                "model": "cyberente:ship_scout_lime",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_scout_magenta",
-                "model": "cyberente:ship_scout_magenta",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_red",
-                "model": "cyberente:ship_rescue_red",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_blue",
-                "model": "cyberente:ship_rescue_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_light_blue",
-                "model": "cyberente:ship_rescue_light_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_green",
-                "model": "cyberente:ship_rescue_green",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_yellow",
-                "model": "cyberente:ship_rescue_yellow",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_orange",
-                "model": "cyberente:ship_rescue_orange",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_purple",
-                "model": "cyberente:ship_rescue_purple",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_pink",
-                "model": "cyberente:ship_rescue_pink",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_black",
-                "model": "cyberente:ship_rescue_black",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_white",
-                "model": "cyberente:ship_rescue_white",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_gray",
-                "model": "cyberente:ship_rescue_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_cyan",
-                "model": "cyberente:ship_rescue_cyan",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_brown",
-                "model": "cyberente:ship_rescue_brown",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_light_gray",
-                "model": "cyberente:ship_rescue_light_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_lime",
-                "model": "cyberente:ship_rescue_lime",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rescue_magenta",
-                "model": "cyberente:ship_rescue_magenta",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_red",
-                "model": "cyberente:ship_freighter_red",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_blue",
-                "model": "cyberente:ship_freighter_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_light_blue",
-                "model": "cyberente:ship_freighter_light_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_green",
-                "model": "cyberente:ship_freighter_green",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_yellow",
-                "model": "cyberente:ship_freighter_yellow",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_orange",
-                "model": "cyberente:ship_freighter_orange",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_purple",
-                "model": "cyberente:ship_freighter_purple",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_pink",
-                "model": "cyberente:ship_freighter_pink",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_black",
-                "model": "cyberente:ship_freighter_black",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_white",
-                "model": "cyberente:ship_freighter_white",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_gray",
-                "model": "cyberente:ship_freighter_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_cyan",
-                "model": "cyberente:ship_freighter_cyan",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_brown",
-                "model": "cyberente:ship_freighter_brown",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_light_gray",
-                "model": "cyberente:ship_freighter_light_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_lime",
-                "model": "cyberente:ship_freighter_lime",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_freighter_magenta",
-                "model": "cyberente:ship_freighter_magenta",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_red",
-                "model": "cyberente:ship_fighter_red",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_blue",
-                "model": "cyberente:ship_fighter_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_light_blue",
-                "model": "cyberente:ship_fighter_light_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_green",
-                "model": "cyberente:ship_fighter_green",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_yellow",
-                "model": "cyberente:ship_fighter_yellow",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_orange",
-                "model": "cyberente:ship_fighter_orange",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_purple",
-                "model": "cyberente:ship_fighter_purple",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_pink",
-                "model": "cyberente:ship_fighter_pink",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_black",
-                "model": "cyberente:ship_fighter_black",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_white",
-                "model": "cyberente:ship_fighter_white",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_gray",
-                "model": "cyberente:ship_fighter_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_cyan",
-                "model": "cyberente:ship_fighter_cyan",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_brown",
-                "model": "cyberente:ship_fighter_brown",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_light_gray",
-                "model": "cyberente:ship_fighter_light_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_lime",
-                "model": "cyberente:ship_fighter_lime",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_fighter_magenta",
-                "model": "cyberente:ship_fighter_magenta",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_red",
-                "model": "cyberente:ufo_red",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_blue",
-                "model": "cyberente:ufo_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_light_blue",
-                "model": "cyberente:ufo_light_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_green",
-                "model": "cyberente:ufo_green",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_yellow",
-                "model": "cyberente:ufo_yellow",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_orange",
-                "model": "cyberente:ufo_orange",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_purple",
-                "model": "cyberente:ufo_purple",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_pink",
-                "model": "cyberente:ufo_pink",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_black",
-                "model": "cyberente:ufo_black",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_white",
-                "model": "cyberente:ufo_white",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_gray",
-                "model": "cyberente:ufo_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_cyan",
-                "model": "cyberente:ufo_cyan",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_brown",
-                "model": "cyberente:ufo_brown",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_light_gray",
-                "model": "cyberente:ufo_light_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_lime",
-                "model": "cyberente:ufo_lime",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ufo_magenta",
-                "model": "cyberente:ufo_magenta",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:ship_rocket",
-                "model": "cyberente:ship_rocket",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_ship_rocket",
-                "model": "minecraft:firework_rocket",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:ship_rocket"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
                 "bedrock_identifier": "cyberente:car_red",
                 "model": "cyberente:car_red",
                 "type": "definition",
@@ -1889,134 +1228,6 @@
                 }
             },
             {
-                "bedrock_identifier": "cyberente:car_armored_red",
-                "model": "cyberente:car_armored_red",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_blue",
-                "model": "cyberente:car_armored_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_light_blue",
-                "model": "cyberente:car_armored_light_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_green",
-                "model": "cyberente:car_armored_green",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_yellow",
-                "model": "cyberente:car_armored_yellow",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_orange",
-                "model": "cyberente:car_armored_orange",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_purple",
-                "model": "cyberente:car_armored_purple",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_pink",
-                "model": "cyberente:car_armored_pink",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_black",
-                "model": "cyberente:car_armored_black",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_white",
-                "model": "cyberente:car_armored_white",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_gray",
-                "model": "cyberente:car_armored_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_cyan",
-                "model": "cyberente:car_armored_cyan",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_brown",
-                "model": "cyberente:car_armored_brown",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_light_gray",
-                "model": "cyberente:car_armored_light_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_lime",
-                "model": "cyberente:car_armored_lime",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_armored_magenta",
-                "model": "cyberente:car_armored_magenta",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
                 "bedrock_identifier": "cyberente:car_speedboat_red",
                 "model": "cyberente:car_speedboat_red",
                 "type": "definition",
@@ -2395,6 +1606,795 @@
             {
                 "bedrock_identifier": "cyberente:car_fishingboat_magenta",
                 "model": "cyberente:car_fishingboat_magenta",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_red",
+                "model": "cyberente:ship_scout_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_blue",
+                "model": "cyberente:ship_scout_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_light_blue",
+                "model": "cyberente:ship_scout_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_green",
+                "model": "cyberente:ship_scout_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_yellow",
+                "model": "cyberente:ship_scout_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_orange",
+                "model": "cyberente:ship_scout_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_purple",
+                "model": "cyberente:ship_scout_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_pink",
+                "model": "cyberente:ship_scout_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_black",
+                "model": "cyberente:ship_scout_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_white",
+                "model": "cyberente:ship_scout_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_gray",
+                "model": "cyberente:ship_scout_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_cyan",
+                "model": "cyberente:ship_scout_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_brown",
+                "model": "cyberente:ship_scout_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_light_gray",
+                "model": "cyberente:ship_scout_light_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_lime",
+                "model": "cyberente:ship_scout_lime",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_scout_magenta",
+                "model": "cyberente:ship_scout_magenta",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_red",
+                "model": "cyberente:ship_rescue_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_blue",
+                "model": "cyberente:ship_rescue_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_light_blue",
+                "model": "cyberente:ship_rescue_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_green",
+                "model": "cyberente:ship_rescue_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_yellow",
+                "model": "cyberente:ship_rescue_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_orange",
+                "model": "cyberente:ship_rescue_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_purple",
+                "model": "cyberente:ship_rescue_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_pink",
+                "model": "cyberente:ship_rescue_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_black",
+                "model": "cyberente:ship_rescue_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_white",
+                "model": "cyberente:ship_rescue_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_gray",
+                "model": "cyberente:ship_rescue_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_cyan",
+                "model": "cyberente:ship_rescue_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_brown",
+                "model": "cyberente:ship_rescue_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_light_gray",
+                "model": "cyberente:ship_rescue_light_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_lime",
+                "model": "cyberente:ship_rescue_lime",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rescue_magenta",
+                "model": "cyberente:ship_rescue_magenta",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_red",
+                "model": "cyberente:ship_freighter_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_blue",
+                "model": "cyberente:ship_freighter_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_light_blue",
+                "model": "cyberente:ship_freighter_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_green",
+                "model": "cyberente:ship_freighter_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_yellow",
+                "model": "cyberente:ship_freighter_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_orange",
+                "model": "cyberente:ship_freighter_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_purple",
+                "model": "cyberente:ship_freighter_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_pink",
+                "model": "cyberente:ship_freighter_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_black",
+                "model": "cyberente:ship_freighter_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_white",
+                "model": "cyberente:ship_freighter_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_gray",
+                "model": "cyberente:ship_freighter_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_cyan",
+                "model": "cyberente:ship_freighter_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_brown",
+                "model": "cyberente:ship_freighter_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_light_gray",
+                "model": "cyberente:ship_freighter_light_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_lime",
+                "model": "cyberente:ship_freighter_lime",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_freighter_magenta",
+                "model": "cyberente:ship_freighter_magenta",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_red",
+                "model": "cyberente:ship_fighter_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_blue",
+                "model": "cyberente:ship_fighter_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_light_blue",
+                "model": "cyberente:ship_fighter_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_green",
+                "model": "cyberente:ship_fighter_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_yellow",
+                "model": "cyberente:ship_fighter_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_orange",
+                "model": "cyberente:ship_fighter_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_purple",
+                "model": "cyberente:ship_fighter_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_pink",
+                "model": "cyberente:ship_fighter_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_black",
+                "model": "cyberente:ship_fighter_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_white",
+                "model": "cyberente:ship_fighter_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_gray",
+                "model": "cyberente:ship_fighter_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_cyan",
+                "model": "cyberente:ship_fighter_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_brown",
+                "model": "cyberente:ship_fighter_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_light_gray",
+                "model": "cyberente:ship_fighter_light_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_lime",
+                "model": "cyberente:ship_fighter_lime",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_fighter_magenta",
+                "model": "cyberente:ship_fighter_magenta",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_red",
+                "model": "cyberente:ufo_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_blue",
+                "model": "cyberente:ufo_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_light_blue",
+                "model": "cyberente:ufo_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_green",
+                "model": "cyberente:ufo_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_yellow",
+                "model": "cyberente:ufo_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_orange",
+                "model": "cyberente:ufo_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_purple",
+                "model": "cyberente:ufo_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_pink",
+                "model": "cyberente:ufo_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_black",
+                "model": "cyberente:ufo_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_white",
+                "model": "cyberente:ufo_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_gray",
+                "model": "cyberente:ufo_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_cyan",
+                "model": "cyberente:ufo_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_brown",
+                "model": "cyberente:ufo_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_light_gray",
+                "model": "cyberente:ufo_light_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_lime",
+                "model": "cyberente:ufo_lime",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ufo_magenta",
+                "model": "cyberente:ufo_magenta",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:ship_rocket",
+                "model": "cyberente:ship_rocket",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_ship_rocket",
+                "model": "minecraft:firework_rocket",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:ship_rocket"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_red",
+                "model": "cyberente:car_armored_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_blue",
+                "model": "cyberente:car_armored_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_light_blue",
+                "model": "cyberente:car_armored_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_green",
+                "model": "cyberente:car_armored_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_yellow",
+                "model": "cyberente:car_armored_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_orange",
+                "model": "cyberente:car_armored_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_purple",
+                "model": "cyberente:car_armored_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_pink",
+                "model": "cyberente:car_armored_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_black",
+                "model": "cyberente:car_armored_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_white",
+                "model": "cyberente:car_armored_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_gray",
+                "model": "cyberente:car_armored_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_cyan",
+                "model": "cyberente:car_armored_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_brown",
+                "model": "cyberente:car_armored_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_light_gray",
+                "model": "cyberente:car_armored_light_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_lime",
+                "model": "cyberente:car_armored_lime",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_armored_magenta",
+                "model": "cyberente:car_armored_magenta",
                 "type": "definition",
                 "bedrock_options": {
                     "allow_offhand": false
@@ -3859,214 +3859,6 @@
                 }
             },
             {
-                "bedrock_identifier": "cyberente:held_car_armored_red",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_red"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_blue",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_blue"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_light_blue",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_light_blue"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_green",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_green"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_yellow",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_yellow"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_orange",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_orange"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_purple",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_purple"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_pink",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_pink"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_black",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_black"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_white",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_white"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_gray",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_gray"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_cyan",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_cyan"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_brown",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_brown"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_light_gray",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_light_gray"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_lime",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_lime"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:held_car_armored_magenta",
-                "model": "minecraft:minecart",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:car_armored_magenta"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
                 "bedrock_identifier": "cyberente:held_car_speedboat_red",
                 "model": "minecraft:minecart",
                 "type": "definition",
@@ -4685,6 +4477,214 @@
                     "type": "match",
                     "property": "custom_model_data",
                     "value": "cyberente:car_fishingboat_magenta"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_red",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_red"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_light_blue",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_light_blue"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_green",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_green"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_yellow",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_yellow"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_orange",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_orange"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_purple",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_purple"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_pink",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_pink"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_black",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_black"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_white",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_white"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_cyan",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_cyan"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_brown",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_brown"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_light_gray",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_light_gray"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_lime",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_lime"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:held_car_armored_magenta",
+                "model": "minecraft:minecart",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:car_armored_magenta"
                 },
                 "bedrock_options": {
                     "allow_offhand": true
