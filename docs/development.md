@@ -108,7 +108,7 @@ nichts sagt, lässt alles aus, was einen Fahrer braucht; ein altes Pack beachtet
 ### 🧪 Kampfauto als eigene Entity (Versuch)
 
 Die Dateien `cyberente_server.*` und `textures/cyberente/server_car/` in `bedrock/` erzeugt `scripts/server_car.py` im
-[Bedrock-Addon](https://github.com/keksgauner/minecraft-cyberente-bedrock-addon), nicht von Hand ändern. Zu sehen sind sie nur mit der
+[Bedrock-Addon](https://github.com/CyberDuckSpace/minecraft-cyberente-bedrock-addon), nicht von Hand ändern. Zu sehen sind sie nur mit der
 Geyser-Erweiterung von CyberEnte-Space und eingeschaltetem `bedrock_cars`; ohne beides bleibt das Modell am Rüstungsständer.
 
 ### 🧪 Formulare auf Bedrock (Versuch)
@@ -119,7 +119,7 @@ Bedrock-Update es unbrauchbar macht.
 
 - **Erkennen:** Nur Formulare mit `§o§l§k§l§o` am Ende des Titels sehen so aus. Das Zeichen ist unsichtbar. Alle anderen (andere Plugins,
   das Spiel selbst) zeigt das Pack wie immer: Es ergänzt `server_form.json` mit `modifications` und ersetzt nichts.
-- **Ein- und ausschalten:** [Anleitung in Core](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/bedrock.md). Core installiert das Pack
+- **Ein- und ausschalten:** [Anleitung in Core](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/bedrock.md). Core installiert das Pack
   in den eigenen Ordner, gibt es Geyser nur bei eingeschaltetem `bedrock_forms` und hängt nur dann das Zeichen an.
 - **Name, UUID und Zeichen** kennt auch Core (`BedrockPacks`, `BedrockForms`, `ResourcePackTarget`), nur zusammen ändern.
 - **Eingabefelder** und Schieber behalten das Aussehen von Minecraft, nur Fenster, Titel und Absenden sind neu.

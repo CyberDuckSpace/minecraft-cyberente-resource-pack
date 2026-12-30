@@ -1,7 +1,7 @@
 # CyberEnte-Resource-Pack – Hinweise für KI-Agenten
 
-Das Pack ist Submodul von [minecraft-cyberente](https://github.com/keksgauner/minecraft-cyberente). Es gelten dessen
-Regeln: [rules.md](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/agents/rules.md) und [conventions.md](https://github.com/keksgauner/minecraft-cyberente/blob/master/docs/agents/conventions.md). Hier nur, was das
+Das Pack ist Submodul von [minecraft-cyberente](https://github.com/CyberDuckSpace/minecraft-cyberente). Es gelten dessen
+Regeln: [rules.md](https://github.com/CyberDuckSpace/minecraft-cyberente/blob/master/docs/agents/rules.md) und [conventions.md](https://github.com/CyberDuckSpace/minecraft-cyberente/blob/master/docs/agents/conventions.md). Hier nur, was das
 Pack betrifft.
 
 - **Branch:** Arbeit direkt auf `master`. Ein Push mit einer Version ohne Tag erstellt Tag und Release; Bedrock lädt
