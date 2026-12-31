@@ -1,0 +1,94 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:wind_up_duckling",
+                "model": {
+                    "type": "minecraft:select",
+                    "property": "minecraft:display_context",
+                    "cases": [
+                        {
+                            "when": "gui",
+                            "model": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/wind_up_duckling"
+                            }
+                        }
+                    ],
+                    "fallback": {
+                        "type": "minecraft:range_dispatch",
+                        "property": "minecraft:custom_model_data",
+                        "entries": [
+                            {
+                                "threshold": 0.0625,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/wind_up_duckling_held_1"
+                                }
+                            },
+                            {
+                                "threshold": 0.125,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/wind_up_duckling_held_2"
+                                }
+                            },
+                            {
+                                "threshold": 0.1875,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/wind_up_duckling_held_3"
+                                }
+                            },
+                            {
+                                "threshold": 0.25,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/wind_up_duckling_held_4"
+                                }
+                            },
+                            {
+                                "threshold": 0.3125,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/wind_up_duckling_held_5"
+                                }
+                            },
+                            {
+                                "threshold": 0.375,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/wind_up_duckling_held_6"
+                                }
+                            },
+                            {
+                                "threshold": 0.4375,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/wind_up_duckling_held_7"
+                                }
+                            },
+                            {
+                                "threshold": 0.5,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/wind_up_duckling_held_8"
+                                }
+                            }
+                        ],
+                        "fallback": {
+                            "type": "minecraft:model",
+                            "model": "cyberente:item/wind_up_duckling_held"
+                        }
+                    }
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/feather"
+        }
+    }
+}

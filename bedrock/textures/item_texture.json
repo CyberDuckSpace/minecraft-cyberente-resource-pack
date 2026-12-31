@@ -2326,6 +2326,18 @@
         },
         "cyberente.energy_cell": {
             "textures": "textures/item/energy_cell"
+        },
+        "cyberente.feather_umbrella": {
+            "textures": "textures/item/feather_umbrella"
+        },
+        "cyberente.pond_boots": {
+            "textures": "textures/item/pond_boots"
+        },
+        "cyberente.wind_up_duckling": {
+            "textures": "textures/item/wind_up_duckling"
+        },
+        "cyberente.quackophone": {
+            "textures": "textures/item/quackophone"
         }
     }
 }
