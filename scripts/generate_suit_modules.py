@@ -5,23 +5,25 @@ Generates the modules of the space suits as items, and the suit bench in the sta
 In the plugin a module is an ``minecraft:echo_shard`` and the bench a ``minecraft:brown_mushroom_block``, both with
 ``cyberente:suit_module_<module>`` or ``cyberente:suit_bench`` in ``custom_model_data``: without the pack they look like in
 vanilla, and other echo shards and mushrooms stay as they are. The bench in the world is a mushroom block without skin on
-any side, like the ores (``generate_ores.py``).
+any side, like the ores (``generate_ores.py``). Those of the other main stations have skin on exactly one side (``LOOKS``, drawn in
+``suit_bench_design.py``); the plugin places them only when it knows that this pack is there, see ``BenchPack`` in CyberEnte-Space.
 
 Writes or updates:
 
 - java/assets/minecraft/items/echo_shard.json, brown_mushroom_block.json    vanilla, or ours from custom_model_data
-- java/assets/minecraft/blockstates/brown_mushroom_block.json               vanilla, the state of the bench and that of the
-                                                                          glow resin (generate_ores.py)
+- java/assets/minecraft/blockstates/brown_mushroom_block.json               vanilla, the states of the benches and that of
+                                                                          the glow resin (generate_ores.py)
 - java/assets/cyberente/models, textures                                    icons, block
 - bedrock/textures                                                          the same textures and their entries
 - geysermc/geyser_mappings.json, geyser_block_mappings.json                 entries
 
 Run from the repo root: ``python3 -I scripts/generate_suit_modules.py && pnpm format``. ``--preview <file>`` only draws the
-icons and the bench. No dependencies besides the standard library.
+icons and the bench, ``--preview-benches <file>`` the benches of all stations. No dependencies besides the standard library.
 """
 
 import json
 import sys
+from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,6 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from car_render import cuboid, render  # noqa: E402
 from generate_ores import (  # noqa: E402
     RESIN,
+    SIDES,
     draw,
     geyser_shape,
     geyser_state,
@@ -38,6 +41,7 @@ from generate_ores import (  # noqa: E402
     write_json,
     write_png,
 )
+from suit_bench_design import textures as station_bench  # noqa: E402
 
 CLEAR = (0, 0, 0, 0)
 COLORS = {
@@ -208,6 +212,10 @@ BENCH = "suit_bench"
 BENCH_BLOCK = "brown_mushroom_block"
 MODULE_ITEM = "echo_shard"
 
+# The only side of the block with skin in each main station but that of the moon, as in ``BenchLook`` of the plugin.
+# With skin on top it is the glow resin.
+LOOKS = {"earth": "north", "mars": "east", "nether": "south", "end": "west", "verdania": "down"}
+
 BENCH_SIDES = {
     # a drawer over a cabinet with a suit behind glass
     "side": """
@@ -265,6 +273,36 @@ def bench(side: str) -> list:
     return draw(BENCH_SIDES[side], COLORS, [[CLEAR] * 16] * 16)
 
 
+def benches() -> dict:
+    """The textures of each bench, by its name."""
+    normal = {side: bench(side) for side in BENCH_SIDES}
+    return {BENCH: normal} | {f"{BENCH}_{look}": station_bench(look) for look in LOOKS}
+
+
+def bench_states() -> dict:
+    """The normal bench and the glow resin, the benches of the stations, and vanilla for all others."""
+    normal, resin, *vanilla = mushroom_states(BENCH_BLOCK, BENCH, RESIN.name)["multipart"]
+    stations = [
+        {
+            "when": {side: str(side == skin).lower() for side in SIDES},
+            "apply": {"model": f"cyberente:block/{BENCH}_{look}"},
+        }
+        for look, skin in LOOKS.items()
+    ]
+    # What is left has skin on two sides or more. In turn for each side: its skin, and its pores if it has none
+    mushroom = []
+    for index, part in enumerate(vanilla):
+        side = SIDES[index // 2]
+        others = [other for other in SIDES if other != side]
+        cases = (
+            [{side: "true", other: "true"} for other in others]
+            if index % 2 == 0
+            else [{side: "false", one: "true", two: "true"} for one, two in combinations(others, 2)]
+        )
+        mushroom.append({**part, "when": {"OR": cases}})
+    return {"multipart": [normal, resin, *stations, *mushroom]}
+
+
 def select(cases: dict, fallback: str) -> dict:
     """An item of vanilla that looks different with one of these texts in custom_model_data."""
     return {
@@ -297,16 +335,17 @@ def java() -> None:
         vanilla / f"items/{BENCH_BLOCK}.json",
         select({BENCH: f"block/{BENCH}"}, f"minecraft:block/{BENCH_BLOCK}_inventory"),
     )
-    write_json(vanilla / f"blockstates/{BENCH_BLOCK}.json", mushroom_states(BENCH_BLOCK, BENCH, RESIN.name))
-    write_json(
-        own / f"models/block/{BENCH}.json",
-        {
-            "parent": "minecraft:block/cube_bottom_top",
-            "textures": {side: f"cyberente:block/{BENCH}_{side}" for side in BENCH_SIDES},
-        },
-    )
-    for side in BENCH_SIDES:
-        write_png(own / f"textures/block/{BENCH}_{side}.png", bench(side))
+    write_json(vanilla / f"blockstates/{BENCH_BLOCK}.json", bench_states())
+    for name, sides in benches().items():
+        write_json(
+            own / f"models/block/{name}.json",
+            {
+                "parent": "minecraft:block/cube_bottom_top",
+                "textures": {side: f"cyberente:block/{name}_{side}" for side in sides},
+            },
+        )
+        for side, pixels in sides.items():
+            write_png(own / f"textures/block/{name}_{side}.png", pixels)
 
 
 def bedrock() -> None:
@@ -325,22 +364,48 @@ def bedrock() -> None:
                 "bedrock_options": {"allow_offhand": True},
             }
         )
-    for side in BENCH_SIDES:
-        write_png(folder / f"blocks/{BENCH}_{side}.png", bench(side))
-        tiles[f"cyberente.{BENCH}_{side}"] = {"textures": f"textures/blocks/{BENCH}_{side}"}
+    for name, sides in benches().items():
+        for side, pixels in sides.items():
+            write_png(folder / f"blocks/{name}_{side}.png", pixels)
+            tiles[f"cyberente.{name}_{side}"] = {"textures": f"textures/blocks/{name}_{side}"}
     update_json(folder / "item_texture.json", "texture_data", icons)
     update_json(folder / "terrain_texture.json", "texture_data", tiles)
     update_json(ROOT / "geysermc/geyser_mappings.json", "items", {f"minecraft:{MODULE_ITEM}": definitions})
 
-    def face(side: str) -> dict:
-        texture = {"texture": f"cyberente.{BENCH}_{side}", "render_method": "opaque"}
+    def face(name: str, side: str) -> dict:
+        texture = {"texture": f"cyberente.{name}_{side}", "render_method": "opaque"}
         return texture | {"face_dimming": True, "ambient_occlusion": True}
 
-    # Geyser compares the state as text, in the order of the alphabet
-    state = ",".join(f"{side}=false" for side in ("down", "east", "north", "south", "up", "west"))
-    shape = {"unit_cube": True, "material_instances": {"*": face("side"), "up": face("top"), "down": face("bottom")}}
-    block = {"name": BENCH, "only_override_states": True, "state_overrides": {state: shape, geyser_state(RESIN): geyser_shape(RESIN)}}
+    def shape(name: str) -> dict:
+        faces = {"*": face(name, "side"), "up": face(name, "top"), "down": face(name, "bottom")}
+        return {"unit_cube": True, "material_instances": faces}
+
+    def state(skin: str | None) -> str:
+        """Geyser compares the state as text, in the order of the alphabet."""
+        return ",".join(f"{side}={str(side == skin).lower()}" for side in sorted(SIDES))
+
+    states = {state(None): shape(BENCH), geyser_state(RESIN): geyser_shape(RESIN)}
+    states |= {state(skin): shape(f"{BENCH}_{look}") for look, skin in LOOKS.items()}
+    block = {"name": BENCH, "only_override_states": True, "state_overrides": states}
     update_json(ROOT / "geysermc/geyser_block_mappings.json", "blocks", {f"minecraft:{BENCH_BLOCK}": block})
+
+
+def bench_picture(sides: dict, width: int, height: int, scale: float) -> list:
+    whole = (0, 0, 16, 16)
+    faces = {side: (*whole, sides["side"]) for side in ("north", "east", "south", "west")}
+    faces |= {"up": (*whole, sides["top"]), "down": (*whole, sides["bottom"])}
+    return render(cuboid((0, 0, 0), (1, 1, 1), faces), width, height, scale, 145, 30, (0.5, 0.5, 0.5))
+
+
+def preview_benches(path: Path) -> None:
+    """Moon, earth, Mars, Nether, End and Verdania in a row."""
+    cell = 300
+    picture = []
+    blocks = [bench_picture(sides, cell, cell, 170) for sides in benches().values()]
+    for y in range(cell):
+        row = [pixel for block in blocks for pixel in block[y]]
+        picture.append([tuple(map(int, pixel)) if pixel[3] else (0x8B, 0x8B, 0x8B, 255) for pixel in row])
+    write_png(path, picture)
 
 
 def preview(path: Path) -> None:
@@ -356,10 +421,7 @@ def preview(path: Path) -> None:
                 if pixel[3]:
                     for offset in range(size * size):
                         picture[top + y * size + offset // size][left + x * size + offset % size] = pixel
-    whole = (0, 0, 16, 16)
-    faces = {side: (*whole, bench("side")) for side in ("north", "east", "south", "west")}
-    faces |= {"up": (*whole, bench("top")), "down": (*whole, bench("bottom"))}
-    block = render(cuboid((0, 0, 0), (1, 1, 1), faces), 3 * cell, rows * cell, 230, 145, 30, (0.5, 0.5, 0.5))
+    block = bench_picture(benches()[BENCH], 3 * cell, rows * cell, 230)
     for y, row in enumerate(block):
         for x, pixel in enumerate(row):
             if pixel[3]:
@@ -370,6 +432,8 @@ def preview(path: Path) -> None:
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--preview"]:
         preview(Path(sys.argv[2]))
+    elif sys.argv[1:2] == ["--preview-benches"]:
+        preview_benches(Path(sys.argv[2]))
     else:
         java()
         bedrock()

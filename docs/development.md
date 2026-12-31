@@ -302,6 +302,13 @@ Texturen am Körper. Streifen und Visier haben je Material eine andere Farbe.
 sind Echosplitter mit `cyberente:suit_module_<modul>` in `custom_model_data`, normale Echosplitter ändern sich nicht. Die
 Bank ist ein brauner Pilzblock ohne Rinde, wie die Erze. `--preview <datei>` schreibt nur ein großes Bild.
 
+![Die Upgrade-Bänke von Mond, Erde, Mars, Nether, End und Verdania](../images/suit-benches.png)
+
+Jede Hauptstation hat ihre eigene Bank (`scripts/suit_bench_design.py`): derselbe Aufbau, aber aus den Blöcken der Station. In der Welt
+ist sie ein brauner Pilzblock mit Rinde auf genau einer Seite: Norden Erde, Osten Mars, Süden Nether, Westen End, unten Verdania
+(`LOOKS`, im Plugin `BenchLook`). Ein älteres Pack zeigt dort einen Pilz, deshalb setzt CyberEnte-Space sie erst, wenn Core dieses
+Pack verteilt (`BenchPack.SINCE`, ab 6.3.0). Vorschau: `python3 -I scripts/generate_suit_modules.py --preview-benches images/suit-benches.png`.
+
 ### 🔋 Ladepad und Energiezelle
 
 ![Ladepad und Energiezelle](../images/charging.png)
@@ -340,7 +347,7 @@ Java-Spielern mit diesem Pack; alle anderen sehen eine Figur aus dem Spiel in fa
 `pnpm run generate:ores` (`scripts/generate_ores.py`) erzeugt die Items `cyberente:moon_crystal`, `cyberente:mars_ore`, `cyberente:glow_resin` (Verdania) und
 `cyberente:probe_data` (Datenspeicher der Sonden) und die Erzblöcke. Ein Erzblock ist ein Pilzblock, der auf keiner
 Seite Rinde hat: der Pilzstiel für den Mondkristall, der rote Pilzblock für das Marserz. Das Leuchtharz ist ein brauner Pilzblock, der nur oben
-Rinde hat, denn ohne Rinde ist er die Upgrade-Bank; beide schreibt `generate:suit-modules`. Alle anderen Pilzblöcke sehen aus wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
+Rinde hat, denn ohne Rinde oder mit Rinde auf einer anderen Seite ist er eine Upgrade-Bank; alle schreibt `generate:suit-modules`. Alle anderen Pilzblöcke sehen aus wie sonst. Für Bedrock stehen sie in `geysermc/geyser_block_mappings.json`, weil Geyser Blöcke nur im Format 1 liest und
 Items im Format 2.
 
 ### 🪙 Geld als Item

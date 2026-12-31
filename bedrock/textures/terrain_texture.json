@@ -30,6 +30,51 @@
         },
         "cyberente.charging_pad_bottom": {
             "textures": "textures/blocks/charging_pad_bottom"
+        },
+        "cyberente.suit_bench_earth_side": {
+            "textures": "textures/blocks/suit_bench_earth_side"
+        },
+        "cyberente.suit_bench_earth_top": {
+            "textures": "textures/blocks/suit_bench_earth_top"
+        },
+        "cyberente.suit_bench_earth_bottom": {
+            "textures": "textures/blocks/suit_bench_earth_bottom"
+        },
+        "cyberente.suit_bench_mars_side": {
+            "textures": "textures/blocks/suit_bench_mars_side"
+        },
+        "cyberente.suit_bench_mars_top": {
+            "textures": "textures/blocks/suit_bench_mars_top"
+        },
+        "cyberente.suit_bench_mars_bottom": {
+            "textures": "textures/blocks/suit_bench_mars_bottom"
+        },
+        "cyberente.suit_bench_nether_side": {
+            "textures": "textures/blocks/suit_bench_nether_side"
+        },
+        "cyberente.suit_bench_nether_top": {
+            "textures": "textures/blocks/suit_bench_nether_top"
+        },
+        "cyberente.suit_bench_nether_bottom": {
+            "textures": "textures/blocks/suit_bench_nether_bottom"
+        },
+        "cyberente.suit_bench_end_side": {
+            "textures": "textures/blocks/suit_bench_end_side"
+        },
+        "cyberente.suit_bench_end_top": {
+            "textures": "textures/blocks/suit_bench_end_top"
+        },
+        "cyberente.suit_bench_end_bottom": {
+            "textures": "textures/blocks/suit_bench_end_bottom"
+        },
+        "cyberente.suit_bench_verdania_side": {
+            "textures": "textures/blocks/suit_bench_verdania_side"
+        },
+        "cyberente.suit_bench_verdania_top": {
+            "textures": "textures/blocks/suit_bench_verdania_top"
+        },
+        "cyberente.suit_bench_verdania_bottom": {
+            "textures": "textures/blocks/suit_bench_verdania_bottom"
         }
     }
 }

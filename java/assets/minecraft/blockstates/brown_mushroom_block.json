@@ -28,7 +28,93 @@
         },
         {
             "when": {
-                "north": "true"
+                "north": "true",
+                "east": "false",
+                "south": "false",
+                "west": "false",
+                "up": "false",
+                "down": "false"
+            },
+            "apply": {
+                "model": "cyberente:block/suit_bench_earth"
+            }
+        },
+        {
+            "when": {
+                "north": "false",
+                "east": "true",
+                "south": "false",
+                "west": "false",
+                "up": "false",
+                "down": "false"
+            },
+            "apply": {
+                "model": "cyberente:block/suit_bench_mars"
+            }
+        },
+        {
+            "when": {
+                "north": "false",
+                "east": "false",
+                "south": "true",
+                "west": "false",
+                "up": "false",
+                "down": "false"
+            },
+            "apply": {
+                "model": "cyberente:block/suit_bench_nether"
+            }
+        },
+        {
+            "when": {
+                "north": "false",
+                "east": "false",
+                "south": "false",
+                "west": "true",
+                "up": "false",
+                "down": "false"
+            },
+            "apply": {
+                "model": "cyberente:block/suit_bench_end"
+            }
+        },
+        {
+            "when": {
+                "north": "false",
+                "east": "false",
+                "south": "false",
+                "west": "false",
+                "up": "false",
+                "down": "true"
+            },
+            "apply": {
+                "model": "cyberente:block/suit_bench_verdania"
+            }
+        },
+        {
+            "when": {
+                "OR": [
+                    {
+                        "north": "true",
+                        "east": "true"
+                    },
+                    {
+                        "north": "true",
+                        "south": "true"
+                    },
+                    {
+                        "north": "true",
+                        "west": "true"
+                    },
+                    {
+                        "north": "true",
+                        "up": "true"
+                    },
+                    {
+                        "north": "true",
+                        "down": "true"
+                    }
+                ]
             },
             "apply": {
                 "model": "minecraft:block/brown_mushroom_block"
@@ -39,18 +125,52 @@
                 "OR": [
                     {
                         "north": "false",
-                        "east": "true"
-                    },
-                    {
-                        "north": "false",
+                        "east": "true",
                         "south": "true"
                     },
                     {
                         "north": "false",
+                        "east": "true",
                         "west": "true"
                     },
                     {
                         "north": "false",
+                        "east": "true",
+                        "up": "true"
+                    },
+                    {
+                        "north": "false",
+                        "east": "true",
+                        "down": "true"
+                    },
+                    {
+                        "north": "false",
+                        "south": "true",
+                        "west": "true"
+                    },
+                    {
+                        "north": "false",
+                        "south": "true",
+                        "up": "true"
+                    },
+                    {
+                        "north": "false",
+                        "south": "true",
+                        "down": "true"
+                    },
+                    {
+                        "north": "false",
+                        "west": "true",
+                        "up": "true"
+                    },
+                    {
+                        "north": "false",
+                        "west": "true",
+                        "down": "true"
+                    },
+                    {
+                        "north": "false",
+                        "up": "true",
                         "down": "true"
                     }
                 ]
@@ -61,7 +181,28 @@
         },
         {
             "when": {
-                "east": "true"
+                "OR": [
+                    {
+                        "east": "true",
+                        "north": "true"
+                    },
+                    {
+                        "east": "true",
+                        "south": "true"
+                    },
+                    {
+                        "east": "true",
+                        "west": "true"
+                    },
+                    {
+                        "east": "true",
+                        "up": "true"
+                    },
+                    {
+                        "east": "true",
+                        "down": "true"
+                    }
+                ]
             },
             "apply": {
                 "model": "minecraft:block/brown_mushroom_block",
@@ -74,18 +215,52 @@
                 "OR": [
                     {
                         "east": "false",
-                        "north": "true"
-                    },
-                    {
-                        "east": "false",
+                        "north": "true",
                         "south": "true"
                     },
                     {
                         "east": "false",
+                        "north": "true",
                         "west": "true"
                     },
                     {
                         "east": "false",
+                        "north": "true",
+                        "up": "true"
+                    },
+                    {
+                        "east": "false",
+                        "north": "true",
+                        "down": "true"
+                    },
+                    {
+                        "east": "false",
+                        "south": "true",
+                        "west": "true"
+                    },
+                    {
+                        "east": "false",
+                        "south": "true",
+                        "up": "true"
+                    },
+                    {
+                        "east": "false",
+                        "south": "true",
+                        "down": "true"
+                    },
+                    {
+                        "east": "false",
+                        "west": "true",
+                        "up": "true"
+                    },
+                    {
+                        "east": "false",
+                        "west": "true",
+                        "down": "true"
+                    },
+                    {
+                        "east": "false",
+                        "up": "true",
                         "down": "true"
                     }
                 ]
@@ -97,7 +272,28 @@
         },
         {
             "when": {
-                "south": "true"
+                "OR": [
+                    {
+                        "south": "true",
+                        "north": "true"
+                    },
+                    {
+                        "south": "true",
+                        "east": "true"
+                    },
+                    {
+                        "south": "true",
+                        "west": "true"
+                    },
+                    {
+                        "south": "true",
+                        "up": "true"
+                    },
+                    {
+                        "south": "true",
+                        "down": "true"
+                    }
+                ]
             },
             "apply": {
                 "model": "minecraft:block/brown_mushroom_block",
@@ -110,18 +306,52 @@
                 "OR": [
                     {
                         "south": "false",
-                        "north": "true"
-                    },
-                    {
-                        "south": "false",
+                        "north": "true",
                         "east": "true"
                     },
                     {
                         "south": "false",
+                        "north": "true",
                         "west": "true"
                     },
                     {
                         "south": "false",
+                        "north": "true",
+                        "up": "true"
+                    },
+                    {
+                        "south": "false",
+                        "north": "true",
+                        "down": "true"
+                    },
+                    {
+                        "south": "false",
+                        "east": "true",
+                        "west": "true"
+                    },
+                    {
+                        "south": "false",
+                        "east": "true",
+                        "up": "true"
+                    },
+                    {
+                        "south": "false",
+                        "east": "true",
+                        "down": "true"
+                    },
+                    {
+                        "south": "false",
+                        "west": "true",
+                        "up": "true"
+                    },
+                    {
+                        "south": "false",
+                        "west": "true",
+                        "down": "true"
+                    },
+                    {
+                        "south": "false",
+                        "up": "true",
                         "down": "true"
                     }
                 ]
@@ -133,7 +363,28 @@
         },
         {
             "when": {
-                "west": "true"
+                "OR": [
+                    {
+                        "west": "true",
+                        "north": "true"
+                    },
+                    {
+                        "west": "true",
+                        "east": "true"
+                    },
+                    {
+                        "west": "true",
+                        "south": "true"
+                    },
+                    {
+                        "west": "true",
+                        "up": "true"
+                    },
+                    {
+                        "west": "true",
+                        "down": "true"
+                    }
+                ]
             },
             "apply": {
                 "model": "minecraft:block/brown_mushroom_block",
@@ -146,18 +397,52 @@
                 "OR": [
                     {
                         "west": "false",
-                        "north": "true"
-                    },
-                    {
-                        "west": "false",
+                        "north": "true",
                         "east": "true"
                     },
                     {
                         "west": "false",
+                        "north": "true",
                         "south": "true"
                     },
                     {
                         "west": "false",
+                        "north": "true",
+                        "up": "true"
+                    },
+                    {
+                        "west": "false",
+                        "north": "true",
+                        "down": "true"
+                    },
+                    {
+                        "west": "false",
+                        "east": "true",
+                        "south": "true"
+                    },
+                    {
+                        "west": "false",
+                        "east": "true",
+                        "up": "true"
+                    },
+                    {
+                        "west": "false",
+                        "east": "true",
+                        "down": "true"
+                    },
+                    {
+                        "west": "false",
+                        "south": "true",
+                        "up": "true"
+                    },
+                    {
+                        "west": "false",
+                        "south": "true",
+                        "down": "true"
+                    },
+                    {
+                        "west": "false",
+                        "up": "true",
                         "down": "true"
                     }
                 ]
@@ -203,22 +488,52 @@
                 "OR": [
                     {
                         "up": "false",
-                        "north": "true"
-                    },
-                    {
-                        "up": "false",
+                        "north": "true",
                         "east": "true"
                     },
                     {
                         "up": "false",
+                        "north": "true",
                         "south": "true"
                     },
                     {
                         "up": "false",
+                        "north": "true",
                         "west": "true"
                     },
                     {
                         "up": "false",
+                        "north": "true",
+                        "down": "true"
+                    },
+                    {
+                        "up": "false",
+                        "east": "true",
+                        "south": "true"
+                    },
+                    {
+                        "up": "false",
+                        "east": "true",
+                        "west": "true"
+                    },
+                    {
+                        "up": "false",
+                        "east": "true",
+                        "down": "true"
+                    },
+                    {
+                        "up": "false",
+                        "south": "true",
+                        "west": "true"
+                    },
+                    {
+                        "up": "false",
+                        "south": "true",
+                        "down": "true"
+                    },
+                    {
+                        "up": "false",
+                        "west": "true",
                         "down": "true"
                     }
                 ]
@@ -230,7 +545,28 @@
         },
         {
             "when": {
-                "down": "true"
+                "OR": [
+                    {
+                        "down": "true",
+                        "north": "true"
+                    },
+                    {
+                        "down": "true",
+                        "east": "true"
+                    },
+                    {
+                        "down": "true",
+                        "south": "true"
+                    },
+                    {
+                        "down": "true",
+                        "west": "true"
+                    },
+                    {
+                        "down": "true",
+                        "up": "true"
+                    }
+                ]
             },
             "apply": {
                 "model": "minecraft:block/brown_mushroom_block",
@@ -243,19 +579,53 @@
                 "OR": [
                     {
                         "down": "false",
-                        "north": "true"
-                    },
-                    {
-                        "down": "false",
+                        "north": "true",
                         "east": "true"
                     },
                     {
                         "down": "false",
+                        "north": "true",
                         "south": "true"
                     },
                     {
                         "down": "false",
+                        "north": "true",
                         "west": "true"
+                    },
+                    {
+                        "down": "false",
+                        "north": "true",
+                        "up": "true"
+                    },
+                    {
+                        "down": "false",
+                        "east": "true",
+                        "south": "true"
+                    },
+                    {
+                        "down": "false",
+                        "east": "true",
+                        "west": "true"
+                    },
+                    {
+                        "down": "false",
+                        "east": "true",
+                        "up": "true"
+                    },
+                    {
+                        "down": "false",
+                        "south": "true",
+                        "west": "true"
+                    },
+                    {
+                        "down": "false",
+                        "south": "true",
+                        "up": "true"
+                    },
+                    {
+                        "down": "false",
+                        "west": "true",
+                        "up": "true"
                     }
                 ]
             },

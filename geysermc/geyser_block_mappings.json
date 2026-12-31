@@ -97,6 +97,121 @@
                         }
                     },
                     "light_emission": 12
+                },
+                "down=false,east=false,north=true,south=false,up=false,west=false": {
+                    "unit_cube": true,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.suit_bench_earth_side",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "up": {
+                            "texture": "cyberente.suit_bench_earth_top",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "down": {
+                            "texture": "cyberente.suit_bench_earth_bottom",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    }
+                },
+                "down=false,east=true,north=false,south=false,up=false,west=false": {
+                    "unit_cube": true,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.suit_bench_mars_side",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "up": {
+                            "texture": "cyberente.suit_bench_mars_top",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "down": {
+                            "texture": "cyberente.suit_bench_mars_bottom",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    }
+                },
+                "down=false,east=false,north=false,south=true,up=false,west=false": {
+                    "unit_cube": true,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.suit_bench_nether_side",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "up": {
+                            "texture": "cyberente.suit_bench_nether_top",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "down": {
+                            "texture": "cyberente.suit_bench_nether_bottom",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    }
+                },
+                "down=false,east=false,north=false,south=false,up=false,west=true": {
+                    "unit_cube": true,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.suit_bench_end_side",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "up": {
+                            "texture": "cyberente.suit_bench_end_top",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "down": {
+                            "texture": "cyberente.suit_bench_end_bottom",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    }
+                },
+                "down=true,east=false,north=false,south=false,up=false,west=false": {
+                    "unit_cube": true,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.suit_bench_verdania_side",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "up": {
+                            "texture": "cyberente.suit_bench_verdania_top",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "down": {
+                            "texture": "cyberente.suit_bench_verdania_bottom",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    }
                 }
             }
         }
