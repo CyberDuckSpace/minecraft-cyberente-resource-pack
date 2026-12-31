@@ -7,7 +7,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Tiere von Verdania, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen und Motoren) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Tiere von Verdania, Enten und Sachen von Quakenburg, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen und Motoren) und Prüfungen
 
 ## Prüfen
 
@@ -21,6 +21,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
     - `test:glyphs` – Glyphen Java/Bedrock (`scripts/test_glyphs.py`)
     - `test:logo` – die Dateien des Logos passen zu `images/cyberente.png`
     - `test:lights` – welche Lichter Bedrock-Spieler in welchem Zustand sehen (`scripts/test_lights.py`)
+    - `test:ducks` – Namen und Frames der Enten von Quakenburg, kein Modell flackert (`scripts/test_ducks.py`)
     - `test:forms` – `bedrock-forms/` passt zu `scripts/generate_bedrock_forms.py`
 
 ## Generatoren
@@ -159,6 +160,11 @@ Spiels: Panda, Lama, Papagei und Katze.
 - Vorschau: `python3 -I scripts/generate_verdania_animals.py --preview images/verdania-animals.png`, mit groben Körpern.
 
 Ihre Rufe `cyberente:animal.<tier>` macht `generate:sounds`.
+
+### 🦆 Quakenburg
+
+`pnpm run generate:ducks` und `pnpm run generate:town-items` erzeugen die Enten, die Markierungen, die Werkstatt und die Waren der
+Entenstadt. Namen, Frames und Farben, die das Plugin braucht: [quakenburg.md](quakenburg.md).
 
 ### 🔫 Laserkopf
 
