@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generates the skins of the NPCs in the stations: Luna (moon), Ares (Mars), Gaia (earth), Silva (Verdania),
-Orion (pilot in the main station), Nova (shop), Vega (buys things) and a prisoner. All of them are drawn here, letter by letter.
+Orion (pilot in the main station), Nova (shop), Vega (buys things), Iris (sells flags) and a prisoner. All of them are drawn here, letter by letter.
 
 The plugin shows a mannequin with the skin ``cyberente:entity/npc/<id>``, but only to Java players with this pack.
 Everybody else, also Bedrock players, sees a figure of the game in colored clothes.
@@ -506,6 +506,64 @@ SILVA = {
     },
 }
 
+IRIS = {
+    "colors": {
+        "s": 0xF2D0B5, "S": 0xD8AE92, "f": 0xE8A28C, "m": 0xB9605A, "W": 0xFFFFFF, "i": 0x2E6FB0, "e": 0x6B3A20,
+        "h": 0xC0622A, "H": 0xDB7F45, "k": 0x8E4420,
+        "b": 0x3F9BD8, "B": 0x6CB8EA, "d": 0x2B78B5, "D": 0x1F5A8A,
+        "w": 0xF4F4F0, "r": 0xD8393A, "y": 0xF2C23A,
+        "n": 0x24476E, "N": 0x1B3654, "t": 0xE8E8E2, "T": 0xBFC3C6,
+    },
+    "head": {
+        "front": ["hhHhhHhh", "hHhhhhhh", "hhssSshh", "hesssseh", "sWissiWs", "sfsSSsfs", "ssSmmSss", "SssssssS"],
+        "side": ["hhHHhhhh", "hhhHhhhh", "hhhhhhhh", "khhhhhss", "khhhSsss", "khhhSsss", "kkhhhsss", "kkhhhSSs"],
+        "back": ["hhhHHhhh", "hhHhhHhh", "hhhhhhhh", "khhhhhhk", "khhHHhhk", "khhHHhhk", "kkhHHhkk", "kkkhhkkk"],
+        "up": ["hhhHhhhh", "hhHhhhhh", "hHhhhkhh", "hHhhhkhh", "hHhhhkhh", "hhHhhkhh", "hhHhhhhh", "hhhHhhhh"],
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["........", "bbbbbbbb", "........", "h......h", "h......h", "........", "........", "........"],
+        "side": ["........", "bbbbbbbb", "........", "hhhh....", "khhh....", "khhh....", ".hhh....", "........"],
+        "back": ["........", "bbbrybbb", "........", "...hh...", "...HH...", "...hh...", "...HH...", "...kk..."],
+    },
+    "body": {
+        "front": rows("bbwsswbb", "bbdwwdbb", "bbbwwbbb", "bbbwwbrb", "bbbwwbyb", ("bbbwwbbb", 2), "DDDyyDDD",
+                      ("bbbwwbbb", 2), "dbbwwbbd", "ddbwwbdd"),
+        "side": rows("dbbd", ("bbbb", 6), "DDDD", ("bbbb", 2), "dbbd", "dddd"),
+        "back": rows("dbbbbbbd", "bbbbbbbb", "bbwwwwbb", "bbrrrrbb", "bbyyyybb", "bbwwwwbb", "bbbbbbbb", "DDDDDDDD",
+                     ("bbbbbbbb", 2), "dbbbbbbd", "dddddddd"),
+        "up": ["bbbbbbbb"] * 4,
+        "down": ["nnnnnnnn"] * 4,
+    },
+    "jacket": {
+        "front": rows("BB....BB", "dB....Bd", ("........", 8), "BBBBBBBB", "dddddddd"),
+        "side": rows("BBBB", ("....", 9), "BBBB", "dddd"),
+        "back": rows("BBBBBBBB", ("........", 9), "BBBBBBBB", "dddddddd"),
+        "up": ["BBBBBBBB", "B......B", "B......B", "BB....BB"],
+    },
+    "arm": {
+        "front": rows(("bBbb", 3), ("bbbb", 5), "dbbd", "wwww", "ssss", "SssS"),
+        "outer": rows(("bbBb", 3), ("bbbb", 5), "dbbd", "wwww", "ssss", "SSSS"),
+        "up": ["bBBb"] * 4,
+        "down": ["SSSS"] * 4,
+    },
+    "sleeve": {
+        "front": rows("BBBB", ("....", 7), "wwww", ("....", 3)),
+        "outer": rows("BBBB", "....", ".r..", ".y..", ("....", 4), "wwww", ("....", 3)),
+    },
+    "leg": {
+        "front": rows(("nNnn", 6), "NNNN", ("ttTt", 4), "TTTT"),
+        "outer": rows(("nnNn", 6), "NNNN", ("tTtt", 4), "TTTT"),
+        "inner": rows(("nnnn", 6), "NNNN", ("tttt", 4), "TTTT"),
+        "up": ["nnnn"] * 4,
+        "down": ["TTTT"] * 4,
+    },
+    "trousers": {
+        "front": rows(("....", 7), "tttt", ("....", 3), "TTTT"),
+        "outer": rows(("....", 7), "tttt", ("....", 3), "TTTT"),
+    },
+}
+
 PRISONER = {
     "colors": {
         "s": 0xE9C7AE, "S": 0xC79C83, "z": 0xB08A7C, "m": 0x9C6157, "W": 0xF1EFEA, "i": 0x5B6B4A, "e": 0x4A3527,
@@ -576,6 +634,7 @@ NPCS = {
     "orion": ORION,
     "nova": NOVA,
     "vega": VEGA,
+    "iris": IRIS,
     "prisoner": PRISONER,
 }
 

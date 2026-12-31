@@ -311,10 +311,10 @@ aus sechs Materialien mit wuchtigen Platten und schmalem Visier. Immer nach `gen
 
 ### 🧑 NPCs
 
-![Luna, Ares, Gaia, Silva, Orion, Nova, Vega und der Gefangene von vorne und hinten](../images/npcs.png)
+![Luna, Ares, Gaia, Silva, Orion, Nova, Vega, Iris und der Gefangene von vorne und hinten](../images/npcs.png)
 
 `pnpm run generate:npcs` (`scripts/generate_npcs.py`) zeichnet die Skins der Figuren in den Stationen: `luna` (Mond), `ares`
-(Mars), `gaia` (Erde), `silva` (Verdania), `orion` (Pilot in der Hauptstation), `nova` (Shop), `vega` (Ankauf) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
+(Mars), `gaia` (Erde), `silva` (Verdania), `orion` (Pilot in der Hauptstation), `nova` (Shop), `vega` (Ankauf), `iris` (Flaggen) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
 breite Modell in `java/assets/cyberente/textures/entity/npc/`. Das Plugin zeigt sie als `cyberente:entity/npc/<id>`, aber nur
 Java-Spielern mit diesem Pack; alle anderen sehen eine Figur aus dem Spiel in farbiger Kleidung.
 `python3 -I scripts/generate_npcs.py --preview images/npcs.png` zeichnet das Bild oben neu.
