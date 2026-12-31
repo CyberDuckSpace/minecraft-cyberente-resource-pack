@@ -2302,6 +2302,27 @@
         },
         "cyberente.mining_laser": {
             "textures": "textures/item/mining_laser"
+        },
+        "cyberente.town_pillow": {
+            "textures": "textures/item/town/pillow"
+        },
+        "cyberente.town_reed_basket": {
+            "textures": "textures/item/town/reed_basket"
+        },
+        "cyberente.town_water_lily_tea": {
+            "textures": "textures/item/town/water_lily_tea"
+        },
+        "cyberente.town_pond_biscuits": {
+            "textures": "textures/item/town/pond_biscuits"
+        },
+        "cyberente.town_brass_gear": {
+            "textures": "textures/item/town/brass_gear"
+        },
+        "cyberente.town_copper_spring": {
+            "textures": "textures/item/town/copper_spring"
+        },
+        "cyberente.town_clockwork": {
+            "textures": "textures/item/town/clockwork"
         }
     }
 }

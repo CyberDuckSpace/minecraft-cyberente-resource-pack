@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "java/assets/cyberente/textures/item/menu"
 PREFIX = "cyberente."
+# Names of Bedrock have no folders: town_<good> there is town/<good> on Java
+FOLDERS = ("town_",)
 
 
 def pictures():
@@ -20,7 +22,8 @@ def pictures():
     for key, entry in sorted(data.items()):
         name = key.removeprefix(PREFIX)
         if key.startswith(PREFIX) and not name.startswith(("held_", "flag_")):
-            yield name, ROOT / "bedrock" / f"{entry['textures']}.png"
+            folder = next((folder for folder in FOLDERS if name.startswith(folder)), "")
+            yield folder.replace("_", "/") + name.removeprefix(folder), ROOT / "bedrock" / f"{entry['textures']}.png"
 
 
 if "--names" in sys.argv:
@@ -29,4 +32,6 @@ else:
     shutil.rmtree(TARGET, ignore_errors=True)
     TARGET.mkdir(parents=True)
     for name, source in pictures():
-        shutil.copyfile(source, TARGET / f"{name}.png")
+        target = TARGET / f"{name}.png"
+        target.parent.mkdir(exist_ok=True)
+        shutil.copyfile(source, target)
