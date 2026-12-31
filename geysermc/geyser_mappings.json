@@ -8445,6 +8445,20 @@
                     "allow_offhand": false,
                     "protection_value": 1
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:pond_boots",
+                "model": "minecraft:leather_boots",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:pond_boots"
+                },
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 1
+                }
             }
         ],
         "minecraft:iron_helmet": [
@@ -14788,6 +14802,54 @@
                     "icon": "cyberente.combat_copper_boots",
                     "allow_offhand": false,
                     "protection_value": 1
+                }
+            }
+        ],
+        "minecraft:phantom_membrane": [
+            {
+                "bedrock_identifier": "cyberente:feather_umbrella",
+                "model": "minecraft:phantom_membrane",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:feather_umbrella"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            }
+        ],
+        "minecraft:feather": [
+            {
+                "bedrock_identifier": "cyberente:wind_up_duckling",
+                "model": "minecraft:feather",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:wind_up_duckling"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            }
+        ],
+        "minecraft:goat_horn": [
+            {
+                "bedrock_identifier": "cyberente:quackophone",
+                "model": "minecraft:goat_horn",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:quackophone"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": true
                 }
             }
         ]

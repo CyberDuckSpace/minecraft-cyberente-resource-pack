@@ -7,7 +7,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Tiere von Verdania, Enten und Sachen von Quakenburg, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen und Motoren) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Anzug und Helme der Mond- und Marsbewohner, Tiere von Verdania, Enten, Sachen und Erfindungen von Quakenburg, Laserkopf, UFO, Raumschiffe, schwere Objekte, Rakete, Raumanzug mit Modulen, NPCs, Mondkristall, Flaggen, Glyphen, Logo, Hupen und Motoren) und Prüfungen
 
 ## Prüfen
 
@@ -23,6 +23,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
     - `test:lights` – welche Lichter Bedrock-Spieler in welchem Zustand sehen (`scripts/test_lights.py`)
     - `test:ducks` – Namen und Frames der Enten von Quakenburg, kein Modell flackert (`scripts/test_ducks.py`)
     - `test:devices` – die Bewegungen der Geräte in der Hand, freie Sicht aufs Ziel und nichts flackert (`scripts/test_devices.py`)
+    - `test:inventions` – Namen und Frames der Erfindungen, jede Bank ist ein eigener Zustand des Pilzblocks (`scripts/test_inventions.py`)
     - `test:forms` – `bedrock-forms/` passt zu `scripts/generate_bedrock_forms.py`
 
 ## Generatoren
@@ -165,7 +166,7 @@ Ihre Rufe `cyberente:animal.<tier>` macht `generate:sounds`.
 ### 🦆 Quakenburg
 
 `pnpm run generate:ducks` und `pnpm run generate:town-items` erzeugen die Enten, die Markierungen, die Werkstatt und die Waren der
-Entenstadt. Namen, Frames und Farben, die das Plugin braucht: [quakenburg.md](quakenburg.md).
+Entenstadt, `pnpm run generate:inventions` die Erfindungen. Namen, Frames und Farben, die das Plugin braucht: [quakenburg.md](quakenburg.md).
 
 ### 🔫 Laserkopf
 
@@ -322,11 +323,11 @@ Texturen am Körper. Streifen und Visier haben je Material eine andere Farbe.
 sind Echosplitter mit `cyberente:suit_module_<modul>` in `custom_model_data`, normale Echosplitter ändern sich nicht. Die
 Bank ist ein brauner Pilzblock ohne Rinde, wie die Erze. `--preview <datei>` schreibt nur ein großes Bild.
 
-![Die Upgrade-Bänke von Mond, Erde, Mars, Nether, End und Verdania](../images/suit-benches.png)
+![Die Upgrade-Bänke von Mond, Erde, Mars, Nether, End, Verdania und Quakenburg](../images/suit-benches.png)
 
 Jede Hauptstation hat ihre eigene Bank (`scripts/suit_bench_design.py`): derselbe Aufbau, aber aus den Blöcken der Station. In der Welt
 ist sie ein brauner Pilzblock mit Rinde auf genau einer Seite: Norden Erde, Osten Mars, Süden Nether, Westen End, unten Verdania
-(`LOOKS`, im Plugin `BenchLook`). Ein älteres Pack zeigt dort einen Pilz, deshalb setzt CyberEnte-Space sie erst, wenn Core dieses
+(`LOOKS`, im Plugin `BenchLook`). Die Bank der Werkstatt in Quakenburg hat Rinde im Norden und Süden (ab 6.4.0). Ein älteres Pack zeigt dort einen Pilz, deshalb setzt CyberEnte-Space sie erst, wenn Core dieses
 Pack verteilt (`BenchPack.SINCE`, ab 6.3.0). Vorschau: `python3 -I scripts/generate_suit_modules.py --preview-benches images/suit-benches.png`.
 
 ### 🔋 Ladepad und Energiezelle

@@ -5,8 +5,8 @@ Generates the modules of the space suits as items, and the suit bench in the sta
 In the plugin a module is an ``minecraft:echo_shard`` and the bench a ``minecraft:brown_mushroom_block``, both with
 ``cyberente:suit_module_<module>`` or ``cyberente:suit_bench`` in ``custom_model_data``: without the pack they look like in
 vanilla, and other echo shards and mushrooms stay as they are. The bench in the world is a mushroom block without skin on
-any side, like the ores (``generate_ores.py``). Those of the other main stations have skin on exactly one side (``LOOKS``, drawn in
-``suit_bench_design.py``); the plugin places them only when it knows that this pack is there, see ``BenchPack`` in CyberEnte-Space.
+any side, like the ores (``generate_ores.py``). Those of the other main stations have skin on exactly one side, that of Quakenburg on
+two (``LOOKS``, drawn in ``suit_bench_design.py``); the plugin places them only when it knows that this pack is there, see ``BenchPack`` in CyberEnte-Space.
 
 Writes or updates:
 
@@ -212,9 +212,10 @@ BENCH = "suit_bench"
 BENCH_BLOCK = "brown_mushroom_block"
 MODULE_ITEM = "echo_shard"
 
-# The only side of the block with skin in each main station but that of the moon, as in ``BenchLook`` of the plugin.
-# With skin on top it is the glow resin.
-LOOKS = {"earth": "north", "mars": "east", "nether": "south", "end": "west", "verdania": "down"}
+# The sides of the block with skin in each main station but that of the moon and in Quakenburg, as in ``BenchLook`` of the plugin.
+# With skin only on top it is the glow resin.
+TOWN = ("north", "south")
+LOOKS = {"earth": ("north",), "mars": ("east",), "nether": ("south",), "end": ("west",), "verdania": ("down",), "town": TOWN}
 
 BENCH_SIDES = {
     # a drawer over a cabinet with a suit behind glass
@@ -284,20 +285,21 @@ def bench_states() -> dict:
     normal, resin, *vanilla = mushroom_states(BENCH_BLOCK, BENCH, RESIN.name)["multipart"]
     stations = [
         {
-            "when": {side: str(side == skin).lower() for side in SIDES},
+            "when": {side: str(side in skin).lower() for side in SIDES},
             "apply": {"model": f"cyberente:block/{BENCH}_{look}"},
         }
         for look, skin in LOOKS.items()
     ]
-    # What is left has skin on two sides or more. In turn for each side: its skin, and its pores if it has none
+    # What is left has skin on two sides or more, but not only on those of the bench of the town. In turn for each side: its skin,
+    # and its pores if it has none
     mushroom = []
     for index, part in enumerate(vanilla):
         side = SIDES[index // 2]
         others = [other for other in SIDES if other != side]
         cases = (
-            [{side: "true", other: "true"} for other in others]
+            [{side: "true", other: "true"} for other in others if {side, other} != set(TOWN)]
             if index % 2 == 0
-            else [{side: "false", one: "true", two: "true"} for one, two in combinations(others, 2)]
+            else [{side: "false", one: "true", two: "true"} for one, two in combinations(others, 2) if {one, two} != set(TOWN)]
         )
         mushroom.append({**part, "when": {"OR": cases}})
     return {"multipart": [normal, resin, *stations, *mushroom]}
@@ -380,11 +382,11 @@ def bedrock() -> None:
         faces = {"*": face(name, "side"), "up": face(name, "top"), "down": face(name, "bottom")}
         return {"unit_cube": True, "material_instances": faces}
 
-    def state(skin: str | None) -> str:
+    def state(skin: tuple) -> str:
         """Geyser compares the state as text, in the order of the alphabet."""
-        return ",".join(f"{side}={str(side == skin).lower()}" for side in sorted(SIDES))
+        return ",".join(f"{side}={str(side in skin).lower()}" for side in sorted(SIDES))
 
-    states = {state(None): shape(BENCH), geyser_state(RESIN): geyser_shape(RESIN)}
+    states = {state(()): shape(BENCH), geyser_state(RESIN): geyser_shape(RESIN)}
     states |= {state(skin): shape(f"{BENCH}_{look}") for look, skin in LOOKS.items()}
     block = {"name": BENCH, "only_override_states": True, "state_overrides": states}
     update_json(ROOT / "geysermc/geyser_block_mappings.json", "blocks", {f"minecraft:{BENCH_BLOCK}": block})
@@ -398,7 +400,7 @@ def bench_picture(sides: dict, width: int, height: int, scale: float) -> list:
 
 
 def preview_benches(path: Path) -> None:
-    """Moon, earth, Mars, Nether, End and Verdania in a row."""
+    """Moon, earth, Mars, Nether, End, Verdania and Quakenburg in a row."""
     cell = 300
     picture = []
     blocks = [bench_picture(sides, cell, cell, 170) for sides in benches().values()]

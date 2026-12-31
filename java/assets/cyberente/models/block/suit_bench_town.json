@@ -1,0 +1,8 @@
+{
+    "parent": "minecraft:block/cube_bottom_top",
+    "textures": {
+        "side": "cyberente:block/suit_bench_town_side",
+        "top": "cyberente:block/suit_bench_town_top",
+        "bottom": "cyberente:block/suit_bench_town_bottom"
+    }
+}

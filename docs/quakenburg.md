@@ -67,7 +67,26 @@ Modells, also einen halben Block (mal Größe) unter der Mitte des Displays. Vor
 - Markierungen und Zahnräder haben ihre Mitte in der Mitte des Displays und drehen sich dort, die Zahnräder um Z. Die Apparate stehen wie die Enten.
 - Die Waren sind flache Bilder auf Papier (`minecraft:paper` mit dem Item-Modell). Bedrock kennt sie als `cyberente:town_<ware>`.
 - Den Quak-Laut `cyberente:duck.quack` macht `generate:sounds`.
-- Auf Bedrock gibt es noch keine Ente, keine Markierungen und keine Werkstatt. Die Erfindungen folgen.
+- Auf Bedrock gibt es noch keine Ente, keine Markierungen und keine Werkstatt.
+
+## Erfindungen
+
+![Schirm, Stiefel, Entchen, Quakophon und die Upgrade-Bank der Werkstatt von vorn, von hinten und als Bild](../images/inventions.png)
+
+Normale Items mit `cyberente:<name>` in `custom_model_data`, ohne Pack sieht man das Item. Ab Pack 6.4.0.
+
+| Name               | Erfindung           | Item                         | In der Welt                                         |
+| ------------------ | ------------------- | ---------------------------- | --------------------------------------------------- |
+| `feather_umbrella` | Federleicht-Schirm  | `minecraft:phantom_membrane` | 3D in der Hand, über dem Kopf                       |
+| `pond_boots`       | Teichtreter-Stiefel | `minecraft:leather_boots`    | getragen Lederstiefel (Java) oder eigenes (Bedrock) |
+| `wind_up_duckling` | Aufzieh-Entchen     | `minecraft:feather`          | 3D mit 9 Frames, `floats[0]` = Frame / 16           |
+| `quackophone`      | Quakophon           | `minecraft:goat_horn`        | 3D in der Hand                                      |
+
+- **Frames des Entchens:** 0 steht, 1–8 läuft; dabei dreht sich der Schlüssel halb herum. Vorne ist dort, wohin das Display schaut, die Sohlen sind an der
+  Unterkante, 15 Pixel hoch.
+- Im Inventar und auf Bedrock sind alle vier flache Bilder.
+- Formen und Bilder: `scripts/invention_design.py`, Vorschau: `python3 -I scripts/generate_inventions.py --preview images/inventions.png`.
+- Die Bank der Werkstatt ist `suit_bench_town`, sie kommt aus `generate:suit-modules`.
 
 ## Ändern
 
