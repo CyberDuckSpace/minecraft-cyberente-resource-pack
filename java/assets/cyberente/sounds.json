@@ -97,6 +97,13 @@
             }
         ]
     },
+    "duck.quack": {
+        "sounds": [
+            {
+                "name": "cyberente:duck/quack"
+            }
+        ]
+    },
     "gun.laser_rifle": {
         "sounds": [
             {

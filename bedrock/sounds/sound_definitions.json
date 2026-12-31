@@ -141,6 +141,16 @@
                 }
             ]
         },
+        "cyberente:duck.quack": {
+            "category": "neutral",
+            "max_distance": 20.0,
+            "sounds": [
+                {
+                    "name": "sounds/duck/quack",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
         "cyberente:gun.laser_rifle": {
             "category": "neutral",
             "max_distance": 32.0,

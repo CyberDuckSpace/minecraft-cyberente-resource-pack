@@ -1,5 +1,5 @@
 """Generates the car horn sounds of the CyberEnte plugin (vehicle.json "packSound"), the engines of the vehicles, the calls of the
-animals of Verdania and the shot of the laser rifle.
+animals of Verdania, the quack of the ducks of Quakenburg and the shot of the laser rifle.
 
 Every sound is synthesized from sine partials and noise (no recordings, no licences), written as mono WAV and
 converted to Ogg Vorbis with ffmpeg. Mono matters: Java only plays mono sounds positionally.
@@ -7,11 +7,11 @@ converted to Ogg Vorbis with ffmpeg. Mono matters: Java only plays mono sounds p
 Writes:
   java/assets/cyberente/sounds/vehicle/horn/<name>.ogg   + java/assets/cyberente/sounds.json
   bedrock/sounds/vehicle/horn/<name>.ogg                 + bedrock/sounds/sound_definitions.json
-  the same with vehicle/engine/<name>.ogg, animal/<name>.ogg and gun/<name>.ogg
+  the same with vehicle/engine/<name>.ogg, animal/<name>.ogg, duck/<name>.ogg and gun/<name>.ogg
 
 Sound IDs: cyberente:vehicle/horn.<name> (Java event vehicle/horn.<name> in namespace cyberente; Geyser passes the
 Java ID unchanged to Bedrock, so the Bedrock definition has the same name), cyberente:vehicle/engine.<name>,
-cyberente:animal.<name> and cyberente:gun.<name>.
+cyberente:animal.<name>, cyberente:duck.<name> and cyberente:gun.<name>.
 
 Usage (from the repository root): python3 -I scripts/generate_sounds.py
 Needs ffmpeg with libvorbis. Only the Python standard library otherwise.
@@ -436,6 +436,39 @@ ANIMALS = {
 # endregion
 
 
+# region The ducks of Quakenburg
+def resonance(samples, freq, width):
+    """Lets one range of tones ring, like the hollow of a bill."""
+    pull = math.exp(-math.pi * width / RATE)
+    turn, damp = 2 * pull * math.cos(2 * math.pi * freq / RATE), pull * pull
+    before, last, out = 0.0, 0.0, []
+    for value in samples:
+        before, last = last, value * (1 - pull) + turn * last - damp * before
+        out.append(last)
+    return out
+
+
+def quack():
+    """Two quacks, the second shorter and lower: a reedy buzz through the bill, "wa" at the start and falling at the end."""
+    out = silence(0.0)
+    for start, high, seconds, gain in ((0.0, 265, 0.2, 1.0), (0.24, 235, 0.15, 0.75)):
+        glide = lambda t, f=high, l=seconds: f * (0.86 + 0.3 * math.sin(math.pi * min(1.0, t / l) ** 0.6)) * (1 - 0.1 * t / l)
+        reed = brass(glide, seconds, harmonics=30, rolloff=0.35, drive=4.0, attack=0.008, release=seconds * 0.55)
+        rng = random.Random(9)
+        # The rasp: the voice of a duck breaks about 70 times a second
+        rough = [value * (0.8 + 0.2 * math.sin(2 * math.pi * 70 * i / RATE)) + abs(value) * rng.uniform(-0.12, 0.12) for i, value in enumerate(reed)]
+        bill = silence(0.0)
+        for freq, width, level in ((1150, 260, 1.0), (1750, 320, 0.8), (3100, 500, 0.35)):
+            mix(bill, resonance(rough, freq, width), 0, level)
+        mix(bill, rough, 0, 0.05)
+        mix(out, bill, start, gain)
+    return lowpass(out, 6500)
+
+
+DUCKS = {"quack": quack}
+# endregion
+
+
 # region Weapons
 def laser_rifle():
     """A heavy shot: a crack, a tone that falls fast from high to low, and a deep thump that rings out."""
@@ -460,6 +493,7 @@ GROUPS = (
     (EVENT_PREFIX, FOLDER, HORNS, normalize, BEDROCK_MAX_DISTANCE),
     ("vehicle/engine.", "vehicle/engine", ENGINES, None, 16.0),
     ("animal.", "animal", ANIMALS, normalize, 20.0),
+    ("duck.", "duck", DUCKS, normalize, 20.0),
     ("gun.", "gun", GUNS, normalize, 32.0),
 )
 
