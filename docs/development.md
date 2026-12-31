@@ -302,6 +302,16 @@ Texturen am Körper. Streifen und Visier haben je Material eine andere Farbe.
 sind Echosplitter mit `cyberente:suit_module_<modul>` in `custom_model_data`, normale Echosplitter ändern sich nicht. Die
 Bank ist ein brauner Pilzblock ohne Rinde, wie die Erze. `--preview <datei>` schreibt nur ein großes Bild.
 
+### 🔋 Ladepad und Energiezelle
+
+![Ladepad und Energiezelle](../images/charging.png)
+
+`pnpm run generate:charging` (`scripts/generate_charging.py`) erzeugt beide. Die Zelle ist ein Echosplitter mit
+`cyberente:energy_cell`, das Pad ein roter Pilzblock mit `cyberente:charging_pad` in `custom_model_data`. In der Welt ist das Pad ein
+roter Pilzblock, der nur oben und unten Rinde hat; ohne Rinde ist er das Marserz, alle anderen sehen aus wie sonst.
+Immer nach `generate:ores` und `generate:suit-modules` ausführen: Es ergänzt deren Dateien. Die Oberseite leuchtet im Dunkeln,
+der Block selbst gibt kein Licht. Vorschau: `python3 -I scripts/generate_charging.py --preview images/charging.png`.
+
 ### 🛡️ Kampfanzug
 
 ![Die Kampfanzüge aus Leder, Kette, Kupfer, Eisen, Diamant und Netherit, mit Rucksack und in anderen Farben](../images/combat-suit.png)

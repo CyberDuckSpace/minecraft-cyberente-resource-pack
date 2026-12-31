@@ -12274,6 +12274,19 @@
                 "bedrock_options": {
                     "allow_offhand": true
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:energy_cell",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:energy_cell"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
             }
         ],
         "minecraft:breeze_rod": [

@@ -32,6 +32,30 @@
                             "ambient_occlusion": true
                         }
                     }
+                },
+                "down=true,east=false,north=false,south=false,up=true,west=false": {
+                    "unit_cube": true,
+                    "light_emission": 15,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.charging_pad_side",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "up": {
+                            "texture": "cyberente.charging_pad_top",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "down": {
+                            "texture": "cyberente.charging_pad_bottom",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    }
                 }
             }
         },

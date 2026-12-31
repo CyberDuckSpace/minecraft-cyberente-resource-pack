@@ -79,6 +79,13 @@
                     "type": "minecraft:model",
                     "model": "cyberente:item/suit_module_magnet"
                 }
+            },
+            {
+                "when": "cyberente:energy_cell",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/energy_cell"
+                }
             }
         ],
         "fallback": {

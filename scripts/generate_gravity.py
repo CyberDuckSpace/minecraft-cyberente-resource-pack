@@ -248,9 +248,12 @@ def java_tools() -> None:
         )
     for item in dict.fromkeys([LASER_ITEM, *LOOKS.values()]):
         plain = item.removeprefix("minecraft:")
+        # Every shot changes the battery in the description: the hand would go down and up. Pickaxes stay as they are
+        still = {"hand_animation_on_swap": False} if item == LASER_ITEM else {}
         write_json(
             ROOT / f"java/assets/minecraft/items/{plain}.json",
             {
+                **still,
                 "model": {
                     "type": "minecraft:select",
                     "property": "minecraft:custom_model_data",

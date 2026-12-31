@@ -21,6 +21,15 @@
         },
         "cyberente.glow_resin_block": {
             "textures": "textures/blocks/glow_resin_block"
+        },
+        "cyberente.charging_pad_top": {
+            "textures": "textures/blocks/charging_pad_top"
+        },
+        "cyberente.charging_pad_side": {
+            "textures": "textures/blocks/charging_pad_side"
+        },
+        "cyberente.charging_pad_bottom": {
+            "textures": "textures/blocks/charging_pad_bottom"
         }
     }
 }

@@ -1,0 +1,19 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+            {
+                "when": "cyberente:charging_pad",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:block/charging_pad"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:block/red_mushroom_block_inventory"
+        }
+    }
+}
