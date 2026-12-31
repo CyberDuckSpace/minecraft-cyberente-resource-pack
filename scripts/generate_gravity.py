@@ -3,7 +3,8 @@
 Generates the gravity laser, the heavy objects it moves (container, engine and satellite), the laser gun, the heavy
 laser rifle and the mining tools.
 
-In the hand of Java players the devices are models (device_design.py), in the inventory and on Bedrock they are pictures.
+In the hand of Java players the devices are models (device_design.py) that move and glow (device_motion.py), in the inventory
+and on Bedrock they are pictures.
 
 All devices are breeze rods with their name, like ``cyberente:gravity_laser``, in ``custom_model_data``; without the pack
 players see the rod. Only the drill has the item model of an iron pickaxe, so without the pack it looks like one.
@@ -19,8 +20,8 @@ Preview of the finished files: ``python3 -I scripts/generate_gravity.py --previe
 """
 
 import json
+import shutil
 import sys
-from dataclasses import replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,7 +30,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import generate_ships as ships  # noqa: E402
 from car_render import cuboid, render, shrink  # noqa: E402
 from generate_ufo import mix, noise, r, shade, write_json, write_png  # noqa: E402
-from device_design import DEVICES  # noqa: E402
+from device_motion import HOLD, DeviceLook  # noqa: E402
 from ship_design import both, box, tube  # noqa: E402
 
 LASER = "gravity_laser"
@@ -197,16 +198,16 @@ DEVICE_SCALE = 0.5
 # Models only reach 1.5 blocks from their middle, the rifle is longer in front of the hand: all devices are this far behind it
 DEVICE_BACK = 0.3
 
-# In pixels, where the game holds minecraft:item/handheld. In third person +Y is forward and +Z up along the arm, which
-# is lifted a bit; in first person -Z is forward. The game mirrors all of it for the left hand.
 DEVICE_DISPLAY = {
-    "thirdperson_righthand": {"rotation": [72, 0, 0], "translation": [0, 0.72, 0.77], "scale": [0.45] * 3},
-    "firstperson_righthand": {"rotation": [2, 4, 0], "translation": [0.96, 0.68, -1.4], "scale": [DEVICE_SCALE] * 3},
+    **{view: {**hold, "scale": [scale] * 3} for (view, hold), scale in zip(HOLD.items(), (0.45, DEVICE_SCALE))},
     "ground": {"translation": [0, 2, 0], "scale": [0.35] * 3},
     # Seen from the left side in an item frame
     "fixed": {"rotation": [0, 90, 0], "scale": [DEVICE_SCALE] * 3},
     "head": {"translation": [0, 13, 7], "scale": [DEVICE_SCALE] * 3},
 }
+
+JAVA_ITEMS = ROOT / "java/assets/cyberente/models/item"
+JAVA_TEXTURES = ROOT / "java/assets/cyberente/textures/item"
 
 
 def held(name: str) -> str:
@@ -214,34 +215,36 @@ def held(name: str) -> str:
     return f"{name}_held"
 
 
-def java_device(name: str) -> None:
-    parts = [replace(part, center=(*part.center[:2], part.center[2] - DEVICE_BACK)) for part in DEVICES[name]]
-    atlas = ships.Atlas(parts)
-    write_json(
-        ROOT / f"java/assets/cyberente/models/item/{held(name)}.json",
-        {
-            "textures": {"ship": f"cyberente:item/{held(name)}", "particle": "#ship"},
-            "elements": [ships.java_element(part, atlas, 16, 8) for part in parts],
-            "display": DEVICE_DISPLAY,
-        },
-    )
-    write_png(ROOT / f"java/assets/cyberente/textures/item/{held(name)}.png", atlas.image(paint=pixel))
-    print(f"{held(name)}: {len(parts)} parts, texture {atlas.size}")
+def java_device(name: str) -> dict:
+    """:return: which model is shown in the hand"""
+    look = DeviceLook(name, DEVICE_BACK, DEVICE_DISPLAY)
+    look.build()
+    for file, model in look.models.items():
+        write_json(JAVA_ITEMS / f"{file}.json", model)
+    for file, texture in look.textures.items():
+        write_png(JAVA_TEXTURES / f"{file}.png", texture.rows())
+        if meta := texture.meta():
+            write_json(JAVA_TEXTURES / f"{file}.png.mcmeta", meta)
+    print(f"{held(name)}: {len(look.models)} models, {len(look.textures)} textures")
+    return look.held
 
 
-def device_model(name: str) -> dict:
+def device_model(name: str, in_hand: dict) -> dict:
     return {
         "type": "minecraft:select",
         "property": "minecraft:display_context",
         "cases": [{"when": "gui", "model": {"type": "minecraft:model", "model": f"cyberente:item/{name}"}}],
-        "fallback": {"type": "minecraft:model", "model": f"cyberente:item/{held(name)}"},
+        "fallback": in_hand,
     }
 
 
 def java_tools() -> None:
     """The items whose custom model data names a device; all others stay as they are."""
+    for folder in (JAVA_ITEMS, JAVA_TEXTURES):
+        shutil.rmtree(folder / "device", ignore_errors=True)
+    in_hand = {}
     for name in TOOLS:
-        java_device(name)
+        in_hand[name] = java_device(name)
         write_json(
             ROOT / f"java/assets/cyberente/models/item/{name}.json",
             {"parent": "minecraft:item/generated", "textures": {"layer0": f"cyberente:item/{name}"}},
@@ -260,7 +263,7 @@ def java_tools() -> None:
                     "cases": [
                         {
                             "when": f"cyberente:{name}",
-                            "model": device_model(name),
+                            "model": device_model(name, in_hand[name]),
                         }
                         for name in TOOLS
                         if LOOKS.get(name, LASER_ITEM) == item
@@ -568,14 +571,22 @@ def java_quads(name: str, ground: float = 0) -> list:
     from car_render import read_png
 
     model = ships.read(f"java/assets/cyberente/models/item/{name}.json")
-    image = read_png(ROOT / f"java/assets/cyberente/textures/item/{name}.png")
+    images = {}
+    for key, texture in model["textures"].items():
+        if not texture.startswith("#"):
+            picture = read_png(ROOT / f"java/assets/cyberente/textures/{texture.removeprefix('cyberente:')}.png")
+            # Of an animated one the first frame
+            images[f"#{key}"] = picture[: len(picture[0])]
 
     def blocks(point) -> tuple:
         return ((point[0] - 8) / 16, (point[1] - ground) / 16, (point[2] - 8) / 16)
 
     quads = []
     for element in model["elements"]:
-        faces = {side: ships.cut(image, *(v * len(image) / 16 for v in face["uv"])) for side, face in element["faces"].items()}
+        faces = {}
+        for side, face in element["faces"].items():
+            image = images[face["texture"]]
+            faces[side] = ships.cut(image, *(v * len(image) / 16 for v in face["uv"]))
         turn = element.get("rotation", {"origin": [8, 8, 8], "axis": "x", "angle": 0})
         quads += cuboid(
             blocks(element["from"]), blocks(element["to"]), faces, blocks(turn["origin"]), "xyz".index(turn["axis"]), turn["angle"]

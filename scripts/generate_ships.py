@@ -188,11 +188,11 @@ def face_pixels(part, face: str) -> tuple:
 
 
 class Atlas:
-    """Puts one picture for every kind of face next to each other."""
+    """Puts one picture for every kind of face next to each other. ``size``: the smallest texture, in pixels."""
 
-    def __init__(self, parts) -> None:
+    def __init__(self, parts, size: int = 64) -> None:
         pieces = {face_pixels(part, face) for part in parts for face in part.faces or FACES}
-        self.size = 64
+        self.size = size
         while not self.place(sorted(pieces, key=lambda piece: (-piece[2], -piece[1], piece))):
             self.size *= 2
 

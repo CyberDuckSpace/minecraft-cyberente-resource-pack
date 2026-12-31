@@ -70,6 +70,10 @@
                     "description": "Moves, turns and scales the model, since 26.1."
                 },
                 "property": { "type": "string" },
+                "keybind": {
+                    "type": "string",
+                    "description": "For minecraft:keybind_down (e.g. 'key.attack')."
+                },
                 "on_true": { "$ref": "#/definitions/modelSelector" },
                 "on_false": { "$ref": "#/definitions/modelSelector" }
             },
@@ -107,6 +111,11 @@
                     "const": "minecraft:range_dispatch"
                 },
                 "property": { "type": "string" },
+                "index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "For minecraft:custom_model_data: which of its numbers."
+                },
                 "scale": { "type": "number" },
                 "fallback": { "$ref": "#/definitions/modelSelector" },
                 "entries": {

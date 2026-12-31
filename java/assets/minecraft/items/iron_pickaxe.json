@@ -18,8 +18,66 @@
                         }
                     ],
                     "fallback": {
-                        "type": "minecraft:model",
-                        "model": "cyberente:item/mining_drill_held"
+                        "type": "minecraft:condition",
+                        "property": "minecraft:view_entity",
+                        "on_true": {
+                            "type": "minecraft:condition",
+                            "property": "minecraft:keybind_down",
+                            "keybind": "key.attack",
+                            "on_true": {
+                                "type": "minecraft:range_dispatch",
+                                "property": "minecraft:damage",
+                                "entries": [
+                                    {
+                                        "threshold": 0.985,
+                                        "model": {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/mining_drill_held"
+                                        }
+                                    }
+                                ],
+                                "fallback": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/mining_drill_on"
+                                }
+                            },
+                            "on_false": {
+                                "type": "minecraft:range_dispatch",
+                                "property": "minecraft:custom_model_data",
+                                "index": 0,
+                                "entries": [
+                                    {
+                                        "threshold": 0.5,
+                                        "model": {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/mining_drill_on"
+                                        }
+                                    }
+                                ],
+                                "fallback": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/mining_drill_held"
+                                }
+                            }
+                        },
+                        "on_false": {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "index": 0,
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/mining_drill_on"
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/mining_drill_held"
+                            }
+                        }
                     }
                 }
             }

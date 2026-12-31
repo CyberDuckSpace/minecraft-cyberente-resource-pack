@@ -39,8 +39,183 @@
                         }
                     ],
                     "fallback": {
-                        "type": "minecraft:model",
-                        "model": "cyberente:item/laser_gun_held"
+                        "type": "minecraft:range_dispatch",
+                        "property": "minecraft:cooldown",
+                        "entries": [
+                            {
+                                "threshold": 0.0333,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_gun_shot_8"
+                                }
+                            },
+                            {
+                                "threshold": 0.2333,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_gun_shot_7"
+                                }
+                            },
+                            {
+                                "threshold": 0.4333,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_gun_shot_6"
+                                }
+                            },
+                            {
+                                "threshold": 0.6333,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_gun_shot_5"
+                                }
+                            },
+                            {
+                                "threshold": 0.7,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_gun_shot_4"
+                                }
+                            },
+                            {
+                                "threshold": 0.7667,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_gun_shot_3"
+                                }
+                            },
+                            {
+                                "threshold": 0.8333,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_gun_shot_2"
+                                }
+                            },
+                            {
+                                "threshold": 0.9,
+                                "model": {
+                                    "type": "minecraft:composite",
+                                    "models": [
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/laser_gun_shot_1"
+                                        },
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/laser_gun_flash_1"
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "threshold": 0.9667,
+                                "model": {
+                                    "type": "minecraft:composite",
+                                    "models": [
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/laser_gun_shot_0"
+                                        },
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/laser_gun_flash_0"
+                                        }
+                                    ]
+                                }
+                            }
+                        ],
+                        "fallback": {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "index": 0,
+                            "entries": [
+                                {
+                                    "threshold": 0.0333,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_gun_shot_8"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.2333,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_gun_shot_7"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.4333,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_gun_shot_6"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.6333,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_gun_shot_5"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.7,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_gun_shot_4"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.7667,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_gun_shot_3"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.8333,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_gun_shot_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9,
+                                    "model": {
+                                        "type": "minecraft:composite",
+                                        "models": [
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/laser_gun_shot_1"
+                                            },
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/laser_gun_flash_1"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "threshold": 0.9667,
+                                    "model": {
+                                        "type": "minecraft:composite",
+                                        "models": [
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/laser_gun_shot_0"
+                                            },
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/laser_gun_flash_0"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/laser_gun_held"
+                            }
+                        }
                     }
                 }
             },
@@ -59,8 +234,295 @@
                         }
                     ],
                     "fallback": {
-                        "type": "minecraft:model",
-                        "model": "cyberente:item/laser_rifle_held"
+                        "type": "minecraft:range_dispatch",
+                        "property": "minecraft:cooldown",
+                        "entries": [
+                            {
+                                "threshold": 0.01,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_16"
+                                }
+                            },
+                            {
+                                "threshold": 0.11,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_15"
+                                }
+                            },
+                            {
+                                "threshold": 0.21,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_14"
+                                }
+                            },
+                            {
+                                "threshold": 0.31,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_13"
+                                }
+                            },
+                            {
+                                "threshold": 0.41,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_12"
+                                }
+                            },
+                            {
+                                "threshold": 0.51,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_11"
+                                }
+                            },
+                            {
+                                "threshold": 0.61,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_10"
+                                }
+                            },
+                            {
+                                "threshold": 0.71,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_9"
+                                }
+                            },
+                            {
+                                "threshold": 0.81,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_8"
+                                }
+                            },
+                            {
+                                "threshold": 0.85,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_7"
+                                }
+                            },
+                            {
+                                "threshold": 0.87,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_6"
+                                }
+                            },
+                            {
+                                "threshold": 0.89,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_5"
+                                }
+                            },
+                            {
+                                "threshold": 0.91,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_4"
+                                }
+                            },
+                            {
+                                "threshold": 0.93,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_3"
+                                }
+                            },
+                            {
+                                "threshold": 0.95,
+                                "model": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/device/laser_rifle_shot_2"
+                                }
+                            },
+                            {
+                                "threshold": 0.97,
+                                "model": {
+                                    "type": "minecraft:composite",
+                                    "models": [
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/laser_rifle_shot_1"
+                                        },
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/laser_rifle_flash_1"
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "threshold": 0.99,
+                                "model": {
+                                    "type": "minecraft:composite",
+                                    "models": [
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/laser_rifle_shot_0"
+                                        },
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/laser_rifle_flash_0"
+                                        }
+                                    ]
+                                }
+                            }
+                        ],
+                        "fallback": {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "index": 0,
+                            "entries": [
+                                {
+                                    "threshold": 0.01,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_16"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.11,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_15"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.21,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_14"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.31,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_13"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.41,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_12"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.51,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_11"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.61,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_10"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.71,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_9"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.81,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_8"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.85,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_7"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.87,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_6"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.89,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_5"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.91,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_4"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.93,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_3"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.95,
+                                    "model": {
+                                        "type": "minecraft:model",
+                                        "model": "cyberente:item/device/laser_rifle_shot_2"
+                                    }
+                                },
+                                {
+                                    "threshold": 0.97,
+                                    "model": {
+                                        "type": "minecraft:composite",
+                                        "models": [
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/laser_rifle_shot_1"
+                                            },
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/laser_rifle_flash_1"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "threshold": 0.99,
+                                    "model": {
+                                        "type": "minecraft:composite",
+                                        "models": [
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/laser_rifle_shot_0"
+                                            },
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/laser_rifle_flash_0"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/laser_rifle_held"
+                            }
+                        }
                     }
                 }
             },
@@ -79,8 +541,93 @@
                         }
                     ],
                     "fallback": {
-                        "type": "minecraft:model",
-                        "model": "cyberente:item/mining_laser_held"
+                        "type": "minecraft:condition",
+                        "property": "minecraft:view_entity",
+                        "on_true": {
+                            "type": "minecraft:condition",
+                            "property": "minecraft:keybind_down",
+                            "keybind": "key.use",
+                            "on_true": {
+                                "type": "minecraft:range_dispatch",
+                                "property": "minecraft:damage",
+                                "entries": [
+                                    {
+                                        "threshold": 0.985,
+                                        "model": {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/mining_laser_held"
+                                        }
+                                    }
+                                ],
+                                "fallback": {
+                                    "type": "minecraft:composite",
+                                    "models": [
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/mining_laser_on"
+                                        },
+                                        {
+                                            "type": "minecraft:model",
+                                            "model": "cyberente:item/device/mining_laser_beam"
+                                        }
+                                    ]
+                                }
+                            },
+                            "on_false": {
+                                "type": "minecraft:range_dispatch",
+                                "property": "minecraft:custom_model_data",
+                                "index": 0,
+                                "entries": [
+                                    {
+                                        "threshold": 0.5,
+                                        "model": {
+                                            "type": "minecraft:composite",
+                                            "models": [
+                                                {
+                                                    "type": "minecraft:model",
+                                                    "model": "cyberente:item/device/mining_laser_on"
+                                                },
+                                                {
+                                                    "type": "minecraft:model",
+                                                    "model": "cyberente:item/device/mining_laser_beam"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "fallback": {
+                                    "type": "minecraft:model",
+                                    "model": "cyberente:item/mining_laser_held"
+                                }
+                            }
+                        },
+                        "on_false": {
+                            "type": "minecraft:range_dispatch",
+                            "property": "minecraft:custom_model_data",
+                            "index": 0,
+                            "entries": [
+                                {
+                                    "threshold": 0.5,
+                                    "model": {
+                                        "type": "minecraft:composite",
+                                        "models": [
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/mining_laser_on"
+                                            },
+                                            {
+                                                "type": "minecraft:model",
+                                                "model": "cyberente:item/device/mining_laser_beam"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ],
+                            "fallback": {
+                                "type": "minecraft:model",
+                                "model": "cyberente:item/mining_laser_held"
+                            }
+                        }
                     }
                 }
             }

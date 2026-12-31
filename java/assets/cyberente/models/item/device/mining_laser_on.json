@@ -1,0 +1,6 @@
+{
+    "parent": "cyberente:item/mining_laser_held",
+    "textures": {
+        "glow": "cyberente:item/device/mining_laser_glow"
+    }
+}

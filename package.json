@@ -4,7 +4,8 @@
     "version": "6.3.1",
     "description": "Minecraft Resource Pack für den privaten CyberEnte-Server (Java & Bedrock Edition)",
     "scripts": {
-        "test": "pnpm run validate:json && pnpm run check:pack && pnpm run test:glyphs && pnpm run test:logo && pnpm run test:lights && pnpm run test:forms && pnpm run test:sounds && pnpm run test:ducks",
+        "test": "pnpm run validate:json && pnpm run check:pack && pnpm run test:glyphs && pnpm run test:logo && pnpm run test:lights && pnpm run test:forms && pnpm run test:sounds && pnpm run test:ducks && pnpm run test:devices",
+        "test:devices": "python3 -I scripts/test_devices.py",
         "test:ducks": "python3 -I scripts/test_ducks.py",
         "test:forms": "python3 -I scripts/generate_bedrock_forms.py --check",
         "test:glyphs": "python3 -I scripts/test_glyphs.py",
@@ -39,6 +40,7 @@
         "generate:town-items": "python3 -I scripts/generate_town_items.py",
         "generate:ufo": "python3 -I scripts/generate_ufo.py",
         "preview:bedrock": "python3 -I scripts/bedrock_preview.py",
+        "preview:devices": "python3 -I scripts/device_preview.py",
         "preview:cars": "python3 -I scripts/car_render.py",
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",

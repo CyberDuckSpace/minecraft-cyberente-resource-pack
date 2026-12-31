@@ -22,6 +22,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
     - `test:logo` – die Dateien des Logos passen zu `images/cyberente.png`
     - `test:lights` – welche Lichter Bedrock-Spieler in welchem Zustand sehen (`scripts/test_lights.py`)
     - `test:ducks` – Namen und Frames der Enten von Quakenburg, kein Modell flackert (`scripts/test_ducks.py`)
+    - `test:devices` – die Bewegungen der Geräte in der Hand, freie Sicht aufs Ziel und nichts flackert (`scripts/test_devices.py`)
     - `test:forms` – `bedrock-forms/` passt zu `scripts/generate_bedrock_forms.py`
 
 ## Generatoren
@@ -229,6 +230,25 @@ Gravitationslaser, Laser Gun, Lasergewehr, Bohrer und Mining-Laser sind Böenrut
 und sieht ohne Pack so aus, darum überschreibt das Pack auch `items/iron_pickaxe.json`. Ein neues Gerät ist ein Eintrag in `TOOLS`.
 In der Hand, am Boden und im Rahmen sind sie auf Java 3D-Modelle (`<gerät>_held`, Formen in `scripts/device_design.py`, Haltung in `DEVICE_DISPLAY`), im Inventar und auf Bedrock Bilder.
 Das Bild des Gewehrs hat 32×32 Pixel. Seinen Schuss `cyberente:gun.laser_rifle` macht `generate:sounds`.
+
+#### Bewegung der Geräte
+
+![Die fünf Geräte in Ruhe, beim Schießen oder Arbeiten und beim Aufladen](../images/weapon-animations.gif)
+
+Nur auf Java, alles in `scripts/device_motion.py`; die Dateien liegen in `models/item/device/` und `textures/item/device/`.
+
+| Was                               | Woran der Client es erkennt                       | Wie                                                                                  |
+| --------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Ruhe                              | immer                                             | animierte Textur der Lichter, beim Gravitationslaser läuft ein Licht um den Ring     |
+| Rückstoß, Mündungsblitz, Aufladen | `minecraft:cooldown`: was von der Pause übrig ist | für jeden Abschnitt ein Modell; Lichtleisten sind Bauteile mit `_meter` in der Rolle |
+| Bohrer dreht sich                 | Angriffstaste gedrückt (`keybind_down`)           | der Bohrkopf steckt in allen Stellungen im Modell, die Textur zeigt immer nur eine   |
+| Mining-Laser glüht                | Benutzen-Taste gedrückt                           | hellere Lichter, dazu Licht zwischen den Klauen                                      |
+
+- **Andere Spieler:** Ihr Client kennt weder Pause noch Tasten. Dafür schickt CyberEnte-Space ihnen in `custom_model_data` hinter dem Namen eine Zahl (`floats[0]`):
+  bei Waffen den Rest der Pause (1 = gerade geschossen, 0 = bereit), bei Bohrer und Mining-Laser 1, solange sie arbeiten. Ohne die Zahl sehen andere nur die Ruhe.
+- **Leerer Akku** (Balken unter dem Item bei 99 %): Bohrer und Mining-Laser bleiben aus.
+- **Tempo:** Die Abschnitte gelten für die Pause ohne Stufen (`GUNS`); schießt eine Waffe schneller, läuft alles schneller ab.
+- **Vorschau:** `pnpm run preview:devices` zeichnet das Bild und `images/weapon-animations.png` aus den fertigen Dateien neu, nur das braucht Pillow und NumPy.
 
 ### 🧰 Frachtboxen
 
