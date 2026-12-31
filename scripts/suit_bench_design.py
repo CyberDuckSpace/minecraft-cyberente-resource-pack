@@ -1,5 +1,5 @@
 """
-Draws the suit benches of the main stations: the same bench as on the moon, made of what each station is built of.
+Draws the suit benches of the main stations and of Quakenburg: the same bench as on the moon, made of what each place is built of.
 
 The bench of the moon, the normal one, is in ``generate_suit_modules.py``; an older pack knows only that one. Used by that script,
 not run on its own.
@@ -24,6 +24,19 @@ SUIT = """
 ..........
 """
 SUIT_AT = (3, 5)
+
+# In the workshop of Quakenburg instead of the suit: a brass gear ("v") that turns one of copper ("w")
+GEARS = """
+....v.....
+.v.vVv.v..
+..vVVVv...
+.vV...Vv..
+vVV.c.VVv.
+.vV...Vv.w
+..vVVVv.ww
+.v.vVv.w.w
+....v...ww
+"""
 
 # On the mat; "m" is the mat, the rest is the same for all
 MAT = """
@@ -155,6 +168,13 @@ def dust() -> dict:
     return heap | {(x, y): 0xF0D0B0 for x in (1, 14) for y in (5, 11)}
 
 
+def rivets() -> dict:
+    """Brass at the corners of the copper, and the print of a webbed foot between them."""
+    heads = {(x, y): 0xF6CB45 for x in (1, 14) for y in (5, 9, 13)}
+    webbed = {(x, y): 0xFF9A2E for x, y in ((7, 1), (5, 1), (9, 1), (6, 1), (8, 1), (7, 2), (6, 2), (8, 2), (7, 3), (5, 0), (7, 0), (9, 0))}
+    return heads | webbed
+
+
 # ---------------------------------------------------------------- The benches
 
 LOOKS = {
@@ -218,6 +238,21 @@ LOOKS = {
         "lamp": (0xFFB04A, 0xFFEFC0),
         "ornament": moss,
     },
+    # Not in a main station, but in the workshop of Professor Zahnrad
+    "town": {
+        "plate": smooth(0x5FA08C),
+        "frame": planks(0xA8703E),
+        "posts": log(0xC8703A),
+        "stripe": (0xD9A441, 0xF6CB45),
+        "glass": 0x2A1A12,
+        "picture": GEARS,
+        "white": 0xD97B42,
+        "visor": (0xE0A83E, 0xFFE39A),
+        "light": 0xF6CB45,
+        "mat": 0xB83A32,
+        "lamp": (0xFF8A3C, 0xFFF3A8),
+        "ornament": rivets,
+    },
 }
 
 
@@ -230,12 +265,12 @@ def side(look: dict) -> list:
         pixels[3][x] = look["stripe"][x // 2 % 2]
     colors = {
         ".": look["glass"],
-        "w": 0xE4E8EE,
+        "w": look.get("white", 0xE4E8EE),
         "v": look["visor"][0],
         "V": look["visor"][1],
         "c": look["light"],
     }
-    paint(pixels, SUIT, SUIT_AT, colors)
+    paint(pixels, look.get("picture", SUIT), SUIT_AT, colors)
     # The frame throws a shadow on the glass
     for x in range(SUIT_AT[0], SUIT_AT[0] + 10):
         pixels[SUIT_AT[1]][x] = shade(look["glass"], 0.5)

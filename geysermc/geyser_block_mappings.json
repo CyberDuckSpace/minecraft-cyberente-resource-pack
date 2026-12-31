@@ -212,6 +212,29 @@
                             "ambient_occlusion": true
                         }
                     }
+                },
+                "down=false,east=false,north=true,south=true,up=false,west=false": {
+                    "unit_cube": true,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.suit_bench_town_side",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "up": {
+                            "texture": "cyberente.suit_bench_town_top",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "down": {
+                            "texture": "cyberente.suit_bench_town_bottom",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    }
                 }
             }
         }

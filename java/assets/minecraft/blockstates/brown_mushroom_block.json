@@ -93,14 +93,23 @@
         },
         {
             "when": {
+                "north": "true",
+                "east": "false",
+                "south": "true",
+                "west": "false",
+                "up": "false",
+                "down": "false"
+            },
+            "apply": {
+                "model": "cyberente:block/suit_bench_town"
+            }
+        },
+        {
+            "when": {
                 "OR": [
                     {
                         "north": "true",
                         "east": "true"
-                    },
-                    {
-                        "north": "true",
-                        "south": "true"
                     },
                     {
                         "north": "true",
@@ -216,11 +225,6 @@
                     {
                         "east": "false",
                         "north": "true",
-                        "south": "true"
-                    },
-                    {
-                        "east": "false",
-                        "north": "true",
                         "west": "true"
                     },
                     {
@@ -273,10 +277,6 @@
         {
             "when": {
                 "OR": [
-                    {
-                        "south": "true",
-                        "north": "true"
-                    },
                     {
                         "south": "true",
                         "east": "true"
@@ -399,11 +399,6 @@
                         "west": "false",
                         "north": "true",
                         "east": "true"
-                    },
-                    {
-                        "west": "false",
-                        "north": "true",
-                        "south": "true"
                     },
                     {
                         "west": "false",
@@ -490,11 +485,6 @@
                         "up": "false",
                         "north": "true",
                         "east": "true"
-                    },
-                    {
-                        "up": "false",
-                        "north": "true",
-                        "south": "true"
                     },
                     {
                         "up": "false",
@@ -581,11 +571,6 @@
                         "down": "false",
                         "north": "true",
                         "east": "true"
-                    },
-                    {
-                        "down": "false",
-                        "north": "true",
-                        "south": "true"
                     },
                     {
                         "down": "false",

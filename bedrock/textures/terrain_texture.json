@@ -75,6 +75,15 @@
         },
         "cyberente.suit_bench_verdania_bottom": {
             "textures": "textures/blocks/suit_bench_verdania_bottom"
+        },
+        "cyberente.suit_bench_town_side": {
+            "textures": "textures/blocks/suit_bench_town_side"
+        },
+        "cyberente.suit_bench_town_top": {
+            "textures": "textures/blocks/suit_bench_town_top"
+        },
+        "cyberente.suit_bench_town_bottom": {
+            "textures": "textures/blocks/suit_bench_town_bottom"
         }
     }
 }
