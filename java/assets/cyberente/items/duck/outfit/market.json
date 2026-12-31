@@ -1,0 +1,75 @@
+{
+    "model": {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "entries": [
+            {
+                "threshold": 0.03125,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/outfit/market_1"
+                }
+            },
+            {
+                "threshold": 0.09375,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/outfit/market_2"
+                }
+            },
+            {
+                "threshold": 0.15625,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/outfit/market_1"
+                }
+            },
+            {
+                "threshold": 0.21875,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/outfit/market_4"
+                }
+            },
+            {
+                "threshold": 0.28125,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/outfit/market_5"
+                }
+            },
+            {
+                "threshold": 0.34375,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/outfit/market_5"
+                }
+            },
+            {
+                "threshold": 0.40625,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/outfit/market_7"
+                }
+            },
+            {
+                "threshold": 0.46875,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/outfit/market_8"
+                }
+            },
+            {
+                "threshold": 0.53125,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/outfit/market_9"
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "cyberente:item/duck/outfit/market_0"
+        }
+    }
+}

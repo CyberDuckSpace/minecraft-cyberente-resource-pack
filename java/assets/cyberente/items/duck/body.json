@@ -1,0 +1,195 @@
+{
+    "model": {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "entries": [
+            {
+                "threshold": 0.03125,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/body_1",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": -7883808
+                        },
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 1,
+                            "default": -1510145
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.09375,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/body_2",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": -7883808
+                        },
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 1,
+                            "default": -1510145
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.15625,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/body_3",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": -7883808
+                        },
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 1,
+                            "default": -1510145
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.21875,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/body_4",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": -7883808
+                        },
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 1,
+                            "default": -1510145
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.28125,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/body_5",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": -7883808
+                        },
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 1,
+                            "default": -1510145
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.34375,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/body_6",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": -7883808
+                        },
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 1,
+                            "default": -1510145
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.40625,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/body_7",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": -7883808
+                        },
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 1,
+                            "default": -1510145
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.46875,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/body_8",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": -7883808
+                        },
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 1,
+                            "default": -1510145
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.53125,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/body_9",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": -7883808
+                        },
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 1,
+                            "default": -1510145
+                        }
+                    ]
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "cyberente:item/duck/body_0",
+            "tints": [
+                {
+                    "type": "minecraft:custom_model_data",
+                    "index": 0,
+                    "default": -7883808
+                },
+                {
+                    "type": "minecraft:custom_model_data",
+                    "index": 1,
+                    "default": -1510145
+                }
+            ]
+        }
+    }
+}

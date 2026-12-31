@@ -1,0 +1,175 @@
+{
+    "model": {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "entries": [
+            {
+                "threshold": 0.03125,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/fridolin_1",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": -5525912
+                        },
+                        {
+                            "type": "minecraft:constant",
+                            "value": -1059
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.09375,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/fridolin_2",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": -5525912
+                        },
+                        {
+                            "type": "minecraft:constant",
+                            "value": -1059
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.15625,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/fridolin_3",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": -5525912
+                        },
+                        {
+                            "type": "minecraft:constant",
+                            "value": -1059
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.21875,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/fridolin_4",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": -5525912
+                        },
+                        {
+                            "type": "minecraft:constant",
+                            "value": -1059
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.28125,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/fridolin_5",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": -5525912
+                        },
+                        {
+                            "type": "minecraft:constant",
+                            "value": -1059
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.34375,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/fridolin_6",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": -5525912
+                        },
+                        {
+                            "type": "minecraft:constant",
+                            "value": -1059
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.40625,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/fridolin_7",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": -5525912
+                        },
+                        {
+                            "type": "minecraft:constant",
+                            "value": -1059
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.46875,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/fridolin_8",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": -5525912
+                        },
+                        {
+                            "type": "minecraft:constant",
+                            "value": -1059
+                        }
+                    ]
+                }
+            },
+            {
+                "threshold": 0.53125,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/duck/fridolin_9",
+                    "tints": [
+                        {
+                            "type": "minecraft:constant",
+                            "value": -5525912
+                        },
+                        {
+                            "type": "minecraft:constant",
+                            "value": -1059
+                        }
+                    ]
+                }
+            }
+        ],
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "cyberente:item/duck/fridolin_0",
+            "tints": [
+                {
+                    "type": "minecraft:constant",
+                    "value": -5525912
+                },
+                {
+                    "type": "minecraft:constant",
+                    "value": -1059
+                }
+            ]
+        }
+    }
+}

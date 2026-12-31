@@ -1,0 +1,143 @@
+{
+    "parent": "cyberente:item/duck/base",
+    "elements": [
+        {
+            "from": [2.5, 20.55, 3.0],
+            "to": [12.3, 22.25, 11.25],
+            "faces": {
+                "north": {
+                    "uv": [6.3875, 2.0031, 7.6125, 2.2156],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "east": {
+                    "uv": [6.4844, 2.0031, 7.5156, 2.2156],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "south": {
+                    "uv": [6.3875, 2.0031, 7.6125, 2.2156],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "west": {
+                    "uv": [6.4844, 2.0031, 7.5156, 2.2156],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "up": {
+                    "uv": [6.3875, 2.0031, 7.6125, 3.0344],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "down": {
+                    "uv": [6.3875, 2.0031, 7.6125, 3.0344],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                }
+            }
+        },
+        {
+            "from": [3.1, 22.25, 3.75],
+            "to": [11.7, 23.75, 10.75],
+            "faces": {
+                "north": {
+                    "uv": [6.4625, 2.0031, 7.5375, 2.1906],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "east": {
+                    "uv": [6.5625, 2.0031, 7.4375, 2.1906],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "south": {
+                    "uv": [6.4625, 2.0031, 7.5375, 2.1906],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "west": {
+                    "uv": [6.5625, 2.0031, 7.4375, 2.1906],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "up": {
+                    "uv": [6.4625, 2.0031, 7.5375, 2.8781],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "down": {
+                    "uv": [6.4625, 2.0031, 7.5375, 2.8781],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                }
+            }
+        },
+        {
+            "from": [4.2, 23.75, 4.75],
+            "to": [10.6, 24.95, 9.95],
+            "faces": {
+                "north": {
+                    "uv": [6.6, 2.0031, 7.4, 2.1531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "east": {
+                    "uv": [6.675, 2.0031, 7.325, 2.1531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "south": {
+                    "uv": [6.6, 2.0031, 7.4, 2.1531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "west": {
+                    "uv": [6.675, 2.0031, 7.325, 2.1531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "up": {
+                    "uv": [6.6, 2.0031, 7.4, 2.6531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "down": {
+                    "uv": [6.6, 2.0031, 7.4, 2.6531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                }
+            }
+        },
+        {
+            "from": [6.2, 24.95, 6.15],
+            "to": [8.6, 26.95, 8.55],
+            "faces": {
+                "north": {
+                    "uv": [6.85, 8.0031, 7.15, 8.2531],
+                    "texture": "#tiles"
+                },
+                "east": {
+                    "uv": [6.85, 8.0031, 7.15, 8.2531],
+                    "texture": "#tiles"
+                },
+                "south": {
+                    "uv": [6.85, 8.0031, 7.15, 8.2531],
+                    "texture": "#tiles"
+                },
+                "west": {
+                    "uv": [6.85, 8.0031, 7.15, 8.2531],
+                    "texture": "#tiles"
+                },
+                "up": {
+                    "uv": [6.85, 8.0031, 7.15, 8.3031],
+                    "texture": "#tiles"
+                },
+                "down": {
+                    "uv": [6.85, 8.0031, 7.15, 8.3031],
+                    "texture": "#tiles"
+                }
+            }
+        }
+    ]
+}

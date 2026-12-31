@@ -188,13 +188,28 @@ def java_quads(name: str, value: float = 0) -> list:
     return java_item_quads(json.loads(path.read_text(encoding="utf-8"))["model"], value)
 
 
-def java_item_quads(item: dict, value: float) -> list:
+def java_item_quads(item: dict, value: float, colors: tuple = ()) -> list:
+    """``colors``: die Farben (r, g, b) in ``custom_model_data``; was fehlt, nimmt den Standard des Items."""
     if "models" in item:
-        return [quad for model in item["models"] for quad in java_item_quads(model, value)]
+        return [quad for model in item["models"] for quad in java_item_quads(model, value, colors)]
     if "entries" in item:
         reached = [entry["model"] for entry in item["entries"] if entry["threshold"] <= value]
-        return java_item_quads(reached[-1] if reached else item["fallback"], value)
-    return [] if item["model"] == "minecraft:item/air" else java_model_quads(item["model"])
+        return java_item_quads(reached[-1] if reached else item["fallback"], value, colors)
+    if item["model"] == "minecraft:item/air":
+        return []
+    return java_model_quads(item["model"], [tint_color(tint, colors) for tint in item.get("tints", [])])
+
+
+def tint_color(tint: dict, colors: tuple) -> tuple:
+    index = tint.get("index", 0)
+    if tint["type"] == "minecraft:custom_model_data" and index < len(colors):
+        return colors[index]
+    value = tint["value"] if tint["type"] == "minecraft:constant" else tint["default"]
+    return tuple(value >> shift & 255 for shift in (16, 8, 0))
+
+
+def tinted(image: list, color: tuple) -> list:
+    return [[(*(pixel[i] * color[i] / 255 for i in range(3)), pixel[3]) for pixel in row] for row in image]
 
 
 def turret_quads(color: str, yaw: float, pitch: float) -> list:
@@ -220,7 +235,8 @@ def turret_quads(color: str, yaw: float, pitch: float) -> list:
     return quads
 
 
-def java_model_quads(model_id: str) -> list:
+def java_model_quads(model_id: str, tints: list = ()) -> list:
+    """``tints``: Farben für die Flächen mit ``tintindex``; ohne sie bleibt die Textur, wie sie ist."""
     textures, elements, scale = {}, None, 1
     while model_id:
         path = ROOT / f"java/assets/cyberente/models/{model_id.split(':')[1]}.json"
@@ -234,6 +250,7 @@ def java_model_quads(model_id: str) -> list:
         while value.startswith("#"):
             value = textures[value[1:]]
         images[key] = read_png(ROOT / f"java/assets/cyberente/textures/{value.split(':')[1]}.png")
+    painted = {(key, index): tinted(image, color) for key, image in images.items() for index, color in enumerate(tints)}
 
     def blocks(point):
         return ((point[0] - 8) * scale / 16, point[1] * scale / 16, (point[2] - 8) * scale / 16)
@@ -242,7 +259,8 @@ def java_model_quads(model_id: str) -> list:
     for element in elements:
         faces = {}
         for side, face in element["faces"].items():
-            image = images[face["texture"][1:]]
+            key = face["texture"][1:]
+            image = painted.get((key, face.get("tintindex")), images[key])
             faces[side] = (*(value * len(image) / 16 for value in face["uv"]), image)
         turn = element.get("rotation", {"origin": [8, 0, 8], "axis": "x", "angle": 0})
         quads += cuboid(

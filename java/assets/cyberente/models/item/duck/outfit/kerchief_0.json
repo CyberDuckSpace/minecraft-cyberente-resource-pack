@@ -1,0 +1,77 @@
+{
+    "parent": "cyberente:item/duck/base",
+    "elements": [
+        {
+            "from": [5, 12, 4.2],
+            "to": [11, 14, 10.2],
+            "faces": {
+                "north": {
+                    "uv": [4.625, 2.0031, 5.375, 2.2531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "east": {
+                    "uv": [4.625, 2.0031, 5.375, 2.2531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "south": {
+                    "uv": [4.625, 2.0031, 5.375, 2.2531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "west": {
+                    "uv": [4.625, 2.0031, 5.375, 2.2531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "up": {
+                    "uv": [4.625, 2.0031, 5.375, 2.7531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "down": {
+                    "uv": [4.625, 2.0031, 5.375, 2.7531],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                }
+            }
+        },
+        {
+            "from": [6.8, 9.6, 2.9],
+            "to": [9.2, 12.6, 3.8],
+            "faces": {
+                "north": {
+                    "uv": [4.85, 2.0031, 5.15, 2.3781],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "east": {
+                    "uv": [4.9437, 2.0031, 5.0562, 2.3781],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "south": {
+                    "uv": [4.85, 2.0031, 5.15, 2.3781],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "west": {
+                    "uv": [4.9437, 2.0031, 5.0562, 2.3781],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "up": {
+                    "uv": [4.85, 2.0031, 5.15, 2.1156],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                },
+                "down": {
+                    "uv": [4.85, 2.0031, 5.15, 2.1156],
+                    "texture": "#tiles",
+                    "tintindex": 0
+                }
+            }
+        }
+    ]
+}
