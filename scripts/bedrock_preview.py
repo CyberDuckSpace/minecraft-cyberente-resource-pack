@@ -26,14 +26,18 @@ GROUND = (0x5C, 0x7A, 0x48)
 
 # ---------------------------------------------------------------- Molang
 
-TOKEN = re.compile(r"\s*(\d+(?:\.\d+)?|'[^']*'|[A-Za-z_][\w.]*|&&|\|\||[<>=!]=|[-+*/()<>?:!,])")
+TOKEN = re.compile(r"\s*(\d+(?:\.\d+)?|'[^']*'|[A-Za-z_][\w.]*(?:->[\w.]+)?|\?\?|&&|\|\||[<>=!]=|[-+*/()<>?:!,])")
 FUNCTIONS = {
     "math.mod": math.fmod,
     "math.floor": math.floor,
+    "math.ceil": math.ceil,
     "math.min": min,
     "math.max": max,
     "math.clamp": lambda value, low, high: min(max(value, low), high),
     "math.sin": lambda degrees: math.sin(math.radians(degrees)),
+    "math.cos": lambda degrees: math.cos(math.radians(degrees)),
+    "math.round": lambda value: math.floor(value + 0.5),
+    "math.lerp": lambda start, end, part: start + (end - start) * part,
 }
 LEVELS = (
     {"||": lambda a, b: float(bool(a) or bool(b))},
@@ -98,13 +102,17 @@ class Molang:
             return float(token)
         if token[0] == "'":
             return token
-        if token in FUNCTIONS:
+        if self.take("??"):
+            other = self.single()
+            return self.names.get(token, other)
+        if self.tokens and self.tokens[0] == "(":
+            function = FUNCTIONS.get(token) or self.names[token]
             self.take("(")
             values = [self.choice()]
             while self.take(","):
                 values.append(self.choice())
             self.take(")")
-            return float(FUNCTIONS[token](*values))
+            return float(function(*values))
         return self.names[token]
 
 
