@@ -25,6 +25,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
     - `test:devices` – die Bewegungen der Geräte in der Hand, freie Sicht aufs Ziel und nichts flackert (`scripts/test_devices.py`)
     - `test:bedrock-devices` – die Geräte liegen und bewegen sich auf Bedrock wie auf Java, und Geschosse fliegen ihren ganzen Weg
       (`scripts/test_bedrock_devices.py`)
+    - `test:bedrock-turret` – der Turm des Panzerwagens steht auf Bedrock wie auf Java und dreht sich gleichmäßig (`scripts/test_bedrock_turret.py`)
     - `test:inventions` – Namen und Frames der Erfindungen, jede Bank ist ein eigener Zustand des Pilzblocks (`scripts/test_inventions.py`)
     - `test:forms` – `bedrock-forms/` passt zu `scripts/generate_bedrock_forms.py`
 
@@ -74,13 +75,30 @@ Der Panzerwagen hat einen Turm, der sich auf Java dreht. Er liegt in eigenen Mod
 wie am Auto. Das Plugin zeichnet sie als eigene Item-Displays: `minecraft:air` mit diesem Namen in `custom_model_data` (`items/air.json`). Dazu schickt es am Auto die
 Zahl 1, dann lässt das Auto seinen festen Turm weg. So passt jede Mischung:
 
-| Pack | Plugin | Turm                                                |
-| ---- | ------ | --------------------------------------------------- |
-| neu  | neu    | dreht sich                                          |
-| alt  | neu    | fest am Auto; die eigenen Displays zeigen nichts    |
-| neu  | alt    | fest am Auto, wie im Inventar und immer auf Bedrock |
+| Pack | Plugin | Turm                                             |
+| ---- | ------ | ------------------------------------------------ |
+| neu  | neu    | dreht sich                                       |
+| alt  | neu    | fest am Auto; die eigenen Displays zeigen nichts |
+| neu  | alt    | fest am Auto, wie im Inventar                    |
 
 `python3 scripts/car_render.py turret <Datei> [Farbe]` zeichnet ihn in mehreren Winkeln.
+
+#### Turm auf Bedrock
+
+![Der Turm auf Bedrock und Java, beim Drehen, mit drehendem Auto und aus der Sicht des Fahrers](../images/turret-bedrock.png)
+
+Dort sind Turm und Kanone eigene Bones im Modell des Autos, `car_turret` und daran `car_gun` (`scripts/bedrock_turret.py`). Die Richtung sagt CyberEnte-Space mit dem
+linken Bein des Rüstungsständers, wie bei den [Lichtern](#-lichter-für-bedrock), deren Zustand um Z bleibt:
+
+| Winkel um | Inhalt                                                                                   |
+| --------- | ---------------------------------------------------------------------------------------- |
+| X         | Drehung nach rechts ÷ 2, 0 bis 179. Ab 100 zählt Geyser 4 000 000 zur `q.skin_id` dazu   |
+| Y         | Neigung nach unten + 46, also 1 bis 66. 0 heißt: keine Angabe, der Turm zeigt nach vorne |
+
+- Das Plugin sagt höchstens alle zwei Ticks eine neue Richtung. Dazwischen dreht der Client den Turm weiter, in 0,12 s und auf dem kürzeren Weg. Wer das Auto neu
+  sieht, sieht ihn sofort richtig.
+- Mit einem alten Plugin oder Pack zeigt der Turm nach vorne, wie vorher.
+- `pnpm run preview:bedrock-turret` zeichnet das Bild neu. Das ist kein Bedrock-Client.
 
 ### 💡 Lichter für Bedrock
 
