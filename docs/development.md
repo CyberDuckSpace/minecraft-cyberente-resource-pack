@@ -23,6 +23,8 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
     - `test:lights` – welche Lichter Bedrock-Spieler in welchem Zustand sehen (`scripts/test_lights.py`)
     - `test:ducks` – Namen und Frames der Enten von Quakenburg, kein Modell flackert (`scripts/test_ducks.py`)
     - `test:devices` – die Bewegungen der Geräte in der Hand, freie Sicht aufs Ziel und nichts flackert (`scripts/test_devices.py`)
+    - `test:bedrock-devices` – die Geräte liegen und bewegen sich auf Bedrock wie auf Java, und Geschosse fliegen ihren ganzen Weg
+      (`scripts/test_bedrock_devices.py`)
     - `test:inventions` – Namen und Frames der Erfindungen, jede Bank ist ein eigener Zustand des Pilzblocks (`scripts/test_inventions.py`)
     - `test:forms` – `bedrock-forms/` passt zu `scripts/generate_bedrock_forms.py`
 
@@ -229,14 +231,14 @@ Dateien für Bedrock.
 Gravitationslaser, Laser Gun, Lasergewehr, Bohrer und Mining-Laser sind Böenruten (`minecraft:breeze_rod`) mit `cyberente:gravity_laser`, `cyberente:laser_gun`, `cyberente:laser_rifle`,
 `cyberente:mining_drill` oder `cyberente:mining_laser` in `custom_model_data`; ohne Pack sieht man die Rute. Nur der Bohrer hat das Item-Modell der Eisenspitzhacke
 und sieht ohne Pack so aus, darum überschreibt das Pack auch `items/iron_pickaxe.json`. Ein neues Gerät ist ein Eintrag in `TOOLS`.
-In der Hand, am Boden und im Rahmen sind sie auf Java 3D-Modelle (`<gerät>_held`, Formen in `scripts/device_design.py`, Haltung in `DEVICE_DISPLAY`), im Inventar und auf Bedrock Bilder.
+In der Hand sind sie 3D-Modelle (Formen in `scripts/device_design.py`), auf Java (`<gerät>_held`, Haltung in `DEVICE_DISPLAY`) auch am Boden und im Rahmen. Im Inventar sind sie Bilder.
 Das Bild des Gewehrs hat 32×32 Pixel. Seinen Schuss `cyberente:gun.laser_rifle` macht `generate:sounds`.
 
 #### Bewegung der Geräte
 
 ![Die fünf Geräte in Ruhe, beim Schießen oder Arbeiten und beim Aufladen](../images/weapon-animations.gif)
 
-Nur auf Java, alles in `scripts/device_motion.py`; die Dateien liegen in `models/item/device/` und `textures/item/device/`.
+Für Java in `scripts/device_motion.py`; die Dateien liegen in `models/item/device/` und `textures/item/device/`.
 
 | Was                               | Woran der Client es erkennt                       | Wie                                                                                  |
 | --------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -249,7 +251,33 @@ Nur auf Java, alles in `scripts/device_motion.py`; die Dateien liegen in `models
   bei Waffen den Rest der Pause (1 = gerade geschossen, 0 = bereit), bei Bohrer und Mining-Laser 1, solange sie arbeiten. Ohne die Zahl sehen andere nur die Ruhe.
 - **Leerer Akku** (Balken unter dem Item bei 99 %): Bohrer und Mining-Laser bleiben aus.
 - **Tempo:** Die Abschnitte gelten für die Pause ohne Stufen (`GUNS`); schießt eine Waffe schneller, läuft alles schneller ab.
-- **Vorschau:** `pnpm run preview:devices` zeichnet das Bild und `images/weapon-animations.png` aus den fertigen Dateien neu, nur das braucht Pillow und NumPy.
+- **Vorschau:** `pnpm run preview:devices` zeichnet das Bild und `images/weapon-animations.png` aus den fertigen Dateien neu, nur die Vorschauen brauchen Pillow und NumPy.
+
+#### Geräte auf Bedrock
+
+![Die Geräte auf Bedrock: Ruhe, Schuss und Arbeit, von außen, in der linken Hand und die Geschosse](../images/weapons-bedrock.png)
+
+`scripts/device_bedrock.py` macht aus denselben Formen, Farben und Zahlen Attachables. Alles steckt in einem Modell: für jeden Zustand der Lichter eine Textur,
+Blitz, Bohrkopf und Licht zwischen den Klauen sind eigene Bones. Das Modell macht die Bewegung des Arms rückgängig und liegt dann genau da, wo Java es hält.
+
+| Was                               | Woran Bedrock es erkennt                                                                                                     |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Ruhe                              | Zeit                                                                                                                         |
+| Rückstoß, Mündungsblitz, Aufladen | eigene Pause von `minecraft:breeze_rod` (Geyser reicht sie weiter), dazu `cyberente:charge` mit der Pause **plus** der Pause |
+| Bohrer, Mining-Laser an           | Pause `cyberente:works`, solange sie läuft; der Bohrer dreht sich auch, wenn der Arm ausholt                                 |
+| dasselbe bei anderen Spielern     | eigene Items `<waffe>_shot` und `<werkzeug>_on`, wenn `floats[0]` in `custom_model_data` groß genug ist (`SHOWN`)            |
+
+- **Die beiden Pausen mit `cyberente:`** startet CyberEnte-Space nur bei Bedrock-Spielern. Kein Item gehört dazu, sie sperren also nichts. Fehlen sie, gilt die Pause
+  ohne Stufen, und der Mining-Laser bleibt dunkel.
+- **Nicht zu erkennen:** wie weit die Waffe eines anderen geladen ist, und die Tasten. Andere sehen nur Blitz und Rückstoß für einen Moment.
+- Bedrock blendet Bilder nicht ineinander: Die Lichter wechseln in kleinen Stufen.
+- `pnpm run preview:bedrock-devices` zeichnet das Bild neu (`scripts/bedrock_hand.py` rechnet das Molang aus). Das ist kein Bedrock-Client.
+
+#### Geschosse auf Bedrock
+
+`pnpm run generate:bolts` (`scripts/generate_bolts.py`) erzeugt `cyberente:laser_bolt`, `_rifle`, `_enemy` und `_vehicle`. Java zeigt fliegende Blöcke, das kennt Bedrock nicht: Dort
+trägt **ein** unsichtbarer Rüstungsständer in der Mitte des Wegs das Item, und das Geschoss fliegt per Molang von Anfang bis Ende. Steigung und Länge sagt das linke Bein
+des Ständers, wie bei der Rakete; die Zahlen stehen oben im Skript und in `BedrockBolt` im Plugin.
 
 ### 🧰 Frachtboxen
 
