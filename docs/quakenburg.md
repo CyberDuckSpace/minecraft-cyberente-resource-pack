@@ -51,6 +51,27 @@ Modells, also einen halben Block (mal Größe) unter der Mitte des Displays. Vor
 | oliv (Fridolin)                 | `#ABAE68` | `#FFFBDD` |
 | fliedergrau (Professor Zahnrad) | `#BCAEDD` | `#F6EFFF` |
 
+## Enten auf Bedrock
+
+![Alle Bewohner mit Markierung, darunter die Bewegungen auf Bedrock und auf Java](../images/ducks-bedrock.png)
+
+`scripts/bedrock_ducks.py` macht sie aus denselben Formen, Farben und Frames, `generate:ducks` schreibt sie mit. Ein unsichtbarer Rüstungsständer
+an den Füßen der Ente trägt die ganze Ente als ein Item (Papier), ein zweiter an derselben Stelle die Markierung. Ab Pack 6.7.0.
+
+| Item-Modell                         | Was                                                                                                                     |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `cyberente:duck/bedrock/<aussehen>` | ganze Ente: `fridolin`, `zahnrad` oder `<kleidung>_<gefieder>`, mit anderem Stoff dahinter `_<farbe>` (`rrggbb`, klein) |
+| `cyberente:town/marker/<zeichen>`   | dieselben wie auf Java                                                                                                  |
+
+- **Gefieder:** `slate`, `rust`, `brown`, `cream`, `olive`, `lilac`, wie `Plumage` im Plugin.
+- **Farben:** Geyser gibt die Farben eines Items nicht weiter. Darum gibt es je Aussehen ein Item mit eigener kleiner Textur; Enten mit gleicher
+  Kleidung teilen sich das Modell. Zieht jemand etwas Neues an, kommt eine Zeile in `DRESSED` dazu, sonst ist die Ente auf Bedrock unsichtbar.
+- **Bewegung:** Das Plugin sagt nur, was die Ente tut, mit dem linken Bein des Ständers: Tätigkeit × 10 + 5 Grad um Z, beim Stehen 0.
+  1 läuft, 2 schwimmt, 3 quakt, 4 sitzt. Frames, Wippen und Neigen laufen im Pack von selbst, im Takt von `DuckAnimation`. Ohne diese Angabe steht sie.
+- **Markierung:** dreht sich langsam, statt immer zum Spieler zu schauen: Wo der ist, weiß ein Attachable nicht.
+- Sitzt alles zu hoch oder zu tief, nur `BEDROCK_Y_OFFSET` ändern.
+- `pnpm run test:bedrock-ducks` vergleicht jede Fläche mit Java, `pnpm run preview:bedrock-ducks` zeichnet das Bild. Das ist kein Bedrock-Client.
+
 ## Markierungen, Werkstatt und Waren
 
 ![Markierungen, Werkstatt von vorn und hinten, Waren](../images/town-items.png)
@@ -67,7 +88,7 @@ Modells, also einen halben Block (mal Größe) unter der Mitte des Displays. Vor
 - Markierungen und Zahnräder haben ihre Mitte in der Mitte des Displays und drehen sich dort, die Zahnräder um Z. Die Apparate stehen wie die Enten.
 - Die Waren sind flache Bilder auf Papier (`minecraft:paper` mit dem Item-Modell). Bedrock kennt sie als `cyberente:town_<ware>`.
 - Den Quak-Laut `cyberente:duck.quack` macht `generate:sounds`.
-- Auf Bedrock gibt es noch keine Ente, keine Markierungen und keine Werkstatt.
+- Auf Bedrock gibt es [Enten und Markierungen](#enten-auf-bedrock), aber noch keine Zahnräder und Apparate.
 
 ## Erfindungen
 

@@ -63,7 +63,8 @@ def shown(name: str, frame: int) -> dict:
 
 class Contract(unittest.TestCase):
     def test_names(self) -> None:
-        self.assertEqual(DUCKS, names("duck"))
+        # Those for Bedrock are in test_bedrock_ducks.py
+        self.assertEqual(DUCKS, {name for name in names("duck") if not name.startswith("bedrock/")})
         self.assertEqual(TOWN, names("town"))
         self.assertEqual(GOOD_NAMES, set(GOODS))
 

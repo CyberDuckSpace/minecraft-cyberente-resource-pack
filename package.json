@@ -4,8 +4,9 @@
     "version": "6.6.0",
     "description": "Minecraft Resource Pack für den privaten CyberEnte-Server (Java & Bedrock Edition)",
     "scripts": {
-        "test": "pnpm run validate:json && pnpm run check:pack && pnpm run test:glyphs && pnpm run test:logo && pnpm run test:lights && pnpm run test:forms && pnpm run test:sounds && pnpm run test:ducks && pnpm run test:devices && pnpm run test:bedrock-devices && pnpm run test:bedrock-turret && pnpm run test:inventions",
+        "test": "pnpm run validate:json && pnpm run check:pack && pnpm run test:glyphs && pnpm run test:logo && pnpm run test:lights && pnpm run test:forms && pnpm run test:sounds && pnpm run test:ducks && pnpm run test:devices && pnpm run test:bedrock-devices && pnpm run test:bedrock-turret && pnpm run test:bedrock-ducks && pnpm run test:inventions",
         "test:bedrock-devices": "python3 -I scripts/test_bedrock_devices.py",
+        "test:bedrock-ducks": "python3 -I scripts/test_bedrock_ducks.py",
         "test:bedrock-turret": "python3 -I scripts/test_bedrock_turret.py",
         "test:devices": "python3 -I scripts/test_devices.py",
         "test:ducks": "python3 -I scripts/test_ducks.py",
@@ -47,6 +48,7 @@
         "preview:bedrock": "python3 -I scripts/bedrock_preview.py",
         "preview:devices": "python3 -I scripts/device_preview.py",
         "preview:bedrock-devices": "python3 -I scripts/device_bedrock_preview.py",
+        "preview:bedrock-ducks": "python3 -I scripts/bedrock_ducks_preview.py",
         "preview:bedrock-turret": "python3 -I scripts/bedrock_turret_preview.py",
         "preview:cars": "python3 -I scripts/car_render.py",
         "format": "prettier . --write --ignore-unknown",

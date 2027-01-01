@@ -26,6 +26,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
     - `test:bedrock-devices` – die Geräte liegen und bewegen sich auf Bedrock wie auf Java, und Geschosse fliegen ihren ganzen Weg
       (`scripts/test_bedrock_devices.py`)
     - `test:bedrock-turret` – der Turm des Panzerwagens steht auf Bedrock wie auf Java und dreht sich gleichmäßig (`scripts/test_bedrock_turret.py`)
+    - `test:bedrock-ducks` – jede Ente von Quakenburg sieht auf Bedrock in jedem Frame aus wie auf Java (`scripts/test_bedrock_ducks.py`)
     - `test:inventions` – Namen und Frames der Erfindungen, jede Bank ist ein eigener Zustand des Pilzblocks (`scripts/test_inventions.py`)
     - `test:forms` – `bedrock-forms/` passt zu `scripts/generate_bedrock_forms.py`
 
