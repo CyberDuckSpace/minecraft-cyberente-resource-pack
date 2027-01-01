@@ -2351,6 +2351,9 @@
         "cyberente.laser_bolt_vehicle": {
             "textures": "textures/entity/laser_bolt_vehicle"
         },
+        "cyberente.lucky_block": {
+            "textures": "textures/item/lucky_block"
+        },
         "cyberente.duck_fridolin": {
             "textures": "textures/entity/duck/fridolin"
         },
@@ -2441,8 +2444,20 @@
         "cyberente.town_marker_guide": {
             "textures": "textures/entity/town_marker/guide"
         },
-        "cyberente.lucky_block": {
-            "textures": "textures/item/lucky_block"
+        "cyberente.town_marker_sell": {
+            "textures": "textures/entity/town_marker/sell"
+        },
+        "cyberente.town_marker_flags": {
+            "textures": "textures/entity/town_marker/flags"
+        },
+        "cyberente.town_marker_lucky": {
+            "textures": "textures/entity/town_marker/lucky"
+        },
+        "cyberente.town_marker_recipes": {
+            "textures": "textures/entity/town_marker/recipes"
+        },
+        "cyberente.town_marker_races": {
+            "textures": "textures/entity/town_marker/races"
         }
     }
 }
