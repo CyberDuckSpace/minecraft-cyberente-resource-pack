@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from generate_lucky import LUCKY, PICTURES, ROOT, SIDES  # noqa: E402
-from generate_npcs import CLEAR, FELIX, FOLDER, HEAD, PARTS, corners, skin  # noqa: E402
+from generate_npcs import CLEAR, FELIX, FOLDER, HEAD, PARTS, RICO, TILDA, corners, skin  # noqa: E402
 
 # The contract with the plugin. Only change it together with CyberEnte-Space (LuckyLook, NpcSkin).
 NAME = "cyberente:lucky_block"
@@ -83,18 +83,22 @@ class Block(unittest.TestCase):
             self.assertEqual(java.read_bytes(), bedrock.read_bytes(), side)
 
 
-class Felix(unittest.TestCase):
-    def test_his_skin_is_there(self) -> None:
-        self.assertEqual("felix.png", next(FOLDER.glob("felix*")).name)
+class Hosts(unittest.TestCase):
+    """Those who lead to the games of CyberEnte-Space."""
+
+    def test_their_skins_are_there(self) -> None:
+        for name in ("felix", "tilda", "rico"):
+            self.assertEqual([f"{name}.png"], [file.name for file in FOLDER.glob(f"{name}*")])
 
     def test_the_inner_layer_has_no_holes(self) -> None:
-        image = skin(FELIX)
-        for part, (size, inner, _) in PARTS.items():
-            for u, v, width, height in corners(size, inner).values():
-                for y, x in itertools.product(range(v, v + height), range(u, u + width)):
-                    self.assertNotEqual(CLEAR, image[y][x], f"{part} at {x}, {y}")
+        for character in (FELIX, TILDA, RICO):
+            image = skin(character)
+            for part, (size, inner, _) in PARTS.items():
+                for u, v, width, height in corners(size, inner).values():
+                    for y, x in itertools.product(range(v, v + height), range(u, u + width)):
+                        self.assertNotEqual(CLEAR, image[y][x], f"{part} at {x}, {y}")
 
-    def test_nobody_sees_through_his_hat(self) -> None:
+    def test_nobody_sees_through_the_hat_of_felix(self) -> None:
         image = skin(FELIX)
         u, v, width, depth = corners(HEAD, PARTS["head"][2])["up"]
         self.assertTrue(all(image[v + y][u + x][3] for y in range(depth) for x in range(width)))
