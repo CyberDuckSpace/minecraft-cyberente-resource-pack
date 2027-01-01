@@ -5,10 +5,10 @@ Design, nichts ist bekannten Enten nachempfunden.
 
 ## Enten
 
-![Bewohner, Händlerin, Fridolin, Professor Zahnrad, Mathilde, Hafen, Bank, Strohhut und Strickmütze](../images/ducks.png)
+![Bewohner, Händlerin, Fridolin, Professor Zahnrad, Mathilde, Hafen, Bank, Strohhut, Strickmütze, Mutter mit Schal und drei Küken](../images/ducks.png)
 
-Zeilen: Bewohner mit Halstuch, Händlerin, Fridolin, Professor Zahnrad, Bürgermeisterin Mathilde, Hafen, Bank, Strohhut, Strickmütze. Spalten: vorn,
-Seite, hinten, dann die Frames 0 bis 9.
+Zeilen: Bewohner mit Halstuch, Händlerin, Fridolin, Professor Zahnrad, Bürgermeisterin Mathilde, Hafen, Bank, Strohhut, Strickmütze,
+Mutter mit Schal und die Küken in ihren drei Farben, 2,2-mal so groß gezeichnet. Spalten: vorn, Seite, hinten, dann die Frames 0 bis 9.
 
 | Item-Modell                       | Was                                    | Farben (`colors`)                          |
 | --------------------------------- | -------------------------------------- | ------------------------------------------ |
@@ -20,6 +20,8 @@ Seite, hinten, dann die Frames 0 bis 9.
 | `cyberente:duck/outfit/straw_hat` | nur Strohhut, grünes Band              | –                                          |
 | `cyberente:duck/outfit/kerchief`  | Halstuch                               | 0 Stoff (fehlt sie: gelb)                  |
 | `cyberente:duck/outfit/knit_cap`  | Strickmütze                            | 0 Wolle (fehlt sie: rot)                   |
+| `cyberente:duck/outfit/shawl`     | Strickschal der Mütter, Beerenzweig    | 0 Wolle (fehlt sie: himbeerrot)            |
+| `cyberente:duck/chick`            | Küken, ganze Figur                     | 0 Flaum, 1 Bauch (fehlen sie: gelb)        |
 | `cyberente:duck/fridolin`         | ganze Figur                            | –                                          |
 | `cyberente:duck/zahnrad`          | ganze Figur                            | –                                          |
 
@@ -51,6 +53,16 @@ Modells, also einen halben Block (mal Größe) unter der Mitte des Displays. Vor
 | oliv (Fridolin)                 | `#ABAE68` | `#FFFBDD` |
 | fliedergrau (Professor Zahnrad) | `#BCAEDD` | `#F6EFFF` |
 
+**Küken:** 0,53 Blöcke lang, 0,58 hoch, sonst wie die Enten: dieselben Knochen und Frames, nur so weit bewegt, wie die Beine lang sind (`little` in
+`scripts/duck_design.py`). Körper, Kopf, Füße und Schopf sind dieselben Formen wie beim [Aufzieh-Entchen](#erfindungen) (`LITTLE_…` in
+`scripts/invention_design.py`), in Größe 0,62. Flaum und Bauch stehen in `DOWN`:
+
+| Küken              | Farbe 0   | Farbe 1   |
+| ------------------ | --------- | --------- |
+| `lemon` (Standard) | `#FFD94A` | `#FFF1B0` |
+| `cocoa`            | `#B08A5E` | `#F7E0A8` |
+| `apricot`          | `#FFBC70` | `#FFE8C8` |
+
 ## Enten auf Bedrock
 
 ![Alle Bewohner mit Markierung, darunter die Bewegungen auf Bedrock und auf Java](../images/ducks-bedrock.png)
@@ -58,16 +70,18 @@ Modells, also einen halben Block (mal Größe) unter der Mitte des Displays. Vor
 `scripts/bedrock_ducks.py` macht sie aus denselben Formen, Farben und Frames, `generate:ducks` schreibt sie mit. Ein unsichtbarer Rüstungsständer
 an den Füßen der Ente trägt die ganze Ente als ein Item (Papier), ein zweiter an derselben Stelle die Markierung. Ab Pack 6.7.0.
 
-| Item-Modell                         | Was                                                                                                                     |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `cyberente:duck/bedrock/<aussehen>` | ganze Ente: `fridolin`, `zahnrad` oder `<kleidung>_<gefieder>`, mit anderem Stoff dahinter `_<farbe>` (`rrggbb`, klein) |
-| `cyberente:town/marker/<zeichen>`   | dieselben wie auf Java                                                                                                  |
+| Item-Modell                            | Was                                                                                                                     |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `cyberente:duck/bedrock/<aussehen>`    | ganze Ente: `fridolin`, `zahnrad` oder `<kleidung>_<gefieder>`, mit anderem Stoff dahinter `_<farbe>` (`rrggbb`, klein) |
+| `cyberente:duck/bedrock/chick_<farbe>` | Küken: `lemon`, `cocoa`, `apricot`                                                                                      |
+| `cyberente:town/marker/<zeichen>`      | dieselben wie auf Java                                                                                                  |
 
 - **Gefieder:** `slate`, `rust`, `brown`, `cream`, `olive`, `lilac`, wie `Plumage` im Plugin.
 - **Farben:** Geyser gibt die Farben eines Items nicht weiter. Darum gibt es je Aussehen ein Item mit eigener kleiner Textur; Enten mit gleicher
   Kleidung teilen sich das Modell. Zieht jemand etwas Neues an, kommt eine Zeile in `DRESSED` dazu, sonst ist die Ente auf Bedrock unsichtbar.
 - **Bewegung:** Das Plugin sagt nur, was die Ente tut, mit dem linken Bein des Ständers: Tätigkeit × 10 + 5 Grad um Z, beim Stehen 0.
   1 läuft, 2 schwimmt, 3 quakt, 4 sitzt. Frames, Wippen und Neigen laufen im Pack von selbst, im Takt von `DuckAnimation`. Ohne diese Angabe steht sie.
+- **Küken:** Ständer und Angabe wie bei den Enten, eigene Animationen (`animation.cyberente.chick.*`), da ihre Gelenke woanders sind.
 - **Markierung:** dreht sich langsam, statt immer zum Spieler zu schauen: Wo der ist, weiß ein Attachable nicht.
 - Sitzt alles zu hoch oder zu tief, nur `BEDROCK_Y_OFFSET` ändern.
 - `pnpm run test:bedrock-ducks` vergleicht jede Fläche mit Java, `pnpm run preview:bedrock-ducks` zeichnet das Bild. Das ist kein Bedrock-Client.
