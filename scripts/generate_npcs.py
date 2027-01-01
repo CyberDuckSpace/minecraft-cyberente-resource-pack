@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Generates the skins of the NPCs in the stations: Luna (moon), Ares (Mars), Gaia (earth), Silva (Verdania),
-Orion (pilot in the main station), Nova (shop), Vega (buys things), Iris (sells flags) and a prisoner. All of them are drawn here, letter by letter.
+Orion (pilot in the main station), Nova (shop), Vega (buys things), Iris (sells flags),
+Felix (leads to the Lucky Block islands) and a prisoner. All of them are drawn here, letter by letter.
 
 The plugin shows a mannequin with the skin ``cyberente:entity/npc/<id>``, but only to Java players with this pack.
 Everybody else, also Bedrock players, sees a figure of the game in colored clothes.
@@ -564,6 +565,75 @@ IRIS = {
     },
 }
 
+FELIX = {
+    "colors": {
+        "s": 0xF3CBA4, "S": 0xD9A67D, "p": 0xF3A58C, "m": 0xC0676A, "W": 0xFFFFFF, "i": 0x2F8F56, "e": 0x5A3019,
+        "h": 0x8A4B26, "H": 0xAD6535, "k": 0x63331A,
+        "j": 0xF2C230, "J": 0xFFDD66, "q": 0xC58F1C,
+        "v": 0x6A3FD0, "V": 0x9670F0, "u": 0x40248F, "U": 0x2E1A6B,
+        "w": 0xF7F4EC, "g": 0xD3CDC2, "r": 0xEA4444, "R": 0xB32C34,
+        "c": 0x5CE67E, "l": 0x2AA85C, "d": 0x2A2135, "*": 0xFFFFFF,
+    },
+    "head": {
+        "front": ["hhhhhhhh", "hhhhhhhh", "hhssssHh", "heesseeh", "sWissiWs", "sppSSpps", "smWWWWms", "SssmmssS"],
+        "side": ["hhhhhhhh", "hhhhhhhh", "hhhhHhhs", "khhhhhss", "khhhSsss", "kkhhSsss", "kkhhhsss", "kkkSSSss"],
+        "back": ["hhhhhhhh", "hhhhhhhh", "hhhhhhhh", "hhHhhhhh", "hhhhhHhh", "khhhhhhk", "khkhhkhk", "SkkkkkkS"],
+        "up": ["hhhhhhhh"] * 8,
+        "down": ["SSSSSSSS"] * 8,
+    },
+    "hat": {
+        "front": ["JJjjcjcj", "vvvvvlvv", "qqqqcqcq", "h......h", "h.......", "........", "........", "........"],
+        "side": ["jjjwwjjJ", "vvvwrvvv", "qqqqqqqq", "khhhhh.h", "khhHh...", ".khh....", "..kh....", "........"],
+        "back": ["jjjjjjjj", "vvvvvvvv", "qqqqqqqq", "hhhHHhhh", "khhHhhhk", "khkhhkhk", ".k.kk.k.", "........"],
+        "up": ["jjjjjjjj", "jJJJJJJj", "jJqqqqJj", "jJqjjqJj", "jJqjjqJj", "jJqqqqJj", "jJJJJJJj", "jjjjjjjj"],
+    },
+    "body": {
+        "front": ["jwwsswwj", "jjwwwwjj", "jjjwwjjj", "jvjjqjvj", "vVvjqvVv", "jvjjqjvj", "jjjjqjjj", "jvjjqjvj",
+                  "vVvjqvVv", "jvjjqjvj", "dddddddd", "uuuUUuuu"],
+        "side": ["jwwj", "jjjj", "jjjj", "jjvj", "jvVv", "jjvj", "jjjj", "jjvj", "jvVv", "jjvj", "dddd", "uuuu"],
+        "back": ["jjwwwwjj", "jjjjjjjj", "jjjjjjjj", "jjjjjjjj", "jjjjjjjj", "jjjjjjjj", "jjjjjjjj", "jjjjjjjj",
+                 "jjjjjjjj", "qjjjjjjq", "dddddddd", "uuuUUuuu"],
+        "up": ["wwwwwwww"] * 4,
+        "down": ["uuuuuuuu"] * 4,
+    },
+    "jacket": {
+        "front": ["ww....ww", ".rrRRrr.", ".rr..rr.", "........", "...W....", "........", "...W....", "........",
+                  "...W....", "........", "...JJ...", "........"],
+        "side": rows(("....", 12)),
+        "back": ["........", "..vvvv..", ".vVVVVv.", ".vv..Vv.", ".....Vv.", "....Vv..", "...Vv...", "...vv...",
+                 "........", "...Vv...", "........", "........"],
+    },
+    "arm": {
+        "front": rows(("wwww", 3), "rjlv", ("wwww", 3), "gwwg", "gggg", ("ssss", 2), "SssS"),
+        "outer": rows(("wwww", 3), "rjlv", ("wwww", 4), "gggg", ("ssss", 2), "SSSS"),
+        "inner": rows(("wwww", 2), "gwwg", "rjlv", ("gwwg", 4), "gggg", ("ssss", 2), "SSSS"),
+        "up": ["wwww"] * 4,
+        "down": ["SSSS"] * 4,
+    },
+    "sleeve": {
+        "front": rows("jjjj", ("....", 2), "rjlv", ("....", 4), "wwww", ("....", 3)),
+        # A die that shows a four
+        "outer": rows("jjjj", ("....", 2), "rjlv", "*rr*", "rrrr", "rrrr", "*RR*", "wJJw", ("....", 3)),
+        "inner": rows("jjjj", ("....", 2), "rjlv", ("....", 4), "wwww", ("....", 3)),
+        "back": rows("jjjj", ("....", 2), "rjlv", ("....", 4), "wwww", ("....", 3)),
+        "up": ["jjjj", "jJJj", "jJJj", "jjjj"],
+    },
+    "leg": {
+        "front": rows(("uvvu", 8), "wwww", "wggw", ("dddd", 2)),
+        "outer": rows(("ujju", 8), "wwww", "gwwg", ("dddd", 2)),
+        "inner": rows(("uuuu", 8), "wwww", "gwwg", ("dddd", 2)),
+        "back": rows(("uuuu", 8), "wwww", "gwwg", ("dddd", 2)),
+        "up": ["uuuu"] * 4,
+        "down": ["dddd"] * 4,
+    },
+    "trousers": {
+        "front": rows(("....", 7), "jjjj", ("....", 3), "dddd"),
+        "outer": rows(("....", 7), "jjjj", ("....", 3), "dddd"),
+        "inner": rows(("....", 7), "jjjj", ("....", 3), "dddd"),
+        "back": rows(("....", 7), "jjjj", ("....", 3), "dddd"),
+    },
+}
+
 PRISONER = {
     "colors": {
         "s": 0xE9C7AE, "S": 0xC79C83, "z": 0xB08A7C, "m": 0x9C6157, "W": 0xF1EFEA, "i": 0x5B6B4A, "e": 0x4A3527,
@@ -635,6 +705,7 @@ NPCS = {
     "nova": NOVA,
     "vega": VEGA,
     "iris": IRIS,
+    "felix": FELIX,
     "prisoner": PRISONER,
 }
 
