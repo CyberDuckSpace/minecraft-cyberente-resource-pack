@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from generate_lucky import LUCKY, PICTURES, ROOT, SIDES  # noqa: E402
-from generate_npcs import CLEAR, FELIX, FOLDER, HEAD, PARTS, RICO, TILDA, corners, skin  # noqa: E402
+from generate_npcs import CLEAR, FELIX, FOLDER, HEAD, PARTS, TURBO, TILDA, corners, skin  # noqa: E402
 
 # The contract with the plugin. Only change it together with CyberEnte-Space (LuckyLook, NpcSkin).
 NAME = "cyberente:lucky_block"
@@ -87,11 +87,11 @@ class Hosts(unittest.TestCase):
     """Those who lead to the games of CyberEnte-Space."""
 
     def test_their_skins_are_there(self) -> None:
-        for name in ("felix", "tilda", "rico"):
+        for name in ("felix", "tilda", "turbo"):
             self.assertEqual([f"{name}.png"], [file.name for file in FOLDER.glob(f"{name}*")])
 
     def test_the_inner_layer_has_no_holes(self) -> None:
-        for character in (FELIX, TILDA, RICO):
+        for character in (FELIX, TILDA, TURBO):
             image = skin(character)
             for part, (size, inner, _) in PARTS.items():
                 for u, v, width, height in corners(size, inner).values():

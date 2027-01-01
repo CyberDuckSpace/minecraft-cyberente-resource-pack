@@ -2,7 +2,7 @@
 """
 Generates the skins of the NPCs in the stations: Luna (moon), Ares (Mars), Gaia (earth), Silva (Verdania),
 Orion (pilot in the main station), Nova (shop), Vega (buys things), Iris (sells flags),
-Felix (leads to the Lucky Block islands), Tilda (to the random recipes), Rico (to the car races) and a prisoner. All of them are drawn here, letter by letter.
+Felix (leads to the Lucky Block islands), Tilda (to the random recipes), Turbo (to the car races) and a prisoner. All of them are drawn here, letter by letter.
 
 The plugin shows a mannequin with the skin ``cyberente:entity/npc/<id>``, but only to Java players with this pack.
 Everybody else, also Bedrock players, sees a figure of the game in colored clothes.
@@ -702,7 +702,7 @@ TILDA = {
     },
 }
 
-RICO = {
+TURBO = {
     "colors": {
         "s": 0xD9A272, "S": 0xB87F54, "f": 0xCF8A66, "m": 0x8E4B3A, "W": 0xFFFFFF, "i": 0x4A2E1A, "e": 0x1E1713,
         "h": 0x2A201B, "H": 0x43342B, "k": 0x17110E,
@@ -843,7 +843,7 @@ NPCS = {
     "iris": IRIS,
     "felix": FELIX,
     "tilda": TILDA,
-    "rico": RICO,
+    "turbo": TURBO,
     "prisoner": PRISONER,
 }
 
