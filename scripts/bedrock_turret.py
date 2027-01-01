@@ -3,8 +3,8 @@ The turret of the armoured car for Bedrock: two bones of the model that turn. ``
 
 An attachable does not know where the driver looks. The plugin tells it with the left leg of the armor stand that wears the car
 (``BedrockSignal`` in CyberEnte-Space), Geyser makes the skin ID of it: degrees around X: half of the yaw of the turret, around Y:
-its pitch + ``LEVEL``. Around Z is the state for the lights (``bedrock_lights.py``). Without a signal all is 0: the turret points
-forward, like with a plugin that does not know this. An older pack only reads Z.
+its pitch + ``LEVEL``. Around Z is the state for the lights (``bedrock_lights.py``). 0 around Y is no signal: the turret points
+forward, also with a plugin that does not know this. An older pack only reads Z.
 
 The plugin tells a new direction at most every second tick, and in steps. In between the client turns the turret by itself.
 """
@@ -32,9 +32,10 @@ def variables() -> list:
         # All that is above the two digits of the state
         "v.aim = v.head ? math.floor(q.skin_id / 100.0) : 0.0;",
         "v.side = math.floor(v.aim / 100.0);",
-        f"v.aim_yaw = (v.side >= {HUNDRED // 10000}.0 ? v.side - {HUNDRED // 10000 - 100}.0 : v.side) * {YAW_STEP}.0;",
         "v.lift = math.mod(v.aim, 100.0);",
-        f"v.aim_pitch = v.lift > 0.5 ? v.lift - {LEVEL}.0 : 0.0;",
+        "v.is_told = v.lift > 0.5;",
+        f"v.aim_yaw = v.is_told ? (v.side >= {HUNDRED // 10000}.0 ? v.side - {HUNDRED // 10000 - 100}.0 : v.side) * {YAW_STEP}.0 : 0.0;",
+        f"v.aim_pitch = v.is_told ? v.lift - {LEVEL}.0 : 0.0;",
         # From where it is now to the new direction. What is seen for the first time is there at once
         "v.is_new = (v.last_aim ?? v.aim) != v.aim;",
         "v.last_aim = v.aim;",

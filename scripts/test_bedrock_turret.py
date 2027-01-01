@@ -89,7 +89,8 @@ class Turret(unittest.TestCase):
                 self.assertEqual(state, look(signal(yaw, 20, state), name="car_red").names["v.state"])
 
     def test_points_forward_without_the_plugin(self) -> None:
-        for state in (0, 15, 35):
+        # The last one is how an armor stand of Minecraft stands: -1 degree around X and Z
+        for state in (0, 15, 35, 10001):
             self.assertEqual((0, 0), direction(look(state)))
             self.assert_same(on_java(0, 0), points(look(state)), "forward")
 
