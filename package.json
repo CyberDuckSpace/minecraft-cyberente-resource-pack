@@ -1,7 +1,7 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
     "name": "minecraft-cyberente-resource-pack",
-    "version": "6.5.0",
+    "version": "6.6.0",
     "description": "Minecraft Resource Pack für den privaten CyberEnte-Server (Java & Bedrock Edition)",
     "scripts": {
         "test": "pnpm run validate:json && pnpm run check:pack && pnpm run test:glyphs && pnpm run test:logo && pnpm run test:lights && pnpm run test:forms && pnpm run test:sounds && pnpm run test:ducks && pnpm run test:devices && pnpm run test:bedrock-devices && pnpm run test:bedrock-turret && pnpm run test:inventions",
