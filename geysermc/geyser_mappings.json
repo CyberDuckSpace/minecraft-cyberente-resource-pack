@@ -15216,6 +15216,21 @@
                     "display_handheld": true
                 }
             }
+        ],
+        "minecraft:red_mushroom_block": [
+            {
+                "bedrock_identifier": "cyberente:lucky_block",
+                "model": "minecraft:red_mushroom_block",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:lucky_block"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            }
         ]
     }
 }

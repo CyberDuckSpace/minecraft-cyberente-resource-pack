@@ -2440,6 +2440,9 @@
         },
         "cyberente.town_marker_guide": {
             "textures": "textures/entity/town_marker/guide"
+        },
+        "cyberente.lucky_block": {
+            "textures": "textures/item/lucky_block"
         }
     }
 }

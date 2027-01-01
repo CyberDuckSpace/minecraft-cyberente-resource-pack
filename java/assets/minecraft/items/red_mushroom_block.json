@@ -9,6 +9,13 @@
                     "type": "minecraft:model",
                     "model": "cyberente:block/charging_pad"
                 }
+            },
+            {
+                "when": "cyberente:lucky_block",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:block/lucky_block"
+                }
             }
         ],
         "fallback": {

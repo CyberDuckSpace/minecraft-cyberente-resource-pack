@@ -56,6 +56,30 @@
                             "ambient_occlusion": true
                         }
                     }
+                },
+                "down=false,east=false,north=true,south=true,up=true,west=true": {
+                    "unit_cube": true,
+                    "light_emission": 15,
+                    "material_instances": {
+                        "*": {
+                            "texture": "cyberente.lucky_block_side",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "up": {
+                            "texture": "cyberente.lucky_block_top",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        },
+                        "down": {
+                            "texture": "cyberente.lucky_block_bottom",
+                            "render_method": "opaque",
+                            "face_dimming": true,
+                            "ambient_occlusion": true
+                        }
+                    }
                 }
             }
         },

@@ -84,6 +84,15 @@
         },
         "cyberente.suit_bench_town_bottom": {
             "textures": "textures/blocks/suit_bench_town_bottom"
+        },
+        "cyberente.lucky_block_side": {
+            "textures": "textures/blocks/lucky_block_side"
+        },
+        "cyberente.lucky_block_top": {
+            "textures": "textures/blocks/lucky_block_top"
+        },
+        "cyberente.lucky_block_bottom": {
+            "textures": "textures/blocks/lucky_block_bottom"
         }
     }
 }

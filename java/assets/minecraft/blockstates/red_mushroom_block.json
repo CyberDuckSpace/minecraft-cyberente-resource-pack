@@ -28,6 +28,19 @@
         },
         {
             "when": {
+                "north": "true",
+                "east": "false",
+                "south": "true",
+                "west": "true",
+                "up": "true",
+                "down": "false"
+            },
+            "apply": {
+                "model": "cyberente:block/lucky_block"
+            }
+        },
+        {
+            "when": {
                 "AND": [
                     {
                         "north": "true"
@@ -51,6 +64,28 @@
                             },
                             {
                                 "down": "false"
+                            }
+                        ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
                             }
                         ]
                     }
@@ -108,6 +143,28 @@
                                 "down": "false"
                             }
                         ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
+                            }
+                        ]
                     }
                 ]
             },
@@ -140,6 +197,28 @@
                             },
                             {
                                 "down": "false"
+                            }
+                        ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
                             }
                         ]
                     }
@@ -197,6 +276,28 @@
                             },
                             {
                                 "down": "false"
+                            }
+                        ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
                             }
                         ]
                     }
@@ -234,6 +335,28 @@
                                 "down": "false"
                             }
                         ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
+                            }
+                        ]
                     }
                 ]
             },
@@ -289,6 +412,28 @@
                             },
                             {
                                 "down": "false"
+                            }
+                        ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
                             }
                         ]
                     }
@@ -326,6 +471,28 @@
                                 "down": "false"
                             }
                         ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
+                            }
+                        ]
                     }
                 ]
             },
@@ -383,6 +550,28 @@
                                 "down": "false"
                             }
                         ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
+                            }
+                        ]
                     }
                 ]
             },
@@ -416,6 +605,28 @@
                             },
                             {
                                 "down": "false"
+                            }
+                        ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
                             }
                         ]
                     }
@@ -475,6 +686,28 @@
                                 "down": "false"
                             }
                         ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
+                            }
+                        ]
                     }
                 ]
             },
@@ -508,6 +741,28 @@
                             },
                             {
                                 "down": "false"
+                            }
+                        ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
                             }
                         ]
                     }
@@ -565,6 +820,28 @@
                             },
                             {
                                 "down": "false"
+                            }
+                        ]
+                    },
+                    {
+                        "OR": [
+                            {
+                                "north": "false"
+                            },
+                            {
+                                "east": "true"
+                            },
+                            {
+                                "south": "false"
+                            },
+                            {
+                                "west": "false"
+                            },
+                            {
+                                "up": "false"
+                            },
+                            {
+                                "down": "true"
                             }
                         ]
                     }

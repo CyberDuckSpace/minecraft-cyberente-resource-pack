@@ -28,6 +28,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
     - `test:bedrock-turret` – der Turm des Panzerwagens steht auf Bedrock wie auf Java und dreht sich gleichmäßig (`scripts/test_bedrock_turret.py`)
     - `test:bedrock-ducks` – jede Ente von Quakenburg sieht auf Bedrock in jedem Frame aus wie auf Java (`scripts/test_bedrock_ducks.py`)
     - `test:inventions` – Namen und Frames der Erfindungen, jede Bank ist ein eigener Zustand des Pilzblocks (`scripts/test_inventions.py`)
+    - `test:lucky` – Zustand und Namen des Lucky Blocks auf Java und Bedrock, alle anderen roten Pilzblöcke bleiben, wie sie sind, und der Skin von Felix (`scripts/test_lucky.py`)
     - `test:forms` – `bedrock-forms/` passt zu `scripts/generate_bedrock_forms.py`
 
 ## Generatoren
@@ -383,9 +384,21 @@ Pack verteilt (`BenchPack.SINCE`, ab 6.3.0). Vorschau: `python3 -I scripts/gener
 
 `pnpm run generate:charging` (`scripts/generate_charging.py`) erzeugt beide. Die Zelle ist ein Echosplitter mit
 `cyberente:energy_cell`, das Pad ein roter Pilzblock mit `cyberente:charging_pad` in `custom_model_data`. In der Welt ist das Pad ein
-roter Pilzblock, der nur oben und unten Rinde hat; ohne Rinde ist er das Marserz, alle anderen sehen aus wie sonst.
+roter Pilzblock, der nur oben und unten Rinde hat; ohne Rinde ist er das Marserz, einer ist der [Lucky Block](#-lucky-block), alle anderen sehen aus wie sonst.
 Immer nach `generate:ores` und `generate:suit-modules` ausführen: Es ergänzt deren Dateien. Die Oberseite leuchtet im Dunkeln,
 der Block selbst gibt kein Licht. Vorschau: `python3 -I scripts/generate_charging.py --preview images/charging.png`.
+
+### 🍀 Lucky Block
+
+![Der Lucky Block von zwei Seiten, seine Seite und Oberseite und das Symbol auf Bedrock](../images/lucky-block.png)
+
+`pnpm run generate:lucky` (`scripts/generate_lucky.py`) erzeugt den Block der Lucky-Block-Inseln. Immer nach `generate:charging` ausführen: Es ergänzt dessen Dateien.
+
+- **Block:** ein roter Pilzblock mit Haut überall außer unten und im Osten. So wächst er nie, und gebaut entsteht er nur, wo ein Balken nach Osten auf einer einzelnen Säule liegt. Alle anderen sehen aus wie sonst.
+- **Item:** derselbe Block mit `cyberente:lucky_block` in `custom_model_data`, auf Bedrock als flaches Symbol.
+- **Licht:** Das Modell leuchtet im Dunkeln. Auf Bedrock gibt der Block selbst Licht, auf Java stellt CyberEnte-Space einen unsichtbaren Lichtblock darüber.
+- Space benutzt Block und Felix erst, wenn Core ein Pack ab 6.7.0 verteilt. Ein älteres zeigt dort einen Pilz. Den Zustand nur zusammen mit dem Plugin (`LuckyLook`) ändern.
+- Vorschau: `python3 -I scripts/generate_lucky.py --preview images/lucky-block.png`.
 
 ### 🛡️ Kampfanzug
 
@@ -402,10 +415,10 @@ aus sechs Materialien mit wuchtigen Platten und schmalem Visier. Immer nach `gen
 
 ### 🧑 NPCs
 
-![Luna, Ares, Gaia, Silva, Orion, Nova, Vega, Iris und der Gefangene von vorne und hinten](../images/npcs.png)
+![Luna, Ares, Gaia, Silva, Orion, Nova, Vega, Iris, Felix und der Gefangene von vorne und hinten](../images/npcs.png)
 
 `pnpm run generate:npcs` (`scripts/generate_npcs.py`) zeichnet die Skins der Figuren in den Stationen: `luna` (Mond), `ares`
-(Mars), `gaia` (Erde), `silva` (Verdania), `orion` (Pilot in der Hauptstation), `nova` (Shop), `vega` (Ankauf), `iris` (Flaggen) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
+(Mars), `gaia` (Erde), `silva` (Verdania), `orion` (Pilot in der Hauptstation), `nova` (Shop), `vega` (Ankauf), `iris` (Flaggen), `felix` (Lucky-Block-Inseln) und `prisoner` (Gefangener). Es sind eigene Skins mit 64×64 Pixeln für das
 breite Modell in `java/assets/cyberente/textures/entity/npc/`. Das Plugin zeigt sie als `cyberente:entity/npc/<id>`, aber nur
 Java-Spielern mit diesem Pack; alle anderen sehen eine Figur aus dem Spiel in farbiger Kleidung.
 `python3 -I scripts/generate_npcs.py --preview images/npcs.png` zeichnet das Bild oben neu.
