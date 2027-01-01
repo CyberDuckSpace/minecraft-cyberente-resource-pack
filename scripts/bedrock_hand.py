@@ -157,6 +157,7 @@ class Held:
             "c.owning_entity->q.cooldown_time_remaining": cooldown,
             "q.cooldown_time_remaining": cooldown,
             "q.life_time": moment.time,
+            "q.anim_time": moment.time,
             "q.delta_time": moment.delta,
             "q.skin_id": moment.skin_id,
         }
