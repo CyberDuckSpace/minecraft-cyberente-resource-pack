@@ -20,6 +20,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
       existieren, ebenso alles, was Bedrock-Attachables und eigene Bedrock-Entities nennen (`scripts/check-pack.mjs`; Flaggen-Modelle erzeugt das Plugin zur Laufzeit)
     - `test:glyphs` – Glyphen Java/Bedrock (`scripts/test_glyphs.py`)
     - `test:logo` – die Dateien des Logos passen zu `images/cyberente.png`
+    - `test:space-coin` – das Zeichen der Münze passt zum Item
     - `test:lights` – welche Lichter Bedrock-Spieler in welchem Zustand sehen (`scripts/test_lights.py`)
     - `test:ducks` – Namen und Frames der Enten von Quakenburg, kein Modell flackert (`scripts/test_ducks.py`)
     - `test:devices` – die Bewegungen der Geräte in der Hand, freie Sicht aufs Ziel und nichts flackert (`scripts/test_devices.py`)
@@ -436,6 +437,14 @@ Items im Format 2.
 `pnpm run generate:space-coin` (`scripts/generate_space_coin.py`) zeichnet die Münze. Das Item im Plugin ist ein Goldklumpen mit
 `cyberente:space_coin` in `custom_model_data`: Ohne Pack bleibt er ein Goldklumpen, normale Goldklumpen ändern sich nicht.
 `--preview <datei>` schreibt nur ein großes Bild.
+
+Dieselbe Münze steht als Zeichen hinter Geldbeträgen statt „Space Coins“. Danach `pnpm run generate:glyphs` für Bedrock und `pnpm run format`.
+
+- **Zeichen:** `\uE201` in `java/assets/minecraft/font/default.json` und mit demselben Code in `bedrock/font/glyph_E2.png`. 14 Pixel hoch bei
+  Höhe 7, also so hoch wie ein großer Buchstabe und bei GUI-Größe 2 und 4 ohne Verzerrung.
+- **Java:** der Text `cyberente.coin` in `lang/en_us.json`, wie beim Logo. Core schickt den Namen der Währung als Ersatz mit.
+- **Bedrock:** Core schickt das Zeichen nur, wenn Geyser dem Spieler dieses Pack ab 7.1.0 gegeben hat.
+- **Nicht umbenennen:** Zeichen und Text stehen auch in `messages/CoinSymbol` von Core.
 
 ### 🔊 Hupen und Motoren
 

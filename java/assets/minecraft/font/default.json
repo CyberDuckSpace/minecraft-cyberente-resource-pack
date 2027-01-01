@@ -6,6 +6,13 @@
             "ascent": 7,
             "height": 8,
             "chars": ["\uE200"]
+        },
+        {
+            "type": "bitmap",
+            "file": "cyberente:font/space_coin.png",
+            "ascent": 7,
+            "height": 7,
+            "chars": ["\uE201"]
         }
     ]
 }

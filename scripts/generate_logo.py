@@ -214,6 +214,12 @@ def font_json() -> str:
     return to_json({"providers": providers}).replace("\\\\u", "\\u")
 
 
+def language() -> dict[str, str]:
+    """Die anderen Texte bleiben."""
+    texts = json.loads(LANGUAGE.read_text(encoding="utf-8")) if LANGUAGE.is_file() else {}
+    return {**texts, "cyberente.logo": "%1$s"}
+
+
 def to_json(data) -> str:
     return json.dumps(data, indent=4, ensure_ascii=False) + "\n"
 
@@ -228,7 +234,7 @@ def main() -> int:
         print(f"[FEHLER] {problem}", file=sys.stderr)
         return 1
     images.update({path: icon for path in ICONS})
-    texts = {FONT: json.loads(font_json()), LANGUAGE: {"cyberente.logo": "%1$s"}}
+    texts = {FONT: json.loads(font_json()), LANGUAGE: language()}
     if check:
         wrong = [path for path, pixels in images.items() if not path.is_file() or read_png(path) != pixels]
         wrong += [
