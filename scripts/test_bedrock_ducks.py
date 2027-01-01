@@ -41,6 +41,12 @@ NAMES = {
     "kerchief_rust_5cb8a0",
     "kerchief_cream_4f86d9",
     "kerchief_lilac_e56fa5",
+    "shawl_brown",
+    "shawl_olive_d9a441",
+    "shawl_slate_8a6bb8",
+    "chick_lemon",
+    "chick_cocoa",
+    "chick_apricot",
 }
 SIGNS = {"shop", "missions", "workshop", "bank", "harbour", "guide"}
 # What the plugin shows one after the other (DuckAnimation): frame, roll to the right, pitch forward and blocks up, each for 0.2 seconds

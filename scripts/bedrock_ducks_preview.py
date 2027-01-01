@@ -79,9 +79,10 @@ def motions(name: str) -> list:
 def sheet(path: Path) -> None:
     front, close = outside(150, 14, 5.6, (0, 1.35, 0)), outside(145, 14, 3.6, (0, 0.85, 0))
     panels = [panel(duck(name), front, name) for name in LOOKS]
-    frames = motions("kerchief_rust_5cb8a0")
+    small = motions("chick_lemon")
+    frames = small + motions("kerchief_rust_5cb8a0")
     frames += [(text, drawn(look("duck_fridolin", 0)), java("fridolin", 0, 0, 0, 0)) for text in ("von hinten", "von links", "von oben")]
-    views = [close] * (len(frames) - 3) + [outside(-20, 14, 3.9, (0, 0.95, 0)), outside(90, 8, 3.9, (0, 0.95, 0)), outside(150, 55, 3.9, (0, 0.8, 0))]
+    views = [outside(145, 14, 1.5, (0, 0.32, 0))] * len(small) + [close] * (len(frames) - len(small) - 3) + [outside(-20, 14, 3.9, (0, 0.95, 0)), outside(90, 8, 3.9, (0, 0.95, 0)), outside(150, 55, 3.9, (0, 0.8, 0))]
     for start in range(0, len(frames), COLUMNS):
         part = list(zip(frames, views))[start : start + COLUMNS]
         for side, title in ((1, "Bedrock"), (2, "Java")):

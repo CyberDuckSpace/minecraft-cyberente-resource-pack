@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from box_models import ANGLES, HIGHEST, ITEMS, LOWEST, MODELS, ROOT  # noqa: E402
 from car_render import rotate  # noqa: E402
-from duck_design import FRAMES, OUTFITS, SELDOM, base, curl, duck, fridolin, posed, zahnrad  # noqa: E402
+from duck_design import CHICK_FRAMES, FRAMES, OUTFITS, SELDOM, base, chick, curl, duck, fridolin, posed, zahnrad  # noqa: E402
 from generate_ducks import FIGURES, STEPS  # noqa: E402
 from generate_town_items import GOODS, SHAPES  # noqa: E402
 
@@ -24,9 +24,10 @@ from generate_town_items import GOODS, SHAPES  # noqa: E402
 FRAME_COUNT = 10
 DUCKS = {
     "body",
+    "chick",
     "fridolin",
     "zahnrad",
-    *(f"outfit/{role}" for role in ("market", "harbour", "mayor", "banker", "straw_hat", "kerchief", "knit_cap")),
+    *(f"outfit/{role}" for role in ("market", "harbour", "mayor", "banker", "straw_hat", "kerchief", "knit_cap", "shawl")),
 }
 GOOD_NAMES = {"pillow", "reed_basket", "water_lily_tea", "pond_biscuits", "brass_gear", "copper_spring", "clockwork"}
 TOWN = {
@@ -38,7 +39,7 @@ TOWN = {
     "apparatus_coil",
     *GOOD_NAMES,
 }
-TINTED = {"body": 2, "fridolin": 2, "zahnrad": 2, "outfit/kerchief": 1, "outfit/knit_cap": 1}
+TINTED = {"body": 2, "chick": 2, "fridolin": 2, "zahnrad": 2, "outfit/kerchief": 1, "outfit/knit_cap": 1, "outfit/shawl": 1}
 
 
 def read(path: Path) -> dict:
@@ -74,10 +75,10 @@ class Contract(unittest.TestCase):
             self.assertEqual(FRAME_COUNT - 1, len(read(ITEMS / f"duck/{name}.json")["model"]["entries"]), name)
             for frame in range(FRAME_COUNT):
                 elements = read(model_file(shown(name, frame)))["elements"]
-                self.assertEqual(len(posed(FIGURES[name][0], FRAMES[frame])), len(elements), f"{name} {frame}")
+                self.assertEqual(len(posed(FIGURES[name].shapes, FIGURES[name].frames[frame])), len(elements), f"{name} {frame}")
 
     def test_the_body_moves_in_every_frame(self) -> None:
-        for name in ("body", "fridolin", "zahnrad"):
+        for name in ("body", "chick", "fridolin", "zahnrad"):
             self.assertEqual(FRAME_COUNT, len({shown(name, frame)["model"] for frame in range(FRAME_COUNT)}), name)
 
     def test_colors(self) -> None:
@@ -142,13 +143,16 @@ class Models(unittest.TestCase):
         for name, shapes in figures.items():
             for index, frame in enumerate(FRAMES):
                 self.assertEqual([], flickers(posed(shapes, frame)), f"{name} {index}")
+        for index, frame in enumerate(CHICK_FRAMES):
+            self.assertEqual([], flickers(posed(chick(), frame)), f"chick {index}")
         for name, shapes in SHAPES.items():
             self.assertEqual([], flickers(shapes()), name)
 
     def test_nothing_floats(self) -> None:
         """Every bone still touches another one in every frame."""
-        for index, frame in enumerate(FRAMES):
-            boxes = posed(duck(), frame)
+        figures = [(duck(), frame) for frame in FRAMES] + [(chick(), frame) for frame in CHICK_FRAMES]
+        for index, (shapes, frame) in enumerate(figures):
+            boxes = posed(shapes, frame)
             for shape in boxes:
                 near = [
                     other
@@ -170,6 +174,18 @@ class Models(unittest.TestCase):
     def test_seldom_parts_are_used(self) -> None:
         self.assertEqual(set(SELDOM), {bone for frame in FRAMES for bone in frame.shown})
         self.assertTrue(set(SELDOM) <= {base(shape.bone) for shape in duck()})
+
+    def test_a_chick_is_a_little_duck(self) -> None:
+        """The same bones, so both move in the same way, and small enough to walk in a row (0.62 blocks each, ChickRow in the plugin)."""
+        self.assertEqual({shape.bone for shape in duck()}, {shape.bone for shape in chick()})
+        for index, frame in enumerate(CHICK_FRAMES):
+            self.assertEqual((FRAMES[index].shown, FRAMES[index].hidden), (frame.shown, frame.hidden))
+            self.assertEqual(FRAMES[index].moves.keys(), frame.moves.keys())
+            lowest = min(shape.low[1] for shape in posed(chick(), frame))
+            self.assertTrue(-1 < lowest < 0.1, f"{index}: {lowest}")
+        high = max(shape.high[1] for shape in chick())
+        long = max(shape.high[2] for shape in chick()) - min(shape.low[2] for shape in chick())
+        self.assertTrue(8 < high < 10 and long < 0.62 * 16, f"{high} {long}")
 
 
 if __name__ == "__main__":
