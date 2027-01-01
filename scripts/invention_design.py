@@ -128,33 +128,46 @@ STEPS = ((-1.4, 0.7), (0, 0), (1.3, 0), (0, 0))
 DUCKLING_FRAMES = 9
 
 
+# The round parts of a little one. The chicks of the town are made of the same ones (``duck_design.py``)
+LITTLE_BODY = (((-3.4, 1.8, -3.4), (3.4, 6.4, 4.6)), ((-4.1, 2.6, -2.6), (4.1, 5.8, 3.8)))
+LITTLE_TAIL = (((-1.8, 5.8, 3.8), (1.8, 7.4, 6.2)), ((-1.2, 6.8, 5), (1.2, 8.4, 6.8)))
+LITTLE_NECK = ((-2, 6.2, -3.2), (2, 7.4, 0.6))
+LITTLE_HEAD = (((-2.9, 7.2, -4.6), (2.9, 12.8, 1.2)), ((-3.5, 7.9, -4.0), (3.5, 12.1, 0.6)), ((-2.2, 12.8, -3.9), (2.2, 13.4, 0.5)))
+
+
+def little_foot(x: float, y: float = 0, z: float = 0) -> tuple:
+    """Leg and foot."""
+    return ((x - 0.4, 0.6 + y, z - 0.2), (x + 0.4, 2.4, z + 0.6)), ((x - 1.2, y, z - 2.2), (x + 1.2, 0.7 + y, z + 0.9))
+
+
+def little_tuft(tile: str) -> list:
+    return [
+        Shape((-0.4, 13.2, -2), (0.4, 14.9, -1.2), tile, origin=(0, 13.2, -1.6), axis="x", angle=22.5),
+        Shape((-0.35, 13.2, -1.2), (0.35, 14.5, -0.4), tile, origin=(0, 13.2, -1), axis="x", angle=45),
+    ]
+
+
 def duckling(frame: int = 0) -> list:
     """A little tin duck. In frame 0 it stands, in the others it walks and its key turns."""
     feet = []
     for side, x in enumerate((1.6, -1.6)):
         z, y = (0, 0) if frame == 0 else STEPS[(frame - 1 + 2 * side) % 4]
-        feet += [
-            Shape((x - 0.4, 0.6 + y, z - 0.2), (x + 0.4, 2.4, z + 0.6), "beak_dark"),
-            Shape((x - 1.2, y, z - 2.2), (x + 1.2, 0.7 + y, z + 0.9), "beak"),
-        ]
+        leg, foot = little_foot(x, y, z)
+        feet += [Shape(*leg, "beak_dark"), Shape(*foot, "beak")]
     return [
         *feet,
-        # Body with the seam of its two halves of tin
-        Shape((-3.4, 1.8, -3.4), (3.4, 6.4, 4.6), "down"),
-        Shape((-4.1, 2.6, -2.6), (4.1, 5.8, 3.8), "down"),
+        *(Shape(*box, "down") for box in LITTLE_BODY),
+        # The seam of its two halves of tin
         Shape((-4.25, 4, -2.7), (4.25, 4.5, 3.9), "dark_brass"),
         Shape((-3.5, 4, -3.55), (3.5, 4.5, 4.7), "dark_brass"),
-        Shape((-1.8, 5.8, 3.8), (1.8, 7.4, 6.2), "down"),
-        Shape((-1.2, 6.8, 5), (1.2, 8.4, 6.8), "down_dark"),
+        Shape(*LITTLE_TAIL[0], "down"),
+        Shape(*LITTLE_TAIL[1], "down_dark"),
         *(Shape((x - 0.5, 2.9, -1.4), (x + 0.5, 5.4, 2.8), "down_dark") for x in (-4.3, 4.3)),
         *(Shape((x - 0.45, 4.6, 2.4), (x + 0.45, 6.2, 4.2), "down_dark") for x in (-4.3, 4.3)),
-        Shape((-2, 6.2, -3.2), (2, 7.4, 0.6), "down"),
+        Shape(*LITTLE_NECK, "down"),
         # A big round head, as little ones have
-        Shape((-2.9, 7.2, -4.6), (2.9, 12.8, 1.2), "down"),
-        Shape((-3.5, 7.9, -4.0), (3.5, 12.1, 0.6), "down"),
-        Shape((-2.2, 12.8, -3.9), (2.2, 13.4, 0.5), "down"),
-        Shape((-0.4, 13.2, -2), (0.4, 14.9, -1.2), "down_dark", origin=(0, 13.2, -1.6), axis="x", angle=22.5),
-        Shape((-0.35, 13.2, -1.2), (0.35, 14.5, -0.4), "down_dark", origin=(0, 13.2, -1), axis="x", angle=45),
+        *(Shape(*box, "down") for box in LITTLE_HEAD),
+        *little_tuft("down_dark"),
         *(Shape((x - 0.75, 9.7, -4.85), (x + 0.75, 11.7, -4.4), "eye") for x in (-1.7, 1.7)),
         *(Shape((x + 0.05, 10.8, -4.95), (x + 0.6, 11.5, -4.7), "shine") for x in (-1.7, 1.7)),
         *(Shape((x - 0.45, 8.3, -4.75), (x + 0.45, 9.1, -4.4), "cheek") for x in (-2.35, 2.35)),
