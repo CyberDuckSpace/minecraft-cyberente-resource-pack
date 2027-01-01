@@ -3337,6 +3337,14 @@
                 "bedrock_options": {
                     "allow_offhand": false
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_auction",
+                "model": "cyberente:town/marker/auction",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
             }
         ],
         "minecraft:flow_banner_pattern": [

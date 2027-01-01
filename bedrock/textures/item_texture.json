@@ -2458,6 +2458,9 @@
         },
         "cyberente.town_marker_races": {
             "textures": "textures/entity/town_marker/races"
+        },
+        "cyberente.town_marker_auction": {
+            "textures": "textures/entity/town_marker/auction"
         }
     }
 }

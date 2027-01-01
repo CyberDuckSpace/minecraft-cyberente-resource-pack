@@ -96,12 +96,13 @@ an den Füßen der Ente trägt die ganze Ente als ein Item (Papier), ein zweiter
 | `cyberente:town/marker/bank`, `harbour`, `guide`                           | Münze, Anker, Wimpel                                        |
 | `cyberente:town/marker/sell`, `flags` (ab 7.1.0)                           | Geldsack, zwei gekreuzte Flaggen                            |
 | `cyberente:town/marker/lucky`, `recipes`, `races` (ab 7.1.0)               | Lucky Block, bunte Werkbank, Zielflagge                     |
+| `cyberente:town/marker/auction` (ab 7.1.0)                                 | Hammer des Auktionators                                     |
 | `cyberente:town/gear_small`, `gear_large`                                  | Zahnräder mit 1 und 2,5 Blöcken Durchmesser, 8 und 16 Zähne |
 | `cyberente:town/apparatus_boiler`, `apparatus_telescope`, `apparatus_coil` | Kessel, Fernrohr, Spulen, knapp 2 Blöcke hoch               |
 | `cyberente:town/pillow`, `reed_basket`, `water_lily_tea`, `pond_biscuits`  | Kissen, Schilfkorb, Seerosentee, Teichkekse                 |
 | `cyberente:town/brass_gear`, `copper_spring`, `clockwork`                  | Messingzahnrad, Kupferfeder, Uhrwerk                        |
 
-- Markierungen schweben über den Enten und über den NPCs der Stationen. Eine neue ist ein Bild in `MARKERS` (`scripts/generate_town_items.py`), danach `generate:town-items`
+- Markierungen schweben über den Enten, den NPCs der Stationen, der Bank und dem Auktionator. Eine neue ist ein Bild in `MARKERS` (`scripts/generate_town_items.py`), danach `generate:town-items`
   und `generate:ducks` (für Bedrock). Dazu kommt ihr Name in `test_ducks.py`, `test_bedrock_ducks.py` und `NpcMarker` im Plugin, dort mit der ersten Version des Packs.
 - Markierungen und Zahnräder haben ihre Mitte in der Mitte des Displays und drehen sich dort, die Zahnräder um Z. Die Apparate stehen wie die Enten.
 - Die Waren sind flache Bilder auf Papier (`minecraft:paper` mit dem Item-Modell). Bedrock kennt sie als `cyberente:town_<ware>`.

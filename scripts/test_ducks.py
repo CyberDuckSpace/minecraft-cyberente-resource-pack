@@ -31,7 +31,7 @@ DUCKS = {
 }
 GOOD_NAMES = {"pillow", "reed_basket", "water_lily_tea", "pond_biscuits", "brass_gear", "copper_spring", "clockwork"}
 TOWN = {
-    *(f"marker/{name}" for name in ("shop", "missions", "workshop", "bank", "harbour", "guide", "sell", "flags", "lucky", "recipes", "races")),
+    *(f"marker/{name}" for name in ("shop", "missions", "workshop", "bank", "harbour", "guide", "sell", "flags", "lucky", "recipes", "races", "auction")),
     "gear_small",
     "gear_large",
     "apparatus_boiler",
