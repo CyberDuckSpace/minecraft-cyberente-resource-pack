@@ -2992,6 +2992,38 @@
                 }
             },
             {
+                "bedrock_identifier": "cyberente:laser_bolt",
+                "model": "cyberente:laser_bolt",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_bolt_rifle",
+                "model": "cyberente:laser_bolt_rifle",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_bolt_enemy",
+                "model": "cyberente:laser_bolt_enemy",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_bolt_vehicle",
+                "model": "cyberente:laser_bolt_vehicle",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
                 "bedrock_identifier": "cyberente:town_pillow",
                 "model": "cyberente:town/pillow",
                 "type": "definition"
@@ -3025,38 +3057,6 @@
                 "bedrock_identifier": "cyberente:town_clockwork",
                 "model": "cyberente:town/clockwork",
                 "type": "definition"
-            },
-            {
-                "bedrock_identifier": "cyberente:laser_bolt",
-                "model": "cyberente:laser_bolt",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:laser_bolt_rifle",
-                "model": "cyberente:laser_bolt_rifle",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:laser_bolt_enemy",
-                "model": "cyberente:laser_bolt_enemy",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:laser_bolt_vehicle",
-                "model": "cyberente:laser_bolt_vehicle",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
             },
             {
                 "bedrock_identifier": "cyberente:duck_fridolin",
@@ -3293,6 +3293,46 @@
             {
                 "bedrock_identifier": "cyberente:town_marker_guide",
                 "model": "cyberente:town/marker/guide",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_sell",
+                "model": "cyberente:town/marker/sell",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_flags",
+                "model": "cyberente:town/marker/flags",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_lucky",
+                "model": "cyberente:town/marker/lucky",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_recipes",
+                "model": "cyberente:town/marker/recipes",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_races",
+                "model": "cyberente:town/marker/races",
                 "type": "definition",
                 "bedrock_options": {
                     "allow_offhand": false
