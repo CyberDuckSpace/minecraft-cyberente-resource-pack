@@ -49,6 +49,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import bedrock_car_lights  # noqa: E402
 import bedrock_lights  # noqa: E402
+import bedrock_turret  # noqa: E402
 from car_design import design, pipes  # noqa: E402
 from car_render import cuboid, render, shrink, write_png  # noqa: E402
 from car_textures import FIXED_COLORS, MATERIALS, TILE, tile  # noqa: E402
@@ -399,11 +400,17 @@ def is_lamp(part) -> bool:
 def bedrock_bone(part) -> str:
     if part.role == "glass":
         return "car_glass"
+    if part.turret:
+        return bedrock_turret.BONES[part.turret]
     return "car_lamps" if is_lamp(part) else MOUTH_BONES.get(part.mouth, "car_body")
 
 
 def bedrock_model_geometry(model: str, parts) -> None:
-    bones = {"car_body": [], "car_lamps": [], **{bone: [] for bone in MOUTH_BONES.values()}, "car_glass": []}
+    moving = (*MOUTH_BONES.values(), *bedrock_turret.BONES.values())
+    bones = {"car_body": [], "car_lamps": [], **{bone: [] for bone in moving}, "car_glass": []}
+    pivots = bedrock_turret.pivots(_MODEL_DATA[model]["turret"], DRIVERS[model]) if has_turret(model) else {}
+    # Die Kanone dreht sich mit dem Turm
+    parents = {bedrock_turret.BONES["gun"]: bedrock_turret.BONES["base"]}
     for part in parts:
         bones[bedrock_bone(part)].append(bedrock_cube(part, DRIVERS[model]))
     lamps = [part for part in parts if is_lamp(part)]
@@ -433,7 +440,7 @@ def bedrock_model_geometry(model: str, parts) -> None:
                     },
                     # Im Render-Controller wird car_glass halbtransparent
                     *(
-                        {"name": bone, "parent": "car", "pivot": [0, 0, 0], "cubes": cubes}
+                        {"name": bone, "parent": parents.get(bone, "car"), "pivot": pivots.get(bone, [0, 0, 0]), "cubes": cubes}
                         for bone, cubes in bones.items()
                         if cubes
                     ),
@@ -461,6 +468,7 @@ def bedrock_shared() -> None:
                 "bones": {"car": {"scale": 0}},
             },
             "animation.cyberente.car.exhaust": bedrock_car_lights.exhaust_animation(),
+            "animation.cyberente.car.turret": bedrock_turret.animation(),
         },
     }
     write_json(ROOT / "bedrock/animations/cyberente.car.animation.json", animations)
@@ -474,6 +482,7 @@ def bedrock_shared() -> None:
 
 def bedrock_attachable(model: str, color: str) -> None:
     name = item_name(model, color)
+    turret = has_turret(model)
     attachable = {
         "format_version": "1.10.0",
         "minecraft:attachable": {
@@ -494,13 +503,15 @@ def bedrock_attachable(model: str, color: str) -> None:
                     "pre_animation": [
                         "v.head = c.item_slot == 'head' && !c.is_first_person;",
                         *bedrock_lights.state_variables(),
+                        *(bedrock_turret.variables() if turret else []),
                     ],
-                    "animate": [{"head": "v.head"}, {"exhaust": "v.driven"}, {"hide": "!v.head"}],
+                    "animate": [{"head": "v.head"}, {"exhaust": "v.driven"}, {"hide": "!v.head"}, *(["turret"] if turret else [])],
                 },
                 "animations": {
                     "head": "animation.cyberente.car.head",
                     "exhaust": "animation.cyberente.car.exhaust",
                     "hide": "animation.cyberente.car.hide",
+                    **({"turret": "animation.cyberente.car.turret"} if turret else {}),
                 },
                 "render_controllers": ["controller.render.cyberente.car"],
             }

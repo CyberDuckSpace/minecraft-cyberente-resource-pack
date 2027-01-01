@@ -22,7 +22,20 @@
                     "v.state = v.head ? math.mod(math.floor(q.skin_id / 10.0), 10.0) : 0.0;",
                     "v.driven = math.mod(math.floor(v.state / 1.0), 2.0) > 0.5;",
                     "v.dark = math.mod(math.floor(v.state / 2.0), 2.0) > 0.5;",
-                    "v.brakes = math.mod(math.floor(v.state / 4.0), 2.0) > 0.5;"
+                    "v.brakes = math.mod(math.floor(v.state / 4.0), 2.0) > 0.5;",
+                    "v.aim = v.head ? math.floor(q.skin_id / 100.0) : 0.0;",
+                    "v.side = math.floor(v.aim / 100.0);",
+                    "v.aim_yaw = (v.side >= 400.0 ? v.side - 300.0 : v.side) * 2.0;",
+                    "v.lift = math.mod(v.aim, 100.0);",
+                    "v.aim_pitch = v.lift > 0.5 ? v.lift - 46.0 : 0.0;",
+                    "v.is_new = (v.last_aim ?? v.aim) != v.aim;",
+                    "v.last_aim = v.aim;",
+                    "v.from_yaw = v.is_new ? math.mod((v.turret_yaw ?? 0.0) + 720.0, 360.0) : (v.from_yaw ?? v.aim_yaw);",
+                    "v.from_pitch = v.is_new ? (v.turret_pitch ?? 0.0) : (v.from_pitch ?? v.aim_pitch);",
+                    "v.since = (v.is_new ? 0.0 : (v.since ?? 0.12)) + q.delta_time;",
+                    "v.part = math.min(v.since / 0.12, 1.0);",
+                    "v.turret_yaw = v.from_yaw + (math.mod(v.aim_yaw - v.from_yaw + 540.0, 360.0) - 180.0) * v.part;",
+                    "v.turret_pitch = v.from_pitch + (v.aim_pitch - v.from_pitch) * v.part;"
                 ],
                 "animate": [
                     {
@@ -33,13 +46,15 @@
                     },
                     {
                         "hide": "!v.head"
-                    }
+                    },
+                    "turret"
                 ]
             },
             "animations": {
                 "head": "animation.cyberente.car.head",
                 "exhaust": "animation.cyberente.car.exhaust",
-                "hide": "animation.cyberente.car.hide"
+                "hide": "animation.cyberente.car.hide",
+                "turret": "animation.cyberente.car.turret"
             },
             "render_controllers": ["controller.render.cyberente.car"]
         }
