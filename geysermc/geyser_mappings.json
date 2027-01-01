@@ -3025,6 +3025,38 @@
                 "bedrock_identifier": "cyberente:town_clockwork",
                 "model": "cyberente:town/clockwork",
                 "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_bolt",
+                "model": "cyberente:laser_bolt",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_bolt_rifle",
+                "model": "cyberente:laser_bolt_rifle",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_bolt_enemy",
+                "model": "cyberente:laser_bolt_enemy",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_bolt_vehicle",
+                "model": "cyberente:laser_bolt_vehicle",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
             }
         ],
         "minecraft:flow_banner_pattern": [

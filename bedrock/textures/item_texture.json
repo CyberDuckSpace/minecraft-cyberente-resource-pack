@@ -2338,6 +2338,18 @@
         },
         "cyberente.quackophone": {
             "textures": "textures/item/quackophone"
+        },
+        "cyberente.laser_bolt": {
+            "textures": "textures/entity/laser_bolt"
+        },
+        "cyberente.laser_bolt_rifle": {
+            "textures": "textures/entity/laser_bolt_rifle"
+        },
+        "cyberente.laser_bolt_enemy": {
+            "textures": "textures/entity/laser_bolt_enemy"
+        },
+        "cyberente.laser_bolt_vehicle": {
+            "textures": "textures/entity/laser_bolt_vehicle"
         }
     }
 }

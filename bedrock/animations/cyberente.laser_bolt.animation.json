@@ -1,0 +1,17 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.cyberente.laser_bolt.fly": {
+            "loop": true,
+            "bones": {
+                "bolt_way": {
+                    "rotation": ["v.pitch", "v.yaw", 0]
+                },
+                "bolt": {
+                    "position": [0, 0, "-v.place"],
+                    "scale": ["v.scale", "v.scale", "v.long"]
+                }
+            }
+        }
+    }
+}

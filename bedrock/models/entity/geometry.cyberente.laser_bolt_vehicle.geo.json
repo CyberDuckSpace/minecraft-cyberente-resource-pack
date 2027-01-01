@@ -1,0 +1,129 @@
+{
+    "format_version": "1.16.0",
+    "minecraft:geometry": [
+        {
+            "description": {
+                "identifier": "geometry.cyberente.laser_bolt_vehicle",
+                "texture_width": 128,
+                "texture_height": 128,
+                "visible_bounds_width": 4,
+                "visible_bounds_height": 4,
+                "visible_bounds_offset": [0, 0, 0]
+            },
+            "bones": [
+                {
+                    "name": "bolt_way",
+                    "binding": "c.item_slot == 'head' ? 'head' : q.item_slot_to_bone_name(c.item_slot)",
+                    "pivot": [0, 0, 0]
+                },
+                {
+                    "name": "bolt",
+                    "parent": "bolt_way",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-1.92, -1.92, -28.16],
+                            "size": [3.84, 3.84, 56.32],
+                            "uv": {
+                                "west": {
+                                    "uv": [1, 73],
+                                    "uv_size": [56, 4]
+                                },
+                                "east": {
+                                    "uv": [1, 73],
+                                    "uv_size": [56, 4]
+                                },
+                                "north": {
+                                    "uv": [59, 73],
+                                    "uv_size": [4, 4]
+                                },
+                                "south": {
+                                    "uv": [59, 73],
+                                    "uv_size": [4, 4]
+                                },
+                                "up": {
+                                    "uv": [37, 57],
+                                    "uv_size": [-4, -56]
+                                },
+                                "down": {
+                                    "uv": [31, 57],
+                                    "uv_size": [-4, -56]
+                                }
+                            }
+                        },
+                        {
+                            "origin": [-0.08, -5.616, -35.2],
+                            "size": [0.16, 11.232, 70.4],
+                            "uv": {
+                                "west": {
+                                    "uv": [39, 1],
+                                    "uv_size": [70, 11]
+                                },
+                                "east": {
+                                    "uv": [39, 1],
+                                    "uv_size": [70, 11]
+                                }
+                            }
+                        },
+                        {
+                            "origin": [-5.616, -0.08, -35.2],
+                            "size": [11.232, 0.16, 70.4],
+                            "uv": {
+                                "up": {
+                                    "uv": [25, 71],
+                                    "uv_size": [-11, -70]
+                                },
+                                "down": {
+                                    "uv": [12, 71],
+                                    "uv_size": [-11, -70]
+                                }
+                            }
+                        },
+                        {
+                            "origin": [-5.616, -5.616, 25.264],
+                            "size": [11.232, 11.232, 0.16],
+                            "uv": {
+                                "north": {
+                                    "uv": [111, 1],
+                                    "uv_size": [11, 11]
+                                },
+                                "south": {
+                                    "uv": [111, 1],
+                                    "uv_size": [11, 11]
+                                }
+                            }
+                        },
+                        {
+                            "origin": [-5.616, -5.616, -0.08],
+                            "size": [11.232, 11.232, 0.16],
+                            "uv": {
+                                "north": {
+                                    "uv": [111, 1],
+                                    "uv_size": [11, 11]
+                                },
+                                "south": {
+                                    "uv": [111, 1],
+                                    "uv_size": [11, 11]
+                                }
+                            }
+                        },
+                        {
+                            "origin": [-5.616, -5.616, -25.424],
+                            "size": [11.232, 11.232, 0.16],
+                            "uv": {
+                                "north": {
+                                    "uv": [111, 1],
+                                    "uv_size": [11, 11]
+                                },
+                                "south": {
+                                    "uv": [111, 1],
+                                    "uv_size": [11, 11]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
