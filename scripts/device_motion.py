@@ -1,5 +1,6 @@
 """
-What moves and glows on the devices in the hand (Java only); their shapes are in device_design.py.
+What moves and glows on the devices in the hand on Java; their shapes are in device_design.py. Bedrock takes the
+same numbers and colors, see device_bedrock.py.
 
 - At rest the lights pulse, and one runs around the ring of the gravity laser: an animated texture.
 - A shot starts the cooldown of a gun, and the client knows how much of it is left: a list of models with recoil, flash and
@@ -130,8 +131,8 @@ WORKING = (6, 4)
 TURNING = (len(BIT_ANGLES), 1)
 
 
-def is_light(part) -> bool:
-    return part.role.removesuffix(METER) in ships.LIGHTS or part.role.startswith(("ring_", "flash", "beam"))
+def is_light(role: str) -> bool:
+    return role.removesuffix(METER) in ships.LIGHTS or role.startswith(("ring_", "flash", "beam"))
 
 
 def color_of(role: str, x: int, y: int, width: int, height: int) -> tuple:
@@ -265,8 +266,8 @@ class DeviceLook:
         self.textures: dict = {}
 
         parts = self.placed(DEVICES[name])
-        self.lights = ships.Atlas([part for part in parts if is_light(part)], 16)
-        self.body = ships.Atlas([part for part in parts if not is_light(part)])
+        self.lights = ships.Atlas([part for part in parts if is_light(part.role)], 16)
+        self.body = ships.Atlas([part for part in parts if not is_light(part.role)])
         self.textures[f"{name}_held"] = Texture([self.body.image()])
         self.textures[f"device/{name}_rest"] = animated(self.lights, resting, RING_REST if name == "gravity_laser" else REST)
         self.models[f"{name}_held"] = {
@@ -284,7 +285,7 @@ class DeviceLook:
 
     def elements(self, parts) -> list:
         return [
-            element(part, self.lights, "glow") if is_light(part) else ships.java_element(part, self.body, 16, 8)
+            element(part, self.lights, "glow") if is_light(part.role) else ships.java_element(part, self.body, 16, 8)
             for part in parts
         ]
 

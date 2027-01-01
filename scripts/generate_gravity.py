@@ -3,8 +3,8 @@
 Generates the gravity laser, the heavy objects it moves (container, engine and satellite), the laser gun, the heavy
 laser rifle and the mining tools.
 
-In the hand of Java players the devices are models (device_design.py) that move and glow (device_motion.py), in the inventory
-and on Bedrock they are pictures.
+In the hand the devices are models (device_design.py) that move and glow, on Java (device_motion.py) and on Bedrock
+(device_bedrock.py); in the inventory they are pictures.
 
 All devices are breeze rods with their name, like ``cyberente:gravity_laser``, in ``custom_model_data``; without the pack
 players see the rod. Only the drill has the item model of an iron pickaxe, so without the pack it looks like one.
@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import device_bedrock  # noqa: E402
 import generate_ships as ships  # noqa: E402
 from car_render import cuboid, render, shrink  # noqa: E402
 from generate_ufo import mix, noise, r, shade, write_json, write_png  # noqa: E402
@@ -392,12 +393,11 @@ def device_mappings() -> None:
     data["items"][LASER_ITEM] = [
         {
             "bedrock_identifier": f"cyberente:{name}",
-            "model": LOOKS.get(name, LASER_ITEM),
+            "model": LOOKS.get(device, LASER_ITEM),
             "type": "definition",
-            "predicate": {"type": "match", "property": "custom_model_data", "value": f"cyberente:{name}"},
-            "bedrock_options": {"allow_offhand": True, "display_handheld": True},
+            **device_bedrock.definition(name, device),
         }
-        for name in TOOLS
+        for name, device in device_bedrock.items().items()
     ]
     write_json(path, data)
 
@@ -595,7 +595,7 @@ def java_quads(name: str, ground: float = 0) -> list:
 
 
 def held_rows(width: int, flat) -> list:
-    """The devices from the side, from the front and from behind. Only Java holds models."""
+    """The devices from the side, from the front and from behind, as on Java."""
     rows = []
     for name in TOOLS:
         quads = java_quads(held(name), 8)
@@ -643,6 +643,7 @@ def main() -> None:
         write_png(ROOT / f"bedrock/textures/item/{name}.png", ships.icon(java_quads(name)))
         print(f"{name}: {len(parts)} parts, texture {atlas.size}")
     java_tools()
+    device_bedrock.generate(DEVICE_BACK)
     tool_icons()
     item_textures([*names, *TOOLS])
     heavy_mappings(names)

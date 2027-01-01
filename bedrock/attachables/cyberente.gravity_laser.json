@@ -1,0 +1,72 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "cyberente:gravity_laser",
+            "materials": {
+                "default": "entity_emissive_alpha",
+                "enchanted": "entity_alphatest_glint"
+            },
+            "textures": {
+                "light_0": "textures/entity/device/gravity_laser_0",
+                "light_1": "textures/entity/device/gravity_laser_1",
+                "light_2": "textures/entity/device/gravity_laser_2",
+                "light_3": "textures/entity/device/gravity_laser_3",
+                "light_4": "textures/entity/device/gravity_laser_4",
+                "light_5": "textures/entity/device/gravity_laser_5",
+                "light_6": "textures/entity/device/gravity_laser_6",
+                "light_7": "textures/entity/device/gravity_laser_7",
+                "light_8": "textures/entity/device/gravity_laser_8",
+                "light_9": "textures/entity/device/gravity_laser_9",
+                "light_10": "textures/entity/device/gravity_laser_10",
+                "light_11": "textures/entity/device/gravity_laser_11",
+                "light_12": "textures/entity/device/gravity_laser_12",
+                "light_13": "textures/entity/device/gravity_laser_13",
+                "light_14": "textures/entity/device/gravity_laser_14",
+                "light_15": "textures/entity/device/gravity_laser_15",
+                "enchanted": "textures/misc/enchanted_item_glint"
+            },
+            "geometry": {
+                "default": "geometry.cyberente.gravity_laser"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.main = c.item_slot == 'main_hand';",
+                    "v.first = c.is_first_person;",
+                    "v.arm = 0.0;",
+                    "v.arm = v.main ? c.owning_entity->v.attack_time : 0.0;",
+                    "v.swing = v.first ? v.arm : 0.0;",
+                    "v.fade = math.sin((1 - v.swing) * 180);",
+                    "v.late = (1 - v.swing) * (1 - v.swing);",
+                    "v.turned = math.sin(v.fade * v.late * 280);",
+                    "v.kick = 0.0;",
+                    "v.back = 0.0;",
+                    "v.up = 0.0;",
+                    "v.turn = 0.0;",
+                    "v.frame = math.floor(math.mod(q.life_time * 5.0, 16));"
+                ],
+                "animate": [
+                    {
+                        "first_person_main": "v.first && v.main"
+                    },
+                    {
+                        "first_person_off": "v.first && !v.main"
+                    },
+                    {
+                        "third_person_main": "!v.first && v.main"
+                    },
+                    {
+                        "third_person_off": "!v.first && !v.main"
+                    }
+                ]
+            },
+            "animations": {
+                "first_person_main": "animation.cyberente.device.first_person_main",
+                "first_person_off": "animation.cyberente.device.first_person_off",
+                "third_person_main": "animation.cyberente.device.third_person_main",
+                "third_person_off": "animation.cyberente.device.third_person_off"
+            },
+            "render_controllers": ["controller.render.cyberente.gravity_laser"]
+        }
+    }
+}

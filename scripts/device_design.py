@@ -1,5 +1,5 @@
 """
-The shapes of the devices players hold (Java only): gravity laser, laser gun, laser rifle, mining drill and mining laser.
+The shapes of the devices players hold, for Java and Bedrock: gravity laser, laser gun, laser rifle, mining drill and mining laser.
 
 Like the spaceships: +Z is the front, +X the left side, Y goes up. The hand is around (0, 0, 0). They are drawn twice as
 large as they are held, so their textures have finer pixels: one block here is half a block in the hand.

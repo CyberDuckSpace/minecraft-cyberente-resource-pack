@@ -1,0 +1,68 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "cyberente:mining_drill_on",
+            "materials": {
+                "default": "entity_emissive_alpha",
+                "enchanted": "entity_alphatest_glint"
+            },
+            "textures": {
+                "light_0": "textures/entity/device/mining_drill_0",
+                "light_1": "textures/entity/device/mining_drill_1",
+                "light_2": "textures/entity/device/mining_drill_2",
+                "light_3": "textures/entity/device/mining_drill_3",
+                "light_4": "textures/entity/device/mining_drill_4",
+                "light_5": "textures/entity/device/mining_drill_5",
+                "light_6": "textures/entity/device/mining_drill_6",
+                "enchanted": "textures/misc/enchanted_item_glint"
+            },
+            "geometry": {
+                "default": "geometry.cyberente.mining_drill"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.main = c.item_slot == 'main_hand';",
+                    "v.first = c.is_first_person;",
+                    "v.arm = 0.0;",
+                    "v.arm = v.main ? c.owning_entity->v.attack_time : 0.0;",
+                    "v.swing = v.first ? v.arm : 0.0;",
+                    "v.fade = math.sin((1 - v.swing) * 180);",
+                    "v.late = (1 - v.swing) * (1 - v.swing);",
+                    "v.turned = math.sin(v.fade * v.late * 280);",
+                    "v.kick = 0.0;",
+                    "v.back = 0.0;",
+                    "v.up = 0.0;",
+                    "v.turn = 0.0;",
+                    "v.works = 1.0;",
+                    "v.works = v.works || v.arm > 0.0;",
+                    "v.angle = math.mod((v.angle ?? 0.0) + (v.works ? q.delta_time * 450 : 0.0), 360.0);",
+                    "v.frame = v.works ? 6 : math.round((0.5 - 0.5 * math.cos(q.life_time * 120)) * 5);"
+                ],
+                "animate": [
+                    {
+                        "first_person_main": "v.first && v.main"
+                    },
+                    {
+                        "first_person_off": "v.first && !v.main"
+                    },
+                    {
+                        "third_person_main": "!v.first && v.main"
+                    },
+                    {
+                        "third_person_off": "!v.first && !v.main"
+                    },
+                    "turn"
+                ]
+            },
+            "animations": {
+                "first_person_main": "animation.cyberente.device.first_person_main",
+                "first_person_off": "animation.cyberente.device.first_person_off",
+                "third_person_main": "animation.cyberente.device.third_person_main",
+                "third_person_off": "animation.cyberente.device.third_person_off",
+                "turn": "animation.cyberente.device.turn"
+            },
+            "render_controllers": ["controller.render.cyberente.mining_drill"]
+        }
+    }
+}

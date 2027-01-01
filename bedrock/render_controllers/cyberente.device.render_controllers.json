@@ -1,0 +1,178 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.cyberente.gravity_laser": {
+            "arrays": {
+                "textures": {
+                    "Array.lights": [
+                        "Texture.light_0",
+                        "Texture.light_1",
+                        "Texture.light_2",
+                        "Texture.light_3",
+                        "Texture.light_4",
+                        "Texture.light_5",
+                        "Texture.light_6",
+                        "Texture.light_7",
+                        "Texture.light_8",
+                        "Texture.light_9",
+                        "Texture.light_10",
+                        "Texture.light_11",
+                        "Texture.light_12",
+                        "Texture.light_13",
+                        "Texture.light_14",
+                        "Texture.light_15"
+                    ]
+                }
+            },
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Array.lights[v.frame]"]
+        },
+        "controller.render.cyberente.laser_gun": {
+            "arrays": {
+                "textures": {
+                    "Array.lights": [
+                        "Texture.light_0",
+                        "Texture.light_1",
+                        "Texture.light_2",
+                        "Texture.light_3",
+                        "Texture.light_4",
+                        "Texture.light_5",
+                        "Texture.light_6",
+                        "Texture.light_7",
+                        "Texture.light_8",
+                        "Texture.light_9",
+                        "Texture.light_10"
+                    ]
+                }
+            },
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Array.lights[v.frame]"],
+            "part_visibility": [
+                {
+                    "*": true
+                },
+                {
+                    "device_flash_0": "v.fires && v.tick < 1.0"
+                },
+                {
+                    "device_flash_1": "v.fires && v.tick >= 1.0 && v.tick < 2.0"
+                }
+            ]
+        },
+        "controller.render.cyberente.laser_rifle": {
+            "arrays": {
+                "textures": {
+                    "Array.lights": [
+                        "Texture.light_0",
+                        "Texture.light_1",
+                        "Texture.light_2",
+                        "Texture.light_3",
+                        "Texture.light_4",
+                        "Texture.light_5",
+                        "Texture.light_6",
+                        "Texture.light_7",
+                        "Texture.light_8",
+                        "Texture.light_9",
+                        "Texture.light_10",
+                        "Texture.light_11",
+                        "Texture.light_12",
+                        "Texture.light_13",
+                        "Texture.light_14",
+                        "Texture.light_15"
+                    ]
+                }
+            },
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Array.lights[v.frame]"],
+            "part_visibility": [
+                {
+                    "*": true
+                },
+                {
+                    "device_flash_0": "v.fires && v.tick < 1.0"
+                },
+                {
+                    "device_flash_1": "v.fires && v.tick >= 1.0 && v.tick < 2.0"
+                }
+            ]
+        },
+        "controller.render.cyberente.mining_drill": {
+            "arrays": {
+                "textures": {
+                    "Array.lights": [
+                        "Texture.light_0",
+                        "Texture.light_1",
+                        "Texture.light_2",
+                        "Texture.light_3",
+                        "Texture.light_4",
+                        "Texture.light_5",
+                        "Texture.light_6"
+                    ]
+                }
+            },
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Array.lights[v.frame]"]
+        },
+        "controller.render.cyberente.mining_laser": {
+            "arrays": {
+                "textures": {
+                    "Array.lights": [
+                        "Texture.light_0",
+                        "Texture.light_1",
+                        "Texture.light_2",
+                        "Texture.light_3",
+                        "Texture.light_4",
+                        "Texture.light_5",
+                        "Texture.light_6",
+                        "Texture.light_7",
+                        "Texture.light_8",
+                        "Texture.light_9",
+                        "Texture.light_10",
+                        "Texture.light_11",
+                        "Texture.light_12",
+                        "Texture.light_13",
+                        "Texture.light_14",
+                        "Texture.light_15",
+                        "Texture.light_16",
+                        "Texture.light_17"
+                    ]
+                }
+            },
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Array.lights[v.frame]"],
+            "part_visibility": [
+                {
+                    "*": true
+                },
+                {
+                    "device_beam": "v.works"
+                }
+            ]
+        }
+    }
+}
