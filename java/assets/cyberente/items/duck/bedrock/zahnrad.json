@@ -1,0 +1,16 @@
+{
+    "model": {
+        "type": "minecraft:model",
+        "model": "cyberente:item/duck/zahnrad_0",
+        "tints": [
+            {
+                "type": "minecraft:constant",
+                "value": -4411683
+            },
+            {
+                "type": "minecraft:constant",
+                "value": -593921
+            }
+        ]
+    }
+}

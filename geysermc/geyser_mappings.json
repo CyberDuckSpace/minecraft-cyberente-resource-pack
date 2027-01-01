@@ -3057,6 +3057,198 @@
                 "bedrock_options": {
                     "allow_offhand": false
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_fridolin",
+                "model": "cyberente:duck/bedrock/fridolin",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_zahnrad",
+                "model": "cyberente:duck/bedrock/zahnrad",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_mayor_cream",
+                "model": "cyberente:duck/bedrock/mayor_cream",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_harbour_brown",
+                "model": "cyberente:duck/bedrock/harbour_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_market_rust",
+                "model": "cyberente:duck/bedrock/market_rust",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_market_brown",
+                "model": "cyberente:duck/bedrock/market_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_market_lilac",
+                "model": "cyberente:duck/bedrock/market_lilac",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_market_cream",
+                "model": "cyberente:duck/bedrock/market_cream",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_banker_lilac",
+                "model": "cyberente:duck/bedrock/banker_lilac",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_knit_cap_brown",
+                "model": "cyberente:duck/bedrock/knit_cap_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_knit_cap_slate_9a9aa5",
+                "model": "cyberente:duck/bedrock/knit_cap_slate_9a9aa5",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_knit_cap_olive_4e9a57",
+                "model": "cyberente:duck/bedrock/knit_cap_olive_4e9a57",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_straw_hat_olive",
+                "model": "cyberente:duck/bedrock/straw_hat_olive",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_straw_hat_slate",
+                "model": "cyberente:duck/bedrock/straw_hat_slate",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_kerchief_slate",
+                "model": "cyberente:duck/bedrock/kerchief_slate",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_kerchief_rust_5cb8a0",
+                "model": "cyberente:duck/bedrock/kerchief_rust_5cb8a0",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_kerchief_cream_4f86d9",
+                "model": "cyberente:duck/bedrock/kerchief_cream_4f86d9",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_kerchief_lilac_e56fa5",
+                "model": "cyberente:duck/bedrock/kerchief_lilac_e56fa5",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_shop",
+                "model": "cyberente:town/marker/shop",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_missions",
+                "model": "cyberente:town/marker/missions",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_workshop",
+                "model": "cyberente:town/marker/workshop",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_bank",
+                "model": "cyberente:town/marker/bank",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_harbour",
+                "model": "cyberente:town/marker/harbour",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_guide",
+                "model": "cyberente:town/marker/guide",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
             }
         ],
         "minecraft:flow_banner_pattern": [

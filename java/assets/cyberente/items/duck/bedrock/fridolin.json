@@ -1,0 +1,16 @@
+{
+    "model": {
+        "type": "minecraft:model",
+        "model": "cyberente:item/duck/fridolin_0",
+        "tints": [
+            {
+                "type": "minecraft:constant",
+                "value": -5525912
+            },
+            {
+                "type": "minecraft:constant",
+                "value": -1059
+            }
+        ]
+    }
+}

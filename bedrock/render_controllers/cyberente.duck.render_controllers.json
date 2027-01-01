@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.cyberente.duck": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Texture.default"],
+            "part_visibility": [
+                {
+                    "*": "v.head"
+                },
+                {
+                    "duck_leg_left": "v.head && v.frame != 9.0"
+                },
+                {
+                    "duck_leg_right": "v.head && v.frame != 9.0"
+                },
+                {
+                    "duck_lid_left": "v.head && (v.frame == 9.0)"
+                },
+                {
+                    "duck_lid_right": "v.head && (v.frame == 9.0)"
+                },
+                {
+                    "duck_mouth": "v.head && (v.frame == 7.0 || v.frame == 8.0)"
+                },
+                {
+                    "duck_tongue": "v.head && (v.frame == 7.0 || v.frame == 8.0)"
+                }
+            ]
+        }
+    }
+}

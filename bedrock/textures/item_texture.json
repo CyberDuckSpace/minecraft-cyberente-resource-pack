@@ -2350,6 +2350,78 @@
         },
         "cyberente.laser_bolt_vehicle": {
             "textures": "textures/entity/laser_bolt_vehicle"
+        },
+        "cyberente.duck_fridolin": {
+            "textures": "textures/entity/duck/fridolin"
+        },
+        "cyberente.duck_zahnrad": {
+            "textures": "textures/entity/duck/zahnrad"
+        },
+        "cyberente.duck_mayor_cream": {
+            "textures": "textures/entity/duck/mayor_cream"
+        },
+        "cyberente.duck_harbour_brown": {
+            "textures": "textures/entity/duck/harbour_brown"
+        },
+        "cyberente.duck_market_rust": {
+            "textures": "textures/entity/duck/market_rust"
+        },
+        "cyberente.duck_market_brown": {
+            "textures": "textures/entity/duck/market_brown"
+        },
+        "cyberente.duck_market_lilac": {
+            "textures": "textures/entity/duck/market_lilac"
+        },
+        "cyberente.duck_market_cream": {
+            "textures": "textures/entity/duck/market_cream"
+        },
+        "cyberente.duck_banker_lilac": {
+            "textures": "textures/entity/duck/banker_lilac"
+        },
+        "cyberente.duck_knit_cap_brown": {
+            "textures": "textures/entity/duck/knit_cap_brown"
+        },
+        "cyberente.duck_knit_cap_slate_9a9aa5": {
+            "textures": "textures/entity/duck/knit_cap_slate_9a9aa5"
+        },
+        "cyberente.duck_knit_cap_olive_4e9a57": {
+            "textures": "textures/entity/duck/knit_cap_olive_4e9a57"
+        },
+        "cyberente.duck_straw_hat_olive": {
+            "textures": "textures/entity/duck/straw_hat_olive"
+        },
+        "cyberente.duck_straw_hat_slate": {
+            "textures": "textures/entity/duck/straw_hat_slate"
+        },
+        "cyberente.duck_kerchief_slate": {
+            "textures": "textures/entity/duck/kerchief_slate"
+        },
+        "cyberente.duck_kerchief_rust_5cb8a0": {
+            "textures": "textures/entity/duck/kerchief_rust_5cb8a0"
+        },
+        "cyberente.duck_kerchief_cream_4f86d9": {
+            "textures": "textures/entity/duck/kerchief_cream_4f86d9"
+        },
+        "cyberente.duck_kerchief_lilac_e56fa5": {
+            "textures": "textures/entity/duck/kerchief_lilac_e56fa5"
+        },
+        "cyberente.town_marker_shop": {
+            "textures": "textures/entity/town_marker/shop"
+        },
+        "cyberente.town_marker_missions": {
+            "textures": "textures/entity/town_marker/missions"
+        },
+        "cyberente.town_marker_workshop": {
+            "textures": "textures/entity/town_marker/workshop"
+        },
+        "cyberente.town_marker_bank": {
+            "textures": "textures/entity/town_marker/bank"
+        },
+        "cyberente.town_marker_harbour": {
+            "textures": "textures/entity/town_marker/harbour"
+        },
+        "cyberente.town_marker_guide": {
+            "textures": "textures/entity/town_marker/guide"
         }
     }
 }

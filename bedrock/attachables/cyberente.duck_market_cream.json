@@ -1,0 +1,78 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "cyberente:duck_market_cream",
+            "materials": {
+                "default": "entity_alphatest_one_sided",
+                "enchanted": "entity_alphatest_glint"
+            },
+            "textures": {
+                "default": "textures/entity/duck/market_cream",
+                "enchanted": "textures/misc/enchanted_item_glint"
+            },
+            "geometry": {
+                "default": "geometry.cyberente.duck_market"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.head = c.item_slot == 'head' && !c.is_first_person;",
+                    "v.act = v.head ? math.floor(math.mod(q.skin_id, 100.0) / 10.0) : 0.0;",
+                    "v.since = (v.last_act ?? v.act) == v.act ? (v.since ?? 0.0) + q.delta_time : 0.0;",
+                    "v.last_act = v.act;",
+                    "v.step = math.floor(v.since / 0.2);",
+                    "v.is_up = math.mod(math.floor(v.since / 0.4), 2.0) == 0.0;",
+                    "v.quack = v.step > 5.0 || v.step == 3.0 ? 0.0 : (v.step == 1.0 || v.step == 5.0 ? 8.0 : 7.0);",
+                    "v.rest = v.act == 4.0 ? 9.0 : (v.act == 3.0 ? v.quack : 0.0);",
+                    "v.frame = v.act == 1.0 ? 1.0 + math.mod(v.step, 4.0) : (v.act == 2.0 ? (v.is_up ? 5.0 : 6.0) : v.rest);",
+                    "v.roll = (v.roll ?? 0.0) + math.clamp((v.frame == 1.0 ? 5.0 : (v.frame == 3.0 ? -5.0 : 0.0)) - (v.roll ?? 0.0), -25.0 * q.delta_time, 25.0 * q.delta_time);",
+                    "v.pitch = (v.pitch ?? 0.0) + math.clamp((v.frame == 5.0 ? 3.0 : (v.frame == 6.0 ? -3.0 : 0.0)) - (v.pitch ?? 0.0), -30.0 * q.delta_time, 30.0 * q.delta_time);",
+                    "v.lift = (v.lift ?? 0.0) + math.clamp((v.frame == 2.0 || v.frame == 4.0 ? 0.04 : (v.frame == 5.0 ? 0.03 : 0.0)) - (v.lift ?? 0.0), -0.2 * q.delta_time, 0.2 * q.delta_time);"
+                ],
+                "animate": [
+                    "sway",
+                    {
+                        "frame_1": "v.frame == 1.0"
+                    },
+                    {
+                        "frame_2": "v.frame == 2.0"
+                    },
+                    {
+                        "frame_3": "v.frame == 3.0"
+                    },
+                    {
+                        "frame_4": "v.frame == 4.0"
+                    },
+                    {
+                        "frame_5": "v.frame == 5.0"
+                    },
+                    {
+                        "frame_6": "v.frame == 6.0"
+                    },
+                    {
+                        "frame_7": "v.frame == 7.0"
+                    },
+                    {
+                        "frame_8": "v.frame == 8.0"
+                    },
+                    {
+                        "frame_9": "v.frame == 9.0"
+                    }
+                ]
+            },
+            "animations": {
+                "sway": "animation.cyberente.duck.sway",
+                "frame_1": "animation.cyberente.duck.frame_1",
+                "frame_2": "animation.cyberente.duck.frame_2",
+                "frame_3": "animation.cyberente.duck.frame_3",
+                "frame_4": "animation.cyberente.duck.frame_4",
+                "frame_5": "animation.cyberente.duck.frame_5",
+                "frame_6": "animation.cyberente.duck.frame_6",
+                "frame_7": "animation.cyberente.duck.frame_7",
+                "frame_8": "animation.cyberente.duck.frame_8",
+                "frame_9": "animation.cyberente.duck.frame_9"
+            },
+            "render_controllers": ["controller.render.cyberente.duck"]
+        }
+    }
+}

@@ -1,0 +1,250 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.cyberente.duck.sway": {
+            "loop": true,
+            "bones": {
+                "duck": {
+                    "position": [0, "v.lift * 16.0 + 0.0", 0],
+                    "rotation": ["v.pitch", 0, "-v.roll"]
+                }
+            }
+        },
+        "animation.cyberente.duck.frame_1": {
+            "loop": true,
+            "bones": {
+                "duck_body": {
+                    "position": [0.0, -0.25, 0.0]
+                },
+                "duck_neck": {
+                    "position": [0.0, 0.0, -0.35]
+                },
+                "duck_head": {
+                    "position": [0.0, 0.0, -0.45]
+                },
+                "duck_tail": {
+                    "position": [-0.45, 0.0, 0.0]
+                },
+                "duck_foot_right": {
+                    "position": [0.0, 0.5, -1.9]
+                },
+                "duck_leg_right": {
+                    "position": [0.0, 0.4, -0.7]
+                },
+                "duck_foot_left": {
+                    "position": [0.0, 0.0, 1.8]
+                },
+                "duck_leg_left": {
+                    "position": [0.0, 0.0, 1.4]
+                },
+                "duck_wing_right": {
+                    "position": [0.0, 0.0, 0.35]
+                },
+                "duck_wing_left": {
+                    "position": [0.0, 0.0, -0.35]
+                }
+            }
+        },
+        "animation.cyberente.duck.frame_2": {
+            "loop": true,
+            "bones": {
+                "duck_body": {
+                    "position": [-0.6, 0.35, 0.0]
+                },
+                "duck_head": {
+                    "position": [0.0, 0.0, 0.35]
+                },
+                "duck_tail": {
+                    "position": [0.3, 0.0, 0.0]
+                },
+                "duck_foot_left": {
+                    "position": [-0.2, 1.5, 0.3]
+                },
+                "duck_leg_left": {
+                    "position": [-0.2, 1.4, 0.2]
+                },
+                "duck_wing_right": {
+                    "position": [0.0, 0.2, 0.0]
+                },
+                "duck_wing_left": {
+                    "position": [0.0, 0.2, 0.0]
+                }
+            }
+        },
+        "animation.cyberente.duck.frame_3": {
+            "loop": true,
+            "bones": {
+                "duck_body": {
+                    "position": [0.0, -0.25, 0.0]
+                },
+                "duck_neck": {
+                    "position": [0.0, 0.0, -0.35]
+                },
+                "duck_head": {
+                    "position": [0.0, 0.0, -0.45]
+                },
+                "duck_tail": {
+                    "position": [0.45, 0.0, 0.0]
+                },
+                "duck_foot_left": {
+                    "position": [0.0, 0.5, -1.9]
+                },
+                "duck_leg_left": {
+                    "position": [0.0, 0.4, -0.7]
+                },
+                "duck_foot_right": {
+                    "position": [0.0, 0.0, 1.8]
+                },
+                "duck_leg_right": {
+                    "position": [0.0, 0.0, 1.4]
+                },
+                "duck_wing_left": {
+                    "position": [0.0, 0.0, 0.35]
+                },
+                "duck_wing_right": {
+                    "position": [0.0, 0.0, -0.35]
+                }
+            }
+        },
+        "animation.cyberente.duck.frame_4": {
+            "loop": true,
+            "bones": {
+                "duck_body": {
+                    "position": [0.6, 0.35, 0.0]
+                },
+                "duck_head": {
+                    "position": [0.0, 0.0, 0.35]
+                },
+                "duck_tail": {
+                    "position": [-0.3, 0.0, 0.0]
+                },
+                "duck_foot_right": {
+                    "position": [0.2, 1.5, 0.3]
+                },
+                "duck_leg_right": {
+                    "position": [0.2, 1.4, 0.2]
+                },
+                "duck_wing_left": {
+                    "position": [0.0, 0.2, 0.0]
+                },
+                "duck_wing_right": {
+                    "position": [0.0, 0.2, 0.0]
+                }
+            }
+        },
+        "animation.cyberente.duck.frame_5": {
+            "loop": true,
+            "bones": {
+                "duck_body": {
+                    "position": [0.0, -2.95, 0.0]
+                },
+                "duck_head": {
+                    "position": [0.0, -0.3, -0.2]
+                },
+                "duck_tail": {
+                    "position": [-0.4, 0.3, 0.0]
+                },
+                "duck_foot_right": {
+                    "position": [0.0, -1.4, -0.6]
+                },
+                "duck_leg_right": {
+                    "position": [0.0, -1.4, -0.4]
+                },
+                "duck_foot_left": {
+                    "position": [0.0, -1.1, 4.4]
+                },
+                "duck_leg_left": {
+                    "position": [0.0, -1.1, 4.0]
+                }
+            }
+        },
+        "animation.cyberente.duck.frame_6": {
+            "loop": true,
+            "bones": {
+                "duck_body": {
+                    "position": [0.0, -2.95, 0.0]
+                },
+                "duck_head": {
+                    "position": [0.0, -0.3, -0.2]
+                },
+                "duck_tail": {
+                    "position": [0.4, 0.3, 0.0]
+                },
+                "duck_foot_left": {
+                    "position": [0.0, -1.4, -0.6]
+                },
+                "duck_leg_left": {
+                    "position": [0.0, -1.4, -0.4]
+                },
+                "duck_foot_right": {
+                    "position": [0.0, -1.1, 4.4]
+                },
+                "duck_leg_right": {
+                    "position": [0.0, -1.1, 4.0]
+                }
+            }
+        },
+        "animation.cyberente.duck.frame_7": {
+            "loop": true,
+            "bones": {
+                "duck_head": {
+                    "position": [0.0, 0.25, 0.0]
+                },
+                "duck_jaw": {
+                    "rotation": [22.5, 0.0, 0.0]
+                }
+            }
+        },
+        "animation.cyberente.duck.frame_8": {
+            "loop": true,
+            "bones": {
+                "duck_head": {
+                    "position": [0.0, 0.7, -0.4]
+                },
+                "duck_neck": {
+                    "position": [0.0, 0.2, 0.0]
+                },
+                "duck_mouth": {
+                    "position": [0.0, -0.3, 0.0]
+                },
+                "duck_jaw": {
+                    "position": [0.0, -0.3, 0.0],
+                    "rotation": [45.0, 0.0, 0.0]
+                },
+                "duck_tongue": {
+                    "position": [0.0, -0.5, 0.0],
+                    "rotation": [22.5, 0.0, 0.0]
+                },
+                "duck_bill": {
+                    "rotation": [-22.5, 0.0, 0.0]
+                },
+                "duck_wing_right": {
+                    "rotation": [0.0, 0.0, 22.5]
+                },
+                "duck_wing_left": {
+                    "rotation": [0.0, 0.0, -22.5]
+                }
+            }
+        },
+        "animation.cyberente.duck.frame_9": {
+            "loop": true,
+            "bones": {
+                "duck_body": {
+                    "position": [0.0, -2.95, 0.0]
+                },
+                "duck_neck": {
+                    "position": [0.0, -0.3, 0.0]
+                },
+                "duck_head": {
+                    "position": [0.0, -0.6, 0.0]
+                },
+                "duck_foot_right": {
+                    "position": [-0.5, 0.0, -2.9]
+                },
+                "duck_foot_left": {
+                    "position": [0.5, 0.0, -2.9]
+                }
+            }
+        }
+    }
+}

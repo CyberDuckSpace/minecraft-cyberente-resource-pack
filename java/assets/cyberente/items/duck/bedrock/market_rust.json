@@ -1,0 +1,25 @@
+{
+    "model": {
+        "type": "minecraft:composite",
+        "models": [
+            {
+                "type": "minecraft:model",
+                "model": "cyberente:item/duck/body_0",
+                "tints": [
+                    {
+                        "type": "minecraft:constant",
+                        "value": -2262455
+                    },
+                    {
+                        "type": "minecraft:constant",
+                        "value": -8261
+                    }
+                ]
+            },
+            {
+                "type": "minecraft:model",
+                "model": "cyberente:item/duck/outfit/market_0"
+            }
+        ]
+    }
+}

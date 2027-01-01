@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """
 Generates the ducks of Quakenburg (CyberEnte-Space) for Java: models with frames, one texture and the items. The shapes are in
-``duck_design.py``. Bedrock has no duck of its own yet.
+``duck_design.py``, ``bedrock_ducks.py`` makes those for Bedrock out of the same.
 
 Writes:
 
 - java/assets/cyberente/items/duck/**.json              the items the plugin shows, they choose the frame
 - java/assets/cyberente/models/item/duck/**.json        one model per frame; frames that look alike share one
 - java/assets/cyberente/textures/item/duck/ducks.png    all tiles
+- java/assets/cyberente/items/duck/bedrock/*.json       the whole ducks that only Bedrock shows
+- bedrock/ (attachables, models, textures, …)           the same ducks and the signs over their heads
+- geysermc/geyser_mappings.json, item_texture.json      their items, below minecraft:paper
 
 Run from the repo root: ``python3 -I scripts/generate_ducks.py && pnpm format``. ``--preview <file>`` only draws the files that are
 there. No dependencies besides the standard library.
@@ -21,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bedrock_ducks  # noqa: E402
 import car_render  # noqa: E402
 from box_models import ITEMS, MODELS, TEXTURES, element, write_json  # noqa: E402
 from duck_design import (  # noqa: E402
@@ -118,6 +122,7 @@ def generate() -> None:
     write_json(MODELS / "duck/base.json", {"textures": textures, "display": DISPLAY})
     for name in FIGURES:
         write_json(ITEMS / f"duck/{name}.json", item(name))
+    bedrock_ducks.generate()
 
 
 # region Pictures
