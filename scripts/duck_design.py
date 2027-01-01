@@ -10,6 +10,7 @@ and outfit are two items at the same place, so both follow the same frames.
 from typing import NamedTuple
 
 from box_models import Atlas, Shape, cloth, down, feathers, knit, leather, metal, plain, quills, straw, stripes, wood
+from invention_design import LITTLE_BODY, LITTLE_HEAD, LITTLE_NECK, LITTLE_TAIL, little_foot, little_tuft
 
 # region Colours
 
@@ -29,6 +30,13 @@ FRIDOLIN = PLUMAGE["olive"]
 ZAHNRAD = PLUMAGE["lilac_grey"]
 KERCHIEF = "#FFCC33"
 WOOL = "#E26249"
+SHAWL = "#C95F6E"
+# The same for the chicks
+DOWN = {
+    "lemon": ("#FFD94A", "#FFF1B0"),
+    "cocoa": ("#B08A5E", "#F7E0A8"),
+    "apricot": ("#FFBC70", "#FFE8C8"),
+}
 
 WHITE = "#D2D2D2"
 ATLAS = Atlas(
@@ -73,6 +81,10 @@ ATLAS = Atlas(
         "waistcoat": (cloth, "#5A3038"),
         "visor": (plain, "#2F8F6A"),
         "pencil": (plain, "#D9574A"),
+        "shawl": (knit, WHITE, 0),
+        "fluff": (down, WHITE, FEATHER),
+        "fluff_dark": (down, "#A8A8A8", FEATHER),
+        "cheek": (plain, "#F2917E"),
     },
 )
 
@@ -285,6 +297,32 @@ def knit_cap() -> list:
     )
 
 
+def shawl() -> list:
+    """For the mothers: a knitted shawl with a knot in front, and a sprig with berries at the side of the head."""
+    return [
+        *on(
+            "body",
+            ((-5.95, 9.3, -4.75), (5.95, 11.25, 4.5), "shawl"),
+            ((-4.5, 11.25, -3.7), (4.5, 12.4, 3.5), "shawl"),
+            # Its fringe
+            ((-6.05, 8.9, -4.85), (6.05, 9.4, 4.6), "canvas"),
+            # The knot and its two ends
+            ((-1.1, 8.7, -5.75), (1.1, 10.7, -4.6), "shawl"),
+            ((-2.9, 5.6, -5.3), (-0.5, 9.2, -4.3), "shawl"),
+            ((0.5, 6.4, -5.35), (2.7, 9.2, -4.3), "shawl"),
+            ((-3.0, 5.1, -5.4), (-0.4, 5.7, -4.25), "canvas"),
+            ((0.4, 5.9, -5.45), (2.8, 6.5, -4.25), "canvas"),
+        ),
+        *on(
+            "head",
+            ((3.2, 20.6, -3.4), (5.4, 21.4, -0.2), "lily_pad"),
+            ((2.2, 21.4, -2.2), (4.4, 22.5, 1.2), "lily_pad"),
+            ((4.3, 20.9, -3.9), (5.5, 22.1, -2.7), "red"),
+            ((3.6, 21.9, -3.2), (4.8, 23.1, -2.0), "red"),
+        ),
+    ]
+
+
 OUTFITS = {
     "market": market,
     "harbour": harbour,
@@ -293,9 +331,55 @@ OUTFITS = {
     "straw_hat": lambda: straw_hat("dark_green"),
     "kerchief": resident_kerchief,
     "knit_cap": knit_cap,
+    "shawl": shawl,
 }
 # What custom_model_data paints on an outfit, and the usual colour
-OUTFIT_COLORS = {"kerchief": KERCHIEF, "knit_cap": WOOL}
+OUTFIT_COLORS = {"kerchief": KERCHIEF, "knit_cap": WOOL, "shawl": SHAWL}
+
+# endregion
+# region Chicks
+
+# The wind-up duckling is as big as in a hand, the chick of a duck is smaller
+CHICK_SIZE = 0.62
+CHICK_SHOULDER = (4.0, 5.9, 0)
+
+
+def chick() -> list:
+    """The little one of a duck, out of the same round parts as the wind-up duckling (``invention_design.py``)."""
+    (leg, foot), (body, sides), (tail, tip) = little_foot(1.6), LITTLE_BODY, LITTLE_TAIL
+    shapes = [
+        *both("leg", *leg, "beak_dark"),
+        *both("foot", *foot, "beak"),
+        *on(
+            "body",
+            (*body, "fluff"),
+            (*sides, "fluff"),
+            ((-2.7, 2.3, -3.75), (2.7, 6.2, -2), "belly"),
+        ),
+        *on("tail", (*tail, "fluff"), (*tip, "fluff_dark")),
+        # Stubs of wings
+        *both("wing", (3.8, 3.1, -1.5), (4.8, 5.6, 2.6), "fluff_dark"),
+        *both("wing", (3.85, 4.3, 2.5), (4.7, 5.5, 3.9), "fluff_dark"),
+        *on("neck", (*LITTLE_NECK, "fluff")),
+        *on("head", *((*box, "fluff") for box in LITTLE_HEAD)),
+        *(shape._replace(bone="head") for shape in little_tuft("fluff_dark")),
+        *both("eye", (0.95, 9.7, -4.85), (2.45, 11.7, -4.4), "pupil"),
+        *both("eye", (1.7, 10.8, -4.98), (2.3, 11.5, -4.7), "eye"),
+        *on("head", *(((x - 0.45, 8.3, -4.78), (x + 0.45, 9.1, -4.4), "cheek") for x in (2.35, -2.35))),
+        # Asleep: only a slit is left of the eyes
+        *both("lid", (0.85, 10.2, -5.12), (2.6, 11.85, -4.4), "lid"),
+        *on("bill", ((-1.5, 8.4, -6.8), (1.5, 9.2, -4.5), "beak")),
+        *on("jaw", ((-1.2, 7.7, -6.2), (1.2, 8.4, -4.5), "beak_dark")),
+        *on("mouth", ((-1.15, 7.66, -5.0), (1.15, 8.4, -4.45), "mouth")),
+        *on("tongue", ((-0.7, 8.3, -5.9), (0.7, 8.55, -4.4), "tongue")),
+    ]
+    return [scaled(shape, CHICK_SIZE) for shape in shapes]
+
+
+def scaled(shape: Shape, size: float) -> Shape:
+    low, high, origin = (tuple(value * size for value in point) for point in (shape.low, shape.high, shape.origin))
+    return shape._replace(low=low, high=high, origin=origin)
+
 
 # endregion
 # region Fridolin and Professor Zahnrad
@@ -480,6 +564,28 @@ FRAMES = (
         hidden=("leg",),
     ),
 )
+
+
+def little(frame: Frame) -> Frame:
+    """The same for a chick: it moves as far as its legs are long, and turns around its own hinges."""
+    across, up = 0.34, 0.36
+    hinges = {
+        "jaw": (0, 8.4, -4.5),
+        "tongue": (0, 8.4, -4.5),
+        "bill": (0, 8.5, -4.5),
+        "wing_right": CHICK_SHOULDER,
+        "wing_left": (-CHICK_SHOULDER[0], *CHICK_SHOULDER[1:]),
+    }
+    return frame._replace(
+        moves={bone: (x * across, y * up, z * across) for bone, (x, y, z) in frame.moves.items()},
+        turns={
+            bone: (tuple(value * CHICK_SIZE for value in hinges[bone]), axis, angle)
+            for bone, (_, axis, angle) in frame.turns.items()
+        },
+    )
+
+
+CHICK_FRAMES = tuple(little(frame) for frame in FRAMES)
 # Only seen in some frames
 SELDOM = ("lid", "mouth", "tongue")
 

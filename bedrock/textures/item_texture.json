@@ -2405,6 +2405,24 @@
         "cyberente.duck_kerchief_lilac_e56fa5": {
             "textures": "textures/entity/duck/kerchief_lilac_e56fa5"
         },
+        "cyberente.duck_shawl_brown": {
+            "textures": "textures/entity/duck/shawl_brown"
+        },
+        "cyberente.duck_shawl_olive_d9a441": {
+            "textures": "textures/entity/duck/shawl_olive_d9a441"
+        },
+        "cyberente.duck_shawl_slate_8a6bb8": {
+            "textures": "textures/entity/duck/shawl_slate_8a6bb8"
+        },
+        "cyberente.duck_chick_lemon": {
+            "textures": "textures/entity/duck/chick_lemon"
+        },
+        "cyberente.duck_chick_cocoa": {
+            "textures": "textures/entity/duck/chick_cocoa"
+        },
+        "cyberente.duck_chick_apricot": {
+            "textures": "textures/entity/duck/chick_apricot"
+        },
         "cyberente.town_marker_shop": {
             "textures": "textures/entity/town_marker/shop"
         },

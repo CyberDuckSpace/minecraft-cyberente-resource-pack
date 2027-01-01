@@ -18,7 +18,25 @@ import shutil
 
 from box_models import ITEMS, ROOT, SIDES, Atlas, Shape, rgb, write_json
 from car_render import write_png
-from duck_design import ATLAS, FRAMES, FRIDOLIN, OUTFIT_COLORS, OUTFITS, PARENTS, PLUMAGE, SELDOM, ZAHNRAD, base, curl, duck, fridolin, zahnrad
+from duck_design import (
+    ATLAS,
+    CHICK_FRAMES,
+    DOWN,
+    FRAMES,
+    FRIDOLIN,
+    OUTFIT_COLORS,
+    OUTFITS,
+    PARENTS,
+    PLUMAGE,
+    SELDOM,
+    ZAHNRAD,
+    base,
+    chick,
+    curl,
+    duck,
+    fridolin,
+    zahnrad,
+)
 from generate_town_items import ATLAS as TOWN_ATLAS
 from generate_town_items import MARKERS, marker
 
@@ -57,6 +75,9 @@ DRESSED = (
     ("kerchief", "rust", "#5CB8A0"),
     ("kerchief", "cream", "#4F86D9"),
     ("kerchief", "lilac", "#E56FA5"),
+    ("shawl", "brown", None),
+    ("shawl", "olive", "#D9A441"),
+    ("shawl", "slate", "#8A6BB8"),
 )
 
 
@@ -66,10 +87,11 @@ class Look:
     :param shapes: all of it
     :param paints: colour of each tile that has none of its own
     :param java: its items on Java, with the colours of each
+    :param kind: whose movement it has, see ``KINDS``
     """
 
-    def __init__(self, model: str, shapes: list, paints: dict, java: list) -> None:
-        self.model, self.shapes, self.paints, self.java = model, shapes, paints, java
+    def __init__(self, model: str, shapes: list, paints: dict, java: list, kind: str = "duck") -> None:
+        self.model, self.shapes, self.paints, self.java, self.kind = model, shapes, paints, java, kind
 
 
 def dressed(outfit: str, feathers: str, cloth: str | None) -> Look:
@@ -93,10 +115,13 @@ def name_of(outfit: str, feathers: str, cloth: str | None) -> str:
     return f"{outfit}_{feathers}" + (f"_{cloth.lstrip('#').lower()}" if cloth else "")
 
 
+# The frames of each; what they do and when is the same
+KINDS = {"duck": FRAMES, "chick": CHICK_FRAMES}
 LOOKS = {
     "fridolin": Look("fridolin", fridolin(), painted(fridolin(), FRIDOLIN), [("fridolin", FRIDOLIN)]),
     "zahnrad": Look("zahnrad", zahnrad(), painted(zahnrad(), ZAHNRAD), [("zahnrad", ZAHNRAD)]),
     **{name_of(*each): dressed(*each) for each in DRESSED},
+    **{f"chick_{down}": Look("chick", chick(), painted(chick(), colors), [("chick", colors)], "chick") for down, colors in DOWN.items()},
 }
 
 # endregion
@@ -147,10 +172,10 @@ ROOT_BONE = "duck"
 BINDING = "c.item_slot == 'head' ? 'head' : q.item_slot_to_bone_name(c.item_slot)"
 
 
-def hinges() -> dict:
+def hinges(frames: tuple) -> dict:
     """Bone to what it turns around."""
     found = {}
-    for frame in FRAMES:
+    for frame in frames:
         for name, (hinge, _, _) in frame.turns.items():
             if found.setdefault(name, hinge) != hinge:
                 raise ValueError(f"{name} turns around two hinges")
@@ -229,9 +254,9 @@ def texture(atlas: Atlas, paints: dict, alpha: int = 255) -> list:
     return rows
 
 
-def bones(atlas: Atlas, shapes: list) -> list:
+def bones(atlas: Atlas, shapes: list, frames: tuple) -> list:
     """Parents first."""
-    turning, result, done = hinges(), [{"name": ROOT_BONE, "binding": BINDING, "pivot": [0, 0, 0]}], set()
+    turning, result, done = hinges(frames), [{"name": ROOT_BONE, "binding": BINDING, "pivot": [0, 0, 0]}], set()
 
     def add(name: str) -> None:
         if name in done:
@@ -308,14 +333,16 @@ def frame_name(index: int) -> str:
 
 def write_ducks() -> None:
     moving = [index for index, frame in enumerate(FRAMES) if frame.moves or frame.turns]
-    animations = {"sway": sway(), **{frame_name(index): pose(FRAMES[index]) for index in moving}}
-    write_json(
-        BEDROCK / "animations/cyberente.duck.animation.json",
-        {
-            "format_version": "1.8.0",
-            "animations": {f"animation.cyberente.duck.{name}": {"loop": True, "bones": parts} for name, parts in animations.items()},
-        },
-    )
+    shorts = ["sway", *map(frame_name, moving)]
+    for kind, frames in KINDS.items():
+        animations = {"sway": sway(), **{frame_name(index): pose(frames[index]) for index in moving}}
+        write_json(
+            BEDROCK / f"animations/cyberente.{kind}.animation.json",
+            {
+                "format_version": "1.8.0",
+                "animations": {f"animation.cyberente.{kind}.{name}": {"loop": True, "bones": parts} for name, parts in animations.items()},
+            },
+        )
     write_controller("duck", seen())
     scripts = {
         "pre_animation": variables(),
@@ -326,7 +353,7 @@ def write_ducks() -> None:
         atlas = used(ATLAS, look.shapes)
         if look.model not in models:
             models[look.model] = atlas
-            write_geometry(f"duck_{look.model}", atlas, bones(atlas, look.shapes), (3, 3, 1))
+            write_geometry(f"duck_{look.model}", atlas, bones(atlas, look.shapes, KINDS[look.kind]), (3, 3, 1))
         write_png(BEDROCK / f"textures/entity/duck/{name}.png", texture(atlas, look.paints))
         write_attachable(
             f"duck_{name}",
@@ -334,7 +361,7 @@ def write_ducks() -> None:
             f"duck_{look.model}",
             "entity_alphatest_one_sided",
             scripts,
-            {short: f"animation.cyberente.duck.{short}" for short in animations},
+            {short: f"animation.cyberente.{look.kind}.{short}" for short in shorts},
             "duck",
         )
         write_json(ITEMS / f"duck/bedrock/{name}.json", java_item(look))

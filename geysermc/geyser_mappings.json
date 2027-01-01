@@ -3203,6 +3203,54 @@
                 }
             },
             {
+                "bedrock_identifier": "cyberente:duck_shawl_brown",
+                "model": "cyberente:duck/bedrock/shawl_brown",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_shawl_olive_d9a441",
+                "model": "cyberente:duck/bedrock/shawl_olive_d9a441",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_shawl_slate_8a6bb8",
+                "model": "cyberente:duck/bedrock/shawl_slate_8a6bb8",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_chick_lemon",
+                "model": "cyberente:duck/bedrock/chick_lemon",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_chick_cocoa",
+                "model": "cyberente:duck/bedrock/chick_cocoa",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:duck_chick_apricot",
+                "model": "cyberente:duck/bedrock/chick_apricot",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
                 "bedrock_identifier": "cyberente:town_marker_shop",
                 "model": "cyberente:town/marker/shop",
                 "type": "definition",

@@ -21,6 +21,7 @@ import shutil
 import sys
 from multiprocessing import Pool
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -29,12 +30,15 @@ import car_render  # noqa: E402
 from box_models import ITEMS, MODELS, TEXTURES, element, write_json  # noqa: E402
 from duck_design import (  # noqa: E402
     ATLAS,
+    CHICK_FRAMES,
+    DOWN,
     FRAMES,
     FRIDOLIN,
     OUTFIT_COLORS,
     OUTFITS,
     PLUMAGE,
     ZAHNRAD,
+    chick,
     curl,
     duck,
     fridolin,
@@ -70,13 +74,20 @@ def fixed(*colors: str) -> list:
     return [{"type": "minecraft:constant", "value": number(color)} for color in colors]
 
 
-# Item below cyberente:duck/ → shapes and colours
+class Figure(NamedTuple):
+    shapes: list
+    tints: list
+    frames: tuple = FRAMES
+
+
+# By the item below cyberente:duck/
 FIGURES = {
-    "body": (duck() + curl(), chosen(*PLUMAGE["slate_blue"])),
-    "fridolin": (fridolin(), fixed(*FRIDOLIN)),
-    "zahnrad": (zahnrad(), fixed(*ZAHNRAD)),
+    "body": Figure(duck() + curl(), chosen(*PLUMAGE["slate_blue"])),
+    "chick": Figure(chick(), chosen(*DOWN["lemon"]), CHICK_FRAMES),
+    "fridolin": Figure(fridolin(), fixed(*FRIDOLIN)),
+    "zahnrad": Figure(zahnrad(), fixed(*ZAHNRAD)),
     **{
-        f"outfit/{role}": (shapes(), chosen(OUTFIT_COLORS[role]) if role in OUTFIT_COLORS else [])
+        f"outfit/{role}": Figure(shapes(), chosen(OUTFIT_COLORS[role]) if role in OUTFIT_COLORS else [])
         for role, shapes in OUTFITS.items()
     },
 }
@@ -84,10 +95,10 @@ FIGURES = {
 
 def frame_models(name: str) -> list:
     """Id of the model of every frame. Writes each only once."""
-    shapes, _ = FIGURES[name]
+    figure = FIGURES[name]
     known, ids = {}, []
-    for index, frame in enumerate(FRAMES):
-        elements = [element(ATLAS, shape) for shape in posed(shapes, frame)]
+    for index, frame in enumerate(figure.frames):
+        elements = [element(ATLAS, shape) for shape in posed(figure.shapes, frame)]
         key = json.dumps(elements)
         if key not in known:
             known[key] = f"{name}_{index}"
@@ -97,7 +108,7 @@ def frame_models(name: str) -> list:
 
 
 def item(name: str) -> dict:
-    _, tints = FIGURES[name]
+    tints = FIGURES[name].tints
     models = [
         {"type": "minecraft:model", "model": model} | ({"tints": tints} if tints else {}) for model in frame_models(name)
     ]
@@ -139,24 +150,32 @@ ROWS = (
     ("lilac_grey", ("body", "outfit/banker")),
     ("olive", ("body", "outfit/straw_hat")),
     ("speckled_brown", ("body", "outfit/knit_cap")),
+    ("speckled_brown", ("body", "outfit/shawl")),
+    ("lemon", ("chick",)),
+    ("cocoa", ("chick",)),
+    ("apricot", ("chick",)),
 )
 # Frame, yaw and pitch of each column: from all sides first, then all frames
 VIEWS = ((0, 180, 8), (0, 90, 8), (0, 330, 18), *((index, 150, 18) for index in range(len(FRAMES))))
 WIDTH, HEIGHT, SCALE = 150, 194, 88
+# The chicks are drawn larger than they are
+ZOOM = 2.2
 
 
 def quads(plumage: str | None, names: tuple, frame: int) -> list:
-    colors = tuple(car_render.tint_color({"type": "minecraft:constant", "value": number(c)}, ()) for c in PLUMAGE.get(plumage, ()))
+    colors = tuple(car_render.tint_color({"type": "minecraft:constant", "value": number(c)}, ()) for c in (PLUMAGE | DOWN).get(plumage, ()))
     result = []
     for name in names:
         model = json.loads((ITEMS / f"duck/{name}.json").read_text(encoding="utf-8"))["model"]
-        result += car_render.java_item_quads(model, frame / STEPS, colors if name == "body" else ())
+        result += car_render.java_item_quads(model, frame / STEPS, colors if name in ("body", "chick") else ())
     return result
 
 
 def picture(job: tuple, width: int = WIDTH, height: int = HEIGHT, scale: float = SCALE) -> list:
     (plumage, names), (frame, yaw, pitch) = job
-    drawn = car_render.render(quads(plumage, names, frame), width * 2, height * 2, scale * 2, yaw, pitch, (0, 0.88, 0))
+    zoom = ZOOM if names == ("chick",) else 1
+    middle = (0, 0.7 / zoom if zoom > 1 else 0.88, 0)
+    drawn = car_render.render(quads(plumage, names, frame), width * 2, height * 2, scale * zoom * 2, yaw, pitch, middle)
     return [[pixel if pixel[3] else BACKGROUND for pixel in row] for row in car_render.shrink(drawn, 2)]
 
 
