@@ -6,7 +6,7 @@ state of the lights, and the flash, the light between the claws and the bit are 
 
 - At rest from the time.
 - A gun after the own shot from its cooldown, which Geyser passes on. How long the pause was nobody tells, so the plugin starts a
-  second cooldown, twice as long and of no item (PAUSE); what one has more than the other is the pause.
+  second cooldown, twice as long and of no item (``cooldowns_of``); what one has more than the other is the pause.
 - A tool from a cooldown that only lasts while it works (WORKS), the bit also from the moving arm.
 - Others have no cooldown. For a shot and for a working tool the plugin shows them an item of its own (SHOWN).
 
@@ -32,9 +32,7 @@ ANIMATION = "animation.cyberente.device"
 MATERIAL = "entity_emissive_alpha"
 GLOW_ALPHA = 60
 
-# Cooldowns that CyberEnte-Space starts for the player who holds the device
-SHOT = "minecraft:breeze_rod"
-PAUSE = "cyberente:charge"
+# Cooldown of a working tool, which CyberEnte-Space starts for who holds it. Those of a gun have its name
 WORKS = "cyberente:works"
 
 # Items that only others see in a hand: the number in custom_model_data from which on they are shown
@@ -262,6 +260,11 @@ def rest_of_kick(gun) -> str:
     return text
 
 
+def cooldowns_of(gun: str) -> tuple:
+    """(of the gun itself, what the plugin starts to tell the pause)."""
+    return f"cyberente:{gun}", f"cyberente:{gun}_charge"
+
+
 def cooldown(variable: str, category: str) -> list:
     """Seconds that are left, 0 for others and in the other hand. Asked in both ways that Bedrock knows: one that fails is 0."""
     asked = f"q.cooldown_time_remaining('{category}')"
@@ -276,14 +279,15 @@ def cooldown(variable: str, category: str) -> list:
 
 def state_of_gun(name: str, is_shot: bool) -> list:
     gun = GUNS[name]
+    shot, pause = cooldowns_of(name)
     lines = [f"v.{key} = {value};" for key, value in vars(gun.kick).items()]
     if is_shot:
         # It is only shown for a moment
         return [*lines, "v.fires = 1.0;", "v.tick = 0.0;", "v.kick = 1.0;"]
     return [
         *lines,
-        *cooldown("v.left", SHOT),
-        *cooldown("v.double", PAUSE),
+        *cooldown("v.left", shot),
+        *cooldown("v.double", pause),
         "v.fires = v.left > 0.0;",
         f"v.pause = v.double - v.left > 0.2 ? math.min(v.double - v.left, 10.0) : {gun.pause / 20};",
         f"v.tick = v.fires ? math.clamp(1.0 - v.left / v.pause, 0.0, 0.999) * {gun.pause} : {gun.pause}.0;",

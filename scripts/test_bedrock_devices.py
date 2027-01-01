@@ -20,7 +20,8 @@ from item_models import model  # noqa: E402
 from test_devices import DEVICES, EYES, HALF_VIEW, PAUSES, look, points  # noqa: E402
 
 # The contract with the plugin, see docs/development.md. Only change it together with CyberEnte-Space
-SHOT, PAUSE, WORKS = "minecraft:breeze_rod", "cyberente:charge", "cyberente:works"
+SHOTS = {"laser_gun": "cyberente:laser_gun", "laser_rifle": "cyberente:laser_rifle"}
+WORKS = "cyberente:works"
 SHOWN = {
     "laser_gun_shot": ("laser_gun", 1),
     "laser_rifle_shot": ("laser_rifle", 1),
@@ -36,10 +37,10 @@ TICKS_PER_SECOND = 20
 AWAY = 1.5
 
 
-def shot(pause: int, tick: float, is_told: bool = True) -> dict:
+def shot(name: str, pause: int, tick: float, is_told: bool = True) -> dict:
     """The cooldowns this long after a shot (ticks)."""
     left = (pause - tick) / TICKS_PER_SECOND
-    return {SHOT: left, **({PAUSE: left + pause / TICKS_PER_SECOND} if is_told else {})}
+    return {SHOTS[name]: left, **({f"{SHOTS[name]}_charge": left + pause / TICKS_PER_SECOND} if is_told else {})}
 
 
 def on_java(name: str, **moment) -> list:
@@ -82,10 +83,10 @@ class SameAsJava(unittest.TestCase):
     def test_recoil_and_flash(self) -> None:
         for name, (pause, fastest) in PAUSES.items():
             for tick in range(pause):
-                held = Held(name, Moment(cooldowns=shot(pause, tick + 1e-6)))
+                held = Held(name, Moment(cooldowns=shot(name, pause, tick + 1e-6)))
                 self.assert_same(on_java(name, cooldown=(pause - tick) / pause), held.points(), f"{name} {tick}")
                 # A faster one does all of it in less time
-                upgraded = Held(name, Moment(cooldowns=shot(fastest, (tick + 1e-6) * fastest / pause)))
+                upgraded = Held(name, Moment(cooldowns=shot(name, fastest, (tick + 1e-6) * fastest / pause)))
                 self.assertAlmostEqual(held.names["v.kick"], upgraded.names["v.kick"], delta=0.001)
                 self.assertEqual(held.texture(), upgraded.texture())
 
@@ -132,20 +133,26 @@ class States(unittest.TestCase):
 
     def test_only_the_hand_that_shoots(self) -> None:
         for name, (pause, _) in PAUSES.items():
-            held = Held(name, Moment(cooldowns=shot(pause, 0), slot="off_hand"))
+            held = Held(name, Moment(cooldowns=shot(name, pause, 0), slot="off_hand"))
             self.assertEqual(Held(name, Moment(slot="off_hand")).points(), held.points())
+
+    def test_guns_do_not_mix(self) -> None:
+        other = shot("laser_rifle", 50, 10)
+        self.assertEqual(Held("laser_gun", Moment()).names["v.kick"], Held("laser_gun", Moment(cooldowns=other)).names["v.kick"])
+        both = Held("laser_gun", Moment(cooldowns={**other, **shot("laser_gun", 10, 5)}))
+        self.assertAlmostEqual(7.5, both.names["v.tick"])
 
     def test_an_older_plugin_tells_no_pause(self) -> None:
         for name, (pause, _) in PAUSES.items():
             for tick in range(pause):
-                told, old = (Held(name, Moment(cooldowns=shot(pause, tick + 0.01, is_told))) for is_told in (True, False))
+                told, old = (Held(name, Moment(cooldowns=shot(name, pause, tick + 0.01, is_told))) for is_told in (True, False))
                 self.assertAlmostEqual(told.names["v.kick"], old.names["v.kick"])
                 self.assertEqual(told.visible(), old.visible())
                 self.assertEqual(told.texture(), old.texture())
 
     def test_the_lights_fill_up(self) -> None:
         for name, (pause, _) in PAUSES.items():
-            bright = [lights(Held(name, Moment(cooldowns=shot(pause, tick + 0.01)))) for tick in range(pause)]
+            bright = [lights(Held(name, Moment(cooldowns=shot(name, pause, tick + 0.01)))) for tick in range(pause)]
             self.assertEqual(sorted(bright), bright, name)
             self.assertGreater(lights(Held(name, Moment())), bright[0])
 
@@ -173,7 +180,7 @@ class States(unittest.TestCase):
     def test_the_target_stays_free(self) -> None:
         for name in DEVICES:
             moments = [Moment(attack=part / 10, cooldowns={WORKS: 1}) for part in range(10)]
-            moments += [Moment(attack=min(tick / 6, 0.99), cooldowns=shot(pause, tick)) for pause in PAUSES.get(name, ()) for tick in range(6)]
+            moments += [Moment(attack=min(tick / 6, 0.99), cooldowns=shot(name, pause, tick)) for pause in PAUSES.get(name, ()) for tick in range(6)]
             for moment in moments:
                 for x, y, z in Held(name, moment).points():
                     if z < -0.05:

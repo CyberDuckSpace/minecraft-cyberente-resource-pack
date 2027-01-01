@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from bedrock_hand import HOLDING, SHOULDERS, Held, Moment, at, joint, move  # noqa: E402
 from car_render import CORNERS  # noqa: E402
-from device_bedrock import AWAY, PAUSE, SHOT, WORKS  # noqa: E402
+from device_bedrock import AWAY, WORKS, cooldowns_of  # noqa: E402
 from device_preview import EMPTY, NAMES, PAUSES, SIDES, SMOOTH, Camera, fill, ground, turned, write  # noqa: E402
 
 WIDTH, HEIGHT = 300, 190
@@ -92,7 +92,7 @@ def from_side(name: str) -> Camera:
 
 def shot(name: str, ticks: float) -> dict:
     left = (PAUSES[name] - ticks) / 20
-    return {"cooldowns": {SHOT: left, PAUSE: left + PAUSES[name] / 20}, "attack": ticks / 6 if ticks < 6 else 0}
+    return {"cooldowns": dict(zip(cooldowns_of(name), (left, left + PAUSES[name] / 20))), "attack": ticks / 6 if ticks < 6 else 0}
 
 
 # What is on the sheet: text and what the client knows

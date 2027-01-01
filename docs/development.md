@@ -260,14 +260,14 @@ Für Java in `scripts/device_motion.py`; die Dateien liegen in `models/item/devi
 `scripts/device_bedrock.py` macht aus denselben Formen, Farben und Zahlen Attachables. Alles steckt in einem Modell: für jeden Zustand der Lichter eine Textur,
 Blitz, Bohrkopf und Licht zwischen den Klauen sind eigene Bones. Das Modell macht die Bewegung des Arms rückgängig und liegt dann genau da, wo Java es hält.
 
-| Was                               | Woran Bedrock es erkennt                                                                                                     |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Ruhe                              | Zeit                                                                                                                         |
-| Rückstoß, Mündungsblitz, Aufladen | eigene Pause von `minecraft:breeze_rod` (Geyser reicht sie weiter), dazu `cyberente:charge` mit der Pause **plus** der Pause |
-| Bohrer, Mining-Laser an           | Pause `cyberente:works`, solange sie läuft; der Bohrer dreht sich auch, wenn der Arm ausholt                                 |
-| dasselbe bei anderen Spielern     | eigene Items `<waffe>_shot` und `<werkzeug>_on`, wenn `floats[0]` in `custom_model_data` groß genug ist (`SHOWN`)            |
+| Was                               | Woran Bedrock es erkennt                                                                                              |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Ruhe                              | Zeit                                                                                                                  |
+| Rückstoß, Mündungsblitz, Aufladen | eigene Pause `cyberente:<waffe>` (Geyser reicht sie weiter), dazu `cyberente:<waffe>_charge`, die doppelt so lang ist |
+| Bohrer, Mining-Laser an           | Pause `cyberente:works`, solange sie läuft; der Bohrer dreht sich auch, wenn der Arm ausholt                          |
+| dasselbe bei anderen Spielern     | eigene Items `<waffe>_shot` und `<werkzeug>_on`, wenn `floats[0]` in `custom_model_data` groß genug ist (`SHOWN`)     |
 
-- **Die beiden Pausen mit `cyberente:`** startet CyberEnte-Space nur bei Bedrock-Spielern. Kein Item gehört dazu, sie sperren also nichts. Fehlen sie, gilt die Pause
+- **`…_charge` und `cyberente:works`** startet CyberEnte-Space nur bei Bedrock-Spielern. Kein Item gehört dazu, sie sperren also nichts. Fehlen sie, gilt die Pause
   ohne Stufen, und der Mining-Laser bleibt dunkel.
 - **Nicht zu erkennen:** wie weit die Waffe eines anderen geladen ist, und die Tasten. Andere sehen nur Blitz und Rückstoß für einen Moment.
 - Bedrock blendet Bilder nicht ineinander: Die Lichter wechseln in kleinen Stufen.
