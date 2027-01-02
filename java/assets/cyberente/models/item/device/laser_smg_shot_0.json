@@ -1,0 +1,18 @@
+{
+    "parent": "cyberente:item/laser_smg_held",
+    "textures": {
+        "glow": "cyberente:item/device/laser_smg_charge_0"
+    },
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [73.6, 0, 0],
+            "translation": [0.0, -0.38, 0.89],
+            "scale": [0.45, 0.45, 0.45]
+        },
+        "firstperson_righthand": {
+            "rotation": [3.6, 4, 0],
+            "translation": [0.96, 0.8, -0.3],
+            "scale": [0.5, 0.5, 0.5]
+        }
+    }
+}

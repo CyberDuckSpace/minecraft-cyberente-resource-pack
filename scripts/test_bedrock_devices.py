@@ -14,16 +14,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from bedrock_hand import HOLDING, ROOT, SHOULDERS, Held, Moment, at, corners, description, joint, move, times, turn  # noqa: E402
+from bedrock_preview import Molang  # noqa: E402
+from bedrock_hand import AIMING, HOLDING, ROOT, SHOULDERS, Held, Moment, aimed, at, corners, description, joint, move, read, times, turn  # noqa: E402
 from car_render import read_png  # noqa: E402
 from item_models import model  # noqa: E402
 from test_devices import DEVICES, EYES, HALF_VIEW, PAUSES, look, points  # noqa: E402
 
 # The contract with the plugin, see docs/development.md. Only change it together with CyberEnte-Space
-SHOTS = {"laser_gun": "cyberente:laser_gun", "laser_rifle": "cyberente:laser_rifle"}
+SHOTS = {name: f"cyberente:{name}" for name in PAUSES}
 WORKS = "cyberente:works"
 SHOWN = {
     "laser_gun_shot": ("laser_gun", 1),
+    "laser_smg_shot": ("laser_smg", 1),
     "laser_rifle_shot": ("laser_rifle", 1),
     "mining_drill_on": ("mining_drill", 1),
     "mining_laser_on": ("mining_laser", 1),
@@ -99,6 +101,11 @@ class SameAsJava(unittest.TestCase):
                 for x, y, z in self.around_the_hand(name, "thirdperson_righthand", side):
                     java.append(tuple(value / 16 for value in at(arm, (side * 6 + x, 12 + z, -y - 2))))
                 bedrock = Held(name, Moment(slot=slot, is_first=False)).points()
+                if name in PAUSES and slot == "main_hand":
+                    # Both arms are lifted: it points to the same side, but it is higher and further in front
+                    way = [max(p[i] for p in bedrock) - max(p[i] for p in java) for i in range(3)]
+                    self.assertTrue(abs(way[0]) < 0.01 and 0.3 < way[1] < 0.8 and -0.7 < way[2] < -0.2, f"{name} {way}")
+                    java = [tuple(a + b for a, b in zip(point, way)) for point in java]
                 self.assert_same(java, bedrock, f"{name} {slot}")
 
     @staticmethod
@@ -121,6 +128,42 @@ class SameAsJava(unittest.TestCase):
                 point = at(own, [(box["from"], box["to"])[corner[i]][i] for i in range(3)])
                 found.append(at(place, [(point[i] - 8) * hold["scale"][i] for i in range(3)]))
         return found
+
+
+class TwoHands(unittest.TestCase):
+    """Guns lift both arms, like a loaded crossbow. Java players have them as one, which Geyser sees as another item."""
+
+    def test_all_guns_lift_the_arms(self) -> None:
+        usual = [f"cyberente:{gun}{shot}" for gun in PAUSES for shot in ("", "_shot")]
+        self.assertEqual({*usual, *(f"{name}_aimed" for name in usual)}, aimed())
+        self.assertEqual(set(), aimed() - set(mappings()))
+
+    def test_every_other_item_is_held_as_ever(self) -> None:
+        for bone, side in (("rightarm", "right"), ("leftarm", "left")):
+            rotation = read("animations/*.json", "animations")["animation.player.holding"]["bones"][bone]["rotation"]
+            for item, holds, expected in (("stick", 1.0, -24.0), ("stick", 0.0, 0.0), ("cyberente:laser_gun", 1.0, AIMING[0] - 12 + 20)):
+                names = {
+                    "q.is_item_name_any": lambda slot, *items, held=item: float(f"'{held}'" in items),
+                    f"v.is_holding_{side}": holds,
+                    "q.is_swimming": 0.0,
+                    "q.is_sneaking": 0.0,
+                    "q.target_x_rotation": 20.0,
+                    "q.target_y_rotation": 0.0,
+                    "this": 12.0,
+                }
+                self.assertAlmostEqual(expected, Molang.value(rotation[0], names), msg=f"{bone} {item}")
+
+    def test_they_look_like_the_gun(self) -> None:
+        known = mappings()
+        for name in aimed():
+            name = name.removeprefix("cyberente:")
+            if not name.endswith("_aimed"):
+                continue
+            item, usual = (known[f"cyberente:{each}"] for each in (name, name.removesuffix("_aimed")))
+            self.assertEqual((usual["model"], usual["predicate"]), (item["model"], item["predicate"]))
+            self.assertIn("icon", item["bedrock_options"])
+            ours, theirs = ({key: value for key, value in description(each).items() if key != "identifier"} for each in (name, name.removesuffix("_aimed")))
+            self.assertEqual(theirs, ours)
 
 
 class States(unittest.TestCase):

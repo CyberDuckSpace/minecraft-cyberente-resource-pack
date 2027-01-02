@@ -1,0 +1,15 @@
+{
+    "parent": "cyberente:item/device/laser_rifle_shot_5",
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [6.776, -17.186, 0.309],
+            "translation": [-0.0552, 0.1797, -0.9424],
+            "scale": [0.45, 0.45, 0.45]
+        },
+        "firstperson_righthand": {
+            "rotation": [3.009, -5.986, 0.524],
+            "translation": [11.1895, 0.73, 1.2114],
+            "scale": [0.5, 0.5, 0.5]
+        }
+    }
+}

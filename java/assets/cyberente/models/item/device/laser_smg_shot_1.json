@@ -1,0 +1,6 @@
+{
+    "parent": "cyberente:item/laser_smg_held",
+    "textures": {
+        "glow": "cyberente:item/device/laser_smg_charge_0"
+    }
+}

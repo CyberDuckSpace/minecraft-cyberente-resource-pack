@@ -48,7 +48,7 @@
                     "v.double = q.cooldown_time_remaining('cyberente:laser_gun_charge');",
                     "v.double = v.main ? math.max(v.double, v.asked) : 0.0;",
                     "v.fires = v.left > 0.0;",
-                    "v.pause = v.double - v.left > 0.2 ? math.min(v.double - v.left, 10.0) : 0.75;",
+                    "v.pause = v.double - v.left > 0.1875 ? math.min(v.double - v.left, 10.0) : 0.75;",
                     "v.tick = v.fires ? math.clamp(1.0 - v.left / v.pause, 0.0, 0.999) * 15 : 15.0;",
                     "v.kick = v.tick < 1 ? math.lerp(1.00, 0.70, v.tick - 0) : (v.tick < 2 ? math.lerp(0.70, 0.42, v.tick - 1) : (v.tick < 3 ? math.lerp(0.42, 0.20, v.tick - 2) : (v.tick < 4 ? math.lerp(0.20, 0.07, v.tick - 3) : (v.tick < 5 ? math.lerp(0.07, 0.00, v.tick - 4) : (0.0)))));",
                     "v.frame = v.fires ? 6 + math.floor(v.tick * 5 / 15) : math.round((0.5 - 0.5 * math.cos(q.life_time * 120)) * 5);"
@@ -71,7 +71,7 @@
             "animations": {
                 "first_person_main": "animation.cyberente.device.first_person_main",
                 "first_person_off": "animation.cyberente.device.first_person_off",
-                "third_person_main": "animation.cyberente.device.third_person_main",
+                "third_person_main": "animation.cyberente.device.two_hands",
                 "third_person_off": "animation.cyberente.device.third_person_off"
             },
             "render_controllers": ["controller.render.cyberente.laser_gun"]

@@ -53,6 +53,7 @@
         "preview:bedrock-devices": "python3 -I scripts/device_bedrock_preview.py",
         "preview:bedrock-ducks": "python3 -I scripts/bedrock_ducks_preview.py",
         "preview:bedrock-turret": "python3 -I scripts/bedrock_turret_preview.py",
+        "preview:weapons-held": "python3 -I scripts/two_hands_preview.py",
         "preview:cars": "python3 -I scripts/car_render.py",
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",

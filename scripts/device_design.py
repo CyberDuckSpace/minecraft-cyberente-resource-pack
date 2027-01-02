@@ -1,5 +1,5 @@
 """
-The shapes of the devices players hold, for Java and Bedrock: gravity laser, laser gun, laser rifle, mining drill and mining laser.
+The shapes of the devices players hold, for Java and Bedrock: gravity laser, laser gun, laser SMG, laser rifle, mining drill and mining laser.
 
 Like the spaceships: +Z is the front, +X the left side, Y goes up. The hand is around (0, 0, 0). They are drawn twice as
 large as they are held, so their textures have finer pixels: one block here is half a block in the hand.
@@ -43,6 +43,39 @@ LASER_GUN = (
     # Sights
     + box("dark", 0, 0.52, -0.16, 0.12, 0.07, 0.06)
     + box("green", 0, 0.52, 0.34, 0.03, 0.06, 0.05)
+)
+
+# Between both: a short body, the green cell stands in front of the trigger, a slotted barrel and a stock of two rods
+LASER_SMG = (
+    grip()
+    + trigger()
+    + box("hull", 0, 0.34, 0.2, 0.25, 0.26, 0.94)
+    + box("white", 0, 0.485, 0.12, 0.17, 0.05, 0.7)
+    + box("dark", 0, 0.22, 0.38, 0.21, 0.08, 0.56)
+    + box("dark", 0, 0.34, -0.3, 0.21, 0.21, 0.08)
+    # The cell
+    + box("dark", 0, 0.12, 0.5, 0.19, 0.14, 0.24)
+    + box("green_meter", 0, -0.08, 0.5, 0.14, 0.32, 0.17)
+    + box("trim", 0, -0.255, 0.5, 0.18, 0.05, 0.22)
+    + both(
+        box("green_meter", 0.127, 0.37, 0.06, 0.02, 0.06, 0.4)
+        + box("vent", 0.127, 0.34, 0.5, 0.02, 0.14, 0.2)
+        + box("yellow_paint", 0.127, 0.27, 0.02, 0.02, 0.03, 0.5)
+    )
+    # Two rods and a plate to lean on
+    + both(box("trim", 0.07, 0.38, -0.5, 0.035, 0.05, 0.36))
+    + box("dark", 0, 0.3, -0.69, 0.2, 0.3, 0.05)
+    # Barrel in a sleeve with slots
+    + tube("dark", 0, 0.35, 0.86, 0.07, 0.5)
+    + tube("hull", 0, 0.35, 0.78, 0.12, 0.2)
+    + tube("trim", 0, 0.35, 0.92, 0.125, 0.04)
+    + tube("trim", 0, 0.35, 1.0, 0.125, 0.04)
+    + tube("hull", 0, 0.35, 1.09, 0.115, 0.08)
+    + tube("green", 0, 0.35, 1.13, 0.065, 0.04)
+    # Sights
+    + box("dark", 0, 0.54, -0.14, 0.13, 0.08, 0.06)
+    + box("dark", 0, 0.54, 0.4, 0.13, 0.08, 0.06)
+    + box("green", 0, 0.585, 0.4, 0.03, 0.03, 0.05)
 )
 
 # The big brother of the pistol: stock, scope, a green cell below and a long barrel
@@ -221,6 +254,7 @@ BEAM_CORE = (
 DEVICES = {
     "gravity_laser": GRAVITY_LASER,
     "laser_gun": LASER_GUN,
+    "laser_smg": LASER_SMG,
     "laser_rifle": LASER_RIFLE,
     "mining_drill": MINING_DRILL,
     "mining_laser": MINING_LASER,

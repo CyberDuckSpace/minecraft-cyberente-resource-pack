@@ -249,15 +249,28 @@ Bedrock-Spieler trägt sie ein unsichtbarer Rüstungsständer. Texturen und Baut
 `python3 -I scripts/generate_gravity.py --preview images/gravity.png` zeichnet das Bild neu, `--preview-bedrock <Datei>` dasselbe aus den
 Dateien für Bedrock.
 
-Gravitationslaser, Laser Gun, Lasergewehr, Bohrer und Mining-Laser sind Böenruten (`minecraft:breeze_rod`) mit `cyberente:gravity_laser`, `cyberente:laser_gun`, `cyberente:laser_rifle`,
+Gravitationslaser, Laser Gun, Laser-SMG, Lasergewehr, Bohrer und Mining-Laser sind Böenruten (`minecraft:breeze_rod`) mit `cyberente:gravity_laser`, `cyberente:laser_gun`, `cyberente:laser_smg`, `cyberente:laser_rifle`,
 `cyberente:mining_drill` oder `cyberente:mining_laser` in `custom_model_data`; ohne Pack sieht man die Rute. Nur der Bohrer hat das Item-Modell der Eisenspitzhacke
 und sieht ohne Pack so aus, darum überschreibt das Pack auch `items/iron_pickaxe.json`. Ein neues Gerät ist ein Eintrag in `TOOLS`.
 In der Hand sind sie 3D-Modelle (Formen in `scripts/device_design.py`), auf Java (`<gerät>_held`, Haltung in `DEVICE_DISPLAY`) auch am Boden und im Rahmen. Im Inventar sind sie Bilder.
-Das Bild des Gewehrs hat 32×32 Pixel. Seinen Schuss `cyberente:gun.laser_rifle` macht `generate:sounds`.
+Die Bilder von Gewehr und SMG haben 32×32 Pixel. Den Schuss des Gewehrs `cyberente:gun.laser_rifle` macht `generate:sounds`.
+
+#### Haltung der Waffen
+
+![Spieler halten die Waffen mit beiden Armen nach vorne, von allen Seiten und aus der eigenen Sicht](../images/weapons-held.png)
+
+Waffen hält man ab 7.2.0 wie eine geladene Armbrust, die anderen Geräte wie bisher.
+
+- **Java** hebt die Arme nur bei einer Armbrust mit Pfeil. CyberEnte-Space macht darum aus der Waffe in der Hand `minecraft:crossbow` mit `charged_projectiles` und
+  dem Item-Modell der Böenrute. Das Pack erkennt das an `minecraft:charge_type` = `arrow` und nimmt die Modelle `…_aimed`: dieselben, nur anders gehalten.
+- **Eigene Sicht:** Das Spiel rückt eine geladene Armbrust in die Mitte, `scripts/two_hands.py` rechnet das heraus. `swap_animation_scale: 0` hält die Hand beim Schießen oben.
+- **Bedrock:** `animation.player.holding` im Pack ersetzt die Haltung des Spiels. Mit einer Waffe ist es die der Armbrust, sonst die bekannte. Die Waffen von Java-Spielern
+  sind für Geyser eigene Items (`…_aimed`, `GUN_ITEMS`).
+- **Vorschau:** `pnpm run preview:weapons-held`.
 
 #### Bewegung der Geräte
 
-![Die fünf Geräte in Ruhe, beim Schießen oder Arbeiten und beim Aufladen](../images/weapon-animations.gif)
+![Die sechs Geräte in Ruhe, beim Schießen oder Arbeiten und beim Aufladen](../images/weapon-animations.gif)
 
 Für Java in `scripts/device_motion.py`; die Dateien liegen in `models/item/device/` und `textures/item/device/`.
 
@@ -271,6 +284,7 @@ Für Java in `scripts/device_motion.py`; die Dateien liegen in `models/item/devi
 - **Andere Spieler:** Ihr Client kennt weder Pause noch Tasten. Dafür schickt CyberEnte-Space ihnen in `custom_model_data` hinter dem Namen eine Zahl (`floats[0]`):
   bei Waffen den Rest der Pause (1 = gerade geschossen, 0 = bereit), bei Bohrer und Mining-Laser 1, solange sie arbeiten. Ohne die Zahl sehen andere nur die Ruhe.
 - **Leerer Akku** (Balken unter dem Item bei 99 %): Bohrer und Mining-Laser bleiben aus.
+- **SMG:** Ihre Lichter werden beim Schießen kaum dunkler, sonst würden sie flackern (`dark` in `GUNS`).
 - **Tempo:** Die Abschnitte gelten für die Pause ohne Stufen (`GUNS`); schießt eine Waffe schneller, läuft alles schneller ab.
 - **Vorschau:** `pnpm run preview:devices` zeichnet das Bild und `images/weapon-animations.png` aus den fertigen Dateien neu, nur die Vorschauen brauchen Pillow und NumPy.
 

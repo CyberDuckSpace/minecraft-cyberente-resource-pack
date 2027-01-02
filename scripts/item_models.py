@@ -18,6 +18,7 @@ class Moment:
     :param is_own: in the hand of who plays on this client
     :param number: the first one in ``custom_model_data``
     :param damage: 0 to 1, the bar below the item
+    :param is_aimed: held in both hands, see two_hands.py
     """
 
     tick: int = 0
@@ -26,6 +27,7 @@ class Moment:
     is_own: bool = True
     number: float = 0
     damage: float = 0
+    is_aimed: bool = False
 
 
 @cache
@@ -66,7 +68,8 @@ def taken(node: dict, name: str, view: str, moment: Moment) -> list:
     if kind == "composite":
         return [found for child in node["models"] for found in taken(child, name, view, moment)]
     if kind == "select":
-        value = {"custom_model_data": name, "display_context": view}[of]
+        charge = "arrow" if moment.is_aimed else "none"
+        value = {"custom_model_data": name, "display_context": view, "charge_type": charge}[of]
         found = [case["model"] for case in node["cases"] if case["when"] == value]
         return taken(found[0] if found else node["fallback"], name, view, moment)
     if kind == "condition":

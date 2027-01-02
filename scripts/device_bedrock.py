@@ -9,6 +9,7 @@ state of the lights, and the flash, the light between the claws and the bit are 
   second cooldown, twice as long and of no item (``cooldowns_of``); what one has more than the other is the pause.
 - A tool from a cooldown that only lasts while it works (WORKS), the bit also from the moving arm.
 - Others have no cooldown. For a shot and for a working tool the plugin shows them an item of its own (SHOWN).
+- Guns are held in both hands like a loaded crossbow: ``player_pose`` lifts the arms of everybody with one of GUN_ITEMS in the hand.
 
 Without the plugin everything stays at rest. The contract is in docs/development.md, test_bedrock_devices.py checks it.
 
@@ -23,6 +24,7 @@ import generate_ships as ships
 from device_design import BEAM_CORE, DEVICES, DRILL_BODY, bit, flash
 from device_motion import FLASHES, GUNS, HOLD, METER, RING_REST, charging, flashing, is_light, resting, working
 from generate_ufo import r, write_json, write_png
+from two_hands import USUAL_ARM
 
 ROOT = Path(__file__).resolve().parent.parent
 BEDROCK = ROOT / "bedrock"
@@ -37,11 +39,14 @@ WORKS = "cyberente:works"
 
 # Items that only others see in a hand: the number in custom_model_data from which on they are shown
 SHOWN = {
-    "laser_gun_shot": ("laser_gun", 0.97),
-    "laser_rifle_shot": ("laser_rifle", 0.97),
+    **{f"{gun}_shot": (gun, 0.97) for gun in GUNS},
     "mining_drill_on": ("mining_drill", 0.5),
     "mining_laser_on": ("mining_laser", 0.5),
 }
+
+# Java players hold a gun as a loaded crossbow, see two_hands.py. For Geyser that is another item with the same look
+AIMED = {f"{name}_aimed": name for gun in GUNS for name in (gun, f"{gun}_shot")}
+GUN_ITEMS = [name for pair in AIMED.items() for name in pair]
 
 # Pictures of the pulsing lights from bright to dark, and of a working laser; Bedrock does not blend them
 PULSES = 6
@@ -78,7 +83,7 @@ def look(name: str) -> Look:
     rest = [pulse(index) for index in range(PULSES)]
     if name in GUNS:
         gun = GUNS[name]
-        strips = [charging(level, gun.steps) for level in range(gun.steps)]
+        strips = [charging(level, gun) for level in range(gun.steps)]
         return Look([*rest, *strips], f"v.fires ? {PULSES} + math.floor(v.tick * {gun.steps} / {gun.pause}) : {REST_FRAME}")
     if name == "mining_drill":
         return Look([*rest, working(0)], f"v.works ? {PULSES} : {REST_FRAME}")
@@ -241,11 +246,51 @@ def third_person(hand: str) -> dict:
     }
 
 
+# animation.player.crossbow_hold: how far the arm is lifted
+AIMING = -93
+# So the grip lies in the fist of the lifted arm (pixels along the arm and above it)
+FIST = (-1.2, 2.6)
+
+
+def two_hands() -> dict:
+    """In the main hand of somebody with both arms lifted: the gun still points to the front."""
+    pose = third_person("main")
+    aim = pose["bones"]["device_aim"]
+    lifted = USUAL_ARM[0] - AIMING
+    (x, y, z), turned = aim["position"], aim["rotation"][0]
+    aim |= {"position": [x, r(y + FIST[0]), r(z + FIST[1])], "rotation": [r(turned + lifted), 0, 0]}
+    return pose
+
+
+def player_pose() -> dict:
+    """
+    Replaces the animation of the game for an arm with something in its hand. Without a gun it is the one of the game, with a gun
+    that of a loaded crossbow (animation.player.crossbow_hold), which the game itself only shows for its own crossbow.
+    """
+    names = ", ".join(f"'cyberente:{name}'" for name in GUN_ITEMS)
+    gun = f"q.is_item_name_any('slot.weapon.mainhand', {names})"
+    lifted = f"(q.is_swimming ? 0.0 : {AIMING}.0 + q.target_x_rotation - q.is_sneaking * 27.0 - this)"
+
+    def arm(holding: str, turned: str, tilted: str) -> dict:
+        usual = f"({holding} ? (-this * 0.5 - 18.0) : 0.0)"
+        aside = f"{gun} ? (q.is_swimming ? 0.0 : {turned} - this) : 0.0"
+        return {"rotation": [f"{gun} ? {lifted} : {usual}", aside, tilted]}
+
+    left = arm("v.is_holding_left", "42.0 + math.clamp(q.target_y_rotation, -45.0, 5.0)", f"{gun} ? q.is_sneaking * -15.0 : 0.0")
+    right = arm("v.is_holding_right", "math.clamp(q.target_y_rotation, -60.0, 45.0)", 0.0)
+    return {"loop": True, "bones": {"leftarm": left, "rightarm": right}}
+
+
 def animations() -> None:
     poses = {"first_person": first_person, "third_person": third_person}
     made = {f"{ANIMATION}.{view}_{hand}": pose(hand) for view, pose in poses.items() for hand in ("main", "off")}
+    made[f"{ANIMATION}.two_hands"] = two_hands()
     made[f"{ANIMATION}.turn"] = {"loop": True, "bones": {"device_bit": {"rotation": [0, 0, "v.angle"]}}}
     write_json(BEDROCK / "animations/cyberente.device.animation.json", {"format_version": "1.8.0", "animations": made})
+    write_json(
+        BEDROCK / "animations/cyberente.player.animation.json",
+        {"format_version": "1.8.0", "animations": {"animation.player.holding": player_pose()}},
+    )
 
 
 # ---------------------------------------------------------------- State
@@ -289,7 +334,7 @@ def state_of_gun(name: str, is_shot: bool) -> list:
         *cooldown("v.left", shot),
         *cooldown("v.double", pause),
         "v.fires = v.left > 0.0;",
-        f"v.pause = v.double - v.left > 0.2 ? math.min(v.double - v.left, 10.0) : {gun.pause / 20};",
+        f"v.pause = v.double - v.left > {min(0.2, gun.pause / 80)} ? math.min(v.double - v.left, 10.0) : {gun.pause / 20};",
         f"v.tick = v.fires ? math.clamp(1.0 - v.left / v.pause, 0.0, 0.999) * {gun.pause} : {gun.pause}.0;",
         f"v.kick = {rest_of_kick(gun)};",
     ]
@@ -332,6 +377,8 @@ def attachable(name: str, device: str) -> None:
     """:param name: of the item; another one than that of the device for what only others see"""
     pictures = {f"light_{index}": f"textures/entity/device/{device}_{index}" for index in range(len(look(device).paints))}
     views = {f"{view}_{hand}": f"{ANIMATION}.{view}_{hand}" for view in ("first_person", "third_person") for hand in ("main", "off")}
+    if device in GUNS:
+        views["third_person_main"] = f"{ANIMATION}.two_hands"
     turn = {"turn": f"{ANIMATION}.turn"} if device == "mining_drill" else {}
     write_json(
         BEDROCK / f"attachables/cyberente.{name}.json",
@@ -344,7 +391,7 @@ def attachable(name: str, device: str) -> None:
                     "textures": {**pictures, "enchanted": "textures/misc/enchanted_item_glint"},
                     "geometry": {"default": f"geometry.cyberente.{device}"},
                     "scripts": {
-                        "pre_animation": state(device, name != device),
+                        "pre_animation": state(device, AIMED.get(name, name) != device),
                         "animate": [
                             {"first_person_main": "v.first && v.main"},
                             {"first_person_off": "v.first && !v.main"},
@@ -378,17 +425,21 @@ def render_controller(name: str, bones) -> dict:
 
 def items() -> dict:
     """All Bedrock items to their devices."""
-    return {**{name: name for name in DEVICES}, **{name: device for name, (device, _) in SHOWN.items()}}
+    usual = {**{name: name for name in DEVICES}, **{name: device for name, (device, _) in SHOWN.items()}}
+    return {**usual, **{name: usual[of] for name, of in AIMED.items()}}
 
 
 def definition(name: str, device: str) -> dict:
     """When Geyser shows the item, and how. The ones that only others see are never in an inventory."""
     is_device = {"type": "match", "property": "custom_model_data", "value": f"cyberente:{device}"}
     options = {"allow_offhand": True, "display_handheld": True}
-    if name not in SHOWN:
+    if name in DEVICES:
         return {"predicate": is_device, "bedrock_options": options}
-    works = {"type": "range_dispatch", "property": "custom_model_data", "index": 0, "threshold": SHOWN[name][1]}
-    return {"predicate": [is_device, works], "bedrock_options": {"icon": f"cyberente.{device}", **options}}
+    shown = SHOWN.get(AIMED.get(name, name))
+    predicate = is_device
+    if shown:
+        predicate = [is_device, {"type": "range_dispatch", "property": "custom_model_data", "index": 0, "threshold": shown[1]}]
+    return {"predicate": predicate, "bedrock_options": {"icon": f"cyberente.{device}", **options}}
 
 
 def generate(back: float) -> None:

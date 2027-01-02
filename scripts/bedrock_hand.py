@@ -8,6 +8,7 @@ Places are in blocks around the eyes, which look along -Z, like in ``item_models
 
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
@@ -77,15 +78,18 @@ ARM = ((13.5, -10, 12), (95, -45, 115))
 EYES_Y = 27.41
 # animation.player.holding: an arm with something in its hand is lifted a bit
 HOLDING = (-18, 0, 0)
+# The same with a gun in the main hand, see device_bedrock.player_pose; the other arm comes to the front of it
+AIMING = (-93, 0, 0)
+SUPPORT = (-93, 42, 0)
 
 
-def bone_of_item(slot: str, is_first: bool, attack: float) -> list:
+def bone_of_item(slot: str, is_first: bool, attack: float, is_aimed: bool = False) -> list:
     """From the files of the attachable to the eyes, or to the player in third person, who stands still."""
     pivot, hand = SHOULDERS[slot], HANDS[slot]
     # The model of an attachable begins 24 pixels below its bone
     held = move(-hand[0], hand[1] - 24, hand[2])
     if not is_first:
-        return times(joint(pivot, rotation=HOLDING), held)
+        return times(joint(pivot, rotation=AIMING if is_aimed else HOLDING), held)
     arm = move(0, 0, 0)
     if slot == "main_hand":
         more = swing(attack)
@@ -109,6 +113,13 @@ def read(pattern: str, key: str) -> dict:
 def description(name: str) -> dict:
     path = ROOT / f"attachables/cyberente.{name}.json"
     return json.loads(path.read_text(encoding="utf-8"))["minecraft:attachable"]["description"]
+
+
+@cache
+def aimed() -> set:
+    """All items that lift both arms."""
+    pose = read("animations/*.json", "animations")["animation.player.holding"]
+    return set(re.findall(r"'(cyberente:\w+)'", pose["bones"]["rightarm"]["rotation"][0]))
 
 
 @cache
@@ -238,7 +249,8 @@ class Held:
 
     def boxes(self, root: list | None = None):
         """(bone, box, where it is) of all that is seen, in blocks. ``root``: where its first bone hangs, usually the hand."""
-        root = root or bone_of_item(self.moment.slot, self.moment.is_first, self.moment.attack)
+        is_aimed = self.moment.slot == "main_hand" and self.description["identifier"] in aimed()
+        root = root or bone_of_item(self.moment.slot, self.moment.is_first, self.moment.attack, is_aimed)
         places, shown = self.places(times(stretch(1 / 16, 1 / 16, 1 / 16), root)), self.visible()
         for bone in self.bones():
             for box in bone.get("cubes", []) if bone["name"] in shown else []:

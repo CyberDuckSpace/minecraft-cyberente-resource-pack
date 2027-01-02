@@ -100,6 +100,27 @@
                 }
             }
         },
+        "animation.cyberente.device.two_hands": {
+            "loop": true,
+            "bones": {
+                "device_aim": {
+                    "position": [0, 19.8, -0.4],
+                    "rotation": [165.0, 0, 0]
+                },
+                "device_kick": {
+                    "position": [
+                        0.0,
+                        "0.72 - v.back * v.kick",
+                        "0.77 + v.up * v.kick"
+                    ],
+                    "rotation": ["-72 - v.turn * v.kick", 0, 0]
+                },
+                "device": {
+                    "rotation": [0, 0.0, 0],
+                    "scale": 0.45
+                }
+            }
+        },
         "animation.cyberente.device.turn": {
             "loop": true,
             "bones": {

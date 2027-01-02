@@ -12756,6 +12756,20 @@
                 }
             },
             {
+                "bedrock_identifier": "cyberente:laser_smg",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:laser_smg"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            },
+            {
                 "bedrock_identifier": "cyberente:laser_rifle",
                 "model": "minecraft:breeze_rod",
                 "type": "definition",
@@ -12816,6 +12830,29 @@
                 ],
                 "bedrock_options": {
                     "icon": "cyberente.laser_gun",
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_smg_shot",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": [
+                    {
+                        "type": "match",
+                        "property": "custom_model_data",
+                        "value": "cyberente:laser_smg"
+                    },
+                    {
+                        "type": "range_dispatch",
+                        "property": "custom_model_data",
+                        "index": 0,
+                        "threshold": 0.97
+                    }
+                ],
+                "bedrock_options": {
+                    "icon": "cyberente.laser_smg",
                     "allow_offhand": true,
                     "display_handheld": true
                 }
@@ -15380,6 +15417,122 @@
                 },
                 "bedrock_options": {
                     "allow_offhand": true
+                }
+            }
+        ],
+        "minecraft:crossbow": [
+            {
+                "bedrock_identifier": "cyberente:laser_gun_aimed",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:laser_gun"
+                },
+                "bedrock_options": {
+                    "icon": "cyberente.laser_gun",
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_gun_shot_aimed",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": [
+                    {
+                        "type": "match",
+                        "property": "custom_model_data",
+                        "value": "cyberente:laser_gun"
+                    },
+                    {
+                        "type": "range_dispatch",
+                        "property": "custom_model_data",
+                        "index": 0,
+                        "threshold": 0.97
+                    }
+                ],
+                "bedrock_options": {
+                    "icon": "cyberente.laser_gun",
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_smg_aimed",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:laser_smg"
+                },
+                "bedrock_options": {
+                    "icon": "cyberente.laser_smg",
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_smg_shot_aimed",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": [
+                    {
+                        "type": "match",
+                        "property": "custom_model_data",
+                        "value": "cyberente:laser_smg"
+                    },
+                    {
+                        "type": "range_dispatch",
+                        "property": "custom_model_data",
+                        "index": 0,
+                        "threshold": 0.97
+                    }
+                ],
+                "bedrock_options": {
+                    "icon": "cyberente.laser_smg",
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_rifle_aimed",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:laser_rifle"
+                },
+                "bedrock_options": {
+                    "icon": "cyberente.laser_rifle",
+                    "allow_offhand": true,
+                    "display_handheld": true
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_rifle_shot_aimed",
+                "model": "minecraft:breeze_rod",
+                "type": "definition",
+                "predicate": [
+                    {
+                        "type": "match",
+                        "property": "custom_model_data",
+                        "value": "cyberente:laser_rifle"
+                    },
+                    {
+                        "type": "range_dispatch",
+                        "property": "custom_model_data",
+                        "index": 0,
+                        "threshold": 0.97
+                    }
+                ],
+                "bedrock_options": {
+                    "icon": "cyberente.laser_rifle",
+                    "allow_offhand": true,
+                    "display_handheld": true
                 }
             }
         ]

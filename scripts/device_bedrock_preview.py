@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from bedrock_hand import HOLDING, SHOULDERS, Held, Moment, at, joint, move  # noqa: E402
+from bedrock_hand import AIMING, HOLDING, SHOULDERS, SUPPORT, aimed, Held, Moment, at, joint, move  # noqa: E402
 from car_render import CORNERS  # noqa: E402
 from device_bedrock import AWAY, WORKS, cooldowns_of  # noqa: E402
 from device_preview import EMPTY, NAMES, PAUSES, SIDES, SMOOTH, Camera, fill, ground, turned, write  # noqa: E402
@@ -118,12 +118,13 @@ def moments(name: str) -> list:
 SKIN, SHIRT, TROUSERS = (0xC6, 0x8E, 0x6C), (0x3A, 0x6E, 0x9E), (0x3A, 0x3F, 0x5C)
 
 
-def player(slot: str) -> list:
-    """Head, body, legs and arms in blocks; the one that holds something is lifted."""
+def player(slot: str, is_aimed: bool) -> list:
+    """Head, body, legs and arms in blocks; the one that holds something is lifted, with a gun both."""
     boxes = [(SKIN, (-4, 24, -4), (4, 32, 4)), (SHIRT, (-4, 12, -2), (4, 24, 2)), (TROUSERS, (-4, 0, -2), (4, 12, 2))]
     found = [(points / 16, *rest) for color, low, high in boxes for points, *rest in plain(color, low, high)]
     for hand, side in (("main_hand", 1), ("off_hand", -1)):
-        place = joint(SHOULDERS[hand], rotation=HOLDING if hand == slot else (0, 0, 0))
+        usual = HOLDING if hand == slot else (0, 0, 0)
+        place = joint(SHOULDERS[hand], rotation=(AIMING if hand == slot else SUPPORT) if is_aimed else usual)
         low, high = sorted((side * 4, side * 8))
         for color, bottom, top in ((SHIRT, 16, 24), (SKIN, 12, 16)):
             for points, *rest in plain(color, (low, bottom, -2), (high, top, 2)):
@@ -139,7 +140,7 @@ def outside(yaw: float, away: float = 2.9) -> Camera:
 
 def third(name: str, yaw: float, text: str, slot: str = "main_hand", **known) -> Image.Image:
     held = Held(name, Moment(0, slot=slot, is_first=False, **known))
-    return panel([*player(slot), *faces(held)], outside(yaw), False, text)
+    return panel([*player(slot, slot == "main_hand" and f"cyberente:{name}" in aimed()), *faces(held)], outside(yaw), False, text)
 
 
 def signal(length: int, pitch: float) -> int:

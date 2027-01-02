@@ -2509,6 +2509,9 @@
         },
         "cyberente.symbol_duck_market": {
             "textures": "textures/item/symbol/duck_market"
+        },
+        "cyberente.laser_smg": {
+            "textures": "textures/item/laser_smg"
         }
     }
 }
