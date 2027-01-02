@@ -769,7 +769,7 @@ def coil() -> list:
 
 
 def trash_can() -> list:
-    """A bin with a lid, as big as the cauldron it stands around."""
+    """A bin with a lid, smaller than a block. It hides the flower pot it stands around."""
     size = 8.1
     result = [Shape((-size, 0.5, -size), (size, 15, size), "iron")]
     for y in (0, 7, 14.2):
@@ -777,7 +777,7 @@ def trash_can() -> list:
     for x in (-5, 5):
         for z in (-size - 0.2, size):
             result.append(Shape((x - 0.7, 1.2, z), (x + 0.7, 14.2, z + 0.2), "dark_iron"))
-    return result + [
+    result += [
         Shape((-size - 0.7, 15.4, -size - 0.7), (size + 0.7, 17, size + 0.7), "patina"),
         Shape((-6.5, 17, -6.5), (6.5, 18.2, 6.5), "patina"),
         Shape((-4, 18.2, -4), (4, 19, 4), "patina"),
@@ -789,6 +789,14 @@ def trash_can() -> list:
         Shape((-2.2, 5.6, -size - 0.7), (2.2, 6.4, -size - 0.5), "green"),
         Shape((-1.5, 4.8, -size - 0.7), (1.5, 5.6, -size - 0.5), "green"),
         Shape((-0.7, 4, -size - 0.7), (0.7, 4.8, -size - 0.5), "green"),
+    ]
+    width, height = 0.68, 0.74
+    return [
+        shape._replace(**{
+            end: (corner[0] * width, corner[1] * height, corner[2] * width)
+            for end, corner in (("low", shape.low), ("high", shape.high))
+        })
+        for shape in result
     ]
 
 
