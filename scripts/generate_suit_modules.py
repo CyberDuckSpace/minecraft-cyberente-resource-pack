@@ -173,6 +173,17 @@ SYMBOLS = {
         "..oo....c.",
         ".oo.......",
     ],
+    # a swimmer over waves
+    "swimming": [
+        ".......ww.",
+        "..www..ww.",
+        "....www...",
+        ".wwwwww...",
+        "..........",
+        ".bb..bb..b",
+        "b..bb..bb.",
+        ".cc..cc..c",
+    ],
     # a boot with flames
     "jump_jets": [
         "..www.....",

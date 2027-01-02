@@ -2512,6 +2512,9 @@
         },
         "cyberente.laser_smg": {
             "textures": "textures/item/laser_smg"
+        },
+        "cyberente.suit_module_swimming": {
+            "textures": "textures/item/suit_module_swimming"
         }
     }
 }

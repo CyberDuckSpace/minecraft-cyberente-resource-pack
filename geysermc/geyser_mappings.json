@@ -8635,6 +8635,20 @@
                 }
             },
             {
+                "bedrock_identifier": "cyberente:pond_boots",
+                "model": "minecraft:leather_boots",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:pond_boots"
+                },
+                "bedrock_options": {
+                    "allow_offhand": false,
+                    "protection_value": 1
+                }
+            },
+            {
                 "bedrock_identifier": "cyberente:combat_leather_boots",
                 "model": "cyberente:combat_leather_boots",
                 "type": "definition",
@@ -8865,20 +8879,6 @@
                 },
                 "bedrock_options": {
                     "icon": "cyberente.combat_leather_boots",
-                    "allow_offhand": false,
-                    "protection_value": 1
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:pond_boots",
-                "model": "minecraft:leather_boots",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:pond_boots"
-                },
-                "bedrock_options": {
                     "allow_offhand": false,
                     "protection_value": 1
                 }
@@ -12674,6 +12674,19 @@
                 }
             },
             {
+                "bedrock_identifier": "cyberente:suit_module_swimming",
+                "model": "minecraft:echo_shard",
+                "type": "definition",
+                "predicate": {
+                    "type": "match",
+                    "property": "custom_model_data",
+                    "value": "cyberente:suit_module_swimming"
+                },
+                "bedrock_options": {
+                    "allow_offhand": true
+                }
+            },
+            {
                 "bedrock_identifier": "cyberente:suit_module_jump_jets",
                 "model": "minecraft:echo_shard",
                 "type": "definition",
@@ -12707,19 +12720,6 @@
                     "type": "match",
                     "property": "custom_model_data",
                     "value": "cyberente:suit_module_magnet"
-                },
-                "bedrock_options": {
-                    "allow_offhand": true
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:energy_cell",
-                "model": "minecraft:echo_shard",
-                "type": "definition",
-                "predicate": {
-                    "type": "match",
-                    "property": "custom_model_data",
-                    "value": "cyberente:energy_cell"
                 },
                 "bedrock_options": {
                     "allow_offhand": true
