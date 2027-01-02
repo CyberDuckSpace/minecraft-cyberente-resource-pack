@@ -353,6 +353,10 @@ Schwerter, Schilde, Steaks und goldenen Äpfel sehen aus wie immer.
 `java/assets/cyberente/textures/item/menu/`: Java zeichnet Schiffe und Autos in 3D, auf Knöpfen geht das nicht. Nach neuen Items neu
 ausführen; `python3 -I scripts/generate_menu_pictures.py --names` ergibt die Liste `own-menu-icons.txt` in Core.
 
+**Symbole:** `SYMBOLS` in `scripts/generate_town_items.py` sind flache Bilder (14 × 14, der dunkle Rand kommt von selbst), die für eine Art von Sachen stehen, zum
+Beispiel `cyberente:symbol/tools` vor einer Gruppe im Shop. Die Zeichen aus `MARKERS` (`cyberente:town/marker/…`) schweben über NPCs, Kisten und
+Bänken und stehen in deren Fenstern; auf Bedrock dort als flaches Bild.
+
 ### 🧑‍🚀 Raumanzug
 
 ![Die Anzüge aus Leder, Eisen, Diamant und Netherit, ohne und mit Rucksack](../images/suit.png)

@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "java/assets/cyberente/textures/item/menu"
 PREFIX = "cyberente."
-# Names of Bedrock have no folders: town_<good> there is town/<good> on Java
-FOLDERS = ("town_",)
+# Names of Bedrock have no folders: town_<good> there is town/<good> on Java. The longer ones first
+FOLDERS = ("town_marker_", "town_", "symbol_")
 
 
 def pictures():

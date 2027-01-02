@@ -464,6 +464,124 @@ MARKERS = {
         ddddddd.....
         """,
     ),
+    # From here on with pack 7.2.0. A chest with a padlock: only you see what is in it
+    "storage": (
+        """
+        ............
+        ....ssss....
+        ....s..s....
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        dddddddddddd
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        dddddddddddd
+        """,
+        """
+        ............
+        ....ssss....
+        ....s..s....
+        ....s..s....
+        ...gggggg...
+        ...gggggg...
+        ...ggiigg...
+        ...ggiigg...
+        ...gggggg...
+        ............
+        ............
+        """,
+    ),
+    # Two people behind a chest: it belongs to all of them
+    "station_chest": (
+        """
+        .SSS....SSS.
+        .SSS....SSS.
+        .SSS....SSS.
+        aaaaa..nnnnn
+        aaaaa..nnnnn
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        dddddddddddd
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        dddddddddddd
+        """,
+        """
+        ............
+        ............
+        ............
+        ............
+        ............
+        wwwwwwwwwwww
+        ............
+        .....gg.....
+        .....gg.....
+        ............
+        dddddddddddd
+        """,
+    ),
+    # A parcel with a label and an arrow: it goes on a journey
+    "crate": (
+        """
+        ............
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        wwwwwwwwwwww
+        ............
+        """,
+        """
+        ............
+        dddddddddddd
+        d..........d
+        d.....rr...d
+        d.....rrr..d
+        d.rrrrrrrr.d
+        d.rrrrrrrr.d
+        d.....rrr..d
+        d.....rr...d
+        dddddddddddd
+        ............
+        """,
+    ),
+    # An arrow up over a workbench: here things get better
+    "bench": (
+        """
+        .....nn.....
+        ....nnnn....
+        ...nnnnnn...
+        ..nnnnnnnn..
+        .nnnnnnnnnn.
+        ....nnnn....
+        ....nnnn....
+        ....nnnn....
+        ............
+        ssssssssssss
+        .kk......kk.
+        .kk......kk.
+        """,
+        """
+        ............
+        ............
+        ............
+        ............
+        ............
+        ............
+        ............
+        ............
+        ............
+        ssssssssssss
+        ............
+        ............
+        """,
+    ),
 }
 
 
@@ -496,6 +614,20 @@ def marker(name: str) -> list:
     # The second layer goes all the way through, so nothing is left below it
     rest = ["".join("." if over != "." else under for under, over in zip(*rows)) for rows in zip(picture, relief)]
     return extruded(rest, 2) + extruded(relief, 3)
+
+
+def marker_picture(name: str) -> list:
+    """The same from the front, flat and 16 x 16, for windows on Bedrock and buttons on Java."""
+    under, over = (layer.split() for layer in MARKERS[name])
+    over += ["." * len(under[0])] * (len(under) - len(over))
+    rows = ["".join(front if front != "." else back for back, front in zip(*pair)) for pair in zip(under, over)]
+    left, top = (16 - len(rows[0])) // 2, (16 - len(rows)) // 2
+    result = [[(0, 0, 0, 0)] * 16 for _ in range(16)]
+    for y, row in enumerate(rows):
+        for x, color in enumerate(row):
+            if color != ".":
+                result[top + y][left + x] = (*rgb(ATLAS.tiles[MARKER_COLORS[color]][1]), 255)
+    return result
 
 
 # endregion
@@ -636,12 +768,37 @@ def coil() -> list:
     return result + [Shape((x - 0.3, low, -0.3), (x + 0.3, high, 0.3), "spark") for x, low, high in joints]
 
 
+def trash_can() -> list:
+    """A bin with a lid, as big as the cauldron it stands around."""
+    size = 8.1
+    result = [Shape((-size, 0.5, -size), (size, 15, size), "iron")]
+    for y in (0, 7, 14.2):
+        result.append(Shape((-size - 0.4, y, -size - 0.4), (size + 0.4, y + 1.2, size + 0.4), "dark_iron"))
+    for x in (-5, 5):
+        for z in (-size - 0.2, size):
+            result.append(Shape((x - 0.7, 1.2, z), (x + 0.7, 14.2, z + 0.2), "dark_iron"))
+    return result + [
+        Shape((-size - 0.7, 15.4, -size - 0.7), (size + 0.7, 17, size + 0.7), "patina"),
+        Shape((-6.5, 17, -6.5), (6.5, 18.2, 6.5), "patina"),
+        Shape((-4, 18.2, -4), (4, 19, 4), "patina"),
+        *(Shape((x - 0.5, 19, -0.6), (x + 0.5, 20.5, 0.6), "dark_iron") for x in (-2, 2)),
+        Shape((-2.5, 20.5, -0.6), (2.5, 21.4, 0.6), "dark_iron"),
+        # A label with an arrow down into it
+        Shape((-3.6, 2.6, -size - 0.5), (3.6, 12, -size), "paper"),
+        Shape((-0.7, 6.4, -size - 0.7), (0.7, 11, -size - 0.5), "green"),
+        Shape((-2.2, 5.6, -size - 0.7), (2.2, 6.4, -size - 0.5), "green"),
+        Shape((-1.5, 4.8, -size - 0.7), (1.5, 5.6, -size - 0.5), "green"),
+        Shape((-0.7, 4, -size - 0.7), (0.7, 4.8, -size - 0.5), "green"),
+    ]
+
+
 APPARATUS = {
     "gear_small": lambda: gear(8, 8, 3, ("brass", "dark_brass")),
     "gear_large": lambda: gear(20, 16, 4, ("copper", "brass")),
     "apparatus_boiler": boiler,
     "apparatus_telescope": telescope,
     "apparatus_coil": coil,
+    "trash_can": trash_can,
 }
 # These turn around their middle, everything else stands on the ground
 CENTERED = ("gear_small", "gear_large")
@@ -826,7 +983,240 @@ def good_picture(name: str) -> list:
     rows = GOODS[name].split()
     if len(rows) != 16 or any(len(row) != 16 for row in rows):
         raise ValueError(f"{name} is not 16 x 16: {[len(row) for row in rows]}")
+    return colored(rows)
+
+
+def colored(rows: list) -> list:
     return [[(0, 0, 0, 0) if char == "." else (*rgb(GOODS_COLORS[char]), 255) for char in row] for row in rows]
+
+
+# endregion
+# region Symbols
+
+# Flat pictures that stand for a kind of thing and are nothing one can have: in front of the groups of the shop. Without the dark
+# edge, which every one of them gets
+SYMBOLS = {
+    # A backpack
+    "basics": """
+        ......CC......
+        .....C..C.....
+        ...cccccccc...
+        ..cccccccccc..
+        ..cccccccccc..
+        ..CCCCCCCCCC..
+        ..cccCyyCccc..
+        .ccccCyyCcccc.
+        .cccccccccccc.
+        .ccCCCCCCCCcc.
+        .ccChhhhhhCcc.
+        .ccChhhhhhCcc.
+        ..cCCCCCCCCc..
+        ..cccccccccc..
+    """,
+    # Somebody in a space suit
+    "space_suit": """
+        .....wwww.....
+        ....wwwwww....
+        ....wLLLLw....
+        ....wLLllw....
+        ....wwwwww....
+        ...WwwwwwwW...
+        ..wwwwrrwwww..
+        .wwWwwwwwwWww.
+        .ww.wwwwww.ww.
+        .ss.WwwwwW.ss.
+        ....wwwwww....
+        ....www.ww....
+        ....wwW.ww....
+        ....sss.sss...
+    """,
+    # A steering wheel
+    "vehicles": """
+        ....SSSSSS....
+        ..SSSSSSSSSS..
+        .SSS......SSS.
+        .SS........SS.
+        SS..........SS
+        SS....rr....SS
+        SSSSSrrrrSSSSS
+        SSSSSrrrrSSSSS
+        SS....rr....SS
+        SS....SS....SS
+        .SS...SS...SS.
+        .SSS..SS..SSS.
+        ..SSSSSSSSSS..
+        ....SSSSSS....
+    """,
+    # The hook of a crane
+    "cargo": """
+        ......SS......
+        ......SS......
+        ......SS......
+        ....yyyyyy....
+        ....yyyyyy....
+        ....YYYYYY....
+        ......ss......
+        ......ss......
+        .......ss.....
+        ........ss....
+        ..s.....ss....
+        ..ss....ss....
+        ...ssssss.....
+        ....ssss......
+    """,
+    # A planet with a ring
+    "spaceships": """
+        ............hh
+        .....cccc..hhh
+        ...cccccccchh.
+        ..caaccccchhc.
+        ..caccccchhcc.
+        .ccccccchhcccc
+        .ccccchhhcccc.
+        .ccchhhcccccc.
+        .chhhcccccccC.
+        .hhcccccccccC.
+        hhccccccccCC..
+        hh..ccccCCC...
+        h....CCCC.....
+        ..............
+    """,
+    # A paper plane
+    "planes": """
+        ..............
+        ............ww
+        ..........wwww
+        ........wwwWw.
+        ......wwwwWww.
+        ....wwwwwWwww.
+        ..wwwwwwWwww..
+        wwwwwwwWwwww..
+        .WwwwwWwwww...
+        ...WwWwwwww...
+        ....LLwwww....
+        ....LL.www....
+        ....L...w.....
+        ..............
+    """,
+    # A gear
+    "tools": """
+        .....ssss.....
+        .....ssss.....
+        ..ss.ssss.ss..
+        .ssssssssssss.
+        ..ssssssssss..
+        ..sssSSSSsss..
+        sssssS..Ssssss
+        sssssS..Ssssss
+        ..sssSSSSsss..
+        ..ssssssssss..
+        .ssssssssssss.
+        ..ss.ssss.ss..
+        .....ssss.....
+        .....ssss.....
+    """,
+    # A mountain with a tunnel
+    "mining": """
+        ......ww......
+        .....wwww.....
+        .....wSSw.....
+        ....SSSSSS....
+        ....SSSSSS..s.
+        ...SSSSSSSSsss
+        ..SSSSSSSSSsss
+        ..SSSSkkSSSsss
+        .SSSBBkkBBSSss
+        .SSSBkkkkBSSss
+        SSSSBkkkkBSSSs
+        SSSSBkkkkBSSSs
+        SSSSBhhhhBSSSs
+        SSSSBkkkkBSSSs
+    """,
+    # A target
+    "combat": """
+        ....rrrrrr....
+        ..rrrrrrrrrr..
+        .rrwwwwwwwwrr.
+        .rwwwwwwwwwwr.
+        rrwwwrrrrwwwrr
+        rrwwrrrrrrwwrr
+        rrwwrryyrrwwrr
+        rrwwrryyrrwwrr
+        rrwwrrrrrrwwrr
+        rrwwwrrrrwwwrr
+        .rwwwwwwwwwwr.
+        .rrwwwwwwwwrr.
+        ..rrrrrrrrrr..
+        ....rrrrrr....
+    """,
+    # A bolt of lightning
+    "power": """
+        ......yyyyyy..
+        .....yyyyyy...
+        .....yyyyy....
+        ....yyyyyy....
+        ....yyyyy.....
+        ...yyyyyyyyy..
+        ...yyyyyyyy...
+        .......yyy....
+        ......yyy.....
+        ......yy......
+        .....yy.......
+        .....y........
+        ....y.........
+        ..............
+    """,
+    # A sign that hangs in the air
+    "floating_text": """
+        ..............
+        .wwwwwwwwwwww.
+        wwwwwwwwwwwwww
+        wwkkkkkwkkkkww
+        wwwwwwwwwwwwww
+        wwkkkwkkkkkkww
+        wwwwwwwwwwwwww
+        wwkkkkkkkwwwww
+        wwwwwwwwwwwwww
+        .wwwwwwwwwwww.
+        ..............
+        ....llllll....
+        ...l......l...
+        ....llllll....
+    """,
+    # The head of a duck
+    "duck_market": """
+        ....yyyyyy....
+        ...yyyyyyyy...
+        ..yyyyyyyyyy..
+        ..yykkyyyyyy..
+        ..yykkyyyyyy..
+        .cccyyyyyyyy..
+        cccccyyyyyyy..
+        CCCCCyyyyyyy..
+        ..yyyyyyyyyY..
+        ...yyyyyyyY...
+        ....rrrrrr....
+        ...rrrrrrrrr..
+        ...yyrrryyyyy.
+        ..yyyrryyyyyy.
+    """,
+}
+
+
+def symbol_picture(name: str) -> list:
+    rows = SYMBOLS[name].split()
+    if len(rows) != 14 or any(len(row) != 14 for row in rows):
+        raise ValueError(f"{name} is not 14 x 14: {[len(row) for row in rows]}")
+    empty = "." * 16
+    rows = [empty, *(f".{row}." for row in rows), empty]
+
+    def char(x: int, y: int) -> str:
+        around = ((x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        if rows[y][x] == "." and any(0 <= a < 16 and 0 <= b < 16 and rows[b][a] != "." for a, b in around):
+            return "k"
+        return rows[y][x]
+
+    return colored(["".join(char(x, y) for x in range(16)) for y in range(16)])
 
 
 # endregion
@@ -864,19 +1254,30 @@ def java() -> None:
         flat = {"parent": "minecraft:item/generated", "textures": {"layer0": f"cyberente:item/town/{name}"}}
         write_json(MODELS / f"town/{name}.json", flat)
         write_item(name)
+    for folder in (MODELS, ITEMS, TEXTURES):
+        shutil.rmtree(folder / "symbol", ignore_errors=True)
+    for name in SYMBOLS:
+        car_render.write_png(TEXTURES / f"symbol/{name}.png", symbol_picture(name))
+        flat = {"parent": "minecraft:item/generated", "textures": {"layer0": f"cyberente:item/symbol/{name}"}}
+        write_json(MODELS / f"symbol/{name}.json", flat)
+        write_json(ITEMS / f"symbol/{name}.json", {"model": {"type": "minecraft:model", "model": f"cyberente:item/symbol/{name}"}})
 
 
 def bedrock() -> None:
-    """Only the goods. Names of Bedrock have no folders, so they are cyberente:town_<good> there."""
+    """Only goods and symbols. Names of Bedrock have no folders, so they are cyberente:town_<good> there."""
     path = ROOT / "bedrock/textures/item_texture.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     for name in GOODS:
         data["texture_data"][f"cyberente.town_{name}"] = {"textures": f"textures/item/town/{name}"}
         car_render.write_png(ROOT / f"bedrock/textures/item/town/{name}.png", good_picture(name))
+    for name in SYMBOLS:
+        data["texture_data"][f"cyberente.symbol_{name}"] = {"textures": f"textures/item/symbol/{name}"}
+        car_render.write_png(ROOT / f"bedrock/textures/item/symbol/{name}.png", symbol_picture(name))
     write_json(path, data)
     path = ROOT / "geysermc/geyser_mappings.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     models = {f"cyberente:town/{name}": f"cyberente:town_{name}" for name in GOODS}
+    models |= {f"cyberente:symbol/{name}": f"cyberente:symbol_{name}" for name in SYMBOLS}
     paper = [entry for entry in data["items"]["minecraft:paper"] if entry.get("model") not in models]
     paper += [
         {"bedrock_identifier": name, "model": model, "type": "definition"} | EDIBLE.get(model.removeprefix("cyberente:town/"), {})

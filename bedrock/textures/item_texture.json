@@ -2427,40 +2427,88 @@
             "textures": "textures/entity/duck/chick_apricot"
         },
         "cyberente.town_marker_shop": {
-            "textures": "textures/entity/town_marker/shop"
+            "textures": "textures/item/town_marker/shop"
         },
         "cyberente.town_marker_missions": {
-            "textures": "textures/entity/town_marker/missions"
+            "textures": "textures/item/town_marker/missions"
         },
         "cyberente.town_marker_workshop": {
-            "textures": "textures/entity/town_marker/workshop"
+            "textures": "textures/item/town_marker/workshop"
         },
         "cyberente.town_marker_bank": {
-            "textures": "textures/entity/town_marker/bank"
+            "textures": "textures/item/town_marker/bank"
         },
         "cyberente.town_marker_harbour": {
-            "textures": "textures/entity/town_marker/harbour"
+            "textures": "textures/item/town_marker/harbour"
         },
         "cyberente.town_marker_guide": {
-            "textures": "textures/entity/town_marker/guide"
+            "textures": "textures/item/town_marker/guide"
         },
         "cyberente.town_marker_sell": {
-            "textures": "textures/entity/town_marker/sell"
+            "textures": "textures/item/town_marker/sell"
         },
         "cyberente.town_marker_flags": {
-            "textures": "textures/entity/town_marker/flags"
+            "textures": "textures/item/town_marker/flags"
         },
         "cyberente.town_marker_lucky": {
-            "textures": "textures/entity/town_marker/lucky"
+            "textures": "textures/item/town_marker/lucky"
         },
         "cyberente.town_marker_recipes": {
-            "textures": "textures/entity/town_marker/recipes"
+            "textures": "textures/item/town_marker/recipes"
         },
         "cyberente.town_marker_races": {
-            "textures": "textures/entity/town_marker/races"
+            "textures": "textures/item/town_marker/races"
         },
         "cyberente.town_marker_auction": {
-            "textures": "textures/entity/town_marker/auction"
+            "textures": "textures/item/town_marker/auction"
+        },
+        "cyberente.town_marker_storage": {
+            "textures": "textures/item/town_marker/storage"
+        },
+        "cyberente.town_marker_station_chest": {
+            "textures": "textures/item/town_marker/station_chest"
+        },
+        "cyberente.town_marker_crate": {
+            "textures": "textures/item/town_marker/crate"
+        },
+        "cyberente.town_marker_bench": {
+            "textures": "textures/item/town_marker/bench"
+        },
+        "cyberente.symbol_basics": {
+            "textures": "textures/item/symbol/basics"
+        },
+        "cyberente.symbol_space_suit": {
+            "textures": "textures/item/symbol/space_suit"
+        },
+        "cyberente.symbol_vehicles": {
+            "textures": "textures/item/symbol/vehicles"
+        },
+        "cyberente.symbol_cargo": {
+            "textures": "textures/item/symbol/cargo"
+        },
+        "cyberente.symbol_spaceships": {
+            "textures": "textures/item/symbol/spaceships"
+        },
+        "cyberente.symbol_planes": {
+            "textures": "textures/item/symbol/planes"
+        },
+        "cyberente.symbol_tools": {
+            "textures": "textures/item/symbol/tools"
+        },
+        "cyberente.symbol_mining": {
+            "textures": "textures/item/symbol/mining"
+        },
+        "cyberente.symbol_combat": {
+            "textures": "textures/item/symbol/combat"
+        },
+        "cyberente.symbol_power": {
+            "textures": "textures/item/symbol/power"
+        },
+        "cyberente.symbol_floating_text": {
+            "textures": "textures/item/symbol/floating_text"
+        },
+        "cyberente.symbol_duck_market": {
+            "textures": "textures/item/symbol/duck_market"
         }
     }
 }

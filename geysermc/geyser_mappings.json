@@ -3312,6 +3312,38 @@
                 }
             },
             {
+                "bedrock_identifier": "cyberente:town_marker_storage",
+                "model": "cyberente:town/marker/storage",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_station_chest",
+                "model": "cyberente:town/marker/station_chest",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_crate",
+                "model": "cyberente:town/marker/crate",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_marker_bench",
+                "model": "cyberente:town/marker/bench",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
                 "bedrock_identifier": "cyberente:town_pillow",
                 "model": "cyberente:town/pillow",
                 "type": "definition"
@@ -3355,6 +3387,66 @@
             {
                 "bedrock_identifier": "cyberente:town_clockwork",
                 "model": "cyberente:town/clockwork",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_basics",
+                "model": "cyberente:symbol/basics",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_space_suit",
+                "model": "cyberente:symbol/space_suit",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_vehicles",
+                "model": "cyberente:symbol/vehicles",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_cargo",
+                "model": "cyberente:symbol/cargo",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_spaceships",
+                "model": "cyberente:symbol/spaceships",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_planes",
+                "model": "cyberente:symbol/planes",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_tools",
+                "model": "cyberente:symbol/tools",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_mining",
+                "model": "cyberente:symbol/mining",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_combat",
+                "model": "cyberente:symbol/combat",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_power",
+                "model": "cyberente:symbol/power",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_floating_text",
+                "model": "cyberente:symbol/floating_text",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:symbol_duck_market",
+                "model": "cyberente:symbol/duck_market",
                 "type": "definition"
             }
         ],

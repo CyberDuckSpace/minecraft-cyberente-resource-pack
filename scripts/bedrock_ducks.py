@@ -38,7 +38,7 @@ from duck_design import (
     zahnrad,
 )
 from generate_town_items import ATLAS as TOWN_ATLAS
-from generate_town_items import MARKERS, marker
+from generate_town_items import MARKERS, marker, marker_picture
 
 BEDROCK = ROOT / "bedrock"
 ITEM = "minecraft:paper"
@@ -410,6 +410,7 @@ def write_markers() -> None:
         ]
         write_geometry(f"town_marker_{name}", atlas, parts, (2, 4, 2))
         write_png(BEDROCK / f"textures/entity/town_marker/{name}.png", texture(atlas, {}, MARKER_ALPHA))
+        write_png(BEDROCK / f"textures/item/town_marker/{name}.png", marker_picture(name))
         write_attachable(
             f"town_marker_{name}",
             f"textures/entity/town_marker/{name}",
@@ -427,7 +428,8 @@ def write_markers() -> None:
 def clear() -> None:
     """What an earlier run has written, if somebody has other clothes now."""
     for folder in ("duck", "town_marker"):
-        shutil.rmtree(BEDROCK / f"textures/entity/{folder}", ignore_errors=True)
+        for kind in ("entity", "item"):
+            shutil.rmtree(BEDROCK / f"textures/{kind}/{folder}", ignore_errors=True)
         for path in (*BEDROCK.glob(f"attachables/cyberente.{folder}_*.json"), *BEDROCK.glob(f"models/entity/geometry.cyberente.{folder}_*.json")):
             path.unlink()
 
@@ -443,8 +445,9 @@ def update_lists() -> None:
     data = json.loads(path.read_text(encoding="utf-8"))
     data["texture_data"] = {name: entry for name, entry in data["texture_data"].items() if not is_ours(name, ".")}
     for name, picture in pictures.items():
-        # Nobody ever has it in the inventory
-        data["texture_data"][f"cyberente.{name}"] = {"textures": f"textures/entity/{picture}"}
+        # Nobody ever has a duck in the inventory; a marker also says in windows what something is
+        folder = "item" if picture.startswith("town_marker/") else "entity"
+        data["texture_data"][f"cyberente.{name}"] = {"textures": f"textures/{folder}/{picture}"}
     write_json(path, data)
     path = ROOT / "geysermc/geyser_mappings.json"
     data = json.loads(path.read_text(encoding="utf-8"))

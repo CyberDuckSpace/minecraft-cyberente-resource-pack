@@ -31,12 +31,13 @@ DUCKS = {
 }
 GOOD_NAMES = {"pillow", "reed_basket", "water_lily_tea", "pond_biscuits", "brass_gear", "copper_spring", "clockwork"}
 TOWN = {
-    *(f"marker/{name}" for name in ("shop", "missions", "workshop", "bank", "harbour", "guide", "sell", "flags", "lucky", "recipes", "races", "auction")),
+    *(f"marker/{name}" for name in ("shop", "missions", "workshop", "bank", "harbour", "guide", "sell", "flags", "lucky", "recipes", "races", "auction", "storage", "station_chest", "crate", "bench")),
     "gear_small",
     "gear_large",
     "apparatus_boiler",
     "apparatus_telescope",
     "apparatus_coil",
+    "trash_can",
     *GOOD_NAMES,
 }
 TINTED = {"body": 2, "chick": 2, "fridolin": 2, "zahnrad": 2, "outfit/kerchief": 1, "outfit/knit_cap": 1, "outfit/shawl": 1}

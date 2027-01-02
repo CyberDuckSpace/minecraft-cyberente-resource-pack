@@ -48,7 +48,7 @@ NAMES = {
     "chick_cocoa",
     "chick_apricot",
 }
-SIGNS = {"shop", "missions", "workshop", "bank", "harbour", "guide", "sell", "flags", "lucky", "recipes", "races", "auction"}
+SIGNS = {"shop", "missions", "workshop", "bank", "harbour", "guide", "sell", "flags", "lucky", "recipes", "races", "auction", "storage", "station_chest", "crate", "bench"}
 # What the plugin shows one after the other (DuckAnimation): frame, roll to the right, pitch forward and blocks up, each for 0.2 seconds
 WAVES = [(5, 0, 3, 0.03), (5, 0, 3, 0.03), (6, 0, -3, 0), (6, 0, -3, 0)]
 MOTIONS = {
