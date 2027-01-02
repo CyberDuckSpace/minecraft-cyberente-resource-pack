@@ -551,21 +551,28 @@ def icon(parts, tiles, scale: float) -> list:
 def item_texture_json() -> None:
     path = ROOT / "bedrock/textures/item_texture.json"
     data = json.loads(path.read_text(encoding="utf-8"))
-    textures = {k: v for k, v in data["texture_data"].items() if not k.startswith("cyberente.car_")}
+    textures = {}
     for model in MODELS:
         for color in COLORS:
             name = item_name(model, color)
             textures[f"cyberente.{name}"] = {"textures": f"textures/item/car/{name}"}
             # Das Auto im Inventar hat dasselbe Icon
             textures[f"cyberente.held_{name}"] = {"textures": f"textures/item/car/{name}"}
-    data["texture_data"] = textures
+    data["texture_data"] = dict(in_place(data["texture_data"].items(), textures.items(), lambda entry: entry[0] in textures))
     write_json(path, data)
+
+
+def in_place(before, made, is_old) -> list:
+    """Die neuen Einträge dort, wo die alten zuerst standen: So ändert sich in der Datei sonst nichts."""
+    before = list(before)
+    first = next((index for index, entry in enumerate(before) if is_old(entry)), len(before))
+    return [*before[:first], *made, *(entry for entry in before[first:] if not is_old(entry))]
 
 
 def geyser_mappings() -> None:
     path = ROOT / "geysermc/geyser_mappings.json"
     data = json.loads(path.read_text(encoding="utf-8"))
-    paper = [d for d in data["items"].get("minecraft:paper", []) if not d.get("model", "").startswith("cyberente:car_")]
+    paper = []
     held = []
     for model in MODELS:
         for color in COLORS:
@@ -587,7 +594,9 @@ def geyser_mappings() -> None:
                     "bedrock_options": {"allow_offhand": True},
                 }
             )
-    data["items"]["minecraft:paper"] = paper
+    data["items"]["minecraft:paper"] = in_place(
+        data["items"].get("minecraft:paper", []), paper, lambda item: item.get("model", "").startswith("cyberente:car_")
+    )
     data["items"]["minecraft:flow_banner_pattern"] = held
     write_json(path, data)
 

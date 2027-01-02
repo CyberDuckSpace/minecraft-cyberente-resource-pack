@@ -540,6 +540,27 @@ def fishingboat(data: dict) -> list:
     ]
 
 
+def duckboat(data: dict) -> list:
+    """Entenboot: Federn, Flügel, Augen mit Glanz und ein offener Sitz."""
+    parts = [
+        *pair("white", (0.303, 1.2, 1.25), (0.012, 0.04, 0.04)),  # Glanz im Auge
+        Part("black", (0, 1.02, 1.645), (0.34, 0.012, 0.012)),  # Schnabelspalt
+        *pair("black", (0.06, 1.115, 1.47), (0.03, 0.01, 0.05)),  # Nasenlöcher
+        Part("body", (0, 1.34, 1.06), (0.22, 0.06, 0.3)),  # Schopf
+        Part("body", (0, 1.38, 0.94), (0.12, 0.05, 0.16)),
+        Part("seat", (0, 0.705, -0.1), (0.64, 0.05, 0.46)),
+        Part("seat", (0, 0.9, -0.36), (0.6, 0.34, 0.04)),
+        Part("black", (0, 0.72, 0.62), (0.5, 0.16, 0.06)),  # Lenker
+        *pair("trim", (0.2, 0.84, 0.5), (0.05, 0.05, 0.2)),
+        *pair("white", (0.712, 0.2, -0.05), (0.012, 0.06, 1.88)),  # Wasserlinie
+    ]
+    # Federn auf den Flügeln, nach hinten kürzer
+    for index, z in enumerate((0.18, -0.12, -0.42, -0.72)):
+        parts += pair("body", (0.8, 0.56 - 0.03 * index, z), (0.03, 0.2, 0.24))
+    parts += pair("body", (0.16, 0.86, -1.56), (0.1, 0.1, 0.18))
+    return parts
+
+
 DETAILS = {
     "classic": classic,
     "sports": sports,
@@ -552,6 +573,7 @@ DETAILS = {
     "speedboat": speedboat,
     "motorboat": motorboat,
     "fishingboat": fishingboat,
+    "duckboat": duckboat,
 }
 # Diese Modelle haben schon Kotflügel oder keine
 NO_FENDERS = ("compact", "rover")
@@ -582,6 +604,9 @@ def design(model: str, data: dict) -> list:
             continue  # im Pack schräg, siehe speedboat()
         elif note == "Solarzellen":
             parts.append(replace(part, role="solar"))
+        elif part.role == "beak":
+            # Dieselbe Farbe, und im Atlas für Bedrock ist kein Feld mehr frei
+            parts.append(replace(part, role="indicator"))
         else:
             parts.append(part)
             lights.append(part)

@@ -3090,6 +3090,118 @@
                     "type": "minecraft:model",
                     "model": "cyberente:item/car/car_fishingboat_magenta"
                 }
+            },
+            {
+                "when": "cyberente:car_duckboat_red",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_red"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_light_blue",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_light_blue"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_green",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_green"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_yellow",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_yellow"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_orange",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_orange"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_purple",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_purple"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_pink",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_pink"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_black",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_black"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_white",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_white"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_cyan",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_cyan"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_brown",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_brown"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_light_gray",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_light_gray"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_lime",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_lime"
+                }
+            },
+            {
+                "when": "cyberente:car_duckboat_magenta",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/car/car_duckboat_magenta"
+                }
             }
         ],
         "fallback": {

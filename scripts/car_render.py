@@ -339,7 +339,7 @@ def main() -> None:
         write_png(target, sheet([(turret_quads(sys.argv[3] if len(sys.argv) > 3 else "red", *pose), view) for *pose, view in TURRET_VIEWS]))
         return
     models = json.loads((ROOT / "scripts/car_models.json").read_text(encoding="utf-8"))
-    colors = ("red", "yellow", "blue", "light_blue", "orange", "white", "gray", "green", "red", "blue", "green")
+    colors = ("red", "yellow", "blue", "light_blue", "orange", "white", "gray", "green", "red", "blue", "green", "yellow")
     cars = []
     for model, color in zip(models, colors):
         color = sys.argv[3] if len(sys.argv) > 3 else color
