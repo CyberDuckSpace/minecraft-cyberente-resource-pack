@@ -69,6 +69,40 @@
                 }
             ]
         },
+        "controller.render.cyberente.laser_smg": {
+            "arrays": {
+                "textures": {
+                    "Array.lights": [
+                        "Texture.light_0",
+                        "Texture.light_1",
+                        "Texture.light_2",
+                        "Texture.light_3",
+                        "Texture.light_4",
+                        "Texture.light_5",
+                        "Texture.light_6",
+                        "Texture.light_7"
+                    ]
+                }
+            },
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": ["Array.lights[v.frame]"],
+            "part_visibility": [
+                {
+                    "*": true
+                },
+                {
+                    "device_flash_0": "v.fires && v.tick < 1.0"
+                },
+                {
+                    "device_flash_1": "v.fires && v.tick >= 1.0 && v.tick < 2.0"
+                }
+            ]
+        },
         "controller.render.cyberente.laser_rifle": {
             "arrays": {
                 "textures": {

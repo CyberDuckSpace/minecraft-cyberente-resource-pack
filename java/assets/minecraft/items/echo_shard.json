@@ -60,6 +60,13 @@
                 }
             },
             {
+                "when": "cyberente:suit_module_swimming",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "cyberente:item/suit_module_swimming"
+                }
+            },
+            {
                 "when": "cyberente:suit_module_jump_jets",
                 "model": {
                     "type": "minecraft:model",
@@ -78,13 +85,6 @@
                 "model": {
                     "type": "minecraft:model",
                     "model": "cyberente:item/suit_module_magnet"
-                }
-            },
-            {
-                "when": "cyberente:energy_cell",
-                "model": {
-                    "type": "minecraft:model",
-                    "model": "cyberente:item/energy_cell"
                 }
             }
         ],

@@ -2605,6 +2605,18 @@
         },
         "cyberente.symbol_duck_market": {
             "textures": "textures/item/symbol/duck_market"
+        },
+        "cyberente.laser_smg": {
+            "textures": "textures/item/laser_smg"
+        },
+        "cyberente.suit_module_swimming": {
+            "textures": "textures/item/suit_module_swimming"
+        },
+        "cyberente.guard_station": {
+            "textures": "textures/item/guard_station"
+        },
+        "cyberente.guard_mars": {
+            "textures": "textures/item/guard_mars"
         }
     }
 }

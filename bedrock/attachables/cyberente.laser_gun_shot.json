@@ -60,7 +60,7 @@
             "animations": {
                 "first_person_main": "animation.cyberente.device.first_person_main",
                 "first_person_off": "animation.cyberente.device.first_person_off",
-                "third_person_main": "animation.cyberente.device.third_person_main",
+                "third_person_main": "animation.cyberente.device.two_hands",
                 "third_person_off": "animation.cyberente.device.third_person_off"
             },
             "render_controllers": ["controller.render.cyberente.laser_gun"]

@@ -1,0 +1,24 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.player.holding": {
+            "loop": true,
+            "bones": {
+                "leftarm": {
+                    "rotation": [
+                        "q.is_item_name_any('slot.weapon.mainhand', 'cyberente:laser_gun_aimed', 'cyberente:laser_gun', 'cyberente:laser_gun_shot_aimed', 'cyberente:laser_gun_shot', 'cyberente:laser_smg_aimed', 'cyberente:laser_smg', 'cyberente:laser_smg_shot_aimed', 'cyberente:laser_smg_shot', 'cyberente:laser_rifle_aimed', 'cyberente:laser_rifle', 'cyberente:laser_rifle_shot_aimed', 'cyberente:laser_rifle_shot') ? (q.is_swimming ? 0.0 : -93.0 + q.target_x_rotation - q.is_sneaking * 27.0 - this) : (v.is_holding_left ? (-this * 0.5 - 18.0) : 0.0)",
+                        "q.is_item_name_any('slot.weapon.mainhand', 'cyberente:laser_gun_aimed', 'cyberente:laser_gun', 'cyberente:laser_gun_shot_aimed', 'cyberente:laser_gun_shot', 'cyberente:laser_smg_aimed', 'cyberente:laser_smg', 'cyberente:laser_smg_shot_aimed', 'cyberente:laser_smg_shot', 'cyberente:laser_rifle_aimed', 'cyberente:laser_rifle', 'cyberente:laser_rifle_shot_aimed', 'cyberente:laser_rifle_shot') ? (q.is_swimming ? 0.0 : 42.0 + math.clamp(q.target_y_rotation, -45.0, 5.0) - this) : 0.0",
+                        "q.is_item_name_any('slot.weapon.mainhand', 'cyberente:laser_gun_aimed', 'cyberente:laser_gun', 'cyberente:laser_gun_shot_aimed', 'cyberente:laser_gun_shot', 'cyberente:laser_smg_aimed', 'cyberente:laser_smg', 'cyberente:laser_smg_shot_aimed', 'cyberente:laser_smg_shot', 'cyberente:laser_rifle_aimed', 'cyberente:laser_rifle', 'cyberente:laser_rifle_shot_aimed', 'cyberente:laser_rifle_shot') ? q.is_sneaking * -15.0 : 0.0"
+                    ]
+                },
+                "rightarm": {
+                    "rotation": [
+                        "q.is_item_name_any('slot.weapon.mainhand', 'cyberente:laser_gun_aimed', 'cyberente:laser_gun', 'cyberente:laser_gun_shot_aimed', 'cyberente:laser_gun_shot', 'cyberente:laser_smg_aimed', 'cyberente:laser_smg', 'cyberente:laser_smg_shot_aimed', 'cyberente:laser_smg_shot', 'cyberente:laser_rifle_aimed', 'cyberente:laser_rifle', 'cyberente:laser_rifle_shot_aimed', 'cyberente:laser_rifle_shot') ? (q.is_swimming ? 0.0 : -93.0 + q.target_x_rotation - q.is_sneaking * 27.0 - this) : (v.is_holding_right ? (-this * 0.5 - 18.0) : 0.0)",
+                        "q.is_item_name_any('slot.weapon.mainhand', 'cyberente:laser_gun_aimed', 'cyberente:laser_gun', 'cyberente:laser_gun_shot_aimed', 'cyberente:laser_gun_shot', 'cyberente:laser_smg_aimed', 'cyberente:laser_smg', 'cyberente:laser_smg_shot_aimed', 'cyberente:laser_smg_shot', 'cyberente:laser_rifle_aimed', 'cyberente:laser_rifle', 'cyberente:laser_rifle_shot_aimed', 'cyberente:laser_rifle_shot') ? (q.is_swimming ? 0.0 : math.clamp(q.target_y_rotation, -60.0, 45.0) - this) : 0.0",
+                        0.0
+                    ]
+                }
+            }
+        }
+    }
+}

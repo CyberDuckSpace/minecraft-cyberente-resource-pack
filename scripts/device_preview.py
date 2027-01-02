@@ -101,6 +101,7 @@ def side(across: float, away: float) -> Camera:
 
 SIDES = {
     "laser_gun": side(0, 1.25),
+    "laser_smg": side(0.05, 1.4),
     "laser_rifle": side(0.12, 1.75),
     "gravity_laser": side(0.03, 1.25),
     "mining_drill": side(0.13, 1.5),
@@ -158,14 +159,15 @@ def fill(canvas, depth, screen, far, uv, picture, light: float) -> None:
 
 NAMES = {
     "laser_gun": "Laser Gun",
+    "laser_smg": "Laser-SMG",
     "laser_rifle": "Lasergewehr",
     "gravity_laser": "Gravitationslaser",
     "mining_drill": "Bohrer",
     "mining_laser": "Mining-Laser",
 }
 # Ticks between two shots without upgrades
-PAUSES = {"laser_gun": 15, "laser_rifle": 50}
-SHOTS = {"laser_gun": (30, 45, 60), "laser_rifle": (30,)}
+PAUSES = {"laser_gun": 15, "laser_smg": 4, "laser_rifle": 50}
+SHOTS = {"laser_gun": (30, 45, 60), "laser_smg": tuple(range(30, 70, 4)), "laser_rifle": (30,)}
 KEYS = {"mining_drill": "key.attack", "mining_laser": "key.use"}
 WORK = range(30, 90)
 LENGTH = 120
@@ -264,6 +266,7 @@ def film(path: Path, height: int = 200) -> None:
 # Which ticks are on the sheet
 KEY_FRAMES = {
     "laser_gun": (0, 30, 31, 33, 39, 44),
+    "laser_smg": (0, 30, 31, 33, 34, 35),
     "laser_rifle": (0, 30, 31, 34, 50, 74),
     "gravity_laser": (0, 8, 16, 24, 32, 40),
     "mining_drill": (0, 30, 31, 32, 33, 34),

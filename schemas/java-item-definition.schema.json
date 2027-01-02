@@ -8,6 +8,11 @@
             "description": "The model selector for this item.",
             "$ref": "#/definitions/modelSelector"
         },
+        "swap_animation_scale": {
+            "description": "How far the hand goes down when the item is swapped or used; 0 keeps it up.",
+            "type": "number",
+            "default": 1
+        },
         "hand_animation_on_swap": {
             "description": "If false, disables the hand animation when the item is swapped.",
             "type": "boolean",

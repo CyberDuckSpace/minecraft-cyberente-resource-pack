@@ -5,6 +5,7 @@ same numbers and colors, see device_bedrock.py.
 - At rest the lights pulse, and one runs around the ring of the gravity laser: an animated texture.
 - A shot starts the cooldown of a gun, and the client knows how much of it is left: a list of models with recoil, flash and
   light strips that fill up again. Nothing has to be sent for that.
+- In the hand the guns are loaded crossbows, so the arms are lifted (two_hands.py); these have the same models held in another way.
 - The bit of the drill turns while the player presses the button to attack, the mining laser glows brighter while they press
   the one to use.
 
@@ -17,10 +18,14 @@ import math
 from dataclasses import dataclass, replace
 
 import generate_ships as ships
+import two_hands
 from device_design import BEAM_CORE, BIT_ANGLES, DEVICES, DRILL_BODY, RING_LIGHTS, bit, flash
 from generate_ufo import mix, shade
 
 FOLDER = "cyberente:item/device"
+
+# How bright the lights are right after a shot
+SPENT = 0.5
 
 # In pixels, where the game holds minecraft:item/handheld. In third person +Y is forward and +Z up along the arm, which
 # is lifted a bit; in first person -Z is forward. The game mirrors all of it for the left hand.
@@ -58,6 +63,7 @@ class Gun:
     :param rest: how much of it is left in each tick after that; then the gun is still
     :param steps: pixels of the light strip
     :param muzzle: its front end, see device_design.py
+    :param dark: how bright the strips and the other lights are right after a shot. A fast gun must not flicker
     """
 
     pause: int
@@ -65,10 +71,12 @@ class Gun:
     rest: tuple
     steps: int
     muzzle: float
+    dark: tuple = (0.22, SPENT)
 
 
 GUNS = {
     "laser_gun": Gun(15, Kick(1.9, 0.25, 6), (1, 0.7, 0.42, 0.2, 0.07), 5, 0.99),
+    "laser_smg": Gun(4, Kick(1.1, 0.12, 1.6), (1,), 2, 1.15, (0.8, 0.9)),
     "laser_rifle": Gun(50, Kick(2.6, 0.2, 4), (1, 0.92, 0.75, 0.56, 0.39, 0.25, 0.14, 0.06), 10, 1.72),
 }
 
@@ -117,9 +125,8 @@ FLASH_COLORS = {"flash": (0x9C, 0xFF, 0x8E), "flash_core": (0xEC, 0xFF, 0xE4)}
 BEAM_COLORS = {"beam": (0xFF, 0xB0, 0x40), "beam_core": (0xFF, 0xF2, 0xC8)}
 HOT = (0xFF, 0xF0, 0xA8)
 
-# How dark the lights get between two pulses, and right after a shot
+# How dark the lights get between two pulses
 PULSE = 0.74
-SPENT = 0.5
 # A light with a tail, behind it the ring is dark; there are two of them
 TAIL = (1.0, 0.62, 0.32, 0.12, 0, 0, 0, 0)
 
@@ -166,15 +173,16 @@ def resting(phase: float):
     return paint
 
 
-def charging(level: int, steps: int):
+def charging(level: int, gun: Gun):
     """After a shot: strips are lit up to a level, all other lights get brighter with it."""
 
     def paint(role, x, y, width, height, side) -> tuple:
         px = color_of(role, x, y, width, height)
+        strip, others = gun.dark
         if role.endswith(METER):
             place, length = along(x, y, width, height, side)
-            return px if place < length * level // steps else dimmed(px, 0.22)
-        return dimmed(px, SPENT + (1 - SPENT) * level / steps)
+            return px if place < length * level // gun.steps else dimmed(px, strip)
+        return dimmed(px, others + (1 - others) * level / gun.steps)
 
     return paint
 
@@ -292,7 +300,13 @@ class DeviceLook:
     def build(self) -> None:
         """What it looks like while it is used."""
         if self.name in GUNS:
-            self.held = self.gun(GUNS[self.name])
+            usual = self.gun(GUNS[self.name])
+            self.held = {
+                "type": "minecraft:select",
+                "property": "minecraft:charge_type",
+                "cases": [{"when": "arrow", "model": self.aimed(usual)}],
+                "fallback": usual,
+            }
         elif self.name == "mining_drill":
             self.held = self.tool("key.attack", self.drill())
         elif self.name == "mining_laser":
@@ -306,7 +320,7 @@ class DeviceLook:
     def gun(self, gun: Gun) -> dict:
         entries = []
         for level in range(gun.steps):
-            self.textures[f"device/{self.name}_charge_{level}"] = Texture([self.lights.image(paint=charging(level, gun.steps))])
+            self.textures[f"device/{self.name}_charge_{level}"] = Texture([self.lights.image(paint=charging(level, gun))])
         for index, state in enumerate(states(gun)):
             entries.append({"threshold": state.threshold, "model": self.shot(gun, state, index)})
         # The lowest first, as the game sorts them
@@ -317,6 +331,27 @@ class DeviceLook:
 
         others = dispatch({"property": "minecraft:custom_model_data", "index": 0}, self.model())
         return dispatch({"property": "minecraft:cooldown"}, others)
+
+    def aimed(self, node: dict) -> dict:
+        """The same models in both hands."""
+        if node["type"] == "minecraft:model":
+            name = node["model"].removeprefix("cyberente:item/").removeprefix("device/")
+            model = self.models.get(f"device/{name}") or self.models[name]
+            display = model.get("display", self.display)
+            self.models[f"device/{name}_aimed"] = {
+                "parent": node["model"],
+                "display": {view: two_hands.held(view, display[view]) for view in HOLD},
+            }
+            return self.model(f"{name}_aimed")
+        changed = dict(node)
+        for key in ("models", "entries"):
+            if key in node:
+                changed[key] = [
+                    {**child, "model": self.aimed(child["model"])} if "threshold" in child else self.aimed(child) for child in node[key]
+                ]
+        if "fallback" in node:
+            changed["fallback"] = self.aimed(node["fallback"])
+        return changed
 
     def kicked(self, gun: Gun, part: float, scale: float = 1) -> dict:
         return {

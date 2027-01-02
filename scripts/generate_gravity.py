@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Generates the gravity laser, the heavy objects it moves (container, engine and satellite), the laser gun, the heavy
-laser rifle and the mining tools.
+Generates the gravity laser, the heavy objects it moves (container, engine and satellite), the laser gun, the laser
+SMG, the heavy laser rifle and the mining tools.
 
 In the hand the devices are models (device_design.py) that move and glow, on Java (device_motion.py) and on Bedrock
 (device_bedrock.py); in the inventory they are pictures.
@@ -36,10 +36,13 @@ from ship_design import both, box, tube  # noqa: E402
 
 LASER = "gravity_laser"
 GUN = "laser_gun"
+SMG = "laser_smg"
 RIFLE = "laser_rifle"
 DRILL = "mining_drill"
 MINING_LASER = "mining_laser"
 LASER_ITEM = "minecraft:breeze_rod"
+# What a gun is in a hand; it keeps the look of the rod, see two_hands.py
+AIMED_ITEM = "minecraft:crossbow"
 
 # What a device looks like without the pack, if that is not the rod
 LOOKS = {DRILL: "minecraft:iron_pickaxe"}
@@ -252,8 +255,9 @@ def java_tools() -> None:
         )
     for item in dict.fromkeys([LASER_ITEM, *LOOKS.values()]):
         plain = item.removeprefix("minecraft:")
-        # Every shot changes the battery in the description: the hand would go down and up. Pickaxes stay as they are
-        still = {"hand_animation_on_swap": False} if item == LASER_ITEM else {}
+        # Every shot changes the battery in the description and uses a crossbow (two_hands.py): the hand would go down and up.
+        # Pickaxes stay as they are
+        still = {"hand_animation_on_swap": False, "swap_animation_scale": 0} if item == LASER_ITEM else {}
         write_json(
             ROOT / f"java/assets/minecraft/items/{plain}.json",
             {
@@ -390,15 +394,17 @@ def heavy_mappings(names) -> None:
 def device_mappings() -> None:
     path = ROOT / "geysermc/geyser_mappings.json"
     data = json.loads(path.read_text(encoding="utf-8"))
-    data["items"][LASER_ITEM] = [
-        {
-            "bedrock_identifier": f"cyberente:{name}",
-            "model": LOOKS.get(device, LASER_ITEM),
-            "type": "definition",
-            **device_bedrock.definition(name, device),
-        }
-        for name, device in device_bedrock.items().items()
-    ]
+    for item, is_aimed in ((LASER_ITEM, False), (AIMED_ITEM, True)):
+        data["items"][item] = [
+            {
+                "bedrock_identifier": f"cyberente:{name}",
+                "model": LOOKS.get(device, LASER_ITEM),
+                "type": "definition",
+                **device_bedrock.definition(name, device),
+            }
+            for name, device in device_bedrock.items().items()
+            if (name in device_bedrock.AIMED) == is_aimed
+        ]
     write_json(path, data)
 
 
@@ -508,6 +514,42 @@ LASER_COLORS |= {
     "w": (0xFF, 0xE2, 0xA8, 255),
 }
 
+# Shorter than the rifle: a stock of two rods, the cell in front of the grip, a slotted barrel
+SMG_ICON = [
+    "................................",
+    ".......................ooo......",
+    "......................oDLGo.....",
+    ".....................oDDLLo.....",
+    "....................odDdDdo.....",
+    "...................oDddDdo......",
+    "..................oHhdDoo.......",
+    "............o....oHHhdDo........",
+    "...........oGo..oHHhddo.........",
+    "...........odoooHHhhdo..........",
+    "............ooHHHhhDDoo.........",
+    ".............oHHGhdDDggo........",
+    "............oHHGhhdDdGLgo.......",
+    "...........oHHGhhdDDoGGLgo......",
+    "........oo.oHGhhhdDo.oGGLgo.....",
+    ".......odooHhhhhdDDo..ogGGLo....",
+    "........ooHhhhhdDDo....ogGdo....",
+    ".........oHhhhdDDo......odo.....",
+    "........oDhhhdDDodo......o......",
+    "........oDDhdDDDdDo.............",
+    ".......ohoDDdoodDDDo............",
+    "......ohodDDo..oDDDdo...........",
+    ".....ohohoo.....oDDDdo..........",
+    "..oo.hohoo.......oDDDdo.........",
+    "..oDoohoo.........oDDDo.........",
+    "..oDDooo...........ooo..........",
+    "...oDDo.........................",
+    "....oDDo........................",
+    ".....oDDo.......................",
+    "......oo........................",
+    "................................",
+    "................................",
+]
+
 # The big brother of the pistol, with twice as many pixels: stock, scope, a green cell below and a long barrel
 RIFLE_ICON = [
     "..........................oo....",
@@ -547,6 +589,7 @@ RIFLE_ICON = [
 TOOLS = {
     LASER: LASER_ICON,
     GUN: GUN_ICON,
+    SMG: SMG_ICON,
     RIFLE: RIFLE_ICON,
     DRILL: DRILL_ICON,
     MINING_LASER: MINING_LASER_ICON,
@@ -555,7 +598,7 @@ TOOLS = {
 
 def tool_icons() -> None:
     for name, icon in TOOLS.items():
-        size = 32 if name == RIFLE else 16
+        size = 32 if name in (RIFLE, SMG) else 16
         if {len(row) for row in icon} != {size} or len(icon) != size:
             raise ValueError(f"The icon {name} is not {size}×{size}")
         picture = [[LASER_COLORS[c] for c in row] for row in icon]

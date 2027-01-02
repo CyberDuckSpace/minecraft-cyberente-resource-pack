@@ -1,0 +1,15 @@
+{
+    "parent": "cyberente:item/device/laser_gun_flash_1",
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [10.125, -17.141, 1.298],
+            "translation": [-0.2577, 0.0235, -0.3],
+            "scale": [0.9, 0.9, 0.9]
+        },
+        "firstperson_righthand": {
+            "rotation": [6.218, -5.942, 1.08],
+            "translation": [11.0714, 0.855, 1.8811],
+            "scale": [1.0, 1.0, 1.0]
+        }
+    }
+}

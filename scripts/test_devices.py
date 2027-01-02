@@ -17,10 +17,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from box_models import ANGLES, HIGHEST, LOWEST  # noqa: E402
 from car_render import read_png, rotate  # noqa: E402
 from item_models import ASSETS, Moment, model, path_of, read, shown  # noqa: E402
+from two_hands import ARM, ASIDE, TO_ITEM, TURNED, at, times, turn  # noqa: E402
 
 # The contract with the plugin, see docs/development.md. Only change it together with CyberEnte-Space:
 # ticks between two shots, without upgrades and with all of them
-PAUSES = {"laser_gun": (15, 10), "laser_rifle": (50, 20)}
+PAUSES = {"laser_gun": (15, 10), "laser_smg": (4, 2), "laser_rifle": (50, 20)}
+# This one shoots ten times a second at most, so its lights hardly change
+FAST = "laser_smg"
 BUTTONS = {"mining_drill": "key.attack", "mining_laser": "key.use"}
 DEVICES = (*PAUSES, *BUTTONS, "gravity_laser")
 
@@ -96,7 +99,10 @@ class Guns(unittest.TestCase):
             levels = [lit(look(name, cooldown=left)[0]) for left in shot(pause)]
             self.assertEqual(sorted(levels), levels, name)
             self.assertGreater(lit(rest(name)[0]) / 2, 0)
-            self.assertLess(levels[0], levels[-1] / 2)
+            if name == FAST:
+                self.assertGreater(levels[0], levels[-1] * 0.7)
+            else:
+                self.assertLess(levels[0], levels[-1] / 2)
 
     def test_others_see_the_same(self) -> None:
         """Their client does not know the cooldown, so the plugin sends it as a number."""
@@ -121,6 +127,43 @@ class Guns(unittest.TestCase):
             muzzle, light = min(points(gun), key=lambda p: p[2]), points(flash)
             self.assertAlmostEqual(muzzle[2], max(p[2] for p in light), delta=0.04)
             self.assertLess(abs(sum(p[1] for p in light) / len(light) - muzzle[1]), 0.08)
+
+
+class TwoHands(unittest.TestCase):
+    """CyberEnte-Space makes the guns in a hand loaded crossbows, so both arms are lifted."""
+
+    def test_the_own_view_stays(self) -> None:
+        for name, (pause, _) in PAUSES.items():
+            for left in (0, *shot(pause)):
+                usual, aimed = look(name, cooldown=left), look(name, cooldown=left, is_aimed=True)
+                self.assertEqual([f"cyberente:item/device/{one.split('/')[-1]}_aimed" for one in usual], aimed)
+                for one, other in zip(usual, aimed):
+                    for point, held in zip(points(one), points(other)):
+                        # What the game does to a loaded crossbow
+                        moved = at(turn(1, TURNED), [held[i] - EYES[i] for i in range(3)])
+                        seen = (moved[0] + EYES[0] + ASIDE / 16, moved[1] + EYES[1], moved[2] + EYES[2])
+                        self.assertLess(math.dist(point, seen), 0.001, one)
+
+    def test_the_gun_points_to_the_front(self) -> None:
+        view = "thirdperson_righthand"
+        for name, (pause, _) in PAUSES.items():
+            for left in (0, *shot(pause)):
+                body = look(name, view, is_own=False, number=left, is_aimed=True)[0]
+                rotation = model(body)["display"][view]["rotation"]
+                item = times(turn(1, ARM[1]), turn(0, ARM[0]), *(turn(axis, degrees) for axis, degrees in TO_ITEM))
+                # The muzzle is at -Z
+                front = at(times(item, *(turn(axis, rotation[axis]) for axis in range(3))), (0, 0, -1))
+                self.assertGreater(-front[2], 0.99, body)
+                self.assertLess(abs(front[0]), 0.01, body)
+
+    def test_only_in_the_hand(self) -> None:
+        for name in PAUSES:
+            self.assertEqual([f"cyberente:item/{name}"], look(name, "gui", is_aimed=True))
+
+    def test_the_hand_stays_up_while_shooting(self) -> None:
+        """The game lowers the hand whenever somebody uses a crossbow."""
+        item = read(ASSETS / "minecraft/items/breeze_rod.json")
+        self.assertEqual(0, item["swap_animation_scale"])
 
 
 class Tools(unittest.TestCase):
