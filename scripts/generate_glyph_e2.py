@@ -8,8 +8,9 @@ Each 160x160 cell corresponds to Unicode character \\uE2XX where
   col = XX & 0x0F  (lower nibble)
   row = XX >> 4    (upper nibble)
 
-Bedrock draws a cell as high as a line. A symbol that is at most 8x8 pixels in the Java font
-gets the same size in its cell; anything bigger, such as a tag, is fitted in and at most doubled.
+A capital letter of Bedrock fills only about 60 % of the height of such a cell. A symbol that is at
+most 8x8 pixels in the Java font becomes as high as the letters beside it; anything bigger, such as a
+tag, is fitted in and at most doubled.
 
 Only transparent margins are trimmed, so glyphs with an opaque background such as tags keep their
 padding. Needs nothing but the standard library.
@@ -39,6 +40,7 @@ PAGE_START = 0xE200
 PAGE_END = 0xE2FF
 
 LINE = 8  # pixels of a line in the Java font
+FONT_PIXEL = 14  # one of them in a cell: 7, as high as a capital letter, are 98 of 160
 MAX_UPSCALE = 2.0
 MIN_SCALABLE_DIMENSION = 2
 
@@ -75,7 +77,7 @@ def glyphs() -> dict[int, tuple[Pixels, float]]:
 
 def target_size(width: int, height: int, font_scale: float) -> tuple[int, int]:
     if max(width, height) * font_scale <= LINE:
-        scale = font_scale * CELL / LINE
+        scale = font_scale * FONT_PIXEL
     elif max(width, height) <= MIN_SCALABLE_DIMENSION:
         scale = 1
     else:

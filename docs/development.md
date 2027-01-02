@@ -471,7 +471,8 @@ Items im Format 2.
 Dieselbe Münze steht als Zeichen hinter Geldbeträgen statt „Space Coins“. Danach `pnpm run generate:glyphs` für Bedrock und `pnpm run format`.
 
 - **Zeichen:** `\uE201` in `java/assets/minecraft/font/default.json` und mit demselben Code in `bedrock/font/glyph_E2.png`. 14 Pixel hoch bei
-  Höhe 7, also so hoch wie ein großer Buchstabe und bei GUI-Größe 2 und 4 ohne Verzerrung.
+  Höhe 7, also so hoch wie ein großer Buchstabe und bei GUI-Größe 2 und 4 ohne Verzerrung. Auf Bedrock füllt sie gut 60 % der Zelle
+  (`FONT_PIXEL` in `generate_glyph_e2.py`), sonst wirkt sie neben der Schrift zu groß.
 - **Java:** der Text `cyberente.coin` in `lang/en_us.json`, wie beim Logo. Core schickt den Namen der Währung als Ersatz mit.
 - **Bedrock:** Core schickt das Zeichen nur, wenn Geyser dem Spieler dieses Pack ab 7.1.0 gegeben hat.
 - **Nicht umbenennen:** Zeichen und Text stehen auch in `messages/CoinSymbol` von Core.
