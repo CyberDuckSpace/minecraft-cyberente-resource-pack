@@ -50,8 +50,8 @@ einfarbiger Hintergrund wird vom Rand aus entfernt. Daraus entstehen:
 
 ### 🚗 Autos und Boote
 
-Elf Modelle in je 16 Farben, eine je Farbstoff: klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto, Panzerwagen, Rennboot, Motorboot
-und Fischerboot. Grundform und Sitze stehen in `scripts/car_models.json`, einer Kopie von `src/main/resources/storage/vehicle-models.json` aus CyberEnte-Space.
+Zwölf Modelle in je 16 Farben, eine je Farbstoff: klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto, Kampfauto, Panzerwagen, Rennboot, Motorboot,
+Fischerboot und Entenboot. Grundform und Sitze stehen in `scripts/car_models.json`, einer Kopie von `src/main/resources/storage/vehicle-models.json` aus CyberEnte-Space.
 `pnpm run generate:car` macht daraus die Modelle für Java und Bedrock, Texturen, Icons und Geyser-Mappings:
 
 - `scripts/car_design.py`: Bauteile pro Modell (Räder, Scheiben, Sitze, Spiegel …)
