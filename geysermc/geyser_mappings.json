@@ -3448,6 +3448,22 @@
                 "bedrock_identifier": "cyberente:symbol_duck_market",
                 "model": "cyberente:symbol/duck_market",
                 "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:guard_station",
+                "model": "cyberente:guard_station",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:guard_mars",
+                "model": "cyberente:guard_mars",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
             }
         ],
         "minecraft:flow_banner_pattern": [

@@ -28,6 +28,7 @@ Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
       (`scripts/test_bedrock_devices.py`)
     - `test:bedrock-turret` – der Turm des Panzerwagens steht auf Bedrock wie auf Java und dreht sich gleichmäßig (`scripts/test_bedrock_turret.py`)
     - `test:bedrock-ducks` – jede Ente von Quakenburg sieht auf Bedrock in jedem Frame aus wie auf Java (`scripts/test_bedrock_ducks.py`)
+    - `test:guards` – Teile, Gelenke und Bedrock-Knochen der Wächter (`scripts/test_guards.py`)
     - `test:inventions` – Namen und Frames der Erfindungen, jede Bank ist ein eigener Zustand des Pilzblocks (`scripts/test_inventions.py`)
     - `test:lucky` – Zustand und Namen des Lucky Blocks auf Java und Bedrock, alle anderen roten Pilzblöcke bleiben, wie sie sind, und die Skins von Felix, Tilda und Turbo (`scripts/test_lucky.py`)
     - `test:forms` – `bedrock-forms/` passt zu `scripts/generate_bedrock_forms.py`
@@ -187,6 +188,17 @@ Spiels: Panda, Lama, Papagei und Katze.
 Ihre Rufe `cyberente:animal.<tier>` macht `generate:sounds`.
 
 ### 🦆 Quakenburg
+
+`pnpm run generate:guards` (`scripts/generate_guards.py`, Formen in `scripts/guard_design.py`) erzeugt die Wächter von CyberEnte-Space:
+
+![Wächter der Stationen und der Missionen auf dem Mars, mit Gewehr oder mit Schlagstock und Schild](../images/guards.png)
+
+- **Java:** je Teil ein Item `cyberente:guard/<station|mars>_<body|head|leg|rifle|baton>`, das Gelenk ist die Mitte des Modells. Das Plugin (`guards/GuardModel`) setzt sie mit Item-Displays
+  zusammen und bewegt sie.
+- **Bedrock:** An Stationen trägt ein unsichtbarer Rüstungsständer `cyberente:guard_station`. In Missionen trägt der Zombie oder das Skelett `cyberente:guard_mars` als Helm. Die Knochen
+  heißen wie seine und bewegen sich mit.
+- Zu hoch oder zu tief auf Bedrock: nur `STAND_OFFSET` ändern.
+- Vorschau: `python3 -I scripts/generate_guards.py --preview images/guards.png`.
 
 `pnpm run generate:ducks` und `pnpm run generate:town-items` erzeugen die Enten, die Markierungen, die Werkstatt und die Waren der
 Entenstadt, `pnpm run generate:inventions` die Erfindungen. Namen, Frames und Farben, die das Plugin braucht: [quakenburg.md](quakenburg.md).

@@ -1,0 +1,26 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "cyberente:guard_station",
+            "materials": {
+                "default": "entity_emissive_alpha",
+                "enchanted": "entity_alphatest_glint"
+            },
+            "textures": {
+                "default": "textures/entity/guard_station",
+                "enchanted": "textures/misc/enchanted_item_glint"
+            },
+            "geometry": {
+                "default": "geometry.cyberente.guard_station"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.head = c.item_slot == 'head' && !c.is_first_person;"
+                ]
+            },
+            "animations": {},
+            "render_controllers": ["controller.render.cyberente.guard"]
+        }
+    }
+}

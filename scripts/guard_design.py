@@ -1,0 +1,134 @@
+"""
+The guards as shapes: who protects the stations, and who has to be defeated in missions on Mars. Used by ``generate_guards.py``.
+
+Shapes are in pixels like in ``box_models.py``: 16 are one block, the soles are at Y = 0 and the front is at -Z. Every shape hangs on a
+part that the plugin turns around its hinge (``HINGES``, in CyberEnte-Space ``guards/GuardModel``).
+"""
+
+from box_models import Atlas, Shape, metal, plain, stripes
+
+# What the parts turn around
+HINGES = {"body": (0, 12, 0), "head": (0, 24.5, 0), "leg": (3, 12.5, 0), "arms": (0, 21.5, 0)}
+
+# Tiles of both; those that glow need no light
+GLOWS = ("visor", "core")
+COLORS = {
+    # White and cyan like the stations
+    "station": {
+        "hull": "#DDE3EA", "panel": "#AEB8C6", "joint": "#3A4250", "stripe": "#1FA8C8", "visor": "#5FF0FF", "core": "#5BFF3C", "gun": "#555E73",
+    },
+    # Dark and red like the raiders
+    "mars": {
+        "hull": "#6B4A42", "panel": "#4B3833", "joint": "#23252D", "stripe": "#D9A441", "visor": "#FF4A3C", "core": "#FF8A3C", "gun": "#3A4152",
+    },
+}
+
+
+def atlas(skin: str) -> Atlas:
+    patterns = {"hull": metal, "panel": metal, "joint": plain, "stripe": stripes, "visor": plain, "core": plain, "gun": metal}
+    return Atlas(f"guard/{skin}", {tile: (pattern, COLORS[skin][tile]) for tile, pattern in patterns.items()})
+
+
+def box(part: str, low: tuple, high: tuple, tile: str) -> Shape:
+    return Shape(low, high, tile, part)
+
+
+def both(part: str, low: tuple, high: tuple, tile: str) -> list:
+    shape = box(part, low, high, tile)
+    return [shape, shape.mirrored(part)]
+
+
+def leg() -> list:
+    """The left one; the other looks the same from every side."""
+    return [
+        box("leg", (1.2, 6, -2), (4.8, 13.2, 2), "joint"),
+        box("leg", (0.8, 8, -2.5), (5.2, 11.5, 2.4), "panel"),
+        box("leg", (0.9, 5, -3), (5.1, 7.6, -1), "stripe"),
+        box("leg", (0.6, 1.4, -2.4), (5.4, 6.6, 2.5), "hull"),
+        box("leg", (0.4, 0, -4.4), (5.6, 2, 2.8), "joint"),
+    ]
+
+
+def body() -> list:
+    return [
+        box("body", (-4.6, 11.6, -2.4), (4.6, 14.4, 2.4), "joint"),
+        box("body", (-1.6, 11, -2.9), (1.6, 14, 2.9), "panel"),
+        box("body", (-3.4, 14, -2), (3.4, 17, 2), "joint"),
+        box("body", (-5.6, 16.4, -3.2), (5.6, 24, 3.2), "hull"),
+        box("body", (-4.6, 18, -4), (4.6, 23.4, -3), "panel"),
+        box("body", (-5.7, 16.9, -3.3), (5.7, 17.7, 3.3), "stripe"),
+        box("body", (-1.3, 19.4, -4.3), (1.3, 22, -3.8), "core"),
+        box("body", (-3.8, 17, 3), (3.8, 23.6, 5.4), "panel"),
+        *both("body", (1.2, 16.4, 5), (3.2, 22.6, 6.2), "joint"),
+        # Over the shoulders
+        *both("body", (5.3, 20.4, -3.3), (9.8, 25, 3.3), "hull"),
+        *both("body", (5.6, 20, -3.4), (9.9, 21, 3.4), "stripe"),
+    ]
+
+
+def head() -> list:
+    return [
+        box("head", (-1.8, 23.4, -1.8), (1.8, 25.4, 1.8), "joint"),
+        box("head", (-4.1, 25, -4.1), (4.1, 33, 4.1), "hull"),
+        box("head", (-3.5, 27.8, -4.5), (3.5, 30.4, -4), "visor"),
+        box("head", (-4.3, 30.2, -4.6), (4.3, 31.2, -3), "panel"),
+        box("head", (-2.8, 25, -4.7), (2.8, 27.2, -4), "joint"),
+        *both("head", (4, 27, -1.6), (5, 30.6, 1.6), "panel"),
+        box("head", (-0.8, 32.6, -3.4), (0.8, 34.2, 3.6), "stripe"),
+        box("head", (4.3, 30, 0.2), (4.8, 36, 0.7), "joint"),
+    ]
+
+
+def arm(turn: float, length: float) -> list:
+    """The left one: it hangs a little and its lower half points forward. Turned to the middle by ``turn`` degrees."""
+    return [
+        box("arms", (5.7, 16.6, -2), (9.3, 22.6, 2), "joint"),
+        Shape((5.8, 15.2, -length), (9.2, 18.6, 1.8), "panel", "arms", (7.5, 17, 0), "y", turn),
+        Shape((5.6, 15, -length + 2.6), (9.4, 18.8, -length + 7), "hull", "arms", (7.5, 17, 0), "y", turn),
+        Shape((6, 15.5, -length - 2), (9, 18.4, -length), "joint", "arms", (7.5, 17, 0), "y", turn),
+    ]
+
+
+def rifle() -> list:
+    """Held with both hands."""
+    return [
+        *(shape.mirrored("arms") for shape in arm(22.5, 8)),
+        *arm(45, 12.4),
+        box("arms", (-4.9, 16.6, -17), (-2.1, 20, -4), "gun"),
+        box("arms", (-4.3, 19.8, -15), (-2.7, 20.8, -6), "joint"),
+        box("arms", (-4.2, 17.6, -22.4), (-2.8, 19, -17), "joint"),
+        box("arms", (-4.4, 17.4, -23.4), (-2.6, 19.2, -22.2), "core"),
+        box("arms", (-5.1, 17.8, -14), (-1.9, 18.8, -7), "core"),
+        box("arms", (-4.2, 17, -4), (-2.8, 19.4, -1), "joint"),
+    ]
+
+
+def baton() -> list:
+    """A glowing baton in one hand, a shield at the other arm."""
+    return [
+        *(shape.mirrored("arms") for shape in arm(0, 8.4)),
+        *arm(0, 6),
+        box("arms", (-8.2, 14, -10.2), (-6.8, 20, -8.8), "gun"),
+        box("arms", (-8.4, 19.6, -10.4), (-6.6, 20.8, -8.6), "stripe"),
+        box("arms", (-8.1, 20.8, -10.1), (-6.9, 32.5, -8.9), "core"),
+        box("arms", (1.4, 9.4, -9.4), (11.4, 24.4, -8), "hull"),
+        box("arms", (2.4, 10.6, -9.8), (10.4, 23.2, -9.2), "panel"),
+        box("arms", (3.4, 19.4, -10), (9.4, 21, -9.4), "visor"),
+        box("arms", (2.6, 13.6, -10), (10.2, 14.8, -9.4), "stripe"),
+    ]
+
+
+# Name below cyberente:guard/ → skin, hinge, shapes
+PARTS = {
+    f"{skin}_{name}": (skin, hinge, shapes)
+    for skin in COLORS
+    for name, hinge, shapes in (
+        ("body", "body", body()),
+        ("head", "head", head()),
+        ("leg", "leg", leg()),
+        ("rifle", "arms", rifle()),
+        ("baton", "arms", baton()),
+    )
+    # Nobody at the stations has one
+    if (skin, name) != ("station", "baton")
+}
