@@ -714,7 +714,7 @@
                     ]
                 },
                 {
-                    "name": "leftLeg",
+                    "name": "rightLeg",
                     "pivot": [-1.9, 12.0, 0.0],
                     "cubes": [
                         {
@@ -870,7 +870,7 @@
                     ]
                 },
                 {
-                    "name": "rightLeg",
+                    "name": "leftLeg",
                     "pivot": [1.9, 12.0, 0.0],
                     "cubes": [
                         {
@@ -1026,7 +1026,7 @@
                     ]
                 },
                 {
-                    "name": "leftArm",
+                    "name": "rightArm",
                     "pivot": [-5.0, 22.0, 0.0],
                     "cubes": [
                         {
@@ -1152,7 +1152,7 @@
                     ]
                 },
                 {
-                    "name": "rightArm",
+                    "name": "leftArm",
                     "pivot": [5.0, 22.0, 0.0],
                     "cubes": [
                         {

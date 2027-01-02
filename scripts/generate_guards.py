@@ -32,7 +32,14 @@ STATION_SIZE = 1.35
 # Geyser lets the stand float a little, as in ``bedrock_ducks.py``: only change this number if it is too high or low (pixels)
 STAND_OFFSET = 0.0
 # Bones of zombies and skeletons, and where they turn
-WORN = {"body": (0, 24, 0), "head": (0, 24, 0), "leftLeg": (1.9, 12, 0), "rightLeg": (-1.9, 12, 0), "leftArm": (5, 22, 0), "rightArm": (-5, 22, 0)}
+WORN = {
+    "body": (0, 24, 0),
+    "head": (0, 24, 0),
+    "rightLeg": (1.9, 12, 0),
+    "leftLeg": (-1.9, 12, 0),
+    "rightArm": (5, 22, 0),
+    "leftArm": (-5, 22, 0),
+}
 
 
 def java() -> None:
@@ -94,10 +101,10 @@ def for_bedrock() -> None:
     parts = {
         "body": body(),
         "head": [shape.moved((0, -0.5, 0)) for shape in head()],
-        "leftLeg": leg(),
-        "rightLeg": other_leg(),
-        "leftArm": worn_arm(),
-        "rightArm": [shape.mirrored(shape.bone) for shape in worn_arm()],
+        "rightLeg": leg(),
+        "leftLeg": other_leg(),
+        "rightArm": worn_arm(),
+        "leftArm": [shape.mirrored(shape.bone) for shape in worn_arm()],
     }
     bones = [
         {"name": name, "pivot": bedrock.numbers((-x, y, z)), "cubes": [bedrock.cube(mars, shape) for shape in parts[name]]}

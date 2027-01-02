@@ -1,7 +1,7 @@
 """
 The guards as shapes: who protects the stations, and who has to be defeated in missions on Mars. Used by ``generate_guards.py``.
 
-Shapes are in pixels like in ``box_models.py``: 16 are one block, the soles are at Y = 0 and the front is at -Z. Every shape hangs on a
+Shapes are in pixels like in ``box_models.py``: 16 are one block, the soles are at Y = 0 and the front is at -Z, so +X is its right. Every shape hangs on a
 part that the plugin turns around its hinge (``HINGES``, in CyberEnte-Space ``guards/GuardModel``).
 """
 
@@ -39,7 +39,7 @@ def both(part: str, low: tuple, high: tuple, tile: str) -> list:
 
 
 def leg() -> list:
-    """The left one; the other looks the same from every side."""
+    """The right one; the left one is its mirror image."""
     return [
         box("leg", (1.2, 6, -2), (4.8, 13.2, 2), "joint"),
         box("leg", (0.8, 8, -2.5), (5.2, 11.5, 2.4), "panel"),
@@ -80,7 +80,7 @@ def head() -> list:
 
 
 def arm(turn: float, length: float) -> list:
-    """The left one: it hangs a little and its lower half points forward. Turned to the middle by ``turn`` degrees."""
+    """The right one: it hangs a little and its lower half points forward. Turned to the middle by ``turn`` degrees."""
     return [
         box("arms", (5.7, 16.6, -2), (9.3, 22.6, 2), "joint"),
         Shape((5.8, 15.2, -length), (9.2, 18.6, 1.8), "panel", "arms", (7.5, 17, 0), "y", turn),
@@ -92,29 +92,29 @@ def arm(turn: float, length: float) -> list:
 def rifle() -> list:
     """Held with both hands."""
     return [
-        *(shape.mirrored("arms") for shape in arm(22.5, 8)),
-        *arm(45, 12.4),
-        box("arms", (-4.9, 16.6, -17), (-2.1, 20, -4), "gun"),
-        box("arms", (-4.3, 19.8, -15), (-2.7, 20.8, -6), "joint"),
-        box("arms", (-4.2, 17.6, -22.4), (-2.8, 19, -17), "joint"),
-        box("arms", (-4.4, 17.4, -23.4), (-2.6, 19.2, -22.2), "core"),
-        box("arms", (-5.1, 17.8, -14), (-1.9, 18.8, -7), "core"),
-        box("arms", (-4.2, 17, -4), (-2.8, 19.4, -1), "joint"),
+        *arm(22.5, 8),
+        *(shape.mirrored("arms") for shape in arm(45, 12.4)),
+        box("arms", (2.1, 16.6, -17), (4.9, 20, -4), "gun"),
+        box("arms", (2.7, 19.8, -15), (4.3, 20.8, -6), "joint"),
+        box("arms", (2.8, 17.6, -22.4), (4.2, 19, -17), "joint"),
+        box("arms", (2.6, 17.4, -23.4), (4.4, 19.2, -22.2), "core"),
+        box("arms", (1.9, 17.8, -14), (5.1, 18.8, -7), "core"),
+        box("arms", (2.8, 17, -4), (4.2, 19.4, -1), "joint"),
     ]
 
 
 def baton() -> list:
-    """A glowing baton in one hand, a shield at the other arm."""
+    """A glowing baton in the right hand, a shield at the left arm."""
     return [
-        *(shape.mirrored("arms") for shape in arm(0, 8.4)),
-        *arm(0, 6),
-        box("arms", (-8.2, 14, -10.2), (-6.8, 20, -8.8), "gun"),
-        box("arms", (-8.4, 19.6, -10.4), (-6.6, 20.8, -8.6), "stripe"),
-        box("arms", (-8.1, 20.8, -10.1), (-6.9, 32.5, -8.9), "core"),
-        box("arms", (1.4, 9.4, -9.4), (11.4, 24.4, -8), "hull"),
-        box("arms", (2.4, 10.6, -9.8), (10.4, 23.2, -9.2), "panel"),
-        box("arms", (3.4, 19.4, -10), (9.4, 21, -9.4), "visor"),
-        box("arms", (2.6, 13.6, -10), (10.2, 14.8, -9.4), "stripe"),
+        *arm(0, 8.4),
+        *(shape.mirrored("arms") for shape in arm(0, 6)),
+        box("arms", (6.8, 14, -10.2), (8.2, 20, -8.8), "gun"),
+        box("arms", (6.6, 19.6, -10.4), (8.4, 20.8, -8.6), "stripe"),
+        box("arms", (6.9, 20.8, -10.1), (8.1, 32.5, -8.9), "core"),
+        box("arms", (-11.4, 9.4, -9.4), (-1.4, 24.4, -8), "hull"),
+        box("arms", (-10.4, 10.6, -9.8), (-2.4, 23.2, -9.2), "panel"),
+        box("arms", (-9.4, 19.4, -10), (-3.4, 21, -9.4), "visor"),
+        box("arms", (-10.2, 13.6, -10), (-2.6, 14.8, -9.4), "stripe"),
     ]
 
 

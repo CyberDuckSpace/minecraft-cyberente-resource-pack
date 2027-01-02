@@ -44,6 +44,9 @@ class Guards(unittest.TestCase):
         bones = read(ROOT / "bedrock/models/entity/geometry.cyberente.guard_mars.geo.json")["minecraft:geometry"][0]["bones"]
         self.assertEqual({"body", "head", "leftLeg", "rightLeg", "leftArm", "rightArm"}, {bone["name"] for bone in bones})
         self.assertFalse(any("binding" in bone for bone in bones))
+        # As the game has them: the left is at +X in the files
+        pivots = {bone["name"]: bone["pivot"][0] for bone in bones}
+        self.assertTrue(pivots["leftArm"] > 0 > pivots["rightArm"] and pivots["leftLeg"] > 0 > pivots["rightLeg"])
 
 
 if __name__ == "__main__":
