@@ -811,6 +811,17 @@ GOODS = {
 }
 
 
+# Geyser has to know what one can eat; the values are those of PondBiscuits in Space
+EDIBLE = {
+    "pond_biscuits": {
+        "components": {
+            "minecraft:consumable": {"animation": "eat", "consume_seconds": 1.6},
+            "minecraft:food": {"nutrition": 2, "saturation": 0.4, "can_always_eat": True},
+        }
+    }
+}
+
+
 def good_picture(name: str) -> list:
     rows = GOODS[name].split()
     if len(rows) != 16 or any(len(row) != 16 for row in rows):
@@ -867,7 +878,10 @@ def bedrock() -> None:
     data = json.loads(path.read_text(encoding="utf-8"))
     models = {f"cyberente:town/{name}": f"cyberente:town_{name}" for name in GOODS}
     paper = [entry for entry in data["items"]["minecraft:paper"] if entry.get("model") not in models]
-    paper += [{"bedrock_identifier": name, "model": model, "type": "definition"} for model, name in models.items()]
+    paper += [
+        {"bedrock_identifier": name, "model": model, "type": "definition"} | EDIBLE.get(model.removeprefix("cyberente:town/"), {})
+        for model, name in models.items()
+    ]
     data["items"]["minecraft:paper"] = paper
     write_json(path, data)
 

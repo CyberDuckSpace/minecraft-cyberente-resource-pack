@@ -3024,41 +3024,6 @@
                 }
             },
             {
-                "bedrock_identifier": "cyberente:town_pillow",
-                "model": "cyberente:town/pillow",
-                "type": "definition"
-            },
-            {
-                "bedrock_identifier": "cyberente:town_reed_basket",
-                "model": "cyberente:town/reed_basket",
-                "type": "definition"
-            },
-            {
-                "bedrock_identifier": "cyberente:town_water_lily_tea",
-                "model": "cyberente:town/water_lily_tea",
-                "type": "definition"
-            },
-            {
-                "bedrock_identifier": "cyberente:town_pond_biscuits",
-                "model": "cyberente:town/pond_biscuits",
-                "type": "definition"
-            },
-            {
-                "bedrock_identifier": "cyberente:town_brass_gear",
-                "model": "cyberente:town/brass_gear",
-                "type": "definition"
-            },
-            {
-                "bedrock_identifier": "cyberente:town_copper_spring",
-                "model": "cyberente:town/copper_spring",
-                "type": "definition"
-            },
-            {
-                "bedrock_identifier": "cyberente:town_clockwork",
-                "model": "cyberente:town/clockwork",
-                "type": "definition"
-            },
-            {
                 "bedrock_identifier": "cyberente:duck_fridolin",
                 "model": "cyberente:duck/bedrock/fridolin",
                 "type": "definition",
@@ -3345,6 +3310,52 @@
                 "bedrock_options": {
                     "allow_offhand": false
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_pillow",
+                "model": "cyberente:town/pillow",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:town_reed_basket",
+                "model": "cyberente:town/reed_basket",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:town_water_lily_tea",
+                "model": "cyberente:town/water_lily_tea",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:town_pond_biscuits",
+                "model": "cyberente:town/pond_biscuits",
+                "type": "definition",
+                "components": {
+                    "minecraft:consumable": {
+                        "animation": "eat",
+                        "consume_seconds": 1.6
+                    },
+                    "minecraft:food": {
+                        "nutrition": 2,
+                        "saturation": 0.4,
+                        "can_always_eat": true
+                    }
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:town_brass_gear",
+                "model": "cyberente:town/brass_gear",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:town_copper_spring",
+                "model": "cyberente:town/copper_spring",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:town_clockwork",
+                "model": "cyberente:town/clockwork",
+                "type": "definition"
             }
         ],
         "minecraft:flow_banner_pattern": [
